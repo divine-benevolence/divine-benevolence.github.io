@@ -2,10 +2,10 @@
    CARD ART — generative artwork for the Knowledge Base cards.
 
    Every live card gets its own piece, drawn by one fragment shader that
-   knows twenty-one motifs. Each motif is a picture of its guide's subject:
+   knows twenty-two motifs. Each motif is a picture of its guide's subject:
    attention as warped silk, Vision as an iris, Chips as an iridescent
    wafer, Quantization as a smooth field crushed into steps, Hardware as a die
-   floorplan on blueprint paper, and so on.
+   floorplan on blueprint paper, Training as a sweep of loss curves, and so on.
 
    How it runs
      · One WebGL context, never attached to the page. Each card is rendered
@@ -39,7 +39,7 @@
 
   const MOTIFS = ['silk', 'lens', 'chrome', 'trails', 'orbits', 'wafer', 'contour', 'stained',
                   'lattice', 'slabs', 'code', 'roc', 'dial', 'boxes', 'lanes', 'spiral',
-                  'steps', 'halftone', 'terrain', 'stream', 'floorplan'];
+                  'steps', 'halftone', 'terrain', 'stream', 'floorplan', 'runs'];
 
   /* id → [motif, c0, c1, c2, c3, c4] */
   const GALLERY = {
@@ -64,6 +64,7 @@
     'hardware':           ['floorplan', '#06182E', '#0E3563', '#4C9AF0', '#CFE6FF', '#FFB27A'],
     'machine-learning':   ['terrain',  '#F6E39A', '#E8C24A', '#A27A12', '#3D2A05', '#FFF9E3'],
     'math':               ['stream',   '#BFEDE6', '#0F6F72', '#1E9C9A', '#7FE0D3', '#F1FFFC'],
+    'training':           ['runs',     '#ECE8FF', '#C4BAFF', '#7464E6', '#1B1450', '#F26B1D'],
   };
 
   /* ───────────────────────────────────────────────────────── shaders ── */
@@ -663,6 +664,68 @@ vec3 m_floorplan(vec2 p, vec2 uv, float t){
   return col;
 }
 
+/* ── 21 runs · Training ── a hyperparameter sweep: loss curves falling under a schedule
+   c0 paper · c1 paper deep · c2 sweep & ground · c3 the kept run · c4 the live step
+   The ground under the kept run is its loss, deepening towards zero, so the falling curve
+   survives as a silhouette under any blur. The faint runs above it are the sweep (one
+   spikes and diverges); the kept run ends in the late drop of a warmup–stable–decay
+   cooldown; the thin line along the foot is the learning-rate schedule. While the piece
+   plays, the live step walks along the run. The ground never goes darker than c2, so
+   dark ink holds its contrast over the whole card. */
+float runLoss(float x, float k, float fl, float s){
+  return fl + .44*exp(-(x + .05)*k) - .035*smoothstep(.78, .97, x) + .005*snoise(vec2(x*70., s));
+}
+vec3 m_runs(vec2 p, vec2 uv, float t){
+  float a = u_res.x/u_res.y;
+  float x = uv.x, y = uv.y;
+  float k = mix(.35, 1., zone);
+  vec3 col = mix(u_c0, u_c1, sat(x*.35 + (1. - y)*.45 - .10)*.55);
+  /* a log-step grid */
+  float g = max(isoLine(log2(1. + x*15.)*1.25, 1.), isoLine(y*7., 1.));
+  col = mix(col, u_c2, g*.10*k);
+  /* the kept run and the ground beneath it */
+  float sd = 7.7 + u_seed*2.;
+  float ym = runLoss(x, 4.2, .15, sd);
+  float under = 1. - smoothstep(-.004, .004, y - ym);
+  float depth = sat((ym - y)/max(ym, .06));
+  vec3 ground = mix(mix(u_c1, u_c2, .35), u_c2, pow(depth, .8));
+  ground = mix(ground, u_c2, .25*(1. - k));
+  col = mix(col, ground, under);
+  /* the sweep, above the kept run; one spikes and diverges */
+  for (int i = 0; i < 4; i++){
+    float fi = float(i);
+    float kk = 2.6 + fi*.7 + hash1(fi + u_seed*9.)*.5;
+    float yi = runLoss(x, kk, .20 + fi*.04, fi*3.1 + u_seed*4.);
+    if (i == 1){
+      float e = (x - .46)*26.;
+      yi += .08*exp(-e*e) + .30*smoothstep(.50, 1.05, x)*smoothstep(.40, .55, x);
+    }
+    col = mix(col, u_c2, stroke(y - yi, 1.1)*.55*k*(1. - under));
+  }
+  /* the learning-rate schedule along the foot: warmup, plateau, cooldown */
+  float lr = .05*smoothstep(0., .08, x)*(1. - .85*smoothstep(.80, 1., x));
+  col = mix(col, mix(u_c0, u_c3, .5), stroke(y - .025 - lr, 1.1)*.35);
+  /* the kept run, solid up to the live step and faint after it */
+  float xs = .10 + .86*fract(t*.05 + .64);
+  float done = step(x, xs);
+  col = mix(col, u_c3, stroke(y - ym, 2.4)*mix(.40, .95, done));
+  /* checkpoints along the trained part */
+  vec2 P = vec2(x*a, y);
+  for (int i = 1; i < 8; i++){
+    float cx = float(i)*.125;
+    vec2 cp = vec2(cx*a, runLoss(cx, 4.2, .15, sd));
+    col = mix(col, u_c0, fill(length(P - cp) - .0075)*step(cx, xs)*.9);
+    col = mix(col, u_c3, stroke(length(P - cp) - .0075, 1.2)*step(cx, xs));
+  }
+  /* the live step: a wide ember that survives blur, a sharp point that does not need to */
+  float yl = runLoss(xs, 4.2, .15, sd);
+  vec2 q = P - vec2(xs*a, yl);
+  col = screen(col, u_c4*exp(-dot(q, q)*12.)*.75);
+  col = screen(col, u_c4*exp(-dot(q, q)*900.)*.7);
+  col = mix(col, u_c4, fill(length(q) - .012));
+  return mix(col, u_c3, stroke(length(q) - .012, 1.4));
+}
+
 void main(){
   vec2 uv = v_uv;
   float a = u_res.x/u_res.y;
@@ -690,7 +753,8 @@ void main(){
   else if (u_motif == 17) col = m_halftone(p, uv, t);
   else if (u_motif == 18) col = m_terrain(p, uv, t);
   else if (u_motif == 19) col = m_stream(p, uv, t);
-  else                    col = m_floorplan(p, uv, t);
+  else if (u_motif == 20) col = m_floorplan(p, uv, t);
+  else                    col = m_runs(p, uv, t);
   /* a soft light that follows the pointer while the piece plays */
   vec2 md = vec2((uv.x - u_mouse.x)*a, uv.y - u_mouse.y);
   col = screen(col, u_c4*exp(-dot(md, md)*7.)*.18*u_hover);
