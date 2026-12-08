@@ -1187,6 +1187,8 @@ Kreyszig in one-page chapters — and the math behind modern AI
 
 ## Apps
 
+- **[Mojo](https://divine-benevolence.github.io/fitness/)** · Follow-along 10 and 20 minute workouts led by a live 3D coach, plus vegetarian nutrition, breathing and sleep
+
 *In development*
 
 - **Stock Notes** · A personal stock tracker that runs locally — your watchlist, your notes, your layout. Coming soon.

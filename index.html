@@ -1037,6 +1037,25 @@ html[data-theme="dark"] .card.has-art.is-open { box-shadow: none; }
   white-space: nowrap;
   padding-bottom: 6px;
 }
+.card-app.is-live {
+  border-style: solid;
+  border-color: var(--text);
+  transition: transform .22s var(--ease), box-shadow .22s var(--ease);
+}
+.card-app.is-live:hover { transform: translateY(-3px); box-shadow: 0 14px 34px rgba(0,0,0,.14); }
+.card-app.is-live:focus-within { outline: 3px solid var(--focus); outline-offset: 3px; }
+.app-open {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  color: var(--text);
+  text-decoration: none;
+  white-space: nowrap;
+  padding-bottom: 6px;
+}
+.app-open::after { content: ''; position: absolute; inset: 0; border-radius: 16px; }
+.app-open:focus-visible { outline: none; }
 .app-spark { width: 112px; height: 40px; flex-shrink: 0; }
 .app-spark .line { fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .app-spark .area { fill: var(--c-mint); opacity: .75; }
@@ -1045,7 +1064,10 @@ html[data-theme="dark"] .card.has-art.is-open { box-shadow: none; }
 @media (max-width: 600px) {
   .card-app { min-height: 240px; padding: 24px 22px 20px; }
 }
-@media (prefers-reduced-motion: reduce) { .apps-dot { animation: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .apps-dot { animation: none; }
+  .card-app.is-live, .card-app.is-live:hover { transition: none; transform: none; }
+}
 
 /* ══════════════════════════════════════ 6. about ════════════════════ */
 
@@ -1447,7 +1469,7 @@ html[data-theme="dark"] .swatches label { background: var(--acc-d); }
 
   <section class="section wrap" aria-labelledby="apps-title">
     <h2 class="section-title" id="apps-title">Apps</h2>
-    <p class="apps-stage"><span class="apps-dot" aria-hidden="true"></span>In development</p>
+    <p class="apps-stage" id="apps-stage"><span class="apps-dot" aria-hidden="true"></span>In development</p>
     <div class="grid" id="grid-apps"></div>
   </section>
 
@@ -2495,8 +2517,11 @@ const repos = [
 ];
 
 /* ── apps: things to use rather than read. `stage: 'dev'` renders an inert
-   "in development" card; give an app a `url` once it ships. ── */
+   "in development" card; give an app a `url` once it ships and it becomes a
+   solid card that opens the app. `glyph` picks the foot sketch (spark|pulse). ── */
 const apps = [
+  { id:'mojo', label:'Mojo', url:'https://divine-benevolence.github.io/fitness/', glyph:'pulse',
+    blurb:'Follow-along 10 and 20 minute workouts led by a live 3D coach, plus vegetarian nutrition, breathing and sleep' },
   { id:'stock-notes', label:'Stock Notes', stage:'dev',
     blurb:'A personal stock tracker that runs locally — your watchlist, your notes, your layout' },
 ];
@@ -2896,19 +2921,43 @@ const SPARK = '<svg class="app-spark" viewBox="0 0 112 40" aria-hidden="true">' 
   '<path class="line" d="M2 31 L18 27 L32 30 L46 20 L60 23 L74 13 L88 17 L104 7"/>' +
   '<circle class="dot" cx="104" cy="7" r="3"/></svg>';
 
+const PULSE = '<svg class="app-spark" viewBox="0 0 112 40" aria-hidden="true">' +
+  '<path class="line" d="M2 24 L36 24 L44 24 L50 8 L58 35 L64 15 L69 24 L104 24"/>' +
+  '<circle class="dot" cx="104" cy="24" r="3"/></svg>';
+
 apps.forEach(a => {
-  const card = el('article', 'card-app');
+  const live = Boolean(a.url);
+  const card = el('article', live ? 'card-app is-live' : 'card-app');
   card.id = 'app-' + a.id;
   const body = el('div', 'card-body');
   body.appendChild(el('h3', 'card-title', a.label));
   body.appendChild(el('p', 'card-desc', a.blurb));
   card.appendChild(body);
   const foot = el('div', 'app-foot');
-  foot.appendChild(el('span', 'app-soon', a.stage === 'dev' ? 'Coming soon' : ''));
-  foot.insertAdjacentHTML('beforeend', SPARK);
+  if (live) {
+    /* the link stretches over the whole card (see .app-open::after) */
+    const open = el('a', 'app-open', 'Open app ↗');
+    open.href = a.url;
+    open.target = '_blank';
+    open.rel = 'noopener';
+    open.setAttribute('aria-label', 'Open ' + a.label + ' in a new tab');
+    foot.appendChild(open);
+  } else {
+    foot.appendChild(el('span', 'app-soon', a.stage === 'dev' ? 'Coming soon' : ''));
+  }
+  foot.insertAdjacentHTML('beforeend', a.glyph === 'pulse' ? PULSE : SPARK);
   card.appendChild(foot);
   gridApps.appendChild(card);
 });
+
+/* the line under the heading says what's live and what's still cooking */
+{
+  const nLive = apps.filter(a => a.url).length;
+  const nDev = apps.length - nLive;
+  const stage = document.getElementById('apps-stage');
+  stage.lastChild.nodeValue = nLive && nDev ? nLive + ' live · ' + nDev + ' in development'
+    : nLive ? 'Live' : 'In development';
+}
 
 /* ═══════════════════════════════════════════════════════════════════════
    EXPANSION PANEL — one open at a time, inserted after the clicked
