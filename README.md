@@ -1260,3 +1260,9 @@ Kreyszig in one-page chapters — and the math behind modern AI
 *In development*
 
 - **Stock Notes** · A personal stock tracker that runs locally — your watchlist, your notes, your layout. Coming soon.
+
+## Blog
+
+Short essays on ideas that interest me.
+
+- **[Equations That Changed the World](https://divine-benevolence.github.io/blog/equations-that-changed-the-world/)** · Seventeen lines of maths, from Pythagoras to chaos theory: what each one says, and what it set in motion

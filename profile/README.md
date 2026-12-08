@@ -91,6 +91,10 @@ Some of my work knowledge is available at **[divine-benevolence.github.io](https
 - 💪 **[Mojo](https://divine-benevolence.github.io/fitness/)** — follow-along 10 and 20 minute workouts led by a live 3D coach, plus vegetarian nutrition, breathing and sleep ([source](https://github.com/divine-benevolence/fitness))
 - 📉 **Stock Notes** — a local, personal stock tracker: your watchlist, your notes, your layout (coming soon)
 
+## Blog
+
+- ∑ **[Equations That Changed the World](https://divine-benevolence.github.io/blog/equations-that-changed-the-world/)** — seventeen lines of maths, from Pythagoras to chaos theory: what each one says, and what it set in motion
+
 ## Tools & Experiments
 
 - 📊 **[weight-analysis](https://github.com/divine-benevolence/weight-analysis)** — per-channel weight distributions and histograms for models with quantization trouble
