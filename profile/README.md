@@ -4,7 +4,7 @@ AI Research Scientist · Model Optimization & Inference Engineering · Singapore
 
 <sub>Karamjot Singh · GitHub: **divine-benevolence** (previously karam-nus)</sub>
 
-Some of my work knowledge is available at **[divine-benevolence.github.io](https://divine-benevolence.github.io/)** — 20 chaptered guides and 535 chapters on the models, hardware and engineering behind modern AI.
+Some of my work knowledge is available at **[divine-benevolence.github.io](https://divine-benevolence.github.io/)** — 20 chaptered guides and 581 chapters on the models, hardware and engineering behind modern AI, plus the apps and tools that go with them.
 
 ![Python](https://img.shields.io/badge/Python-111111?style=flat-square&logo=python&logoColor=white)
 ![PyTorch](https://img.shields.io/badge/PyTorch-111111?style=flat-square&logo=pytorch&logoColor=white)
@@ -34,12 +34,13 @@ Some of my work knowledge is available at **[divine-benevolence.github.io](https
 ## Start Here
 
 - 🗺️ **[Pathways](https://divine-benevolence.github.io/#pathways)** — new: a 3D map of seven learning routes through every guide. Pick a goal, follow the line
-- 🧠 **[Language Modelling](https://divine-benevolence.github.io/language-modelling/)** (42 chapters) — transformers end to end: attention, training, quantization, serving
-- 🔢 **[Quantization](https://divine-benevolence.github.io/quantization/)** (55) — the affine map to the accelerator: PTQ, QAT, GPTQ, AWQ, FP4, GGUF and kernels
+- 🧠 **[Language Modelling](https://divine-benevolence.github.io/language-modelling/)** (43 chapters) — transformers end to end: attention, training, quantization, serving
+- 🔢 **[Quantization](https://divine-benevolence.github.io/quantization/)** (56) — the affine map to the accelerator: PTQ, QAT, GPTQ, AWQ, FP4, GGUF and kernels
 - 🪶 **[Model Optimization](https://divine-benevolence.github.io/model-optimization/)** (26) — ninety-nine ways to make a network smaller, faster and cheaper
 - 🎯 **[Object Detection](https://divine-benevolence.github.io/object-detection/)** (62) — IoU to YOLO26: assignment, losses, DETRs, open-vocabulary, edge deployment
 - 🧵 **[Vectorization](https://divine-benevolence.github.io/vectorization/)** (32) — one lane to ten thousand: SIMD, batching, vmap, GPUs and matrix engines
-- 💎 **[Chips](https://divine-benevolence.github.io/chips/)** (43) — from sand to supercomputers: the silicon behind every optimization decision
+- 💎 **[Chips](https://divine-benevolence.github.io/chips/)** (46) — from sand to supercomputers: the silicon behind every optimization decision
+- ⚙️ **[Hardware Engineering](https://divine-benevolence.github.io/hardware/)** (42) — chip design for ML engineers, from a single switch: an 18-step pathway, then RTL, SRAM, bit-exactness and CoWoS
 
 ## The Knowledge Base
 
@@ -61,6 +62,7 @@ Some of my work knowledge is available at **[divine-benevolence.github.io](https
 - 💎 **[Chips](https://divine-benevolence.github.io/chips/)** — transistors to TPUs, memory walls to the foundry
 - 🟩 **[NVIDIA](https://divine-benevolence.github.io/nvidia/)** — GPUs, CUDA, interconnects, data centers and the price of a token
 - 🧵 **[Vectorization](https://divine-benevolence.github.io/vectorization/)** — thinking in lanes, from NumPy to tensor cores
+- ⚙️ **[Hardware Engineering](https://divine-benevolence.github.io/hardware/)** — chip design decoded for ML engineers: a scroll-through big picture, an 18-step pathway, RTL, gate count, bit-exactness, CoWoS
 
 ### Vision
 - 👁️ **[Vision](https://divine-benevolence.github.io/vision/)** — pixels to predictions: tasks, architectures, optimization, deployment
@@ -78,8 +80,16 @@ Some of my work knowledge is available at **[divine-benevolence.github.io](https
 - 🤗 **[huggingface](https://github.com/divine-benevolence/huggingface)** — the Hub, Transformers, Datasets and the HF toolchain
 - ⚛️ **[jax-essentials](https://github.com/divine-benevolence/jax-essentials)** — JAX, XLA and functional numerical computing
 - 🔌 **[networking](https://github.com/divine-benevolence/networking)** — static IPs, multi-GPU fabrics, a DGX Spark QSFP link
-- 🕰️ **[timeline](https://github.com/divine-benevolence/timeline)** — a definitive AI timeline, just started
+- 📦 **[export](https://github.com/divine-benevolence/export)** — model lowering 101, just started
+- ➗ **[arithmetics](https://github.com/divine-benevolence/arithmetics)** — arithmetics 101, just started
+- 🍎 **[apple](https://github.com/divine-benevolence/apple)** — just started
 - 📚 **[books](https://github.com/divine-benevolence/books)** — just started
+
+## Apps
+
+- 🕰️ **[AI Timeline](https://divine-benevolence.github.io/timeline/)** — every thread that led here: 370 moments across nine dimensions, from Bayes to agent swarms, in five ways to read ([source](https://github.com/divine-benevolence/timeline))
+- 💪 **[Mojo](https://divine-benevolence.github.io/fitness/)** — follow-along 10 and 20 minute workouts led by a live 3D coach, plus vegetarian nutrition, breathing and sleep ([source](https://github.com/divine-benevolence/fitness))
+- 📉 **Stock Notes** — a local, personal stock tracker: your watchlist, your notes, your layout (coming soon)
 
 ## Tools & Experiments
 
@@ -87,7 +97,6 @@ Some of my work knowledge is available at **[divine-benevolence.github.io](https
 - 🧰 **[toolkit](https://github.com/divine-benevolence/toolkit)** — quick model evaluation and visualization tools
 - 💻 **[setup](https://github.com/divine-benevolence/setup)** — a new macOS or Ubuntu machine, documented once so it never has to be figured out twice
 - 🖥️ **[specs](https://github.com/divine-benevolence/specs)** — a visual log of Mac performance and hardware, through years of screenshots
-- 📉 **Stock Notes** — a local, personal stock tracker: your watchlist, your notes, your layout (coming soon)
 
 ## Earlier Work
 

@@ -23,78 +23,86 @@ Karamjot Singh · GitHub: **divine-benevolence** (previously karam-nus)
 ## Knowledge Base
 
 <details>
-<summary><kbd>LANGUAGE MODELLING</kbd> &nbsp;·&nbsp; 41 chapters &nbsp;<a href="https://divine-benevolence.github.io/language-modelling/">↗</a></summary>
+<summary><kbd>LANGUAGE MODELLING</kbd> &nbsp;·&nbsp; 43 chapters &nbsp;<a href="https://divine-benevolence.github.io/language-modelling/">↗</a></summary>
 <br>
 
 Transformers end to end — attention, training, quantization, serving
 
 **Foundations**
 
-`01` [Introduction to Language Modelling](https://divine-benevolence.github.io/language-modelling/01_introduction) · text → tokens → tensors → predictions  
-`02` [Embeddings & Representations](https://divine-benevolence.github.io/language-modelling/02_embeddings) · dense vectors, RoPE, ALiBi, geometry of meaning  
-`03` [The Transformer](https://divine-benevolence.github.io/language-modelling/03_the_transformer) · complete architecture walkthrough with tensor shapes  
-`04` [Attention — SDPA & Multi-Head](https://divine-benevolence.github.io/language-modelling/04_attention_sdpa_and_mha) · Q/K/V math, causal masking, Flash Attention
+`01` [Introduction](https://divine-benevolence.github.io/language-modelling/01_introduction) · text → tokens → tensors → the next token  
+`02` [Embeddings & Positional Encodings](https://divine-benevolence.github.io/language-modelling/02_embeddings) · embedding tables, RoPE and its long-context extensions  
+`03` [The Transformer](https://divine-benevolence.github.io/language-modelling/03_the_transformer) · a modern decoder block with every tensor shape  
+`04` [Attention: SDPA & Multi-Head](https://divine-benevolence.github.io/language-modelling/04_attention_sdpa_and_mha) · Q/K/V, masking, FlashAttention, sinks and gates
 
-**Attention & Architecture**
+**Architectures**
 
-`05` [Attention Variants — GQA, MQA & MLA](https://divine-benevolence.github.io/language-modelling/05_attention_gqa_mqa_mla) · KV bottleneck, sliding window, tensor shape comparisons  
-`06` [Decoder-Only Models](https://divine-benevolence.github.io/language-modelling/06_decoder_only_models) · GPT family, LLaMA architecture, open-source landscape  
-`07` [Encoder & Seq2Seq Models](https://divine-benevolence.github.io/language-modelling/07_encoder_and_seq2seq_models) · BERT, T5, BART — encoder vs decoder vs encoder-decoder  
-`08` [Multimodal Models](https://divine-benevolence.github.io/language-modelling/08_multimodal_models) · ViT, Whisper, modality fusion, image-to-token pipelines
+`05` [GQA, MQA, MLA & Sparse Attention](https://divine-benevolence.github.io/language-modelling/05_attention_gqa_mqa_mla) · shrinking the KV cache; sparse and hybrid attention  
+`06` [Decoder-Only Models](https://divine-benevolence.github.io/language-modelling/06_decoder_only_models) · the 2026 model families, open and closed  
+`07` [Encoders & Seq2Seq](https://divine-benevolence.github.io/language-modelling/07_encoder_and_seq2seq_models) · BERT to ModernBERT, T5, embedding and reranking models  
+`08` [Multimodal Models](https://divine-benevolence.github.io/language-modelling/08_multimodal_models) · vision encoders, image tokens, audio, native multimodality
 
 **Training**
 
-`09` [Data for LLMs & VLMs](https://divine-benevolence.github.io/language-modelling/09_data_for_llms) · pre-training, SFT, RLHF, RL data formats & tensor shapes  
-`10` [Pre-Training at Scale](https://divine-benevolence.github.io/language-modelling/10_pretraining_at_scale) · data curation, training objectives, loss curves  
-`11` [Optimizers & Loss Functions](https://divine-benevolence.github.io/language-modelling/11_optimizers_and_loss_functions) · AdamW, Adam-mini, Muon, SOAP, DPO loss  
-`12` [Mid-Training & Continued Pre-Training](https://divine-benevolence.github.io/language-modelling/12_mid_training) · long-context extension, domain adaptation, annealing  
-`13` [Fine-Tuning & Adaptation](https://divine-benevolence.github.io/language-modelling/13_finetuning_and_adaptation) · SFT, LoRA, QLoRA  
-`14` [PEFT: LoRA, QLoRA & Variants](https://divine-benevolence.github.io/language-modelling/14_peft_lora_and_variants) · rank decomposition math, DoRA, rsLoRA, VeRA  
-`15` [Alignment — RLHF & Beyond](https://divine-benevolence.github.io/language-modelling/15_alignment_rlhf_and_beyond) · reward models, PPO, DPO, Constitutional AI
+`09` [Data for LLMs & VLMs](https://divine-benevolence.github.io/language-modelling/09_data_for_llms) · every training phase’s data, formats and shapes  
+`10` [Pre-Training at Scale](https://divine-benevolence.github.io/language-modelling/10_pretraining_at_scale) · objectives, WSD schedules, stability, FP8, compute budgets  
+`11` [Optimizers & Loss Functions](https://divine-benevolence.github.io/language-modelling/11_optimizers_and_loss_functions) · cross-entropy, preference losses, AdamW, Muon  
+`12` [Mid-Training](https://divine-benevolence.github.io/language-modelling/12_mid_training) · long context, annealing, domain and reasoning mid-training  
+`13` [Fine-Tuning & Adaptation](https://divine-benevolence.github.io/language-modelling/13_finetuning_and_adaptation) · SFT, chat templates, memory of full vs LoRA vs QLoRA  
+`14` [PEFT: LoRA & Variants](https://divine-benevolence.github.io/language-modelling/14_peft_lora_and_variants) · LoRA maths and practice, QLoRA, DoRA  
+`15` [Alignment: RLHF & Beyond](https://divine-benevolence.github.io/language-modelling/15_alignment_rlhf_and_beyond) · reward models, DPO, RL with verifiable rewards, GRPO
 
-**Inference & Generation**
+**Inference**
 
-`16` [Inference & Sampling Strategies](https://divine-benevolence.github.io/language-modelling/16_inference_and_sampling) · temperature, top-k/p, speculative decoding, structured output  
-`17` [KV-Cache — Mechanics & Memory](https://divine-benevolence.github.io/language-modelling/17_kv_cache_mechanics) · tensor shapes through generation, memory calculations  
-`18` [KV-Cache — Optimization Strategies](https://divine-benevolence.github.io/language-modelling/18_kv_cache_optimization) · PagedAttention, continuous batching, KV quantization
+`16` [Inference & Sampling](https://divine-benevolence.github.io/language-modelling/16_inference_and_sampling) · prefill vs decode, sampling, speculative decoding  
+`17` [KV Cache: Mechanics](https://divine-benevolence.github.io/language-modelling/17_kv_cache_mechanics) · shapes through generation, exact memory for real models  
+`18` [KV Cache: Optimization](https://divine-benevolence.github.io/language-modelling/18_kv_cache_optimization) · PagedAttention, prefix caching, quantized caches, disaggregation
 
-**Quantization**
+**Precision & Compression**
 
-`19` [Data Types & Numerical Precision](https://divine-benevolence.github.io/language-modelling/19_data_types_and_precision) · FP32→FP4 bit layouts, BF16 vs FP16  
-`20` [Quantization Fundamentals](https://divine-benevolence.github.io/language-modelling/20_quantization_fundamentals) · affine math, calibration, weight-only vs W+A  
-`21` [Quantization Techniques — Full Landscape](https://divine-benevolence.github.io/language-modelling/21_quantization_techniques) · GPTQ, AWQ, SmoothQuant, KIVI, BitNet  
-`22` [Quantization Benchmarks & Selection](https://divine-benevolence.github.io/language-modelling/22_quantization_benchmarks) · perplexity vs bits, throughput benchmarks, GGUF guide  
-`23` [Knowledge Distillation & QAD](https://divine-benevolence.github.io/language-modelling/23_knowledge_distillation) · feature distillation, fake quantization with STE
+`19` [Data Types & Precision](https://divine-benevolence.github.io/language-modelling/19_data_types_and_precision) · FP32 to FP4, microscaling formats  
+`20` [Quantization Fundamentals](https://divine-benevolence.github.io/language-modelling/20_quantization_fundamentals) · scales, zero points, granularity, outliers  
+`21` [Quantization Techniques](https://divine-benevolence.github.io/language-modelling/21_quantization_techniques) · GPTQ, AWQ, SmoothQuant, rotations, QAT, native low-bit  
+`22` [Choosing a Quantization](https://divine-benevolence.github.io/language-modelling/22_quantization_benchmarks) · quality vs bits, throughput, GGUF, a decision guide  
+`23` [Distillation & QAD](https://divine-benevolence.github.io/language-modelling/23_knowledge_distillation) · logit, sequence and on-policy distillation
 
-**Hardware & Kernels**
+**Hardware & Systems**
 
-`24` [GPU Architecture for ML](https://divine-benevolence.github.io/language-modelling/24_gpu_architecture) · SMs, Tensor Cores, roofline model, A100/H100/B200  
-`25` [CUDA & Kernel Development](https://divine-benevolence.github.io/language-modelling/25_cuda_and_kernel_development) · Triton kernels, Flash Attention design, fused ops  
-`26` [Distributed Training](https://divine-benevolence.github.io/language-modelling/26_distributed_training) · DDP, FSDP, DeepSpeed ZeRO, 3D parallelism  
-`27` [ASICs & Specialized Accelerators](https://divine-benevolence.github.io/language-modelling/27_asics_and_accelerators) · TPUs, Groq, Trainium, Apple Silicon
+`24` [GPU Architecture](https://divine-benevolence.github.io/language-modelling/24_gpu_architecture) · SMs, tensor cores, memory hierarchy, the roofline  
+`25` [CUDA & Kernels](https://divine-benevolence.github.io/language-modelling/25_cuda_and_kernel_development) · CUDA, Triton, FlashAttention’s design, fusion  
+`26` [Distributed Training](https://divine-benevolence.github.io/language-modelling/26_distributed_training) · collectives, FSDP, TP, PP, CP and EP, step by step  
+`27` [ASICs & Accelerators](https://divine-benevolence.github.io/language-modelling/27_asics_and_accelerators) · TPUs, Trainium, wafer-scale and SRAM machines
 
-**Ecosystem & Tooling**
+**Ecosystem & Serving**
 
-`28` [The Hugging Face Ecosystem](https://divine-benevolence.github.io/language-modelling/28_huggingface_ecosystem) · Hub, Spaces, datasets, tokenizers  
-`29` [Transformers Library Deep Dive](https://divine-benevolence.github.io/language-modelling/29_transformers_library) · AutoModel, Trainer, Pipeline internals  
-`30` [Evaluation & Benchmarks](https://divine-benevolence.github.io/language-modelling/30_evaluation_and_benchmarks) · MMLU, HumanEval, lm-eval-harness  
-`31` [Serving & Deployment](https://divine-benevolence.github.io/language-modelling/31_serving_and_deployment) · vLLM, TGI, TensorRT-LLM, Ollama
+`28` [The Hugging Face Ecosystem](https://divine-benevolence.github.io/language-modelling/28_huggingface_ecosystem) · Hub, datasets, tokenizers, TRL  
+`29` [transformers Internals](https://divine-benevolence.github.io/language-modelling/29_transformers_library) · configs, auto classes, attention backends, caches  
+`30` [Evaluation & Benchmarks](https://divine-benevolence.github.io/language-modelling/30_evaluation_and_benchmarks) · 2026 benchmarks, contamination, agentic evals  
+`31` [Serving & Deployment](https://divine-benevolence.github.io/language-modelling/31_serving_and_deployment) · vLLM, SGLang, TensorRT-LLM, llama.cpp; cost per token
 
-**Advanced Topics**
+**Scale & New Architectures**
 
-`32` [Scaling Laws & Emergent Abilities](https://divine-benevolence.github.io/language-modelling/32_scaling_laws) · Kaplan, Chinchilla, emergence debate  
-`33` [Mixture of Experts](https://divine-benevolence.github.io/language-modelling/33_mixture_of_experts) · sparse routing, Mixtral, DeepSeek-MoE  
-`34` [SSMs & Beyond Transformers](https://divine-benevolence.github.io/language-modelling/34_ssms_and_alternatives) · Mamba, RWKV, Jamba  
-`35` [Reasoning Models](https://divine-benevolence.github.io/language-modelling/35_reasoning_models) · chain-of-thought, o1-style, test-time compute scaling  
-`36` [Retrieval-Augmented Generation](https://divine-benevolence.github.io/language-modelling/36_rag) · RAG pipeline, embedding models, vector databases  
-`37` [Agents & Tool Use](https://divine-benevolence.github.io/language-modelling/37_agents_and_tool_use) · function calling, coding agents, MCP protocol  
-`38` [The Frontier](https://divine-benevolence.github.io/language-modelling/38_frontier) · long context, world models, safety, interpretability
+`32` [Scaling Laws](https://divine-benevolence.github.io/language-modelling/32_scaling_laws) · Chinchilla and its refit, over-training  
+`33` [Mixture of Experts](https://divine-benevolence.github.io/language-modelling/33_mixture_of_experts) · routing, balancing, expert parallelism  
+`34` [SSMs & Hybrids](https://divine-benevolence.github.io/language-modelling/34_ssms_and_alternatives) · Mamba, the delta rule, the hybrid wave  
+`↻` [Looped Transformers](https://divine-benevolence.github.io/language-modelling/looped_transformers) · depth without parameters; adaptive exits
+
+**Reasoning, Retrieval & Agents**
+
+`35` [Reasoning Models](https://divine-benevolence.github.io/language-modelling/35_reasoning_models) · RL-trained thinking, test-time compute  
+`36` [Retrieval-Augmented Generation](https://divine-benevolence.github.io/language-modelling/36_rag) · hybrid search, reranking, long context vs retrieval  
+`37` [Agents & Tool Use](https://divine-benevolence.github.io/language-modelling/37_agents_and_tool_use) · tool calling, MCP, coding and computer-use agents  
+`38` [The Frontier](https://divine-benevolence.github.io/language-modelling/38_frontier) · where the field stands in late 2026
+
+**Instruments**
+
+`L` [The Lab Bench](https://divine-benevolence.github.io/language-modelling/labs) · 26 interactive labs: RoPE, attention masks, KV caches, GRPO, sampling, quantization
 
 **Appendices**
 
-`A` [History of Language Modelling](https://divine-benevolence.github.io/language-modelling/appendix_a_history) · Shannon → GPT-4 — every milestone and breakthrough  
-`B` [Tokenization Deep Dive](https://divine-benevolence.github.io/language-modelling/appendix_b_tokenization) · BPE, WordPiece, SentencePiece, training from scratch  
-`C` [HuggingFace Config Reference](https://divine-benevolence.github.io/language-modelling/appendix_c_model_config) · every config.json parameter explained
+`A` [History of Language Modelling](https://divine-benevolence.github.io/language-modelling/appendix_a_history) · from Shannon to 2026  
+`B` [Tokenization Deep Dive](https://divine-benevolence.github.io/language-modelling/appendix_b_tokenization) · BPE, byte-level BPE, Unigram — with a trainer  
+`C` [Model Config Reference](https://divine-benevolence.github.io/language-modelling/appendix_c_model_config) · every field of a modern config.json
 
 </details>
 
@@ -280,7 +288,7 @@ Zero to agent developer — tools, memory, planning, multi-agent systems
 ---
 
 <details>
-<summary><kbd>CHIPS</kbd> &nbsp;·&nbsp; 43 chapters &nbsp;<a href="https://divine-benevolence.github.io/chips/">↗</a></summary>
+<summary><kbd>CHIPS</kbd> &nbsp;·&nbsp; 46 chapters &nbsp;<a href="https://divine-benevolence.github.io/chips/">↗</a></summary>
 <br>
 
 From sand to supercomputers — the silicon behind every optimization decision
@@ -353,7 +361,13 @@ From sand to supercomputers — the silicon behind every optimization decision
 `E` [Packaging & Integration](https://divine-benevolence.github.io/chips/appendix_e_packaging) · 2.5D/3D, CoWoS, interposers, HBM stacking, chiplets/UCIe  
 `F` [Glossary](https://divine-benevolence.github.io/chips/appendix_f_glossary) · every acronym and term in one place  
 `G` [Resources](https://divine-benevolence.github.io/chips/appendix_g_resources) · books, courses, channels, blogs, papers, podcasts  
-`H` [The Life of a Running Computer](https://divine-benevolence.github.io/chips/appendix_h_how_a_computer_runs) · power-on, interrupts, the scheduler, what “idle” really is
+`H` [The Life of a Running Computer](https://divine-benevolence.github.io/chips/appendix_h_how_a_computer_runs) · power-on, interrupts, the scheduler, what “idle” really is  
+`I` [Caches & the Memory Zoo](https://divine-benevolence.github.io/chips/appendix_i_memory_and_caches) · L1–L3, SRAM, DRAM, HBM, NAND, MRAM — where every bit lives and why
+
+**Interactive**
+
+`MAP` [Accelerator Atlas](https://divine-benevolence.github.io/chips/atlas) · 26 accelerators on one roofline chart: bandwidth against throughput  
+`LAB` [Interactive Labs](https://divine-benevolence.github.io/chips/labs) · nine instruments: roofline, bit explorer, will-it-fit, systolic array
 
 </details>
 
@@ -861,7 +875,7 @@ Bytecode to dynamic programming — Python internals, metaprogramming, algorithm
 ---
 
 <details>
-<summary><kbd>QUANTIZATION</kbd> &nbsp;·&nbsp; 55 chapters &nbsp;<a href="https://divine-benevolence.github.io/quantization/">↗</a></summary>
+<summary><kbd>QUANTIZATION</kbd> &nbsp;·&nbsp; 56 chapters &nbsp;<a href="https://divine-benevolence.github.io/quantization/">↗</a></summary>
 <br>
 
 The affine map to the accelerator — PTQ, QAT, GPTQ, AWQ, FP4, GGUF and kernels
@@ -940,6 +954,10 @@ The affine map to the accelerator — PTQ, QAT, GPTQ, AWQ, FP4, GGUF and kernels
 `48` [Evaluating Honestly](https://divine-benevolence.github.io/quantization/48_evaluating_quantized_models) · KL to the FP model, latency, energy, misleading comparisons  
 `49` [The Decision Guide](https://divine-benevolence.github.io/quantization/49_decision_guide) · flowcharts that end in a concrete recipe
 
+**Instruments**
+
+`L` [The Lab Bench](https://divine-benevolence.github.io/quantization/labs) · 57 configurable instruments, from a ruler with too few marks to a GGUF hex dump
+
 **Appendices**
 
 `A` [Glossary & Symbols](https://divine-benevolence.github.io/quantization/appendix_a_glossary) · every term and symbol, one definition each  
@@ -1013,10 +1031,51 @@ Ninety-nine ways to make a network smaller, faster and cheaper — formats to si
 ---
 
 <details>
-<summary><kbd>HARDWARE ENGINEERING</kbd> &nbsp;·&nbsp; 22 chapters &nbsp;<a href="https://divine-benevolence.github.io/hardware/">↗</a></summary>
+<summary><kbd>HARDWARE ENGINEERING</kbd> &nbsp;·&nbsp; 42 chapters &nbsp;<a href="https://divine-benevolence.github.io/hardware/">↗</a></summary>
 <br>
 
-Chip design for ML engineers — RTL, gate count, SRAM, bit-exactness, CoWoS and dataflow, decoded
+Chip design for ML engineers, from one switch up — pathway, RTL, SRAM, bit-exactness, CoWoS
+
+**Pathway · Start here**
+
+`S00` [The Big Picture](https://divine-benevolence.github.io/hardware/big_picture) · scroll from one PyTorch layer down to a transistor and back out to a packaged chip  
+`MAP` [The Pathway Map](https://divine-benevolence.github.io/hardware/pathway) · eighteen steps in six legs, and a concept map of all 155 ideas
+
+**Pathway A · Switch to circuit**
+
+`S01` [Switches: Bits, Transistors & Dies](https://divine-benevolence.github.io/hardware/p01_switches) · what a bit physically is, CMOS, and what “5 nm” means  
+`S02` [Gates: Computing With Switches](https://divine-benevolence.github.io/hardware/p02_gates) · truth tables, why NAND builds anything, propagation delay, the mux  
+`S03` [Arithmetic: Adders, Multipliers & the MAC](https://divine-benevolence.github.io/hardware/p03_arithmetic) · two’s complement, the adder, the multiplier’s bits², the MAC  
+`S04` [Memory & the Clock](https://divine-benevolence.github.io/hardware/p04_memory_and_clock) · latches, flip-flops, registers, and the MAC’s accumulator
+
+**Pathway B · Describing hardware**
+
+`S05` [RTL: The One Picture of Every Chip](https://divine-benevolence.github.io/hardware/p05_rtl) · registers, logic and a clock; datapath vs control; finite-state machines  
+`S06` [Verilog & Simulation](https://divine-benevolence.github.io/hardware/p06_verilog) · the MAC line by line, a testbench, waveforms  
+`S07` [Synthesis: From Code to Gates](https://divine-benevolence.github.io/hardware/p07_synthesis) · netlists, standard cells, gate equivalents counted with Yosys  
+`S08` [Timing: How Fast Can It Tick?](https://divine-benevolence.github.io/hardware/p08_timing) · critical path, slack, pipelining, power, clock domains
+
+**Pathway C · Making it real**
+
+`S09` [Other Routes: HLS, Generators & FPGAs](https://divine-benevolence.github.io/hardware/p09_hls_and_fpgas) · by hand, from C++, or from a program — and the chip you rewire  
+`S10` [Making Silicon: From Netlist to Wafer](https://divine-benevolence.github.io/hardware/p10_making_silicon) · floorplan to GDSII, tape-out, yield, NRE and PPA  
+`S11` [Memory: SRAM, DRAM & Moving Data](https://divine-benevolence.github.io/hardware/p11_memory) · macros, HBM, bandwidth, the hierarchy, DMA
+
+**Pathway D · Building an ML chip**
+
+`S12` [The Accelerator: MAC Arrays & Buffers](https://divine-benevolence.github.io/hardware/p12_accelerator) · what an NPU does instead of a CPU: stationary operands, line buffers, TOPS/W  
+`S13` [SoC & Package: The Chip Around It](https://divine-benevolence.github.io/hardware/p13_soc_and_package) · IP blocks, NoC, AXI, PHYs, chiplets, interposers, CoWoS, UCIe  
+`S14` [Software Meets Silicon](https://divine-benevolence.github.io/hardware/p14_software) · firmware, registers, command streams, tiling, compiler mode
+
+**Pathway E · Getting the numbers right**
+
+`S15` [Fixed Point: Integers With a Point](https://divine-benevolence.github.io/hardware/p15_fixed_point) · Q formats, rounding modes, saturation, requantization, LUTs  
+`S16` [The Four Models & Bit-Exactness](https://divine-benevolence.github.io/hardware/p16_four_models) · FP32, quantized, C model, RTL — compared pairwise, then bit for bit  
+`S17` [Verification: Proving It Works](https://divine-benevolence.github.io/hardware/p17_verification) · scoreboards, coverage, cocotb, formal on a planted bug, emulators
+
+**Pathway F · The whole picture**
+
+`S18` [Architectures, Co-design & the Room](https://divine-benevolence.github.io/hardware/p18_whole_picture) · SIMD to wafer-scale, co-design, and who sits in the design review
 
 **Orientation**
 
@@ -1061,7 +1120,7 @@ Chip design for ML engineers — RTL, gate count, SRAM, bit-exactness, CoWoS and
 **Instruments**
 
 `P` [The Phrasebook](https://divine-benevolence.github.io/hardware/phrasebook) · 129 meeting terms, each with its nearest ML-world idea  
-`L` [The Bench](https://divine-benevolence.github.io/hardware/labs) · all sixteen interactive labs  
+`L` [The Bench](https://divine-benevolence.github.io/hardware/labs) · all eighteen interactive labs  
 `R` [Sources & Further Reading](https://divine-benevolence.github.io/hardware/sources) · every repository, book, paper and standard behind the guide
 
 </details>
@@ -1069,7 +1128,7 @@ Chip design for ML engineers — RTL, gate count, SRAM, bit-exactness, CoWoS and
 ---
 
 <details>
-<summary><kbd>MACHINE LEARNING</kbd> &nbsp;·&nbsp; 14 chapters &nbsp;<a href="https://divine-benevolence.github.io/machine-learning/">↗</a></summary>
+<summary><kbd>MACHINE LEARNING</kbd> &nbsp;·&nbsp; 18 chapters &nbsp;<a href="https://divine-benevolence.github.io/machine-learning/">↗</a></summary>
 <br>
 
 Statistical learning, ISLP-style — regression and resampling to trees, SVMs and deep nets
@@ -1098,7 +1157,11 @@ Statistical learning, ISLP-style — regression and resampling to trees, SVMs an
 
 **Interactive**
 
-`MAP` [The Concept Map](https://divine-benevolence.github.io/machine-learning/map) · every concept in the book on one map
+`MAP` [The Concept Map](https://divine-benevolence.github.io/machine-learning/map) · all 134 concepts of statistical learning, one tile each  
+`F` [Method Finder](https://divine-benevolence.github.io/machine-learning/finder) · five questions in, a workflow and a ranked shortlist of methods out  
+`W` [Workflow Builder](https://divine-benevolence.github.io/machine-learning/workflows) · order the concepts an analysis needs, plus fifteen canonical workflows  
+`L` [The Bench](https://divine-benevolence.github.io/machine-learning/labs) · all twenty-one interactive labs  
+`I` [Index A–Z](https://divine-benevolence.github.io/machine-learning/glossary) · 300+ terms, each linked to its concept card or chapter
 
 </details>
 
@@ -1184,10 +1247,15 @@ Kreyszig in one-page chapters — and the math behind modern AI
 - **HuggingFace** · The Hub, Transformers, Datasets and the HF toolchain
 - **JAX Essentials** · JAX, XLA and functional numerical computing
 - **Networking** · Static IPs, multi-GPU fabrics, DGX Spark QSFP setup
+- **Export** · Model lowering 101
+- **Arithmetics** · Arithmetics 101
+- **Apple** · Apple 101
+- **Books** · Books 101
 
 ## Apps
 
 - **[Mojo](https://divine-benevolence.github.io/fitness/)** · Follow-along 10 and 20 minute workouts led by a live 3D coach, plus vegetarian nutrition, breathing and sleep
+- **[AI Timeline](https://divine-benevolence.github.io/timeline/)** · Every thread that led here — 370 moments across nine dimensions, from Bayes to agent swarms, in five ways to read
 
 *In development*
 

@@ -1591,6 +1591,9 @@ const repos = [
         {n:'48',t:'Evaluating Honestly',u:'48_evaluating_quantized_models',d:'KL to the FP model, latency, energy, misleading comparisons'},
         {n:'49',t:'The Decision Guide',u:'49_decision_guide',d:'flowcharts that end in a concrete recipe'},
       ]},
+      {name:'Instruments',chs:[
+        {n:'L',t:'The Lab Bench',u:'labs',d:'57 configurable instruments, from a ruler with too few marks to a GGUF hex dump'},
+      ]},
       {name:'Appendices',chs:[
         {n:'A',t:'Glossary & Symbols',u:'appendix_a_glossary',d:'every term and symbol, one definition each'},
         {n:'B',t:'Math Reference',u:'appendix_b_math',d:'MSE-optimal scale, KL objective, OBS update, STE bias'},
@@ -1652,10 +1655,44 @@ const repos = [
   },
   {
     id:'hardware', label:'Hardware Engineering', color:'sky', status:'live', newUntil:'2027-01-01',
-    blurb:'Chip design for ML engineers — RTL, gate count, SRAM, bit-exactness, CoWoS and dataflow, decoded',
+    blurb:'Chip design for ML engineers, from one switch up — pathway, RTL, SRAM, bit-exactness, CoWoS',
     url:'https://divine-benevolence.github.io/hardware/',
     base:'https://divine-benevolence.github.io/hardware/',
     groups:[
+      {name:'Pathway · Start here',chs:[
+        {n:'S00',t:'The Big Picture',u:'big_picture',d:'scroll from one PyTorch layer down to a transistor and back out to a packaged chip'},
+        {n:'MAP',t:'The Pathway Map',u:'pathway',d:'eighteen steps in six legs, and a concept map of all 155 ideas'},
+      ]},
+      {name:'Pathway A · Switch to circuit',chs:[
+        {n:'S01',t:'Switches: Bits, Transistors & Dies',u:'p01_switches',d:'what a bit physically is, CMOS, and what “5 nm” means'},
+        {n:'S02',t:'Gates: Computing With Switches',u:'p02_gates',d:'truth tables, why NAND builds anything, propagation delay, the mux'},
+        {n:'S03',t:'Arithmetic: Adders, Multipliers & the MAC',u:'p03_arithmetic',d:'two’s complement, the adder, the multiplier’s bits², the MAC'},
+        {n:'S04',t:'Memory & the Clock',u:'p04_memory_and_clock',d:'latches, flip-flops, registers, and the MAC’s accumulator'},
+      ]},
+      {name:'Pathway B · Describing hardware',chs:[
+        {n:'S05',t:'RTL: The One Picture of Every Chip',u:'p05_rtl',d:'registers, logic and a clock; datapath vs control; finite-state machines'},
+        {n:'S06',t:'Verilog & Simulation',u:'p06_verilog',d:'the MAC line by line, a testbench, waveforms'},
+        {n:'S07',t:'Synthesis: From Code to Gates',u:'p07_synthesis',d:'netlists, standard cells, gate equivalents counted with Yosys'},
+        {n:'S08',t:'Timing: How Fast Can It Tick?',u:'p08_timing',d:'critical path, slack, pipelining, power, clock domains'},
+      ]},
+      {name:'Pathway C · Making it real',chs:[
+        {n:'S09',t:'Other Routes: HLS, Generators & FPGAs',u:'p09_hls_and_fpgas',d:'by hand, from C++, or from a program — and the chip you rewire'},
+        {n:'S10',t:'Making Silicon: From Netlist to Wafer',u:'p10_making_silicon',d:'floorplan to GDSII, tape-out, yield, NRE and PPA'},
+        {n:'S11',t:'Memory: SRAM, DRAM & Moving Data',u:'p11_memory',d:'macros, HBM, bandwidth, the hierarchy, DMA'},
+      ]},
+      {name:'Pathway D · Building an ML chip',chs:[
+        {n:'S12',t:'The Accelerator: MAC Arrays & Buffers',u:'p12_accelerator',d:'what an NPU does instead of a CPU: stationary operands, line buffers, TOPS/W'},
+        {n:'S13',t:'SoC & Package: The Chip Around It',u:'p13_soc_and_package',d:'IP blocks, NoC, AXI, PHYs, chiplets, interposers, CoWoS, UCIe'},
+        {n:'S14',t:'Software Meets Silicon',u:'p14_software',d:'firmware, registers, command streams, tiling, compiler mode'},
+      ]},
+      {name:'Pathway E · Getting the numbers right',chs:[
+        {n:'S15',t:'Fixed Point: Integers With a Point',u:'p15_fixed_point',d:'Q formats, rounding modes, saturation, requantization, LUTs'},
+        {n:'S16',t:'The Four Models & Bit-Exactness',u:'p16_four_models',d:'FP32, quantized, C model, RTL — compared pairwise, then bit for bit'},
+        {n:'S17',t:'Verification: Proving It Works',u:'p17_verification',d:'scoreboards, coverage, cocotb, formal on a planted bug, emulators'},
+      ]},
+      {name:'Pathway F · The whole picture',chs:[
+        {n:'S18',t:'Architectures, Co-design & the Room',u:'p18_whole_picture',d:'SIMD to wafer-scale, co-design, and who sits in the design review'},
+      ]},
       {name:'Orientation',chs:[
         {n:'01',t:'The Room: Who Builds a Chip',u:'01_the_room',d:'who owns what in an ML-ASIC review, the milestones, a map of the jargon'},
         {n:'02',t:'The Abstraction Ladder',u:'02_abstraction_ladder',d:'PyTorch to polygons in seven rungs, from FP32 to GDSII'},
@@ -1691,7 +1728,7 @@ const repos = [
       ]},
       {name:'Instruments',chs:[
         {n:'P',t:'The Phrasebook',u:'phrasebook',d:'129 meeting terms, each with its nearest ML-world idea'},
-        {n:'L',t:'The Bench',u:'labs',d:'all sixteen interactive labs'},
+        {n:'L',t:'The Bench',u:'labs',d:'all eighteen interactive labs'},
         {n:'R',t:'Sources & Further Reading',u:'sources',d:'every repository, book, paper and standard behind the guide'},
       ]},
     ]
@@ -1758,6 +1795,9 @@ const repos = [
         {n:'36',t:'Retrieval-Augmented Generation',u:'36_rag',d:'hybrid search, reranking, long context vs retrieval'},
         {n:'37',t:'Agents & Tool Use',u:'37_agents_and_tool_use',d:'tool calling, MCP, coding and computer-use agents'},
         {n:'38',t:'The Frontier',u:'38_frontier',d:'where the field stands in late 2026'},
+      ]},
+      {name:'Instruments',chs:[
+        {n:'L',t:'The Lab Bench',u:'labs',d:'26 interactive labs: RoPE, attention masks, KV caches, GRPO, sampling, quantization'},
       ]},
       {name:'Appendices',chs:[
         {n:'A',t:'History of Language Modelling',u:'appendix_a_history',d:'from Shannon to 2026'},
@@ -1987,6 +2027,11 @@ const repos = [
         {n:'F',t:'Glossary',u:'appendix_f_glossary',d:'every acronym and term in one place'},
         {n:'G',t:'Resources',u:'appendix_g_resources',d:'books, courses, channels, blogs, papers, podcasts'},
         {n:'H',t:'The Life of a Running Computer',u:'appendix_h_how_a_computer_runs',d:'power-on, interrupts, the scheduler, what “idle” really is'},
+        {n:'I',t:'Caches & the Memory Zoo',u:'appendix_i_memory_and_caches',d:'L1–L3, SRAM, DRAM, HBM, NAND, MRAM — where every bit lives and why'},
+      ]},
+      {name:'Interactive',chs:[
+        {n:'MAP',t:'Accelerator Atlas',u:'atlas',d:'26 accelerators on one roofline chart: bandwidth against throughput'},
+        {n:'LAB',t:'Interactive Labs',u:'labs',d:'nine instruments: roofline, bit explorer, will-it-fit, systolic array'},
       ]},
     ]
   },
@@ -2441,7 +2486,11 @@ const repos = [
         {n:'13',t:'Multiple Testing',u:'13_multiple_testing',d:'FWER, FDR, Benjamini–Hochberg, permutation tests'},
       ]},
       {name:'Interactive',chs:[
-        {n:'MAP',t:'The Concept Map',u:'map',d:'every concept in the book on one map'},
+        {n:'MAP',t:'The Concept Map',u:'map',d:'all 134 concepts of statistical learning, one tile each'},
+        {n:'F',t:'Method Finder',u:'finder',d:'five questions in, a workflow and a ranked shortlist of methods out'},
+        {n:'W',t:'Workflow Builder',u:'workflows',d:'order the concepts an analysis needs, plus fifteen canonical workflows'},
+        {n:'L',t:'The Bench',u:'labs',d:'all twenty-one interactive labs'},
+        {n:'I',t:'Index A–Z',u:'glossary',d:'300+ terms, each linked to its concept card or chapter'},
       ]},
     ]
   },
@@ -2514,14 +2563,20 @@ const repos = [
   { id:'huggingface',        label:'HuggingFace',         status:'wip', blurb:'The Hub, Transformers, Datasets and the HF toolchain' },
   { id:'jax-essentials',     label:'JAX Essentials',      status:'wip', blurb:'JAX, XLA and functional numerical computing' },
   { id:'networking',         label:'Networking',          status:'wip', blurb:'Static IPs, multi-GPU fabrics, DGX Spark QSFP setup' },
+  { id:'export',             label:'Export',              status:'wip', blurb:'Model lowering 101' },
+  { id:'arithmetics',        label:'Arithmetics',         status:'wip', blurb:'Arithmetics 101' },
+  { id:'apple',              label:'Apple',               status:'wip', blurb:'Apple 101' },
+  { id:'books',              label:'Books',               status:'wip', blurb:'Books 101' },
 ];
 
 /* ── apps: things to use rather than read. `stage: 'dev'` renders an inert
    "in development" card; give an app a `url` once it ships and it becomes a
-   solid card that opens the app. `glyph` picks the foot sketch (spark|pulse). ── */
+   solid card that opens the app. `glyph` picks the foot sketch (spark|pulse|weave). ── */
 const apps = [
   { id:'mojo', label:'Mojo', url:'https://divine-benevolence.github.io/fitness/', glyph:'pulse',
     blurb:'Follow-along 10 and 20 minute workouts led by a live 3D coach, plus vegetarian nutrition, breathing and sleep' },
+  { id:'ai-timeline', label:'AI Timeline', url:'https://divine-benevolence.github.io/timeline/', glyph:'weave',
+    blurb:'Every thread that led here — 370 moments across nine dimensions, from Bayes to agent swarms, in five ways to read' },
   { id:'stock-notes', label:'Stock Notes', stage:'dev',
     blurb:'A personal stock tracker that runs locally — your watchlist, your notes, your layout' },
 ];
@@ -2606,6 +2661,8 @@ const stops = {
   'mo-sparse':   { repo:'model-optimization', groups:['Sparsity & Pruning','Architecture'], name:'Sparsity & architecture', can:'prune, factorize and re-parameterize a network' },
   'mo-comp':     { repo:'model-optimization', groups:['Compilers & Hardware','Practice','Instruments'], name:'Compilers & stacking', can:'stack techniques and lower a graph onto an NPU' },
   /* hardware engineering */
+  'hw-switch':   { repo:'hardware', groups:['Pathway · Start here','Pathway A · Switch to circuit','Pathway B · Describing hardware'], name:'Switch to RTL', can:'follow a bit from transistor to gate, adder, register and Verilog, and say what sets the clock speed' },
+  'hw-chip':     { repo:'hardware', groups:['Pathway C · Making it real','Pathway D · Building an ML chip','Pathway E · Getting the numbers right','Pathway F · The whole picture'], name:'Pathway to a chip', can:'trace an ML accelerator from netlist and wafer through MAC arrays, SoC and fixed point to verification and co-design' },
   'hw-room':     { repo:'hardware', groups:['Orientation'], name:'Who builds a chip', can:'say who owns what in an ML-ASIC review and place any jargon on the abstraction ladder' },
   'hw-rtl':      { repo:'hardware', groups:['Describing Hardware'], name:'RTL, clocks & FPGAs', can:'read Verilog, reason about clocks and pipelines, and choose between hand RTL, HLS and generators' },
   'hw-budget':   { repo:'hardware', groups:['The Physical Budget'], name:'Gates, SRAM & PPA', can:'size a MAC array in gates and mm², weigh SRAM against compute, and cost a die' },
@@ -2670,7 +2727,7 @@ const tracks = [
   { id:'inf',   name:'Inference Engineering', goal:'Make models fast and cheap to run', color:'#FF8B3D',
     stops:['lm-found','lm-inf','lm-prec','chips-dt','q-found','met-tensor','hw-exact','mo-found','q-methods','q-llm','mo-ptq','mo-sparse','inf-run','inf-serve','nv-stack','q-kern','mo-comp','hw-system','lm-eco'] },
   { id:'hw',    name:'Hardware & Systems', goal:'Know the machine under the model', color:'#7CE27B',
-    stops:['chips-found','chips-mem','vec-mental','vec-legal','chips-zoo','hw-room','hw-rtl','hw-budget','nv-found','vec-tools','vec-accel','chips-dt','hw-exact','lm-hw','nv-scale','chips-usage','vec-prac','hw-arch','chips-ind','hw-verify','hw-system','wip-net'] },
+    stops:['chips-found','chips-mem','vec-mental','vec-legal','chips-zoo','hw-switch','hw-chip','hw-room','hw-rtl','hw-budget','nv-found','vec-tools','vec-accel','chips-dt','hw-exact','lm-hw','nv-scale','chips-usage','vec-prac','hw-arch','chips-ind','hw-verify','hw-system','wip-net'] },
   { id:'ai',    name:'AI Engineering', goal:'Build products and agents on LLMs', color:'#5AB1FF',
     stops:['prog-exec','lm-found','ag-found','ag-core','evals-bench','lm-reason','dp-agentic','ag-scale','met-rank','ag-prod'] },
 ];
@@ -2925,6 +2982,13 @@ const PULSE = '<svg class="app-spark" viewBox="0 0 112 40" aria-hidden="true">' 
   '<path class="line" d="M2 24 L36 24 L44 24 L50 8 L58 35 L64 15 L69 24 L104 24"/>' +
   '<circle class="dot" cx="104" cy="24" r="3"/></svg>';
 
+const WEAVE = '<svg class="app-spark" viewBox="0 0 112 40" aria-hidden="true">' +
+  '<path class="line" d="M2 30 C26 30 34 14 56 14 S88 22 104 8"/>' +
+  '<path class="line" d="M2 20 C26 20 38 30 60 28 S88 12 104 8"/>' +
+  '<path class="line" d="M2 36 C30 36 44 22 66 20 S92 14 104 8"/>' +
+  '<circle class="dot" cx="104" cy="8" r="3"/></svg>';
+const GLYPHS = { spark: SPARK, pulse: PULSE, weave: WEAVE };
+
 apps.forEach(a => {
   const live = Boolean(a.url);
   const card = el('article', live ? 'card-app is-live' : 'card-app');
@@ -2945,7 +3009,7 @@ apps.forEach(a => {
   } else {
     foot.appendChild(el('span', 'app-soon', a.stage === 'dev' ? 'Coming soon' : ''));
   }
-  foot.insertAdjacentHTML('beforeend', a.glyph === 'pulse' ? PULSE : SPARK);
+  foot.insertAdjacentHTML('beforeend', GLYPHS[a.glyph] || SPARK);
   card.appendChild(foot);
   gridApps.appendChild(card);
 });
