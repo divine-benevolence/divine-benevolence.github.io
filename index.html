@@ -1506,8 +1506,8 @@ html[data-theme="dark"] .swatches label { background: var(--acc-d); }
      color  — palette token. Hues are spread so no two neighbours in a
               desktop row sit close on the wheel; `ink` is used once, as the
               single near-black anchor, in the second row.
-              Order: the three newest guides lead the grid (Language Modelling
-              is 4th); the fourth NEW guide, Machine Learning, keeps its place.
+              Order: the four newest guides lead the grid (Language Modelling
+              is 5th); the fifth NEW guide, Machine Learning, keeps its place.
      status — 'live' | 'wip'
      newUntil — optional 'YYYY-MM-DD'. Until that date (local midnight) the card
               wears a NEW banner; after it the banner disappears by itself —
@@ -1519,6 +1519,68 @@ html[data-theme="dark"] .swatches label { background: var(--acc-d); }
    ═══════════════════════════════════════════════════════════════════════ */
 
 const repos = [
+  {
+    id:'training', label:'Training', color:'periwinkle', status:'live', newUntil:'2027-01-08',
+    blurb:'One GPU to ten thousand — the loop, every parallelism, LLM post-training, QAT, QAD and FP4',
+    url:'https://divine-benevolence.github.io/training/',
+    base:'https://divine-benevolence.github.io/training/',
+    groups:[
+      {name:'Orientation',chs:[
+        {n:'00',t:'The Whole Run on One Page',u:'00_the_whole_run',d:'the five-line loop, the knobs that matter, one GPU to thousands'},
+      ]},
+      {name:'The Training Loop',chs:[
+        {n:'01',t:'Anatomy of a Training Step',u:'01_anatomy_of_a_training_step',d:'forward, loss, backward, step; train vs eval; accumulation'},
+        {n:'02',t:'Backpropagation & Autograd',u:'02_backpropagation_and_autograd',d:'the chain rule on a graph, reverse mode, a linear layer by hand'},
+        {n:'03',t:'Loss Functions',u:'03_loss_functions',d:'MSE, Huber, stable cross-entropy, label smoothing, focal, z-loss'},
+        {n:'04',t:'Optimizers',u:'04_optimizers',d:'SGD to Muon: momentum, Adam, AdamW, Lion, Shampoo and SOAP'},
+        {n:'05',t:'Learning-Rate Schedules',u:'05_learning_rate_schedules',d:'warmup, cosine, one-cycle, WSD and the LR range test'},
+        {n:'06',t:'Initialization & Normalization',u:'06_initialization_and_normalization',d:'variance through depth, Kaiming, BatchNorm, RMSNorm, pre-norm'},
+        {n:'07',t:'Regularization & Generalization',u:'07_regularization',d:'memorisation, weight decay, dropout, augmentation, Mixup'},
+        {n:'08',t:'Batch Size & Gradient Noise',u:'08_batch_size_and_gradient_noise',d:'the gradient noise scale, the critical batch, LR scaling rules'},
+      ]},
+      {name:'One GPU',chs:[
+        {n:'09',t:'Training a CNN, End to End',u:'09_cnn_end_to_end',d:'a complete CIFAR-10 ResNet recipe, run and explained'},
+        {n:'10',t:'The Input Pipeline',u:'10_input_pipeline',d:'DataLoader workers, pinned memory, finding the data stall'},
+        {n:'11',t:'Mixed Precision Training',u:'11_mixed_precision',d:'BF16 and FP16, FP32 master weights, loss scaling'},
+        {n:'12',t:'Memory: Where the Bytes Go',u:'12_memory',d:'16 bytes per parameter, activations, checkpointing'},
+        {n:'13',t:'Speed: Profiling, Compiling, MFU',u:'13_speed_and_profiling',d:'6N FLOPs per token, the roofline, torch.compile, MFU'},
+        {n:'14',t:'Debugging a Training Run',u:'14_debugging_training',d:'sanity checks, symptom to cause, loss spikes'},
+      ]},
+      {name:'Many GPUs',chs:[
+        {n:'15',t:'Collective Communication',u:'15_collective_communication',d:'all-reduce, all-gather, all-to-all; ring vs tree cost'},
+        {n:'16',t:'Data Parallelism & DDP',u:'16_data_parallelism',d:'replicate, split, average; gradient buckets and overlap'},
+        {n:'17',t:'ZeRO & FSDP',u:'17_zero_and_fsdp',d:'the three ZeRO stages and FSDP2, a sharded optimizer by hand'},
+        {n:'18',t:'Tensor, Sequence & Context Parallelism',u:'18_tensor_sequence_context_parallelism',d:'Megatron TP, sequence parallel, ring attention, Ulysses'},
+        {n:'19',t:'Pipeline Parallelism',u:'19_pipeline_parallelism',d:'the bubble, GPipe vs 1F1B, interleaved and zero-bubble'},
+        {n:'20',t:'Expert Parallelism & MoE Training',u:'20_expert_parallelism_and_moe',d:'routing, load balancing, all-to-all dispatch'},
+        {n:'21',t:'Composing N-D Parallelism',u:'21_composing_parallelism',d:'device meshes; how Llama 3 and DeepSeek-V3 were laid out'},
+        {n:'22',t:'Checkpointing & Fault Tolerance',u:'22_checkpointing_and_fault_tolerance',d:'bit-exact resume, distributed checkpoints, failures at scale'},
+      ]},
+      {name:'Training LLMs',chs:[
+        {n:'23',t:'The LLM Training Lifecycle',u:'23_llm_training_lifecycle',d:'from random weights to a deployed assistant, stage by stage'},
+        {n:'24',t:'Pre-Training at Scale',u:'24_pretraining_at_scale',d:'a tiny GPT trained with the real recipe; stability at scale'},
+        {n:'25',t:'Scaling Laws & Compute Planning',u:'25_scaling_laws_and_compute',d:'Kaplan, Chinchilla, over-training, a compute planner'},
+        {n:'26',t:'Mid-Training & Long Context',u:'26_mid_training_and_long_context',d:'annealing on curated data, RoPE scaling, YaRN'},
+        {n:'27',t:'Supervised Fine-Tuning',u:'27_supervised_fine_tuning',d:'chat templates, assistant-only loss, packing'},
+        {n:'28',t:'Parameter-Efficient Fine-Tuning',u:'28_peft',d:'LoRA from first principles, QLoRA and NF4, DoRA'},
+        {n:'29',t:'Preference Optimization',u:'29_preference_optimization',d:'reward models, RLHF with PPO, DPO and its family'},
+        {n:'30',t:'RL for Reasoning',u:'30_rl_for_reasoning',d:'verifiable rewards, GRPO, DAPO, Dr. GRPO, GSPO'},
+        {n:'31',t:'Distillation for LLMs',u:'31_distillation_for_llms',d:'soft targets and T², forward vs reverse KL, on-policy KD'},
+      ]},
+      {name:'Training for Deployment',chs:[
+        {n:'32',t:'Quantization-Aware Training',u:'32_quantization_aware_training',d:'fake quant and the STE, LSQ, BN folding, LLM QAT'},
+        {n:'33',t:'Quantization-Aware Distillation',u:'33_quantization_aware_distillation',d:'KL to the BF16 teacher recovers post-trained models'},
+        {n:'34',t:'Low-Precision Training: FP8 & FP4',u:'34_low_precision_training',d:'block scaling, MXFP8, NVFP4, stochastic rounding'},
+        {n:'35',t:'Sparsity- & Pruning-Aware Training',u:'35_sparsity_and_pruning_aware_training',d:'gradual magnitude pruning, 2:4 sparsity, RigL'},
+      ]},
+      {name:'Practice & Beyond',chs:[
+        {n:'36',t:'Hyperparameters, µP & Reproducibility',u:'36_hyperparameters_and_reproducibility',d:'search with ASHA, µP transfer, bit-exact resumes'},
+        {n:'37',t:'Frameworks & the Training Stack',u:'37_frameworks_and_the_stack',d:'NCCL to torchtitan, Megatron, DeepSpeed and verl'},
+        {n:'38',t:'Beyond Supervised Learning',u:'38_beyond_supervised',d:'self-supervised, diffusion and flow matching, federated'},
+        {n:'39',t:'The Frontier & What Comes Next',u:'39_frontier',d:'DiLoCo, fault-tolerant training, model merging'},
+      ]},
+    ],
+  },
   {
     id:'quantization', label:'Quantization', color:'mint', status:'live', newUntil:'2027-01-01',
     blurb:'The affine map to the accelerator — PTQ, QAT, GPTQ, AWQ, FP4, GGUF and kernels',
@@ -2559,7 +2621,6 @@ const repos = [
   },
 
   /* ── in progress: README stub only, no published site ── */
-  { id:'training',           label:'Training',            status:'wip', blurb:'Training pipelines, recipes and scaling' },
   { id:'huggingface',        label:'HuggingFace',         status:'wip', blurb:'The Hub, Transformers, Datasets and the HF toolchain' },
   { id:'jax-essentials',     label:'JAX Essentials',      status:'wip', blurb:'JAX, XLA and functional numerical computing' },
   { id:'networking',         label:'Networking',          status:'wip', blurb:'Static IPs, multi-GPU fabrics, DGX Spark QSFP setup' },
@@ -2710,7 +2771,12 @@ const stops = {
   'vec-prac':    { repo:'vectorization', groups:['Practice & Thinking','Interactive'], name:'Vectorization in practice', can:'take one kernel up eight rungs of optimization' },
   /* in progress — drawn dashed, no chapters yet */
   'wip-hf':      { repo:'huggingface', wip:true, name:'HuggingFace', can:'use the Hub, Transformers, Datasets and the HF toolchain' },
-  'wip-training':{ repo:'training', wip:true, name:'Training', can:'run training pipelines and recipes at scale' },
+  'tr-loop':     { repo:'training', groups:['Orientation','The Training Loop'], name:'The training loop', can:'explain what one step does and tune the optimizer, schedule, init and batch size' },
+  'tr-gpu':      { repo:'training', groups:['One GPU'], name:'Training on one GPU', can:'train a CNN end to end, fit it in memory, profile it and debug a bad run' },
+  'tr-dist':     { repo:'training', groups:['Many GPUs'], name:'Multi-GPU parallelism', can:'pick and compose DDP, FSDP, tensor, context, pipeline and expert parallelism' },
+  'tr-llm':      { repo:'training', groups:['Training LLMs'], name:'The LLM lifecycle', can:'plan pre-training and run SFT, LoRA, DPO, GRPO and distillation' },
+  'tr-deploy':   { repo:'training', groups:['Training for Deployment'], name:'QAT, QAD & FP8/FP4', can:'train models that survive 8- and 4-bit deployment' },
+  'tr-practice': { repo:'training', groups:['Practice & Beyond'], name:'Tuning & the training stack', can:'transfer hyperparameters with µP, keep runs reproducible and choose a framework' },
   'wip-jax':     { repo:'jax-essentials', wip:true, name:'JAX Essentials', can:'write functional numerical code with JAX and XLA' },
   'wip-net':     { repo:'networking', wip:true, name:'Networking', can:'set up static IPs, multi-GPU fabrics and a DGX Spark QSFP link' },
 };
@@ -2719,13 +2785,13 @@ const tracks = [
   { id:'swe',   name:'Software Engineering', goal:'Write code that lasts', color:'#3FD5C8',
     stops:['prog-exec','swe-found','prog-para','dp-core','swe-arch','swe-ops','prog-algo','swe-sys','dp-mlops'] },
   { id:'mle',   name:'ML Engineering', goal:'Learn from data, then ship the model', color:'#FFC14D',
-    stops:['math-la','math-prob','code-data','ml-found','ml-beyond','met-core','ml-further','pt-found','code-train','dp-torch','swe-sys','dp-mlops'] },
+    stops:['math-la','math-prob','code-data','ml-found','ml-beyond','met-core','ml-further','pt-found','tr-loop','code-train','dp-torch','swe-sys','dp-mlops'] },
   { id:'cv',    name:'Computer Vision', goal:'Teach a machine to see', color:'#FF6FB3',
-    stops:['cv-found','code-data','pt-found','cv-tasks','cv-arch','od-found','met-vision','cv-train','od-land','od-ship','code-deploy','q-cnn','cv-opt','cv-front'] },
+    stops:['cv-found','code-data','pt-found','cv-tasks','cv-arch','od-found','met-vision','cv-train','tr-gpu','od-land','od-ship','code-deploy','q-cnn','cv-opt','cv-front'] },
   { id:'train', name:'Model Training', goal:'Build and train language models', color:'#A08CFF',
-    stops:['math-la','math-ai','pt-found','pt-arch','lm-found','lm-arch','models-fam','lm-train','evals-bench','pt-perf','lm-hw','pt-scale','lm-scale','lm-reason','wip-hf','wip-training','wip-jax'] },
+    stops:['math-la','math-ai','pt-found','tr-loop','pt-arch','tr-gpu','lm-found','lm-arch','models-fam','lm-train','tr-llm','evals-bench','pt-perf','lm-hw','pt-scale','tr-dist','lm-scale','lm-reason','tr-deploy','tr-practice','wip-hf','wip-jax'] },
   { id:'inf',   name:'Inference Engineering', goal:'Make models fast and cheap to run', color:'#FF8B3D',
-    stops:['lm-found','lm-inf','lm-prec','chips-dt','q-found','met-tensor','hw-exact','mo-found','q-methods','q-llm','mo-ptq','mo-sparse','inf-run','inf-serve','nv-stack','q-kern','mo-comp','hw-system','lm-eco'] },
+    stops:['lm-found','lm-inf','lm-prec','chips-dt','q-found','met-tensor','hw-exact','mo-found','q-methods','q-llm','mo-ptq','tr-deploy','mo-sparse','inf-run','inf-serve','nv-stack','q-kern','mo-comp','hw-system','lm-eco'] },
   { id:'hw',    name:'Hardware & Systems', goal:'Know the machine under the model', color:'#7CE27B',
     stops:['chips-found','chips-mem','vec-mental','vec-legal','chips-zoo','hw-switch','hw-chip','hw-room','hw-rtl','hw-budget','nv-found','vec-tools','vec-accel','chips-dt','hw-exact','lm-hw','nv-scale','chips-usage','vec-prac','hw-arch','chips-ind','hw-verify','hw-system','wip-net'] },
   { id:'ai',    name:'AI Engineering', goal:'Build products and agents on LLMs', color:'#5AB1FF',

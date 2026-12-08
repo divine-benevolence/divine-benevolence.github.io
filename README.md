@@ -1241,9 +1241,79 @@ Kreyszig in one-page chapters — and the math behind modern AI
 
 ---
 
+<details>
+<summary><kbd>TRAINING</kbd> &nbsp;·&nbsp; 40 chapters &nbsp;<a href="https://divine-benevolence.github.io/training/">↗</a></summary>
+<br>
+
+One GPU to ten thousand — the loop, every parallelism, LLM post-training, QAT, QAD and FP4
+
+**Orientation**
+
+`00` [The Whole Run on One Page](https://divine-benevolence.github.io/training/00_the_whole_run) · the five-line loop, the knobs that matter, one GPU to thousands
+
+**The Training Loop**
+
+`01` [Anatomy of a Training Step](https://divine-benevolence.github.io/training/01_anatomy_of_a_training_step) · forward, loss, backward, step; train vs eval; accumulation  
+`02` [Backpropagation & Autograd](https://divine-benevolence.github.io/training/02_backpropagation_and_autograd) · the chain rule on a graph, reverse mode, a linear layer by hand  
+`03` [Loss Functions](https://divine-benevolence.github.io/training/03_loss_functions) · MSE, Huber, stable cross-entropy, label smoothing, focal, z-loss  
+`04` [Optimizers](https://divine-benevolence.github.io/training/04_optimizers) · SGD to Muon: momentum, Adam, AdamW, Lion, Shampoo and SOAP  
+`05` [Learning-Rate Schedules](https://divine-benevolence.github.io/training/05_learning_rate_schedules) · warmup, cosine, one-cycle, WSD and the LR range test  
+`06` [Initialization & Normalization](https://divine-benevolence.github.io/training/06_initialization_and_normalization) · variance through depth, Kaiming, BatchNorm, RMSNorm, pre-norm  
+`07` [Regularization & Generalization](https://divine-benevolence.github.io/training/07_regularization) · memorisation, weight decay, dropout, augmentation, Mixup  
+`08` [Batch Size & Gradient Noise](https://divine-benevolence.github.io/training/08_batch_size_and_gradient_noise) · the gradient noise scale, the critical batch, LR scaling rules
+
+**One GPU**
+
+`09` [Training a CNN, End to End](https://divine-benevolence.github.io/training/09_cnn_end_to_end) · a complete CIFAR-10 ResNet recipe, run and explained  
+`10` [The Input Pipeline](https://divine-benevolence.github.io/training/10_input_pipeline) · DataLoader workers, pinned memory, finding the data stall  
+`11` [Mixed Precision Training](https://divine-benevolence.github.io/training/11_mixed_precision) · BF16 and FP16, FP32 master weights, loss scaling  
+`12` [Memory: Where the Bytes Go](https://divine-benevolence.github.io/training/12_memory) · 16 bytes per parameter, activations, checkpointing  
+`13` [Speed: Profiling, Compiling, MFU](https://divine-benevolence.github.io/training/13_speed_and_profiling) · 6N FLOPs per token, the roofline, torch.compile, MFU  
+`14` [Debugging a Training Run](https://divine-benevolence.github.io/training/14_debugging_training) · sanity checks, symptom to cause, loss spikes
+
+**Many GPUs**
+
+`15` [Collective Communication](https://divine-benevolence.github.io/training/15_collective_communication) · all-reduce, all-gather, all-to-all; ring vs tree cost  
+`16` [Data Parallelism & DDP](https://divine-benevolence.github.io/training/16_data_parallelism) · replicate, split, average; gradient buckets and overlap  
+`17` [ZeRO & FSDP](https://divine-benevolence.github.io/training/17_zero_and_fsdp) · the three ZeRO stages and FSDP2, a sharded optimizer by hand  
+`18` [Tensor, Sequence & Context Parallelism](https://divine-benevolence.github.io/training/18_tensor_sequence_context_parallelism) · Megatron TP, sequence parallel, ring attention, Ulysses  
+`19` [Pipeline Parallelism](https://divine-benevolence.github.io/training/19_pipeline_parallelism) · the bubble, GPipe vs 1F1B, interleaved and zero-bubble  
+`20` [Expert Parallelism & MoE Training](https://divine-benevolence.github.io/training/20_expert_parallelism_and_moe) · routing, load balancing, all-to-all dispatch  
+`21` [Composing N-D Parallelism](https://divine-benevolence.github.io/training/21_composing_parallelism) · device meshes; how Llama 3 and DeepSeek-V3 were laid out  
+`22` [Checkpointing & Fault Tolerance](https://divine-benevolence.github.io/training/22_checkpointing_and_fault_tolerance) · bit-exact resume, distributed checkpoints, failures at scale
+
+**Training LLMs**
+
+`23` [The LLM Training Lifecycle](https://divine-benevolence.github.io/training/23_llm_training_lifecycle) · from random weights to a deployed assistant, stage by stage  
+`24` [Pre-Training at Scale](https://divine-benevolence.github.io/training/24_pretraining_at_scale) · a tiny GPT trained with the real recipe; stability at scale  
+`25` [Scaling Laws & Compute Planning](https://divine-benevolence.github.io/training/25_scaling_laws_and_compute) · Kaplan, Chinchilla, over-training, a compute planner  
+`26` [Mid-Training & Long Context](https://divine-benevolence.github.io/training/26_mid_training_and_long_context) · annealing on curated data, RoPE scaling, YaRN  
+`27` [Supervised Fine-Tuning](https://divine-benevolence.github.io/training/27_supervised_fine_tuning) · chat templates, assistant-only loss, packing  
+`28` [Parameter-Efficient Fine-Tuning](https://divine-benevolence.github.io/training/28_peft) · LoRA from first principles, QLoRA and NF4, DoRA  
+`29` [Preference Optimization](https://divine-benevolence.github.io/training/29_preference_optimization) · reward models, RLHF with PPO, DPO and its family  
+`30` [RL for Reasoning](https://divine-benevolence.github.io/training/30_rl_for_reasoning) · verifiable rewards, GRPO, DAPO, Dr. GRPO, GSPO  
+`31` [Distillation for LLMs](https://divine-benevolence.github.io/training/31_distillation_for_llms) · soft targets and T², forward vs reverse KL, on-policy KD
+
+**Training for Deployment**
+
+`32` [Quantization-Aware Training](https://divine-benevolence.github.io/training/32_quantization_aware_training) · fake quant and the STE, LSQ, BN folding, LLM QAT  
+`33` [Quantization-Aware Distillation](https://divine-benevolence.github.io/training/33_quantization_aware_distillation) · KL to the BF16 teacher recovers post-trained models  
+`34` [Low-Precision Training: FP8 & FP4](https://divine-benevolence.github.io/training/34_low_precision_training) · block scaling, MXFP8, NVFP4, stochastic rounding  
+`35` [Sparsity- & Pruning-Aware Training](https://divine-benevolence.github.io/training/35_sparsity_and_pruning_aware_training) · gradual magnitude pruning, 2:4 sparsity, RigL
+
+**Practice & Beyond**
+
+`36` [Hyperparameters, µP & Reproducibility](https://divine-benevolence.github.io/training/36_hyperparameters_and_reproducibility) · search with ASHA, µP transfer, bit-exact resumes  
+`37` [Frameworks & the Training Stack](https://divine-benevolence.github.io/training/37_frameworks_and_the_stack) · NCCL to torchtitan, Megatron, DeepSpeed and verl  
+`38` [Beyond Supervised Learning](https://divine-benevolence.github.io/training/38_beyond_supervised) · self-supervised, diffusion and flow matching, federated  
+`39` [The Frontier & What Comes Next](https://divine-benevolence.github.io/training/39_frontier) · DiLoCo, fault-tolerant training, model merging
+
+</details>
+
+---
+
 ## In Progress
 
-- **Training** · Training pipelines, recipes and scaling
 - **HuggingFace** · The Hub, Transformers, Datasets and the HF toolchain
 - **JAX Essentials** · JAX, XLA and functional numerical computing
 - **Networking** · Static IPs, multi-GPU fabrics, DGX Spark QSFP setup
