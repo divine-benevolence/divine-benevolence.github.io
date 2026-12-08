@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Equations That Changed the World — Karamjot Singh</title>
+<meta name="description" content="Seventeen equations, from Pythagoras to chaos theory: what each one says in plain words, and what it set in motion.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Equations That Changed the World">
+<meta property="og:description" content="Seventeen equations, from Pythagoras to chaos theory: what each one says in plain words, and what it set in motion.">
+<meta property="article:published_time" content="2026-12-08">
+<script>
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'dark' || t === 'sepia') document.documentElement.dataset.theme = t;
+    var a = localStorage.getItem('accent');   /* set on the home page */
+    if (/^(terracotta|indigo|teal|moss|plum|ochre|rose)$/.test(a || '')) document.documentElement.dataset.accent = a;
+  } catch (e) { /* localStorage unavailable — default to light */ }
+  /* hide the raw TeX until KaTeX has typeset it (see MATH, below) */
+  document.documentElement.classList.add('math-wait');
+</script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cstyle%3Epath%7Bstroke:%230E0E0E%7D@media(prefers-color-scheme:dark)%7Bpath%7Bstroke:%23F5F5F5%7D%7D%3C/style%3E%3Cpath d='M33 5Q30 31.5 15.7 54Q40.7 43.7 58.2 23Q32 17 6.3 25Q29.7 35.2 45.8 55' fill='none' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" onload="typeset()" onerror="typeset()"></script>
+<style>
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+/* Tokens: the same palette, themes and accents as index.html. */
+:root {
+  --font-script: 'Dancing Script', cursive;
+  --font-sans:   'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono:   'JetBrains Mono', 'SF Mono', ui-monospace, monospace;
+
+  --bg:     #FAF8F5;
+  --text:   #0E0E0E;
+  --text-2: #5A564F;
+  --text-3: #605C55;
+  --rule:   #DCD6CC;
+  --focus:  #0E0E0E;
+  --bar-bg: rgba(250,248,245,.8);
+  --dot:    #CBC3B4;
+  --sheet-edge: rgba(14,14,14,.07);
+
+  /* card palette: identical in every theme, as on the home page */
+  --c-mint:#C3E8C9;        --t-mint:#0F1A11;
+  --c-teal:#A8DED2;        --t-teal:#06201A;
+  --c-sky:#B8E4F0;         --t-sky:#0C1A1F;
+  --c-periwinkle:#C9C6F9;  --t-periwinkle:#12102A;
+  --c-pink:#F6BFE9;        --t-pink:#20101C;
+  --c-salmon:#F3BCAF;      --t-salmon:#21100C;
+  --c-peach:#F6CFB2;       --t-peach:#20140A;
+  --c-sand:#EDD9AE;        --t-sand:#1E1808;
+  --c-butter:#F0E5A6;      --t-butter:#1E1A04;
+  --c-ink:#0E0E0E;         --t-ink:#F5F5F5;
+  --ink-border: transparent;
+
+  --ease: cubic-bezier(.4,0,.2,1);
+}
+html[data-theme="sepia"] {
+  --bg: #F9EBBE; --text: #33281A; --text-2: #67552F; --text-3: #655336;
+  --rule: #E6D296; --focus: #33281A; --bar-bg: rgba(249,235,190,.8); --dot: #DCC183;
+  --sheet-edge: rgba(51,40,26,.10);
+}
+html[data-theme="dark"] {
+  --bg: #0C0C0E; --text: #EDEDED; --text-2: #A8A29A; --text-3: #A5A098;
+  --rule: #2A2A2E; --focus: #F5F5F5; --bar-bg: rgba(12,12,14,.8); --dot: #2E2E38;
+  --sheet-edge: rgba(255,255,255,.09);
+  --c-ink: #1A1A1E; --ink-border: #333333;
+}
+
+:root { --accent: var(--text); }
+html[data-accent="terracotta"] { --acc-l: #B04A26; --acc-s: #A1401F; --acc-d: #F0895F; }
+html[data-accent="indigo"]     { --acc-l: #4A4CC8; --acc-s: #4240B4; --acc-d: #A3A6FF; }
+html[data-accent="teal"]       { --acc-l: #0B766E; --acc-s: #09675F; --acc-d: #45CFBF; }
+html[data-accent="moss"]       { --acc-l: #4C7522; --acc-s: #43681D; --acc-d: #9AD268; }
+html[data-accent="plum"]       { --acc-l: #8C3584; --acc-s: #7E2F78; --acc-d: #E58ADB; }
+html[data-accent="ochre"]      { --acc-l: #93640A; --acc-s: #7E5508; --acc-d: #F0BE4C; }
+html[data-accent="rose"]       { --acc-l: #B8325A; --acc-s: #A62B50; --acc-d: #FF8FAF; }
+html[data-accent]                     { --accent: var(--acc-l); }
+html[data-theme="sepia"][data-accent] { --accent: var(--acc-s); }
+html[data-theme="dark"][data-accent]  { --accent: var(--acc-d); }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--bg); color: var(--text); font-family: var(--font-sans);
+  font-size: 16px; line-height: 1.5; min-height: 100vh; overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+.dots {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image: radial-gradient(circle at center, var(--dot) 1.9px, transparent 2px);
+  background-size: 26px 26px;
+}
+main, footer.wrap { position: relative; z-index: 1; }
+.wrap { max-width: 1200px; margin: 0 auto; padding-left: max(24px, env(safe-area-inset-left)); padding-right: max(24px, env(safe-area-inset-right)); }
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+
+/* top bar — same structure as the home page */
+.topbar { position: sticky; top: 0; z-index: 50; background: var(--bar-bg); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.topbar-inner { max-width: 1200px; margin: 0 auto; padding: 12px max(24px, env(safe-area-inset-right)) 12px max(24px, env(safe-area-inset-left)); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 16px; }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; text-decoration: none; color: inherit; }
+.brand-mark { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--text); display: grid; place-items: center; }
+.brand-mark svg { width: 19px; height: 19px; display: block; }
+.brand-mark path { stroke: var(--bg); }
+.topbar-name { font-size: 15px; font-weight: 500; color: var(--text); white-space: nowrap; }
+.topbar-right { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+.topbar-links { display: flex; gap: 20px; flex-wrap: wrap; }
+.topbar-links a { font-size: 14px; color: var(--text-2); text-decoration: none; transition: color .18s var(--ease); white-space: nowrap; }
+.topbar-links a:hover { color: var(--text); }
+.prefs-btn { display: grid; place-items: center; width: 36px; height: 36px; flex-shrink: 0; border: 1px solid var(--rule); border-radius: 50%; background: transparent; color: var(--text); cursor: pointer; transition: background .2s var(--ease), border-color .2s var(--ease); }
+.prefs-btn:hover, .prefs-btn[aria-expanded="true"] { background: color-mix(in srgb, var(--text) 7%, transparent); border-color: var(--text-2); }
+.prefs-btn svg { width: 18px; height: 18px; display: block; }
+.prefs { position: fixed; z-index: 60; width: min(340px, calc(100vw - 32px)); padding: 14px 16px 10px; background: var(--bg); border: 1px solid var(--rule); border-radius: 16px; box-shadow: 0 18px 50px -18px rgba(0,0,0,.35), 0 2px 6px rgba(0,0,0,.06); font-size: 13px; color: var(--text-2); }
+.prefs[hidden] { display: none; }
+.pf-row { display: flex; align-items: center; gap: 12px; padding: 10px 0; }
+.pf-k { width: 68px; flex: none; font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-2); }
+.pf-note { margin: 6px 0 2px; font-size: 12px; color: var(--text-2); }
+.seg { display: inline-flex; gap: 2px; padding: 2px; border-radius: 10px; background: color-mix(in srgb, var(--text) 6%, transparent); }
+.seg input { position: absolute; opacity: 0; width: 0; height: 0; }
+.seg label { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 8px; cursor: pointer; font-size: 13px; color: var(--text-2); white-space: nowrap; }
+.seg label:hover { color: var(--text); }
+.seg input:checked + label { background: var(--bg); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.14); }
+.seg input:focus-visible + label { outline: 3px solid var(--focus); outline-offset: 1px; }
+.sw { width: 11px; height: 11px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--text) 30%, transparent); }
+.sw-light { background: #FAF8F5; } .sw-sepia { background: #F2DFA4; } .sw-dark { background: #1A1A1E; }
+
+/* ══════════════════════════════════════ post header ═════════════════ */
+.post-hero { max-width: 880px; padding-top: clamp(48px, 9vh, 110px); padding-bottom: clamp(28px, 5vh, 52px); }
+.kicker { font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--text-2); }
+.kicker a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--rule); }
+.kicker a:hover { color: var(--text); border-color: currentColor; }
+.post-title { margin-top: 18px; font-size: clamp(38px, 6.4vw, 72px); font-weight: 600; letter-spacing: -.035em; line-height: 1.02; }
+.post-title .script { display: block; font-family: var(--font-script); font-weight: 700; font-size: 1.22em; letter-spacing: 0; line-height: 1.05; color: var(--accent); padding-bottom: .06em; }
+.dek { margin-top: 18px; max-width: 60ch; font-size: 19px; line-height: 1.55; color: var(--text-2); }
+
+/* ══════════════════════════════════════ the sheet ═══════════════════
+   The post sits on one sheet of paper laid over the dotted page, so the
+   dots never run behind the reading text. */
+.sheet {
+  max-width: 880px; margin: 0 auto 72px;
+  padding: clamp(24px, 5vw, 56px);
+  background: var(--bg); border: 1px solid var(--sheet-edge); border-radius: 24px;
+  box-shadow: 0 30px 80px -50px rgba(0,0,0,.35);
+}
+
+/* ── timeline: built by the script from the entries' data-year ── */
+.tl { margin: 0 0 8px; }
+.tl svg { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--font-mono); }
+.tl .axis { stroke: var(--text-3); stroke-width: 1.2; }
+.tl .tick { stroke: var(--text-3); stroke-width: 1; }
+.tl .lab { fill: var(--text-2); font-size: 11px; }
+.tl .zoom { fill: color-mix(in srgb, var(--text) 5%, transparent); stroke: color-mix(in srgb, var(--text) 18%, transparent); stroke-width: 1; stroke-dasharray: 3 3; }
+.tl .mark { fill: var(--text); }
+.tl .stem { stroke: var(--text-3); stroke-width: 1; }
+.tl a { cursor: pointer; }
+.tl a circle { stroke-width: 1.4; transition: transform .18s var(--ease); transform-box: fill-box; transform-origin: center; }
+.tl a:hover circle, .tl a:focus-visible circle { transform: scale(1.18); }
+.tl a:focus { outline: none; }
+.tl a:focus-visible circle { stroke-width: 2.6; }
+.tl a text { font-size: 10px; font-weight: 500; pointer-events: none; }
+.tl figcaption { margin-top: 12px; font-size: 14px; color: var(--text-2); }
+.tl figcaption b { color: var(--text); font-weight: 500; }
+
+/* ── era dividers ── */
+.era {
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px;
+  margin-top: 52px; padding-bottom: 12px; border-bottom: 1.5px solid var(--text);
+  font-size: clamp(21px, 2.4vw, 26px); font-weight: 600; letter-spacing: -.02em; line-height: 1.15; color: var(--accent);
+}
+.era-n { font-family: var(--font-mono); font-size: 13px; font-weight: 500; letter-spacing: .1em; color: var(--text-2); }
+.era-when { margin-left: auto; font-family: var(--font-mono); font-size: 12px; font-weight: 400; letter-spacing: .06em; color: var(--text-2); }
+
+/* ── one equation ──
+   Desktop: the sketch tile on the left, everything else to its right.
+   Narrow: the tile tucks in beside the heading and the rest runs full width. */
+.eq {
+  display: grid; grid-template-columns: 120px minmax(0, 1fr); grid-template-rows: auto 1fr;
+  column-gap: 28px; padding: 28px 0; border-bottom: 1px solid var(--rule);
+  scroll-margin-top: 80px;
+}
+.eq:last-of-type { border-bottom: 0; }
+.art {
+  grid-column: 1; grid-row: 1 / 3; width: 120px; height: 120px; border-radius: 16px;
+  background: var(--tile); border: 1px solid transparent; overflow: hidden;
+}
+.art svg, .art canvas { display: block; width: 100%; height: 100%; }
+.art svg { fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.art .f    { fill: var(--ink); stroke: none; }
+.art .soft { opacity: .42; }
+.art .wash { fill: var(--ink); fill-opacity: .12; stroke: none; }
+.art text  { fill: var(--ink); stroke: none; font: 500 9px var(--font-mono); }
+.eq-head { grid-column: 2; grid-row: 1; }
+.eq-body { grid-column: 2; grid-row: 2; }
+.eq-n { font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: .1em; color: var(--accent); }
+.eq-name { margin-top: 2px; font-size: 23px; font-weight: 600; letter-spacing: -.02em; line-height: 1.15; }
+.eq-who { margin-top: 3px; font-family: var(--font-mono); font-size: 12px; color: var(--text-2); }
+.tex { margin: 16px 0 14px; font-size: 1.3em; overflow-x: auto; overflow-y: hidden; padding: 2px 0 4px; scrollbar-width: thin; }
+.tex .katex { font-size: 1em; }
+.says { font-size: 17px; line-height: 1.55; }
+.did { margin-top: 8px; font-size: 16px; line-height: 1.55; color: var(--text-2); padding-left: 22px; position: relative; }
+.did::before { content: '→'; position: absolute; left: 0; top: 0; font-family: var(--font-mono); color: var(--accent); }
+
+/* MATH: until KaTeX has typeset the formulas their TeX source is kept
+   invisible (but still holds its line). If KaTeX can't load, the source
+   is shown as plain monospace instead. */
+.math-wait .tex { visibility: hidden; }
+.tex.raw { font-family: var(--font-mono); font-size: 14px; color: var(--text-2); white-space: pre-wrap; }
+
+/* ── coda ── */
+.coda { margin-top: 56px; }
+.coda h2 { font-size: clamp(21px, 2.4vw, 26px); font-weight: 600; letter-spacing: -.02em; color: var(--accent); padding-bottom: 12px; border-bottom: 1.5px solid var(--text); }
+.threads { list-style: none; counter-reset: t; }
+.threads li { counter-increment: t; position: relative; padding: 16px 0 16px 44px; border-bottom: 1px solid var(--rule); font-size: 17px; line-height: 1.55; color: var(--text-2); }
+.threads li::before { content: counter(t, decimal-leading-zero); position: absolute; left: 0; top: 19px; font-family: var(--font-mono); font-size: 12px; color: var(--accent); letter-spacing: .1em; }
+.threads b { color: var(--text); font-weight: 600; }
+
+/* the 18th: one dark card, like the single ink card on the home page */
+.next {
+  margin-top: 40px; padding: clamp(22px, 4vw, 34px); border-radius: 20px;
+  background: var(--c-ink); color: var(--t-ink); border: 1px solid var(--ink-border);
+  --ink: var(--t-ink); --tile: transparent; --accent: #F5F5F5;
+}
+.next .eq { padding: 0; border: 0; }
+.next .art { border-color: rgba(255,255,255,.16); }
+.next .eq-n, .next .eq-who, .next .did { color: rgba(245,245,245,.72); }
+.next .did::before { color: rgba(245,245,245,.72); }
+.next-label { font-family: var(--font-mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: rgba(245,245,245,.72); margin-bottom: 18px; }
+
+.source { margin-top: 36px; font-size: 13.5px; line-height: 1.6; color: var(--text-2); }
+.source i { font-style: italic; }
+
+.footer { border-top: 1px solid var(--rule); padding: 22px 0 40px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.footer-note { font-size: 14px; color: var(--text-2); }
+.footer-note a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--rule); transition: color .18s var(--ease), border-color .18s var(--ease); }
+.footer-note a:hover { color: var(--text); border-color: currentColor; }
+.footer-links { display: inline-flex; gap: 20px; }
+
+@media (max-width: 640px) {
+  .sheet { border-radius: 0; border-left: 0; border-right: 0; margin-left: 0; margin-right: 0; padding: 24px max(20px, env(safe-area-inset-left)) 32px; box-shadow: none; }
+  .post-hero { padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right)); }
+  .dek { font-size: 17px; }
+  .eq { grid-template-columns: minmax(0, 1fr) 76px; grid-template-rows: auto auto; column-gap: 16px; padding: 24px 0; }
+  .art { grid-column: 2; grid-row: 1; width: 76px; height: 76px; border-radius: 12px; }
+  .eq-head { grid-column: 1; grid-row: 1; align-self: center; }
+  .eq-body { grid-column: 1 / -1; grid-row: 2; }
+  .eq-name { font-size: 20px; }
+  .tex { font-size: 1.08em; margin: 14px 0 12px; }
+  .says { font-size: 16px; }
+  .did { font-size: 15px; }
+  .threads li { font-size: 16px; padding-left: 36px; }
+  .era-when { margin-left: 0; flex-basis: 100%; }
+  .topbar-links { gap: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<div class="dots" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../" aria-label="Back to the home page">
+      <span class="brand-mark">
+        <svg viewBox="0 0 64 64" fill="none" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M33 5Q30 31.5 15.7 54Q40.7 43.7 58.2 23Q32 17 6.3 25Q29.7 35.2 45.8 55"/>
+        </svg>
+      </span>
+      <span class="topbar-name">Karamjot Singh</span>
+    </a>
+    <div class="topbar-right">
+      <nav class="topbar-links" aria-label="Site">
+        <a href="../../#blog">Blog</a>
+        <a href="../../">All guides</a>
+      </nav>
+      <button class="prefs-btn" id="prefs-open" type="button" title="Appearance" aria-haspopup="dialog" aria-expanded="false" aria-controls="prefs">
+        <span class="sr-only">Appearance: theme</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".6"/><circle cx="17.5" cy="10.5" r=".6"/><circle cx="8.5" cy="7.5" r=".6"/><circle cx="6.5" cy="12.5" r=".6"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.83-.44-1.12-.29-.29-.44-.65-.44-1.12a1.64 1.64 0 0 1 1.67-1.67h2c3.05 0 5.55-2.5 5.55-5.55C21.97 6.01 17.46 2 12 2z"/></svg>
+      </button>
+      <div class="prefs" id="prefs" role="dialog" aria-label="Appearance" hidden>
+        <div class="pf-row">
+          <span class="pf-k" id="pf-theme">Theme</span>
+          <div class="seg" role="radiogroup" aria-labelledby="pf-theme">
+            <input type="radio" name="theme" id="th-light" value="light"><label for="th-light"><i class="sw sw-light"></i>Light</label>
+            <input type="radio" name="theme" id="th-sepia" value="sepia"><label for="th-sepia"><i class="sw sw-sepia"></i>Sepia</label>
+            <input type="radio" name="theme" id="th-dark" value="dark"><label for="th-dark"><i class="sw sw-dark"></i>Dark</label>
+          </div>
+        </div>
+        <p class="pf-note">The accent colour is set on the home page. Saved in this browser only.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<article>
+
+  <header class="post-hero wrap">
+    <p class="kicker"><a href="../../#blog">Blog</a> · <time datetime="2026-12-08">8 Dec 2026</time> · 4 min read</p>
+    <h1 class="post-title">Equations that <span class="script">changed the world</span></h1>
+    <p class="dek">
+      Seventeen lines of symbols. Each one folds a mountain of observation into something
+      you could write on a napkin, and each one quietly rebuilt the world around it.
+      Here they are in the order they arrived: what each says, and what it set in motion.
+    </p>
+  </header>
+
+  <div class="sheet">
+
+    <figure class="tl">
+      <svg id="tl" role="group" aria-label="Timeline of the equations, from 530 BC to 2017. Each numbered dot links to its entry."></svg>
+      <figcaption><b>One equation in two thousand years. Then sixteen in under four centuries.</b> The lower line zooms into the shaded span; tap a number to jump to it.</figcaption>
+    </figure>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         ENTRIES. Each .eq carries:
+           id         e1 … e18 — the timeline links here
+           data-year  where it sits on the timeline (BC years negative)
+           --tile / --ink   the sketch tile's palette colour and its ink
+         The formula is plain TeX inside .tex; KaTeX typesets it on load.
+         ═══════════════════════════════════════════════════════════════ -->
+
+    <h2 class="era"><span class="era-n">I</span>From shape to motion<span class="era-when">c. 530 BC – 1687</span></h2>
+
+    <section class="eq" id="e1" data-year="-530" style="--tile:var(--c-mint);--ink:var(--t-mint)">
+      <div class="art"><svg viewBox="0 0 120 120" aria-hidden="true">
+<path class="wash" d="M20 48 H44 V72 H20 Z M44 72 H76 V104 H44 Z M44 48 L76 72 L100 40 L68 16 Z"/>
+<path d="M20 48 H44 V72 H20 Z M44 72 H76 V104 H44 Z M44 48 L76 72 L100 40 L68 16 Z"/>
+<path d="M44 48 L44 72 L76 72 Z" stroke-width="2.6"/>
+<path class="soft" d="M44 66 H50 V72"/>
+<text x="32" y="63" text-anchor="middle">a²</text><text x="60" y="91" text-anchor="middle">b²</text><text x="72" y="47" text-anchor="middle">c²</text></svg></div>
+      <div class="eq-head"><div class="eq-n">01</div><h3 class="eq-name">Pythagoras’s Theorem</h3><div class="eq-who">Pythagoras · c. 530 BC</div></div>
+      <div class="eq-body">
+        <div class="tex">a^2 + b^2 = c^2</div>
+        <p class="says">Square the two short sides of a right triangle, add them, and you get the long side squared.</p>
+        <p class="did">It turned shape into number. Surveying, maps, GPS and every distance formula start here, and Babylonian scribes were using it a thousand years before Pythagoras.</p>
+      </div>
+    </section>
+
+    <section class="eq" id="e2" data-year="1614" style="--tile:var(--c-butter);--ink:var(--t-butter)">
+      <div class="art"><svg viewBox="0 0 120 120" aria-hidden="true">
+<rect x="6" y="36" width="88" height="22" rx="2"/>
+<rect x="30.1" y="62" width="88" height="22" rx="2"/>
+<path class="soft" d="M10 58 V47M34.1 58 V51M48.2 58 V51M58.2 58 V51M65.9 58 V51M72.3 58 V51M77.6 58 V51M82.2 58 V51M86.3 58 V51M90 58 V47"/><path class="soft" d="M34.1 62 V73M58.2 62 V69M72.3 62 V69M82.2 62 V69M90 62 V69M96.3 62 V69M101.7 62 V69M106.3 62 V69M110.4 62 V69M114.1 62 V73"/>
+<path d="M34.1 30 V90 M72.3 30 V90" stroke-width="1.4" stroke-dasharray="2.5 2.5"/>
+<text x="34.1" y="26" text-anchor="middle">2</text><text x="72.3" y="26" text-anchor="middle">6</text>
+<text x="34.1" y="100" text-anchor="middle">1</text><text x="72.3" y="100" text-anchor="middle">3</text>
+<text x="60" y="114" text-anchor="middle">2 × 3 = 6</text></svg></div>
+      <div class="eq-head"><div class="eq-n">02</div><h3 class="eq-name">Logarithms</h3><div class="eq-who">John Napier · 1614</div></div>
+      <div class="eq-body">
+        <div class="tex">\log xy = \log x + \log y</div>
+        <p class="says">Logarithms turn multiplication into addition.</p>
+        <p class="did">Months of an astronomer’s arithmetic became days; Laplace said they doubled an astronomer’s life. As the slide rule, they went on to design bridges, jets and Apollo.</p>
+      </div>
+    </section>
+
+    <section class="eq" id="e3" data-year="1668" style="--tile:var(--c-sky);--ink:var(--t-sky)">
+      <div class="art"><svg viewBox="0 0 120 120" aria-hidden="true">
+<path class="soft" d="M10 12 V106 H112"/>
+<path d="M10 97.3 L11.3 97.2 L12.5 97 L13.8 96.8 L15 96.5 L16.3 96.3 L17.5 96 L18.8 95.7 L20 95.4 L21.3 95 L22.5 94.7 L23.8 94.3 L25 93.9 L26.3 93.5 L27.5 93 L28.8 92.5 L30 92.1 L31.3 91.6 L32.5 91 L33.8 90.5 L35 89.9 L36.3 89.3 L37.5 88.7 L38.8 88.1 L40 87.4 L41.3 86.8 L42.5 86.1 L43.8 85.4 L45 84.6 L46.3 83.9 L47.5 83.1 L48.8 82.3 L50 81.5 L51.3 80.7 L52.5 79.8 L53.8 78.9 L55 78 L56.3 77.1 L57.5 76.2 L58.8 75.2 L60 74.2 L61.3 73.2 L62.5 72.2 L63.8 71.2 L65 70.1 L66.3 69 L67.5 67.9 L68.8 66.8 L70 65.7 L71.3 64.5 L72.5 63.3 L73.8 62.1 L75 60.9 L76.3 59.6 L77.5 58.4 L78.8 57.1 L80 55.8 L81.3 54.4 L82.5 53.1 L83.8 51.7 L85 50.3 L86.3 48.9 L87.5 47.5 L88.8 46 L90 44.5 L91.3 43 L92.5 41.5 L93.8 40 L95 38.4 L96.3 36.9 L97.5 35.3 L98.8 33.6 L100 32 L101.3 30.3 L102.5 28.7 L103.8 27 L105 25.2 L106.3 23.5 L107.5 21.7 L108.8 19.9 L110 18.1" stroke-width="2.4"/>
+<path d="M18 108.6 L110 20" stroke-width="1.2" opacity="0.3"/><path d="M18 105.4 L88 48.2" stroke-width="1.2" opacity="0.45"/><path d="M18 102.5 L68 68.2" stroke-width="1.2" opacity="0.62"/>
+<path d="M12 102.2 L92 60" stroke-width="2"/>
+<circle class="f" cx="106" cy="23.8" r="2.6" opacity="0.35"/><circle class="f" cx="84" cy="51.4" r="2.6" opacity="0.5"/><circle class="f" cx="64" cy="71" r="2.6" opacity="0.7"/>
+<circle class="f" cx="40" cy="87.4" r="3.6"/></svg></div>
+      <div class="eq-head"><div class="eq-n">03</div><h3 class="eq-name">Calculus</h3><div class="eq-who">Isaac Newton · 1668 &nbsp;·&nbsp; Gottfried Leibniz · 1684</div></div>
+      <div class="eq-body">
+        <div class="tex">\frac{df}{dt} = \lim_{h \to 0} \frac{f(t+h) - f(t)}{h}</div>
+        <p class="says">Shrink the step to nothing and an average rate of change becomes an instantaneous one.</p>
+        <p class="did">It became the language of motion, growth and optimisation. The notation is Leibniz’s, and every gradient a neural network follows is one of these.</p>
+      </div>
+    </section>
+
+    <section class="eq" id="e4" data-year="1687" style="--tile:var(--c-periwinkle);--ink:var(--t-periwinkle)">
+      <div class="art"><svg viewBox="0 0 120 120" aria-hidden="true">
+<ellipse class="soft" cx="62" cy="62" rx="46" ry="30" stroke-dasharray="3 3.5"/>
+<circle class="f" cx="27.1" cy="62" r="7.5"/>
+<circle class="f" cx="88.4" cy="37.4" r="4.2"/>
+<path d="M81 40.4 L60.5 48.6 M64.4 44 L60.5 48.6 L66.5 49.3"/>
+<path class="soft" d="M14.1 62 H10.1 M40.1 62 H44.1 M27.1 49 V45 M27.1 75 V79"/></svg></div>
+      <div class="eq-head"><div class="eq-n">04</div><h3 class="eq-name">Law of Gravity</h3><div class="eq-who">Isaac Newton · 1687</div></div>
+      <div class="eq-body">
+        <div class="tex">F = G\,\frac{m_1 m_2}{r^2}</div>
+        <p class="says">Every mass pulls on every other, and the pull fades with the square of the distance.</p>
+        <p class="did">One law covers the falling apple and the orbiting Moon. It still plots the course of nearly every satellite and space probe.</p>
+      </div>
+    </section>
+
+    <h2 class="era"><span class="era-n">II</span>The Enlightenment’s toolkit<span class="era-when">1746 – 1809</span></h2>
+
+    <section class="eq" id="e5" data-year="1746" style="--tile:var(--c-teal);--ink:var(--t-teal)">
+      <div class="art"><svg viewBox="0 0 120 120" aria-hidden="true">
+<path class="soft" d="M12 60 H108" stroke-dasharray="2 3"/>
+<path d="M12 60 L13.2 63.1 L14.4 66.1 L15.6 69 L16.8 71.8 L18 74.4 L19.2 76.9 L20.4 79.1 L21.6 81 L22.8 82.7 L24 84 L25.2 85 L26.4 85.7 L27.6 86 L28.8 85.9 L30 85.5 L31.2 84.7 L32.4 83.6 L33.6 82.2 L34.8 80.4 L36 78.4 L37.2 76.1 L38.4 73.6 L39.6 70.9 L40.8 68 L42 65.1 L43.2 62 L44.4 59 L45.6 55.9 L46.8 52.9 L48 50.1 L49.2 47.3 L50.4 44.7 L51.6 42.4 L52.8 40.2 L54 38.4 L55.2 36.8 L56.4 35.6 L57.6 34.7 L58.8 34.2 L60 34 L61.2 34.2 L62.4 34.7 L63.6 35.6 L64.8 36.8 L66 38.4 L67.2 40.2 L68.4 42.4 L69.6 44.7 L70.8 47.3 L72 50.1 L73.2 52.9 L74.4 55.9 L75.6 59 L76.8 62 L78 65.1 L79.2 68 L80.4 70.9 L81.6 73.6 L82.8 76.1 L84 78.4 L85.2 80.4 L86.4 82.2 L87.6 83.6 L88.8 84.7 L90 85.5 L91.2 85.9 L92.4 86 L93.6 85.7 L94.8 85 L96 84 L97.2 82.7 L98.4 81 L99.6 79.1 L100.8 76.9 L102 74.4 L103.2 71.8 L104.4 69 L105.6 66.1 L106.8 63.1 L108 60" stroke-width="2.4"/>
+<path class="soft" d="M12 60 L13.2 56.9 L14.4 53.9 L15.6 51 L16.8 48.2 L18 45.6 L19.2 43.1 L20.4 40.9 L21.6 39 L22.8 37.3 L24 36 L25.2 35 L26.4 34.3 L27.6 34 L28.8 34.1 L30 34.5 L31.2 35.3 L32.4 36.4 L33.6 37.8 L34.8 39.6 L36 41.6 L37.2 43.9 L38.4 46.4 L39.6 49.1 L40.8 52 L42 54.9 L43.2 58 L44.4 61 L45.6 64.1 L46.8 67.1 L48 69.9 L49.2 72.7 L50.4 75.3 L51.6 77.6 L52.8 79.8 L54 81.6 L55.2 83.2 L56.4 84.4 L57.6 85.3 L58.8 85.8 L60 86 L61.2 85.8 L62.4 85.3 L63.6 84.4 L64.8 83.2 L66 81.6 L67.2 79.8 L68.4 77.6 L69.6 75.3 L70.8 72.7 L72 69.9 L73.2 67.1 L74.4 64.1 L75.6 61 L76.8 58 L78 54.9 L79.2 52 L80.4 49.1 L81.6 46.4 L82.8 43.9 L84 41.6 L85.2 39.6 L86.4 37.8 L87.6 36.4 L88.8 35.3 L90 34.5 L91.2 34.1 L92.4 34 L93.6 34.3 L94.8 35 L96 36 L97.2 37.3 L98.4 39 L99.6 40.9 L100.8 43.1 L102 45.6 L103.2 48.2 L104.4 51 L105.6 53.9 L106.8 56.9 L108 60"/>
+<path class="soft" d="M12 60 L13.2 61.4 L14.4 62.7 L15.6 64 L16.8 65.3 L18 66.5 L19.2 67.6 L20.4 68.6 L21.6 69.5 L22.8 70.2 L24 70.8 L25.2 71.3 L26.4 71.6 L27.6 71.7 L28.8 71.7 L30 71.5 L31.2 71.1 L32.4 70.6 L33.6 70 L34.8 69.2 L36 68.3 L37.2 67.2 L38.4 66.1 L39.6 64.9 L40.8 63.6 L42 62.3 L43.2 60.9 L44.4 59.5 L45.6 58.2 L46.8 56.8 L48 55.5 L49.2 54.3 L50.4 53.1 L51.6 52.1 L52.8 51.1 L54 50.3 L55.2 49.6 L56.4 49 L57.6 48.6 L58.8 48.4 L60 48.3 L61.2 48.4 L62.4 48.6 L63.6 49 L64.8 49.6 L66 50.3 L67.2 51.1 L68.4 52.1 L69.6 53.1 L70.8 54.3 L72 55.5 L73.2 56.8 L74.4 58.2 L75.6 59.5 L76.8 60.9 L78 62.3 L79.2 63.6 L80.4 64.9 L81.6 66.1 L82.8 67.2 L84 68.3 L85.2 69.2 L86.4 70 L87.6 70.6 L88.8 71.1 L90 71.5 L91.2 71.7 L92.4 71.7 L93.6 71.6 L94.8 71.3 L96 70.8 L97.2 70.2 L98.4 69.5 L99.6 68.6 L100.8 67.6 L102 66.5 L103.2 65.3 L104.4 64 L105.6 62.7 L106.8 61.4 L108 60" stroke-width="1.2"/>
+<path d="M12 40 V80 M108 40 V80" stroke-width="3"/></svg></div>
+      <div class="eq-head"><div class="eq-n">05</div><h3 class="eq-name">Wave Equation</h3><div class="eq-who">Jean d’Alembert · 1746</div></div>
+      <div class="eq-body">
+        <div class="tex">\frac{\partial^2 u}{\partial t^2} = c^2\,\frac{\partial^2 u}{\partial x^2}</div>
+        <p class="says">How fast a string accelerates at a point depends on how sharply it bends there.</p>
+        <p class="did">The same line describes sound, light, ripples and earthquakes. Seismologists use it to see inside the Earth.</p>
+      </div>
+    </section>
+
+    <section class="eq" id="e6" data-year="1750" style="--tile:var(--c-pink);--ink:var(--t-pink)">
+      <div class="art"><svg viewBox="0 0 120 120" aria-hidden="true">
+<path class="soft" d="M8 60 H112 M60 8 V112"/>
+<circle cx="60" cy="60" r="34" class="soft"/>
+<path d="M105.1 50.9 A46 46 0 0 0 69.1 14.9 M73 18.1 L69.1 14.9 L73.9 13.4" stroke-width="1.6"/>
+<path d="M50.9 14.9 A46 46 0 0 0 14.9 50.9 M18.1 47 L14.9 50.9 L13.4 46.1" stroke-width="1.6" opacity=".55"/>
+<circle class="f" cx="94" cy="60" r="3.6"/><circle class="f" cx="60" cy="26" r="3.6"/>
+<circle class="f" cx="26" cy="60" r="3.6" opacity=".6"/><circle class="f" cx="60" cy="94" r="3.6" opacity=".35"/>
+<text x="87" y="54" text-anchor="end">1</text><text x="66" y="38">i</text>
+<text x="32" y="54">−1</text><text x="66" y="88">−i</text>
+<text x="98" y="22" text-anchor="middle">×i</text></svg></div>
+      <div class="eq-head"><div class="eq-n">06</div><h3 class="eq-name">The Square Root of Minus One</h3><div class="eq-who">Leonhard Euler · 1750</div></div>
+      <div class="eq-body">
+        <div class="tex">i^2 = -1</div>
+        <p class="says">A number whose square is −1. Multiplying by <i>i</i> turns any point a quarter-turn.</p>
+        <p class="did">Cardano called it useless; Descartes named it “imaginary” as a put-down. AC power, radio, signal processing and quantum mechanics now all run on it.</p>
+      </div>
+    </section>
+
+    <section class="eq" id="e7" data-year="1751" style="--tile:var(--c-mint);--ink:var(--t-mint)">
+      <div class="art"><svg viewBox="0 0 120 120" aria-hidden="true">
+<path class="wash" d="M24 46 H70 V92 H24 Z"/>
+<path d="M24 46 L70 46 M70 46 L70 92 M70 92 L24 92 M24 92 L24 46 M24 46 L46 24 M70 46 L92 24 M70 92 L92 70 M46 24 L92 24 M92 24 L92 70" stroke-width="2"/>
+<path class="soft" d="M46 70 L46 24 M46 70 L92 70 M46 70 L24 92" stroke-dasharray="3 3"/>
+<circle class="f" cx="24" cy="46" r="3"/><circle class="f" cx="70" cy="46" r="3"/><circle class="f" cx="70" cy="92" r="3"/><circle class="f" cx="24" cy="92" r="3"/><circle class="f" cx="46" cy="24" r="3"/><circle class="f" cx="92" cy="24" r="3"/><circle class="f" cx="92" cy="70" r="3"/><circle class="f" cx="46" cy="70" r="3" opacity=".4"/>
+<text x="60" y="112" text-anchor="middle">8 − 12 + 6 = 2</text></svg></div>
+      <div class="eq-head"><div class="eq-n">07</div><h3 class="eq-name">Euler’s Formula for Polyhedra</h3><div class="eq-who">Leonhard Euler · 1751</div></div>
+      <div class="eq-body">
+        <div class="tex">V - E + F = 2</div>
+        <p class="says">For any solid without holes, vertices minus edges plus faces is always 2. A cube: 8 − 12 + 6.</p>
+        <p class="did">It was the first theorem of topology, the maths of shape that ignores size. Topology now turns up in DNA knots, robot motion-planning and data analysis.</p>
+      </div>
+    </section>
+
+    <section class="eq" id="e8" data-year="1809" style="--tile:var(--c-peach);--ink:var(--t-peach)">
+      <div class="art"><svg viewBox="0 0 120 120" aria-hidden="true">
+<path class="wash" d="M44 94 L44 51.5 L45.1 48.7 L46.1 45.9 L47.2 43.2 L48.3 40.5 L49.3 37.9 L50.4 35.5 L51.5 33.3 L52.5 31.2 L53.6 29.4 L54.7 27.8 L55.7 26.4 L56.8 25.4 L57.9 24.6 L58.9 24.2 L60 24 L61.1 24.2 L62.1 24.6 L63.2 25.4 L64.3 26.4 L65.3 27.8 L66.4 29.4 L67.5 31.2 L68.5 33.3 L69.6 35.5 L70.7 37.9 L71.7 40.5 L72.8 43.2 L73.9 45.9 L74.9 48.7 L76 51.5 L76 94 Z"/>
+<path class="soft" d="M8 94 H112"/>
+<path d="M8 93.6 L9.3 93.5 L10.6 93.4 L11.9 93.2 L13.2 93 L14.5 92.8 L15.8 92.5 L17.1 92.1 L18.4 91.6 L19.7 91.1 L21 90.4 L22.3 89.6 L23.6 88.7 L24.9 87.7 L26.2 86.5 L27.5 85.1 L28.8 83.5 L30.1 81.8 L31.4 79.8 L32.7 77.7 L34 75.3 L35.3 72.7 L36.6 70 L37.9 67 L39.2 63.9 L40.5 60.7 L41.8 57.3 L43.1 53.9 L44.4 50.5 L45.7 47 L47 43.7 L48.3 40.4 L49.6 37.3 L50.9 34.5 L52.2 31.8 L53.5 29.5 L54.8 27.6 L56.1 26 L57.4 24.9 L58.7 24.2 L60 24 L61.3 24.2 L62.6 24.9 L63.9 26 L65.2 27.6 L66.5 29.5 L67.8 31.8 L69.1 34.5 L70.4 37.3 L71.7 40.4 L73 43.7 L74.3 47 L75.6 50.5 L76.9 53.9 L78.2 57.3 L79.5 60.7 L80.8 63.9 L82.1 67 L83.4 70 L84.7 72.7 L86 75.3 L87.3 77.7 L88.6 79.8 L89.9 81.8 L91.2 83.5 L92.5 85.1 L93.8 86.5 L95.1 87.7 L96.4 88.7 L97.7 89.6 L99 90.4 L100.3 91.1 L101.6 91.6 L102.9 92.1 L104.2 92.5 L105.5 92.8 L106.8 93 L108.1 93.2 L109.4 93.4 L110.7 93.5 L112 93.6" stroke-width="2.4"/>
+<path class="soft" d="M60 24 V94" stroke-dasharray="2 3"/>
+<text x="60" y="84" text-anchor="middle">68%</text>
+<text x="44" y="106" text-anchor="middle">−σ</text><text x="76" y="106" text-anchor="middle">+σ</text></svg></div>
+      <div class="eq-head"><div class="eq-n">08</div><h3 class="eq-name">Normal Distribution</h3><div class="eq-who">Carl Friedrich Gauss · 1809</div></div>
+      <div class="eq-body">
+        <div class="tex">\varphi(x) = \frac{1}{\sigma\sqrt{2\pi}}\; e^{-\frac{(x-\mu)^2}{2\sigma^2}}</div>
+        <p class="says">Add up many small, independent random effects and the bell curve appears.</p>
+        <p class="did">It is the backbone of statistics: measurement error, clinical trials, quality control, and every “±” you have ever read.</p>
+      </div>
+    </section>
+
+    <h2 class="era"><span class="era-n">III</span>Fields, flows and heat<span class="era-when">1822 – 1877</span></h2>
+
+    <section class="eq" id="e9" data-year="1822" style="--tile:var(--c-sky);--ink:var(--t-sky)">
+      <div class="art"><svg viewBox="0 0 120 120" aria-hidden="true">
+<path class="soft" d="M10 32 L11 30.9 L12 29.7 L13 28.6 L14 27.5 L15 26.4 L16 25.4 L17 24.3 L18 23.3 L19 22.4 L20 21.4 L21 20.5 L22 19.7 L23 18.9 L24 18.1 L25 17.4 L26 16.8 L27 16.2 L28 15.7 L29 15.3 L30 14.9 L31 14.6 L32 14.3 L33 14.1 L34 14 L35 14 L36 14 L37 14.1 L38 14.3 L39 14.6 L40 14.9 L41 15.3 L42 15.7 L43 16.2 L44 16.8 L45 17.4 L46 18.1 L47 18.9 L48 19.7 L49 20.5 L50 21.4 L51 22.4 L52 23.3 L53 24.3 L54 25.4 L55 26.4 L56 27.5 L57 28.6 L58 29.7 L59 30.9 L60 32 L61 33.1 L62 34.3 L63 35.4 L64 36.5 L65 37.6 L66 38.6 L67 39.7 L68 40.7 L69 41.6 L70 42.6 L71 43.5 L72 44.3 L73 45.1 L74 45.9 L75 46.6 L76 47.2 L77 47.8 L78 48.3 L79 48.7 L80 49.1 L81 49.4 L82 49.7 L83 49.9 L84 50 L85 50 L86 50 L87 49.9 L88 49.7 L89 49.4 L90 49.1 L91 48.7 L92 48.3 L93 47.8 L94 47.2 L95 46.6 L96 45.9 L97 45.1 L98 44.3 L99 43.5 L100 42.6 L101 41.6 L102 40.7 L103 39.7 L104 38.6 L105 37.6 L106 36.5 L107 35.4 L108 34.3 L109 33.1 L110 32" stroke-width="1.3"/>
+<path class="soft" d="M10 32 L11 30.9 L12 29.8 L13 28.8 L14 27.9 L15 27.1 L16 26.6 L17 26.2 L18 26 L19 26 L20 26.3 L21 26.7 L22 27.4 L23 28.2 L24 29.1 L25 30.1 L26 31.2 L27 32.4 L28 33.5 L29 34.6 L30 35.5 L31 36.4 L32 37.1 L33 37.6 L34 37.9 L35 38 L36 37.9 L37 37.6 L38 37.1 L39 36.4 L40 35.5 L41 34.6 L42 33.5 L43 32.4 L44 31.2 L45 30.1 L46 29.1 L47 28.2 L48 27.4 L49 26.7 L50 26.3 L51 26 L52 26 L53 26.2 L54 26.6 L55 27.1 L56 27.9 L57 28.8 L58 29.8 L59 30.9 L60 32 L61 33.1 L62 34.2 L63 35.2 L64 36.1 L65 36.9 L66 37.4 L67 37.8 L68 38 L69 38 L70 37.7 L71 37.3 L72 36.6 L73 35.8 L74 34.9 L75 33.9 L76 32.8 L77 31.6 L78 30.5 L79 29.4 L80 28.5 L81 27.6 L82 26.9 L83 26.4 L84 26.1 L85 26 L86 26.1 L87 26.4 L88 26.9 L89 27.6 L90 28.5 L91 29.4 L92 30.5 L93 31.6 L94 32.8 L95 33.9 L96 34.9 L97 35.8 L98 36.6 L99 37.3 L100 37.7 L101 38 L102 38 L103 37.8 L104 37.4 L105 36.9 L106 36.1 L107 35.2 L108 34.2 L109 33.1 L110 32" stroke-width="1.3" stroke-dasharray="3 2"/>
+<path class="soft" d="M10 32 L11 30.9 L12 29.9 L13 29.1 L14 28.6 L15 28.4 L16 28.6 L17 29.1 L18 29.9 L19 30.9 L20 32 L21 33.1 L22 34.1 L23 34.9 L24 35.4 L25 35.6 L26 35.4 L27 34.9 L28 34.1 L29 33.1 L30 32 L31 30.9 L32 29.9 L33 29.1 L34 28.6 L35 28.4 L36 28.6 L37 29.1 L38 29.9 L39 30.9 L40 32 L41 33.1 L42 34.1 L43 34.9 L44 35.4 L45 35.6 L46 35.4 L47 34.9 L48 34.1 L49 33.1 L50 32 L51 30.9 L52 29.9 L53 29.1 L54 28.6 L55 28.4 L56 28.6 L57 29.1 L58 29.9 L59 30.9 L60 32 L61 33.1 L62 34.1 L63 34.9 L64 35.4 L65 35.6 L66 35.4 L67 34.9 L68 34.1 L69 33.1 L70 32 L71 30.9 L72 29.9 L73 29.1 L74 28.6 L75 28.4 L76 28.6 L77 29.1 L78 29.9 L79 30.9 L80 32 L81 33.1 L82 34.1 L83 34.9 L84 35.4 L85 35.6 L86 35.4 L87 34.9 L88 34.1 L89 33.1 L90 32 L91 30.9 L92 29.9 L93 29.1 L94 28.6 L95 28.4 L96 28.6 L97 29.1 L98 29.9 L99 30.9 L100 32 L101 33.1 L102 34.1 L103 34.9 L104 35.4 L105 35.6 L106 35.4 L107 34.9 L108 34.1 L109 33.1 L110 32" stroke-width="1.3" stroke-dasharray="1 2"/>
+<path class="soft" d="M60 54 L60 64 M58.1 60.5 L60 64 L61.9 60.5"/>
+<path d="M10 90 L10.6 87.4 L11.3 84.9 L11.9 82.4 L12.5 80.1 L13.1 78 L13.8 76 L14.4 74.3 L15 72.9 L15.6 71.7 L16.3 70.7 L16.9 70.1 L17.5 69.7 L18.1 69.5 L18.8 69.5 L19.4 69.7 L20 70.1 L20.6 70.6 L21.3 71.1 L21.9 71.8 L22.5 72.4 L23.1 73 L23.8 73.5 L24.4 74 L25 74.3 L25.6 74.6 L26.3 74.7 L26.9 74.8 L27.5 74.7 L28.1 74.5 L28.8 74.2 L29.4 73.8 L30 73.4 L30.6 72.9 L31.3 72.5 L31.9 72.1 L32.5 71.7 L33.1 71.4 L33.8 71.1 L34.4 71 L35 70.9 L35.6 71 L36.3 71.1 L36.9 71.4 L37.5 71.7 L38.1 72.1 L38.8 72.5 L39.4 72.9 L40 73.4 L40.6 73.8 L41.3 74.2 L41.9 74.5 L42.5 74.7 L43.1 74.8 L43.8 74.7 L44.4 74.6 L45 74.3 L45.6 74 L46.3 73.5 L46.9 73 L47.5 72.4 L48.1 71.8 L48.8 71.1 L49.4 70.6 L50 70.1 L50.6 69.7 L51.3 69.5 L51.9 69.5 L52.5 69.7 L53.1 70.1 L53.8 70.7 L54.4 71.7 L55 72.9 L55.6 74.3 L56.3 76 L56.9 78 L57.5 80.1 L58.1 82.4 L58.8 84.9 L59.4 87.4 L60 90 L60.6 92.6 L61.3 95.1 L61.9 97.6 L62.5 99.9 L63.1 102 L63.8 104 L64.4 105.7 L65 107.1 L65.6 108.3 L66.3 109.3 L66.9 109.9 L67.5 110.3 L68.1 110.5 L68.8 110.5 L69.4 110.3 L70 109.9 L70.6 109.4 L71.3 108.9 L71.9 108.2 L72.5 107.6 L73.1 107 L73.8 106.5 L74.4 106 L75 105.7 L75.6 105.4 L76.3 105.3 L76.9 105.2 L77.5 105.3 L78.1 105.5 L78.8 105.8 L79.4 106.2 L80 106.6 L80.6 107.1 L81.3 107.5 L81.9 107.9 L82.5 108.3 L83.1 108.6 L83.8 108.9 L84.4 109 L85 109.1 L85.6 109 L86.3 108.9 L86.9 108.6 L87.5 108.3 L88.1 107.9 L88.8 107.5 L89.4 107.1 L90 106.6 L90.6 106.2 L91.3 105.8 L91.9 105.5 L92.5 105.3 L93.1 105.2 L93.8 105.3 L94.4 105.4 L95 105.7 L95.6 106 L96.3 106.5 L96.9 107 L97.5 107.6 L98.1 108.2 L98.8 108.9 L99.4 109.4 L100 109.9 L100.6 110.3 L101.3 110.5 L101.9 110.5 L102.5 110.3 L103.1 109.9 L103.8 109.3 L104.4 108.3 L105 107.1 L105.6 105.7 L106.3 104 L106.9 102 L107.5 99.9 L108.1 97.6 L108.8 95.1 L109.4 92.6 L110 90" stroke-width="2.4"/></svg></div>
+      <div class="eq-head"><div class="eq-n">09</div><h3 class="eq-name">Fourier Transform</h3><div class="eq-who">Joseph Fourier · 1822</div></div>
+      <div class="eq-body">
+        <div class="tex">\hat f(\omega) = \int_{-\infty}^{\infty} f(x)\, e^{-2\pi i x \omega}\, dx</div>
+        <p class="says">Any signal is a sum of pure waves. This tells you how much of each frequency it holds.</p>
+        <p class="did">Fourier was studying heat. His idea now runs inside JPEG, MP3, MRI scanners and every Wi-Fi radio.</p>
+      </div>
+    </section>
+
+    <section class="eq" id="e10" data-year="1845" style="--tile:var(--c-teal);--ink:var(--t-teal)">
+      <div class="art"><svg viewBox="0 0 120 120" aria-hidden="true">
+<path class="soft" d="M6 14.1 L8 14 L10 13.9 L12 13.8 L14 13.7 L16 13.6 L18 13.6 L20 13.5 L22 13.4 L24 13.3 L26 13.2 L28 13.2 L30 13.1 L32 13.1 L34 13 L36 13 L38 13 L40 12.9 L42 12.9 L44 12.9 L46 13 L48 13 L50 13 L52 13.1 L54 13.1 L56 13.2 L58 13.2 L60 13.3 L62 13.4 L64 13.5 L66 13.6 L68 13.6 L70 13.7 L72 13.8 L74 13.9 L76 14 L78 14.1 L80 14.1 L82 14.2 L84 14.3 L86 14.4 L88 14.4 L90 14.5 L92 14.6 L94 14.6 L96 14.7 L98 14.7 L100 14.8 L102 14.8 L104 14.9 L106 14.9 L108 15 L110 15 L112 15.1 L114 15.1" stroke-width="1.5"/><path class="soft" d="M6 26 L8 25.9 L10 25.8 L12 25.6 L14 25.5 L16 25.3 L18 25.2 L20 25 L22 24.9 L24 24.8 L26 24.6 L28 24.5 L30 24.4 L32 24.3 L34 24.2 L36 24.1 L38 24 L40 24 L42 24 L44 24 L46 24 L48 24.1 L50 24.2 L52 24.3 L54 24.4 L56 24.5 L58 24.6 L60 24.8 L62 24.9 L64 25 L66 25.2 L68 25.3 L70 25.5 L72 25.6 L74 25.8 L76 25.9 L78 26 L80 26.1 L82 26.2 L84 26.3 L86 26.4 L88 26.5 L90 26.6 L92 26.7 L94 26.7 L96 26.8 L98 26.9 L100 26.9 L102 27 L104 27 L106 27.1 L108 27.1 L110 27.2 L112 27.2 L114 27.2" stroke-width="1.5"/><path d="M6 37.2 L8 37 L10 36.9 L12 36.7 L14 36.5 L16 36.2 L18 36 L20 35.7 L22 35.5 L24 35.2 L26 34.9 L28 34.6 L30 34.4 L32 34.2 L34 33.9 L36 33.8 L38 33.7 L40 33.6 L42 33.6 L44 33.6 L46 33.7 L48 33.8 L50 33.9 L52 34.2 L54 34.4 L56 34.6 L58 34.9 L60 35.2 L62 35.5 L64 35.7 L66 36 L68 36.2 L70 36.5 L72 36.7 L74 36.9 L76 37 L78 37.2 L80 37.3 L82 37.5 L84 37.6 L86 37.7 L88 37.8 L90 37.9 L92 37.9 L94 38 L96 38.1 L98 38.1 L100 38.2 L102 38.2 L104 38.3 L106 38.3 L108 38.4 L110 38.4 L112 38.4 L114 38.5" stroke-width="1.5"/><path d="M6 46.7 L8 46.6 L10 46.4 L12 46.2 L14 45.9 L16 45.7 L18 45.3 L20 44.9 L22 44.5 L24 44 L26 43.5 L28 43 L30 42.4 L32 41.9 L34 41.5 L36 41.1 L38 40.8 L40 40.6 L42 40.6 L44 40.6 L46 40.8 L48 41.1 L50 41.5 L52 41.9 L54 42.4 L56 43 L58 43.5 L60 44 L62 44.5 L64 44.9 L66 45.3 L68 45.7 L70 45.9 L72 46.2 L74 46.4 L76 46.6 L78 46.7 L80 46.8 L82 46.9 L84 47 L86 47.1 L88 47.2 L90 47.3 L92 47.3 L94 47.4 L96 47.4 L98 47.5 L100 47.5 L102 47.5 L104 47.6 L106 47.6 L108 47.6 L110 47.6 L112 47.6 L114 47.7" stroke-width="1.5"/><path d="M6 54.4 L8 54.3 L10 54.2 L12 54.1 L14 53.9 L16 53.7 L18 53.5 L20 53.1 L22 52.7 L24 52 L26 51.2 L28 50.2 L30 49 L32 47.9 L34 47 L36 46.2 L38 45.7 L40 45.4 L42 45.2 L44 45.4 L46 45.7 L48 46.2 L50 47 L52 47.9 L54 49 L56 50.2 L58 51.2 L60 52 L62 52.7 L64 53.1 L66 53.5 L68 53.7 L70 53.9 L72 54.1 L74 54.2 L76 54.3 L78 54.4 L80 54.5 L82 54.5 L84 54.6 L86 54.6 L88 54.6 L90 54.7 L92 54.7 L94 54.7 L96 54.7 L98 54.8 L100 54.8 L102 54.8 L104 54.8 L106 54.8 L108 54.8 L110 54.8 L112 54.8 L114 54.9" stroke-width="1.5"/><path d="M6 65.6 L8 65.7 L10 65.8 L12 65.9 L14 66.1 L16 66.3 L18 66.5 L20 66.9 L22 67.3 L24 68 L26 68.8 L28 69.8 L30 71 L32 72.1 L34 73 L36 73.8 L38 74.3 L40 74.6 L42 74.8 L44 74.6 L46 74.3 L48 73.8 L50 73 L52 72.1 L54 71 L56 69.8 L58 68.8 L60 68 L62 67.3 L64 66.9 L66 66.5 L68 66.3 L70 66.1 L72 65.9 L74 65.8 L76 65.7 L78 65.6 L80 65.5 L82 65.5 L84 65.4 L86 65.4 L88 65.4 L90 65.3 L92 65.3 L94 65.3 L96 65.3 L98 65.2 L100 65.2 L102 65.2 L104 65.2 L106 65.2 L108 65.2 L110 65.2 L112 65.2 L114 65.1" stroke-width="1.5"/><path d="M6 73.3 L8 73.4 L10 73.6 L12 73.8 L14 74.1 L16 74.3 L18 74.7 L20 75.1 L22 75.5 L24 76 L26 76.5 L28 77 L30 77.6 L32 78.1 L34 78.5 L36 78.9 L38 79.2 L40 79.4 L42 79.4 L44 79.4 L46 79.2 L48 78.9 L50 78.5 L52 78.1 L54 77.6 L56 77 L58 76.5 L60 76 L62 75.5 L64 75.1 L66 74.7 L68 74.3 L70 74.1 L72 73.8 L74 73.6 L76 73.4 L78 73.3 L80 73.2 L82 73.1 L84 73 L86 72.9 L88 72.8 L90 72.7 L92 72.7 L94 72.6 L96 72.6 L98 72.5 L100 72.5 L102 72.5 L104 72.4 L106 72.4 L108 72.4 L110 72.4 L112 72.4 L114 72.3" stroke-width="1.5"/><path d="M6 82.8 L8 83 L10 83.1 L12 83.3 L14 83.5 L16 83.8 L18 84 L20 84.3 L22 84.5 L24 84.8 L26 85.1 L28 85.4 L30 85.6 L32 85.8 L34 86.1 L36 86.2 L38 86.3 L40 86.4 L42 86.4 L44 86.4 L46 86.3 L48 86.2 L50 86.1 L52 85.8 L54 85.6 L56 85.4 L58 85.1 L60 84.8 L62 84.5 L64 84.3 L66 84 L68 83.8 L70 83.5 L72 83.3 L74 83.1 L76 83 L78 82.8 L80 82.7 L82 82.5 L84 82.4 L86 82.3 L88 82.2 L90 82.1 L92 82.1 L94 82 L96 81.9 L98 81.9 L100 81.8 L102 81.8 L104 81.7 L106 81.7 L108 81.6 L110 81.6 L112 81.6 L114 81.5" stroke-width="1.5"/><path class="soft" d="M6 94 L8 94.1 L10 94.2 L12 94.4 L14 94.5 L16 94.7 L18 94.8 L20 95 L22 95.1 L24 95.2 L26 95.4 L28 95.5 L30 95.6 L32 95.7 L34 95.8 L36 95.9 L38 96 L40 96 L42 96 L44 96 L46 96 L48 95.9 L50 95.8 L52 95.7 L54 95.6 L56 95.5 L58 95.4 L60 95.2 L62 95.1 L64 95 L66 94.8 L68 94.7 L70 94.5 L72 94.4 L74 94.2 L76 94.1 L78 94 L80 93.9 L82 93.8 L84 93.7 L86 93.6 L88 93.5 L90 93.4 L92 93.3 L94 93.3 L96 93.2 L98 93.1 L100 93.1 L102 93 L104 93 L106 92.9 L108 92.9 L110 92.8 L112 92.8 L114 92.8" stroke-width="1.5"/><path class="soft" d="M6 105.9 L8 106 L10 106.1 L12 106.2 L14 106.3 L16 106.4 L18 106.4 L20 106.5 L22 106.6 L24 106.7 L26 106.8 L28 106.8 L30 106.9 L32 106.9 L34 107 L36 107 L38 107 L40 107.1 L42 107.1 L44 107.1 L46 107 L48 107 L50 107 L52 106.9 L54 106.9 L56 106.8 L58 106.8 L60 106.7 L62 106.6 L64 106.5 L66 106.4 L68 106.4 L70 106.3 L72 106.2 L74 106.1 L76 106 L78 105.9 L80 105.9 L82 105.8 L84 105.7 L86 105.6 L88 105.6 L90 105.5 L92 105.4 L94 105.4 L96 105.3 L98 105.3 L100 105.2 L102 105.2 L104 105.1 L106 105.1 L108 105 L110 105 L112 104.9 L114 104.9" stroke-width="1.5"/>
+<circle class="f" cx="42" cy="60" r="12"/>
+<path d="M78 53 L77.7 54.5 L77.1 55.8 L76.2 56.9 L75 57.7 L73.7 58.2 L72.4 58.4 L71.1 58.2 L69.8 57.7 L68.8 56.9 L68 56 L67.5 54.9 L67.3 53.7 L67.4 52.5 L67.7 51.4 L68.4 50.5 L69.2 49.7 L70.1 49.2 L71.1 49 L72.2 49 L73.1 49.2 L74 49.7 L74.6 50.4 L75.1 51.2 L75.4 52 L75.4 52.9 L75.2 53.7 L74.9 54.4 L74.3 55 L73.7 55.5 L73 55.7 L72.3 55.8 L71.6 55.7 L71 55.4 L70.5 55 L70.2 54.5 L69.9 53.9 L69.9 53.4 L70 52.8 L70.2 52.4 L70.4 52 L70.8 51.7 L71.2 51.6 L71.6 51.5 L72 51.6 L72.3 51.7 L72.6 51.9 L72.8 52.2 L72.9 52.5 L72.9 52.7 L72.8 52.9" stroke-width="1.3"/><path d="M96 67 L95.7 65.5 L95.1 64.2 L94.2 63.1 L93 62.3 L91.7 61.8 L90.4 61.6 L89.1 61.8 L87.8 62.3 L86.8 63.1 L86 64 L85.5 65.1 L85.3 66.3 L85.4 67.5 L85.7 68.6 L86.4 69.5 L87.2 70.3 L88.1 70.8 L89.1 71 L90.2 71 L91.1 70.8 L92 70.3 L92.6 69.6 L93.1 68.8 L93.4 68 L93.4 67.1 L93.2 66.3 L92.9 65.6 L92.3 65 L91.7 64.5 L91 64.3 L90.3 64.2 L89.6 64.3 L89 64.6 L88.5 65 L88.2 65.5 L87.9 66.1 L87.9 66.6 L88 67.2 L88.2 67.6 L88.4 68 L88.8 68.3 L89.2 68.4 L89.6 68.5 L90 68.4 L90.3 68.3 L90.6 68.1 L90.8 67.8 L90.9 67.5 L90.9 67.3 L90.8 67.1" stroke-width="1.3"/></svg></div>
+      <div class="eq-head"><div class="eq-n">10</div><h3 class="eq-name">Navier–Stokes Equations</h3><div class="eq-who">Claude-Louis Navier · 1822 &nbsp;·&nbsp; George Stokes · 1845</div></div>
+      <div class="eq-body">
+        <div class="tex">\rho\left(\frac{\partial \mathbf v}{\partial t} + \mathbf v \cdot \nabla \mathbf v\right) = -\nabla p + \nabla \cdot \mathbf T + \mathbf f</div>
+        <p class="says">Newton’s second law for a fluid: how pressure, viscosity and outside forces move every parcel of air or water.</p>
+        <p class="did">They shape aircraft, cars and weather forecasts. Whether smooth solutions always exist is still unknown, and worth a $1M Millennium Prize.</p>
+      </div>
+    </section>
+
+    <section class="eq" id="e11" data-year="1865" style="--tile:var(--c-periwinkle);--ink:var(--t-periwinkle)">
+      <div class="art"><svg viewBox="0 0 120 120" aria-hidden="true">
+<path class="soft" d="M18 66 V53.7 M24 66 V44.4 M30 66 V40.1 M36 66 V42 M42 66 V49.5 M48 66 V60.9 M54 66 V73.5 M60 66 V84.4 M66 66 V90.9 M72 66 V91.5 M78 66 V86.1 M84 66 V75.9 M90 66 V63.5 M96 66 V51.6 M102 66 V43.1 " stroke-width="1"/>
+<path d="M8 66 H112" stroke-width="1.2"/>
+<path d="M12 66 L12.8 64.3 L13.6 62.6 L14.4 60.9 L15.2 59.3 L16 57.6 L16.8 56.1 L17.6 54.5 L18.4 53 L19.2 51.6 L20 50.2 L20.8 48.9 L21.6 47.6 L22.4 46.5 L23.2 45.4 L24 44.4 L24.8 43.5 L25.6 42.7 L26.4 42 L27.2 41.4 L28 40.9 L28.8 40.5 L29.6 40.2 L30.4 40.1 L31.2 40 L32 40.1 L32.8 40.2 L33.6 40.5 L34.4 40.9 L35.2 41.4 L36 42 L36.8 42.7 L37.6 43.5 L38.4 44.4 L39.2 45.4 L40 46.5 L40.8 47.6 L41.6 48.9 L42.4 50.2 L43.2 51.6 L44 53 L44.8 54.5 L45.6 56.1 L46.4 57.6 L47.2 59.3 L48 60.9 L48.8 62.6 L49.6 64.3 L50.4 66 L51.2 67.7 L52 69.4 L52.8 71.1 L53.6 72.7 L54.4 74.4 L55.2 75.9 L56 77.5 L56.8 79 L57.6 80.4 L58.4 81.8 L59.2 83.1 L60 84.4 L60.8 85.5 L61.6 86.6 L62.4 87.6 L63.2 88.5 L64 89.3 L64.8 90 L65.6 90.6 L66.4 91.1 L67.2 91.5 L68 91.8 L68.8 91.9 L69.6 92 L70.4 91.9 L71.2 91.8 L72 91.5 L72.8 91.1 L73.6 90.6 L74.4 90 L75.2 89.3 L76 88.5 L76.8 87.6 L77.6 86.6 L78.4 85.5 L79.2 84.4 L80 83.1 L80.8 81.8 L81.6 80.4 L82.4 79 L83.2 77.5 L84 75.9 L84.8 74.4 L85.6 72.7 L86.4 71.1 L87.2 69.4 L88 67.7 L88.8 66 L89.6 64.3 L90.4 62.6 L91.2 60.9 L92 59.3 L92.8 57.6 L93.6 56.1 L94.4 54.5 L95.2 53 L96 51.6 L96.8 50.2 L97.6 48.9 L98.4 47.6 L99.2 46.5 L100 45.4 L100.8 44.4 L101.6 43.5 L102.4 42.7 L103.2 42 L104 41.4 L104.8 40.9 L105.6 40.5 L106.4 40.2 L107.2 40.1 L108 40" stroke-width="2.4"/>
+<path d="M12 66 L12.1 66.9 L12.2 67.7 L12.3 68.5 L12.4 69.4 L12.5 70.2 L12.6 71 L12.7 71.7 L12.9 72.5 L13.1 73.2 L13.3 73.9 L13.5 74.6 L13.8 75.2 L14.1 75.8 L14.5 76.3 L14.9 76.8 L15.3 77.3 L15.7 77.7 L16.2 78 L16.8 78.3 L17.4 78.6 L18 78.8 L18.7 78.9 L19.4 79 L20.2 79 L21 79 L21.9 78.9 L22.8 78.8 L23.8 78.6 L24.8 78.3 L25.8 78 L26.9 77.7 L28.1 77.3 L29.3 76.8 L30.5 76.3 L31.7 75.8 L33 75.2 L34.3 74.6 L35.7 73.9 L37.1 73.2 L38.5 72.5 L39.9 71.7 L41.4 71 L42.9 70.2 L44.4 69.4 L45.9 68.5 L47.4 67.7 L48.9 66.9 L50.4 66 L51.9 65.1 L53.4 64.3 L54.9 63.5 L56.4 62.6 L57.9 61.8 L59.4 61 L60.9 60.3 L62.3 59.5 L63.7 58.8 L65.1 58.1 L66.5 57.4 L67.8 56.8 L69.1 56.2 L70.3 55.7 L71.5 55.2 L72.7 54.7 L73.9 54.3 L75 54 L76 53.7 L77 53.4 L78 53.2 L78.9 53.1 L79.8 53 L80.6 53 L81.4 53 L82.1 53.1 L82.8 53.2 L83.4 53.4 L84 53.7 L84.6 54 L85.1 54.3 L85.5 54.7 L85.9 55.2 L86.3 55.7 L86.7 56.2 L87 56.8 L87.3 57.4 L87.5 58.1 L87.7 58.8 L87.9 59.5 L88.1 60.3 L88.2 61 L88.3 61.8 L88.4 62.6 L88.5 63.5 L88.6 64.3 L88.7 65.1 L88.8 66 L88.9 66.9 L89 67.7 L89.1 68.5 L89.2 69.4 L89.3 70.2 L89.4 71 L89.5 71.7 L89.7 72.5 L89.9 73.2 L90.1 73.9 L90.3 74.6 L90.6 75.2 L90.9 75.8 L91.3 76.3 L91.7 76.8 L92.1 77.3 L92.5 77.7 L93 78 L93.6 78.3 L94.2 78.6 L94.8 78.8 L95.5 78.9 L96.2 79 L97 79" stroke-width="1.6" stroke-dasharray="3.5 2.5"/>
+<text x="38" y="28">E</text><text x="12" y="98">B</text>
+<path d="M96 104 L112 104 M108.1 106.2 L112 104 L108.1 101.8"/></svg></div>
+      <div class="eq-head"><div class="eq-n">11</div><h3 class="eq-name">Maxwell’s Equations</h3><div class="eq-who">James Clerk Maxwell · 1865 &nbsp;·&nbsp; in empty space</div></div>
+      <div class="eq-body">
+        <div class="tex">\begin{aligned} \nabla \cdot \mathbf E &amp;= 0 &amp; \nabla \cdot \mathbf B &amp;= 0 \\ \nabla \times \mathbf E &amp;= -\frac{1}{c}\frac{\partial \mathbf B}{\partial t} &amp; \qquad \nabla \times \mathbf B &amp;= \frac{1}{c}\frac{\partial \mathbf E}{\partial t} \end{aligned}</div>
+        <p class="says">A changing electric field makes a magnetic one and the reverse, so together they travel as a wave at the speed of light.</p>
+        <p class="did">They revealed that light is electromagnetic, and gave us radio, radar, television, Wi-Fi and everything else wireless.</p>
+      </div>
+    </section>
+
+    <section class="eq" id="e12" data-year="1865" style="--tile:var(--c-salmon);--ink:var(--t-salmon)">
+      <div class="art"><svg viewBox="0 0 120 120" aria-hidden="true">
+<rect x="10" y="12" width="100" height="42" rx="3"/>
+<path class="soft" d="M60 12 V54" stroke-dasharray="3 3"/>
+<circle class="f" cx="16" cy="31.4" r="2.3"/><circle class="f" cx="27.8" cy="19.4" r="2.3"/><circle class="f" cx="48.7" cy="30.3" r="2.3"/><circle class="f" cx="35.7" cy="32" r="2.3"/><circle class="f" cx="33.9" cy="26.4" r="2.3"/><circle class="f" cx="24.3" cy="39.4" r="2.3"/><circle class="f" cx="21.3" cy="29.4" r="2.3"/><circle class="f" cx="38.3" cy="42.8" r="2.3"/><circle class="f" cx="30.5" cy="20.5" r="2.3"/><circle class="f" cx="24.3" cy="40.1" r="2.3"/><circle class="f" cx="38.5" cy="34.6" r="2.3"/><circle class="f" cx="34.2" cy="25" r="2.3"/><circle class="f" cx="27.7" cy="41.9" r="2.3"/><circle class="f" cx="16.4" cy="23.8" r="2.3"/><circle class="f" cx="37.9" cy="39.4" r="2.3"/><circle class="f" cx="16.5" cy="29.5" r="2.3"/><circle class="f" cx="49.7" cy="33.7" r="2.3"/><circle class="f" cx="19.7" cy="36.3" r="2.3"/>
+<path class="soft" d="M60 57 L60 66 M58.3 62.9 L60 66 L61.7 62.9"/>
+<rect x="10" y="66" width="100" height="42" rx="3"/>
+<circle class="f" cx="100.4" cy="81.6" r="2.3"/><circle class="f" cx="95.3" cy="72.6" r="2.3"/><circle class="f" cx="79.1" cy="96.2" r="2.3"/><circle class="f" cx="99.5" cy="80.6" r="2.3"/><circle class="f" cx="30.7" cy="96" r="2.3"/><circle class="f" cx="99.4" cy="94" r="2.3"/><circle class="f" cx="104" cy="96" r="2.3"/><circle class="f" cx="54" cy="79.7" r="2.3"/><circle class="f" cx="70.2" cy="72.7" r="2.3"/><circle class="f" cx="99.8" cy="96.9" r="2.3"/><circle class="f" cx="46.9" cy="98.2" r="2.3"/><circle class="f" cx="16.1" cy="92" r="2.3"/><circle class="f" cx="99.7" cy="88.5" r="2.3"/><circle class="f" cx="75.8" cy="87.3" r="2.3"/><circle class="f" cx="91.1" cy="85" r="2.3"/><circle class="f" cx="97.6" cy="101.9" r="2.3"/><circle class="f" cx="53.4" cy="96.3" r="2.3"/><circle class="f" cx="60.7" cy="78.8" r="2.3"/></svg></div>
+      <div class="eq-head"><div class="eq-n">12</div><h3 class="eq-name">Second Law of Thermodynamics</h3><div class="eq-who">Rudolf Clausius · 1865 &nbsp;·&nbsp; Ludwig Boltzmann · 1877</div></div>
+      <div class="eq-body">
+        <div class="tex">dS \geq 0</div>
+        <p class="says">In an isolated system, entropy (disorder) never goes down.</p>
+        <p class="did">It caps the efficiency of every engine and gives time its arrow. Boltzmann’s formula for entropy is carved on his tombstone.</p>
+      </div>
+    </section>
+
+    <h2 class="era"><span class="era-n">IV</span>Atoms, bits and money<span class="era-when">1905 – 1976</span></h2>
+
+    <section class="eq" id="e13" data-year="1905" style="--tile:var(--c-butter);--ink:var(--t-butter)">
+      <div class="art"><svg viewBox="0 0 120 120" aria-hidden="true">
+<circle class="soft" cx="60" cy="56" r="50" stroke-dasharray="2 4"/>
+<path d="M70.9 57.1 L103.8 60.4 M69.7 61.2 L86.4 70.2 M67 64.5 L87.9 90.1 M63.2 66.5 L68.7 84.7 M58.9 66.9 L55.6 99.8 M54.8 65.7 L45.8 82.4 M51.5 63 L25.9 83.9 M49.5 59.2 L31.3 64.7 M49.1 54.9 L16.2 51.6 M50.3 50.8 L33.6 41.8 M53 47.5 L32.1 21.9 M56.8 45.5 L51.3 27.3 M61.1 45.1 L64.4 12.2 M65.2 46.3 L74.2 29.6 M68.5 49 L94.1 28.1 M70.5 52.8 L88.7 47.3 " stroke-width="1.6"/>
+<circle class="f" cx="60" cy="56" r="4.5"/>
+<text x="60" y="116" text-anchor="middle">1 g ≈ 21 kt</text></svg></div>
+      <div class="eq-head"><div class="eq-n">13</div><h3 class="eq-name">Relativity</h3><div class="eq-who">Albert Einstein · 1905</div></div>
+      <div class="eq-body">
+        <div class="tex">E = mc^2</div>
+        <p class="says">Mass is energy, and the exchange rate is the speed of light squared, a vast number.</p>
+        <p class="did">It explains why the Sun shines, and it powers reactors and bombs. One gram of matter holds the energy of about 21 kilotons of TNT.</p>
+      </div>
+    </section>
+
+    <section class="eq" id="e14" data-year="1926" style="--tile:var(--c-periwinkle);--ink:var(--t-periwinkle)">
+      <div class="art"><svg viewBox="0 0 120 120" aria-hidden="true">
+<path class="wash" d="M8 96 L8 96 L9.3 96 L10.6 96 L11.9 96 L13.2 96 L14.5 96 L15.8 96 L17.1 96 L18.4 95.9 L19.7 95.9 L21 95.9 L22.3 95.8 L23.6 95.7 L24.9 95.6 L26.2 95.5 L27.5 95.3 L28.8 95.1 L30.1 94.8 L31.4 94.5 L32.7 94 L34 93.5 L35.3 92.9 L36.6 92.1 L37.9 91.2 L39.2 90.2 L40.5 89 L41.8 87.7 L43.1 86.3 L44.4 84.8 L45.7 83.2 L47 81.5 L48.3 79.8 L49.6 78.1 L50.9 76.5 L52.2 74.9 L53.5 73.5 L54.8 72.3 L56.1 71.3 L57.4 70.6 L58.7 70.2 L60 70 L61.3 70.2 L62.6 70.6 L63.9 71.3 L65.2 72.3 L66.5 73.5 L67.8 74.9 L69.1 76.5 L70.4 78.1 L71.7 79.8 L73 81.5 L74.3 83.2 L75.6 84.8 L76.9 86.3 L78.2 87.7 L79.5 89 L80.8 90.2 L82.1 91.2 L83.4 92.1 L84.7 92.9 L86 93.5 L87.3 94 L88.6 94.5 L89.9 94.8 L91.2 95.1 L92.5 95.3 L93.8 95.5 L95.1 95.6 L96.4 95.7 L97.7 95.8 L99 95.9 L100.3 95.9 L101.6 95.9 L102.9 96 L104.2 96 L105.5 96 L106.8 96 L108.1 96 L109.4 96 L110.7 96 L112 96 L112 96 Z"/>
+<path class="soft" d="M8 51.7 L9.3 51.6 L10.6 51.5 L11.9 51.4 L13.2 51.2 L14.5 51.1 L15.8 50.8 L17.1 50.6 L18.4 50.3 L19.7 50 L21 49.6 L22.3 49.1 L23.6 48.6 L24.9 48 L26.2 47.3 L27.5 46.5 L28.8 45.7 L30.1 44.8 L31.4 43.7 L32.7 42.6 L34 41.4 L35.3 40.2 L36.6 38.8 L37.9 37.4 L39.2 35.9 L40.5 34.4 L41.8 32.8 L43.1 31.3 L44.4 29.7 L45.7 28.1 L47 26.6 L48.3 25.2 L49.6 23.8 L50.9 22.5 L52.2 21.4 L53.5 20.4 L54.8 19.6 L56.1 18.9 L57.4 18.4 L58.7 18.1 L60 18 L61.3 18.1 L62.6 18.4 L63.9 18.9 L65.2 19.6 L66.5 20.4 L67.8 21.4 L69.1 22.5 L70.4 23.8 L71.7 25.2 L73 26.6 L74.3 28.1 L75.6 29.7 L76.9 31.3 L78.2 32.8 L79.5 34.4 L80.8 35.9 L82.1 37.4 L83.4 38.8 L84.7 40.2 L86 41.4 L87.3 42.6 L88.6 43.7 L89.9 44.8 L91.2 45.7 L92.5 46.5 L93.8 47.3 L95.1 48 L96.4 48.6 L97.7 49.1 L99 49.6 L100.3 50 L101.6 50.3 L102.9 50.6 L104.2 50.8 L105.5 51.1 L106.8 51.2 L108.1 51.4 L109.4 51.5 L110.7 51.6 L112 51.7 M8 52.3 L9.3 52.4 L10.6 52.5 L11.9 52.6 L13.2 52.8 L14.5 52.9 L15.8 53.2 L17.1 53.4 L18.4 53.7 L19.7 54 L21 54.4 L22.3 54.9 L23.6 55.4 L24.9 56 L26.2 56.7 L27.5 57.5 L28.8 58.3 L30.1 59.2 L31.4 60.3 L32.7 61.4 L34 62.6 L35.3 63.8 L36.6 65.2 L37.9 66.6 L39.2 68.1 L40.5 69.6 L41.8 71.2 L43.1 72.7 L44.4 74.3 L45.7 75.9 L47 77.4 L48.3 78.8 L49.6 80.2 L50.9 81.5 L52.2 82.6 L53.5 83.6 L54.8 84.4 L56.1 85.1 L57.4 85.6 L58.7 85.9 L60 86 L61.3 85.9 L62.6 85.6 L63.9 85.1 L65.2 84.4 L66.5 83.6 L67.8 82.6 L69.1 81.5 L70.4 80.2 L71.7 78.8 L73 77.4 L74.3 75.9 L75.6 74.3 L76.9 72.7 L78.2 71.2 L79.5 69.6 L80.8 68.1 L82.1 66.6 L83.4 65.2 L84.7 63.8 L86 62.6 L87.3 61.4 L88.6 60.3 L89.9 59.2 L91.2 58.3 L92.5 57.5 L93.8 56.7 L95.1 56 L96.4 55.4 L97.7 54.9 L99 54.4 L100.3 54 L101.6 53.7 L102.9 53.4 L104.2 53.2 L105.5 52.9 L106.8 52.8 L108.1 52.6 L109.4 52.5 L110.7 52.4 L112 52.3" stroke-dasharray="3 3"/>
+<path d="M8 51.8 L8.7 51.7 L9.3 51.6 L10 51.6 L10.6 51.6 L11.3 51.8 L11.9 52 L12.6 52.3 L13.2 52.6 L13.9 52.8 L14.5 52.9 L15.2 52.9 L15.8 52.7 L16.5 52.4 L17.1 51.9 L17.8 51.2 L18.4 50.7 L19.1 50.2 L19.7 50 L20.4 50.1 L21 50.6 L21.7 51.4 L22.3 52.5 L23 53.8 L23.6 54.9 L24.3 55.7 L24.9 55.9 L25.6 55.5 L26.2 54.4 L26.9 52.7 L27.5 50.5 L28.2 48.3 L28.8 46.4 L29.5 45.3 L30.1 45.1 L30.8 46.2 L31.4 48.4 L32.1 51.6 L32.7 55.2 L33.4 58.8 L34 61.7 L34.7 63.2 L35.3 62.9 L36 60.7 L36.6 56.8 L37.3 51.6 L37.9 45.8 L38.6 40.6 L39.2 36.8 L39.9 35.2 L40.5 36.4 L41.2 40.3 L41.8 46.5 L42.5 54.3 L43.1 62.3 L43.8 69.1 L44.4 73.6 L45.1 74.8 L45.7 72.2 L46.4 66.1 L47 57.2 L47.7 46.9 L48.3 36.9 L49 28.8 L49.6 24.2 L50.3 24 L50.9 28.4 L51.6 36.9 L52.2 48.2 L52.9 60.6 L53.5 71.9 L54.2 80.3 L54.8 84.3 L55.5 83.1 L56.1 76.8 L56.8 66.3 L57.4 53.4 L58.1 40 L58.7 28.5 L59.4 20.7 L60 18 L60.7 20.7 L61.3 28.5 L62 40 L62.6 53.4 L63.3 66.3 L63.9 76.8 L64.6 83.1 L65.2 84.3 L65.9 80.3 L66.5 71.9 L67.2 60.6 L67.8 48.2 L68.5 36.9 L69.1 28.4 L69.8 24 L70.4 24.2 L71.1 28.8 L71.7 36.9 L72.4 46.9 L73 57.2 L73.7 66.1 L74.3 72.2 L75 74.8 L75.6 73.6 L76.3 69.1 L76.9 62.3 L77.6 54.3 L78.2 46.5 L78.9 40.3 L79.5 36.4 L80.2 35.2 L80.8 36.8 L81.5 40.6 L82.1 45.8 L82.8 51.6 L83.4 56.8 L84.1 60.7 L84.7 62.9 L85.4 63.2 L86 61.7 L86.7 58.8 L87.3 55.2 L88 51.6 L88.6 48.4 L89.3 46.2 L89.9 45.1 L90.6 45.3 L91.2 46.4 L91.9 48.3 L92.5 50.5 L93.2 52.7 L93.8 54.4 L94.5 55.5 L95.1 55.9 L95.8 55.7 L96.4 54.9 L97.1 53.8 L97.7 52.5 L98.4 51.4 L99 50.6 L99.7 50.1 L100.3 50 L101 50.2 L101.6 50.7 L102.3 51.2 L102.9 51.9 L103.6 52.4 L104.2 52.7 L104.9 52.9 L105.5 52.9 L106.2 52.8 L106.8 52.6 L107.5 52.3 L108.1 52 L108.8 51.8 L109.4 51.6 L110.1 51.6 L110.7 51.6 L111.4 51.7 L112 51.8" stroke-width="2.2"/>
+<path class="soft" d="M8 96 H112"/>
+<text x="108" y="90" text-anchor="end">|Ψ|²</text></svg></div>
+      <div class="eq-head"><div class="eq-n">14</div><h3 class="eq-name">Schrödinger’s Equation</h3><div class="eq-who">Erwin Schrödinger · 1926</div></div>
+      <div class="eq-body">
+        <div class="tex">i\hbar\,\frac{\partial}{\partial t}\Psi = \hat H\,\Psi</div>
+        <p class="says">How a quantum wave function evolves: particles behave like spreading waves of probability.</p>
+        <p class="did">It underpins chemistry and semiconductors, and with them the transistors, lasers, LEDs and every chip that runs AI.</p>
+      </div>
+    </section>
+
+    <section class="eq" id="e15" data-year="1948" style="--tile:var(--c-pink);--ink:var(--t-pink)">
+      <div class="art"><svg viewBox="0 0 120 120" aria-hidden="true">
+<path class="soft" d="M16 18 V94 H108"/>
+<path class="wash" d="M16 94 L16.9 88.7 L17.8 84.7 L18.6 81.2 L19.5 78 L20.4 75.1 L21.3 72.4 L22.2 69.8 L23 67.5 L23.9 65.2 L24.8 63 L25.7 61 L26.6 59.1 L27.4 57.2 L28.3 55.4 L29.2 53.8 L30.1 52.1 L31 50.6 L31.8 49.1 L32.7 47.7 L33.6 46.4 L34.5 45.1 L35.4 43.8 L36.2 42.7 L37.1 41.5 L38 40.5 L38.9 39.4 L39.8 38.5 L40.6 37.5 L41.5 36.7 L42.4 35.8 L43.3 35.1 L44.2 34.3 L45 33.6 L45.9 33 L46.8 32.4 L47.7 31.8 L48.6 31.3 L49.4 30.8 L50.3 30.3 L51.2 29.9 L52.1 29.6 L53 29.2 L53.8 28.9 L54.7 28.7 L55.6 28.5 L56.5 28.3 L57.4 28.2 L58.2 28.1 L59.1 28 L60 28 L60.9 28 L61.8 28.1 L62.6 28.2 L63.5 28.3 L64.4 28.5 L65.3 28.7 L66.2 28.9 L67 29.2 L67.9 29.6 L68.8 29.9 L69.7 30.3 L70.6 30.8 L71.4 31.3 L72.3 31.8 L73.2 32.4 L74.1 33 L75 33.6 L75.8 34.3 L76.7 35.1 L77.6 35.8 L78.5 36.7 L79.4 37.5 L80.2 38.5 L81.1 39.4 L82 40.5 L82.9 41.5 L83.8 42.7 L84.6 43.8 L85.5 45.1 L86.4 46.4 L87.3 47.7 L88.2 49.1 L89 50.6 L89.9 52.1 L90.8 53.8 L91.7 55.4 L92.6 57.2 L93.4 59.1 L94.3 61 L95.2 63 L96.1 65.2 L97 67.5 L97.8 69.8 L98.7 72.4 L99.6 75.1 L100.5 78 L101.4 81.2 L102.2 84.7 L103.1 88.7 L104 94 Z"/>
+<path d="M16 94 L16.9 88.7 L17.8 84.7 L18.6 81.2 L19.5 78 L20.4 75.1 L21.3 72.4 L22.2 69.8 L23 67.5 L23.9 65.2 L24.8 63 L25.7 61 L26.6 59.1 L27.4 57.2 L28.3 55.4 L29.2 53.8 L30.1 52.1 L31 50.6 L31.8 49.1 L32.7 47.7 L33.6 46.4 L34.5 45.1 L35.4 43.8 L36.2 42.7 L37.1 41.5 L38 40.5 L38.9 39.4 L39.8 38.5 L40.6 37.5 L41.5 36.7 L42.4 35.8 L43.3 35.1 L44.2 34.3 L45 33.6 L45.9 33 L46.8 32.4 L47.7 31.8 L48.6 31.3 L49.4 30.8 L50.3 30.3 L51.2 29.9 L52.1 29.6 L53 29.2 L53.8 28.9 L54.7 28.7 L55.6 28.5 L56.5 28.3 L57.4 28.2 L58.2 28.1 L59.1 28 L60 28 L60.9 28 L61.8 28.1 L62.6 28.2 L63.5 28.3 L64.4 28.5 L65.3 28.7 L66.2 28.9 L67 29.2 L67.9 29.6 L68.8 29.9 L69.7 30.3 L70.6 30.8 L71.4 31.3 L72.3 31.8 L73.2 32.4 L74.1 33 L75 33.6 L75.8 34.3 L76.7 35.1 L77.6 35.8 L78.5 36.7 L79.4 37.5 L80.2 38.5 L81.1 39.4 L82 40.5 L82.9 41.5 L83.8 42.7 L84.6 43.8 L85.5 45.1 L86.4 46.4 L87.3 47.7 L88.2 49.1 L89 50.6 L89.9 52.1 L90.8 53.8 L91.7 55.4 L92.6 57.2 L93.4 59.1 L94.3 61 L95.2 63 L96.1 65.2 L97 67.5 L97.8 69.8 L98.7 72.4 L99.6 75.1 L100.5 78 L101.4 81.2 L102.2 84.7 L103.1 88.7 L104 94" stroke-width="2.4"/>
+<circle class="f" cx="60" cy="28" r="3.6"/>
+<text x="60" y="18" text-anchor="middle">1 bit</text>
+<text x="16" y="108" text-anchor="middle">0</text><text x="60" y="108" text-anchor="middle">½</text><text x="104" y="108" text-anchor="middle">1</text></svg></div>
+      <div class="eq-head"><div class="eq-n">15</div><h3 class="eq-name">Information Theory</h3><div class="eq-who">Claude Shannon · 1948</div></div>
+      <div class="eq-body">
+        <div class="tex">H = -\sum_{x} p(x)\,\log p(x)</div>
+        <p class="says">Information is surprise. Entropy counts the fewest bits needed to send a message.</p>
+        <p class="did">It set the limits of compression and communication. Its cousin, cross-entropy, is the loss every language model is trained to minimise.</p>
+      </div>
+    </section>
+
+    <section class="eq" id="e16" data-year="1973" style="--tile:var(--c-sand);--ink:var(--t-sand)">
+      <div class="art"><svg viewBox="0 0 120 120" aria-hidden="true">
+<path class="soft" d="M12 92 H108"/>
+<path d="M12 92 L60 92 L108 44" stroke-width="1.6" stroke-dasharray="4 3"/>
+<path d="M12 92 L13.2 92 L14.4 92 L15.6 92 L16.8 92 L18 92 L19.2 92 L20.4 92 L21.6 92 L22.8 92 L24 92 L25.2 92 L26.4 92 L27.6 92 L28.8 92 L30 91.9 L31.2 91.9 L32.4 91.9 L33.6 91.8 L34.8 91.7 L36 91.7 L37.2 91.6 L38.4 91.4 L39.6 91.3 L40.8 91.1 L42 90.9 L43.2 90.7 L44.4 90.5 L45.6 90.2 L46.8 89.9 L48 89.6 L49.2 89.2 L50.4 88.8 L51.6 88.3 L52.8 87.9 L54 87.4 L55.2 86.8 L56.4 86.3 L57.6 85.7 L58.8 85 L60 84.4 L61.2 83.7 L62.4 83 L63.6 82.2 L64.8 81.4 L66 80.6 L67.2 79.8 L68.4 79 L69.6 78.1 L70.8 77.2 L72 76.3 L73.2 75.4 L74.4 74.4 L75.6 73.5 L76.8 72.5 L78 71.5 L79.2 70.5 L80.4 69.4 L81.6 68.4 L82.8 67.4 L84 66.3 L85.2 65.2 L86.4 64.2 L87.6 63.1 L88.8 62 L90 60.9 L91.2 59.8 L92.4 58.6 L93.6 57.5 L94.8 56.4 L96 55.2 L97.2 54.1 L98.4 53 L99.6 51.8 L100.8 50.7 L102 49.5 L103.2 48.3 L104.4 47.2 L105.6 46 L106.8 44.8 L108 43.7" stroke-width="2.4"/>
+<path class="soft" d="M60 96 V100"/>
+<text x="60" y="110" text-anchor="middle">K</text>
+<text x="104" y="110" text-anchor="end">S</text></svg></div>
+      <div class="eq-head"><div class="eq-n">16</div><h3 class="eq-name">Black–Scholes Equation</h3><div class="eq-who">Fischer Black &amp; Myron Scholes · 1973</div></div>
+      <div class="eq-body">
+        <div class="tex">\tfrac{1}{2}\sigma^2 S^2 \frac{\partial^2 V}{\partial S^2} + rS\,\frac{\partial V}{\partial S} + \frac{\partial V}{\partial t} - rV = 0</div>
+        <p class="says">Price an option by hedging its risk away. What matters is how much the price swings, not which way you think it will go.</p>
+        <p class="did">It won a Nobel in 1997 and built the modern derivatives market. A year later LTCM, the fund two of its Nobel laureates helped run, collapsed.</p>
+      </div>
+    </section>
+
+    <section class="eq" id="e17" data-year="1976" style="--tile:var(--c-salmon);--ink:var(--t-salmon)">
+      <div class="art"><canvas id="chaos" width="240" height="240" aria-hidden="true"></canvas></div>
+      <div class="eq-head"><div class="eq-n">17</div><h3 class="eq-name">Chaos Theory</h3><div class="eq-who">Robert May · 1976</div></div>
+      <div class="eq-body">
+        <div class="tex">x_{t+1} = k\,x_t\,(1 - x_t)</div>
+        <p class="says">A one-line population model. Turn <i>k</i> past about 3.57 and order breaks into chaos: tiny differences explode.</p>
+        <p class="did">It showed that simple rules can be unpredictable, which is why forecasts fade after about ten days and why ecosystems, hearts and markets can lurch.</p>
+      </div>
+    </section>
+
+    <section class="coda" aria-labelledby="coda-title">
+      <h2 id="coda-title">What they share</h2>
+      <ol class="threads">
+        <li><b>Each is a compression.</b> A library of measurements folded into a line you can carry in your head.</li>
+        <li><b>The use came later.</b> Complex numbers waited centuries for circuits; Fourier was studying heat, not music. Curiosity pays out on its own schedule.</li>
+        <li><b>They stack.</b> Radio needs Maxwell, calculus and <i>i</i> at once. A language model leans on calculus for its gradients, Gauss for its starting weights and Shannon for its loss, on chips that only work because of Schrödinger.</li>
+      </ol>
+    </section>
+
+    <div class="next">
+      <p class="next-label">And the eighteenth?</p>
+      <section class="eq" id="e18" data-year="2017" style="--tile:transparent;--ink:var(--t-ink)">
+        <div class="art"><svg viewBox="0 0 120 120" aria-hidden="true"><rect class="f" x="17.4" y="17.4" width="10.8" height="10.8" rx="1.6" opacity="1"/><rect class="soft" x="30.4" y="18" width="9.6" height="9.6" rx="1.4" stroke-width=".8" opacity=".25"/><rect class="soft" x="42.8" y="18" width="9.6" height="9.6" rx="1.4" stroke-width=".8" opacity=".25"/><rect class="soft" x="55.2" y="18" width="9.6" height="9.6" rx="1.4" stroke-width=".8" opacity=".25"/><rect class="soft" x="67.6" y="18" width="9.6" height="9.6" rx="1.4" stroke-width=".8" opacity=".25"/><rect class="soft" x="80" y="18" width="9.6" height="9.6" rx="1.4" stroke-width=".8" opacity=".25"/><rect class="soft" x="92.4" y="18" width="9.6" height="9.6" rx="1.4" stroke-width=".8" opacity=".25"/><rect class="f" x="17.4" y="29.8" width="10.8" height="10.8" rx="1.6" opacity="0.595"/><rect class="f" x="29.8" y="29.8" width="10.8" height="10.8" rx="1.6" opacity="0.895"/><rect class="soft" x="42.8" y="30.4" width="9.6" height="9.6" rx="1.4" stroke-width=".8" opacity=".25"/><rect class="soft" x="55.2" y="30.4" width="9.6" height="9.6" rx="1.4" stroke-width=".8" opacity=".25"/><rect class="soft" x="67.6" y="30.4" width="9.6" height="9.6" rx="1.4" stroke-width=".8" opacity=".25"/><rect class="soft" x="80" y="30.4" width="9.6" height="9.6" rx="1.4" stroke-width=".8" opacity=".25"/><rect class="soft" x="92.4" y="30.4" width="9.6" height="9.6" rx="1.4" stroke-width=".8" opacity=".25"/><rect class="f" x="17.4" y="42.2" width="10.8" height="10.8" rx="1.6" opacity="0.524"/><rect class="f" x="29.8" y="42.2" width="10.8" height="10.8" rx="1.6" opacity="0.66"/><rect class="f" x="42.2" y="42.2" width="10.8" height="10.8" rx="1.6" opacity="0.426"/><rect class="soft" x="55.2" y="42.8" width="9.6" height="9.6" rx="1.4" stroke-width=".8" opacity=".25"/><rect class="soft" x="67.6" y="42.8" width="9.6" height="9.6" rx="1.4" stroke-width=".8" opacity=".25"/><rect class="soft" x="80" y="42.8" width="9.6" height="9.6" rx="1.4" stroke-width=".8" opacity=".25"/><rect class="soft" x="92.4" y="42.8" width="9.6" height="9.6" rx="1.4" stroke-width=".8" opacity=".25"/><rect class="f" x="17.4" y="54.6" width="10.8" height="10.8" rx="1.6" opacity="0.325"/><rect class="f" x="29.8" y="54.6" width="10.8" height="10.8" rx="1.6" opacity="0.285"/><rect class="f" x="42.2" y="54.6" width="10.8" height="10.8" rx="1.6" opacity="0.285"/><rect class="f" x="54.6" y="54.6" width="10.8" height="10.8" rx="1.6" opacity="0.835"/><rect class="soft" x="67.6" y="55.2" width="9.6" height="9.6" rx="1.4" stroke-width=".8" opacity=".25"/><rect class="soft" x="80" y="55.2" width="9.6" height="9.6" rx="1.4" stroke-width=".8" opacity=".25"/><rect class="soft" x="92.4" y="55.2" width="9.6" height="9.6" rx="1.4" stroke-width=".8" opacity=".25"/><rect class="f" x="17.4" y="67" width="10.8" height="10.8" rx="1.6" opacity="0.8590000000000001"/><rect class="f" x="29.8" y="67" width="10.8" height="10.8" rx="1.6" opacity="0.308"/><rect class="f" x="42.2" y="67" width="10.8" height="10.8" rx="1.6" opacity="0.185"/><rect class="f" x="54.6" y="67" width="10.8" height="10.8" rx="1.6" opacity="0.188"/><rect class="f" x="67" y="67" width="10.8" height="10.8" rx="1.6" opacity="0.31"/><rect class="soft" x="80" y="67.6" width="9.6" height="9.6" rx="1.4" stroke-width=".8" opacity=".25"/><rect class="soft" x="92.4" y="67.6" width="9.6" height="9.6" rx="1.4" stroke-width=".8" opacity=".25"/><rect class="f" x="17.4" y="79.4" width="10.8" height="10.8" rx="1.6" opacity="0.534"/><rect class="f" x="29.8" y="79.4" width="10.8" height="10.8" rx="1.6" opacity="0.233"/><rect class="f" x="42.2" y="79.4" width="10.8" height="10.8" rx="1.6" opacity="0.17300000000000001"/><rect class="f" x="54.6" y="79.4" width="10.8" height="10.8" rx="1.6" opacity="0.5529999999999999"/><rect class="f" x="67" y="79.4" width="10.8" height="10.8" rx="1.6" opacity="0.22699999999999998"/><rect class="f" x="79.4" y="79.4" width="10.8" height="10.8" rx="1.6" opacity="0.251"/><rect class="soft" x="92.4" y="80" width="9.6" height="9.6" rx="1.4" stroke-width=".8" opacity=".25"/><rect class="f" x="17.4" y="91.8" width="10.8" height="10.8" rx="1.6" opacity="0.314"/><rect class="f" x="29.8" y="91.8" width="10.8" height="10.8" rx="1.6" opacity="0.484"/><rect class="f" x="42.2" y="91.8" width="10.8" height="10.8" rx="1.6" opacity="0.3"/><rect class="f" x="54.6" y="91.8" width="10.8" height="10.8" rx="1.6" opacity="0.18600000000000003"/><rect class="f" x="67" y="91.8" width="10.8" height="10.8" rx="1.6" opacity="0.293"/><rect class="f" x="79.4" y="91.8" width="10.8" height="10.8" rx="1.6" opacity="0.23399999999999999"/><rect class="f" x="91.8" y="91.8" width="10.8" height="10.8" rx="1.6" opacity="0.28"/></svg></div>
+        <div class="eq-head"><div class="eq-n">18</div><h3 class="eq-name">Attention</h3><div class="eq-who">Vaswani et al. · 2017</div></div>
+        <div class="eq-body">
+          <div class="tex">\mathrm{Attention}(Q, K, V) = \mathrm{softmax}\!\left(\frac{QK^{\top}}{\sqrt{d_k}}\right) V</div>
+          <p class="says">Every word in a sentence decides how much to listen to every other word.</p>
+          <p class="did">Stacked into Transformers, it learned to translate, write, code and reason. Whether it earns a place on the list: ask again in fifty years.</p>
+        </div>
+      </section>
+    </div>
+
+    <p class="source">
+      The seventeen follow Ian Stewart’s book <i>In Pursuit of the Unknown: 17 Equations That Changed the World</i> (2012).
+      A few slips in the widely shared poster of the list, in the formulas and the dates, are corrected here.
+    </p>
+
+  </div>
+</article>
+</main>
+
+<footer class="wrap">
+  <div class="footer">
+    <span class="footer-note">&copy; Karamjot Singh &middot; 2026</span>
+    <span class="footer-note footer-links"><a href="../../#blog">&larr; All posts</a><a href="../../">Home</a></span>
+  </div>
+</footer>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════ MATH ══
+   Typeset every .tex with KaTeX. Called by the KaTeX script's onload (and
+   onerror); the timer is a backstop in case neither fires. */
+let typesetDone = false;
+function typeset() {
+  if (typesetDone) return;
+  typesetDone = true;
+  document.querySelectorAll('.tex').forEach(n => {
+    const src = n.textContent.trim();
+    try {
+      if (!window.katex) throw new Error('KaTeX unavailable');
+      katex.render('\\displaystyle ' + src, n, { throwOnError: true });
+    } catch (e) {
+      n.textContent = src;
+      n.classList.add('raw');
+    }
+  });
+  document.documentElement.classList.remove('math-wait');
+}
+setTimeout(typeset, 5000);
+
+/* ═══════════════════════════════════════════════════════════ TIMELINE ══
+   Two axes. The top one runs 600 BC → 2030 at true scale, so almost every
+   equation piles up at its right-hand end; the shaded band magnifies that
+   end onto the lower axis, 1590 → 2030, where the numbered dots sit on
+   stems. Dots that would overlap are lifted onto higher lanes. */
+(function () {
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const host = document.getElementById('tl');
+  const items = [...document.querySelectorAll('.eq[data-year]')].map(s => ({
+    id: s.id, year: +s.dataset.year,
+    n: s.querySelector('.eq-n').textContent,
+    name: s.querySelector('.eq-name').textContent,
+    tile: getComputedStyle(s).getPropertyValue('--tile').trim(),
+    ink: getComputedStyle(s).getPropertyValue('--ink').trim()
+  }));
+  const mk = (tag, attrs, parent) => {
+    const e = document.createElementNS(svgNS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  };
+  const label = y => y < 0 ? -y + ' BC' : y === 1 ? 'AD 1' : String(y);
+
+  function draw() {
+    const W = Math.max(280, Math.round(host.parentNode.clientWidth));
+    const small = W < 520;
+    const R = small ? 10 : 11, lane = 2 * R + 4;
+    const A0 = -600, A1 = 2030, B0 = 1590, B1 = 2030, pad = R + 2;
+    const xa = y => pad + (y - A0) / (A1 - A0) * (W - 2 * pad);
+    const xb = y => pad + (y - B0) / (B1 - B0) * (W - 2 * pad);
+
+    /* lanes for the zoomed axis: greedy, lowest free lane first */
+    const zoomed = items.filter(i => i.year >= B0).sort((a, b) => a.year - b.year);
+    const lastX = [];
+    zoomed.forEach(i => {
+      const x = xb(i.year);
+      let l = 0;
+      while (lastX[l] != null && x - lastX[l] < 2 * R + 3) l++;
+      lastX[l] = x; i.lane = l; i.x = x;
+    });
+    const lanes = Math.max(1, lastX.length);
+
+    const yA = 2 * R + 14;                   /* top axis */
+    const yB = yA + 58 + lanes * lane;       /* bottom axis */
+    const H = yB + 26;
+    host.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    host.setAttribute('width', W);
+    host.setAttribute('height', H);
+    host.replaceChildren();
+
+    /* the magnifier band */
+    mk('path', { class: 'zoom', d: `M${xa(B0)} ${yA} L${xa(B1)} ${yA} L${W - pad} ${yB} L${pad} ${yB} Z` }, host);
+
+    /* top axis */
+    mk('line', { class: 'axis', x1: pad, x2: W - pad, y1: yA, y2: yA }, host);
+    const topTicks = small ? [-500, 1, 1000, 2000] : [-500, 1, 500, 1000, 1500, 2000];
+    topTicks.forEach(y => {
+      mk('line', { class: 'tick', x1: xa(y), x2: xa(y), y1: yA, y2: yA + 4 }, host);
+      const t = mk('text', { class: 'lab', x: xa(y), y: yA + 17, 'text-anchor': y === 2000 ? 'end' : 'middle' }, host);
+      t.textContent = label(y);
+    });
+    items.filter(i => i.year >= B0).forEach(i => mk('circle', { class: 'mark', cx: xa(i.year), cy: yA, r: 1.8 }, host));
+
+    /* bottom axis */
+    mk('line', { class: 'axis', x1: pad, x2: W - pad, y1: yB, y2: yB }, host);
+    [1600, 1700, 1800, 1900, 2000].forEach(y => {
+      mk('line', { class: 'tick', x1: xb(y), x2: xb(y), y1: yB, y2: yB + 4 }, host);
+      const t = mk('text', { class: 'lab', x: xb(y), y: yB + 17, 'text-anchor': 'middle' }, host);
+      t.textContent = y;
+    });
+
+    /* dots: the one ancient equation on the top axis, the rest on stems */
+    const dot = (i, cx, cy) => {
+      const a = mk('a', { href: '#' + i.id }, host);
+      mk('title', {}, a).textContent = i.n + ' · ' + i.name + ' · ' + label(i.year);
+      const c = mk('circle', { cx, cy, r: R, fill: i.tile === 'transparent' ? 'var(--bg)' : i.tile, stroke: i.tile === 'transparent' ? 'var(--text)' : i.ink }, a);
+      if (i.tile === 'transparent') c.setAttribute('stroke-dasharray', '3 2.5');
+      const t = mk('text', { x: cx, y: cy + 3.5, 'text-anchor': 'middle', fill: i.tile === 'transparent' ? 'var(--text)' : i.ink }, a);
+      t.textContent = i.n;
+    };
+    items.filter(i => i.year < B0).forEach(i => {
+      mk('line', { class: 'stem', x1: xa(i.year), x2: xa(i.year), y1: yA, y2: yA - 6 }, host);
+      dot(i, xa(i.year), yA - 6 - R);
+    });
+    /* all stems first, so a stem rising to a high lane never crosses a dot */
+    zoomed.forEach(i => {
+      i.cy = yB - 14 - R - i.lane * lane;
+      mk('line', { class: 'stem', x1: i.x, x2: i.x, y1: yB, y2: i.cy + R }, host);
+    });
+    zoomed.forEach(i => dot(i, i.x, i.cy));
+  }
+
+  draw();
+  let t;
+  new ResizeObserver(() => { clearTimeout(t); t = setTimeout(draw, 60); }).observe(host.parentNode);
+})();
+
+/* ═══════════════════════════════════════════════════════════════ CHAOS ══
+   The logistic map's bifurcation diagram, k from 2.6 to 4: for each k,
+   iterate past the transient, then plot where x keeps landing. One line,
+   then two, four, eight… then chaos at about 3.57. */
+(function () {
+  const cv = document.getElementById('chaos');
+  const ctx = cv.getContext('2d');
+  const ink = getComputedStyle(cv).getPropertyValue('--ink').trim() || '#21100C';
+  const S = cv.width, m = S * 8 / 120, w = S - 2 * m;
+  ctx.fillStyle = ink;
+  for (let px = 0; px <= w; px++) {
+    const k = 2.6 + 1.4 * px / w;
+    let x = .5;
+    for (let i = 0; i < 300; i++) x = k * x * (1 - x);
+    ctx.globalAlpha = .4;
+    for (let i = 0; i < 140; i++) {
+      x = k * x * (1 - x);
+      ctx.fillRect(m + px, S - m - x * w, 1.4, 1.4);
+    }
+  }
+})();
+
+/* ══════════════════════════════════════════════════════ theme switch ══
+   Same storage key and values as the home page, so the choice carries over. */
+(function () {
+  const html = document.documentElement;
+  const apply = theme => { if (theme === 'light') delete html.dataset.theme; else html.dataset.theme = theme; };
+  let stored = 'light';
+  try { stored = localStorage.getItem('theme') || 'light'; } catch (e) { /* no-op */ }
+  document.querySelectorAll('.prefs input[name="theme"]').forEach(i => {
+    if (i.value === stored) i.checked = true;
+    i.addEventListener('change', () => { apply(i.value); try { localStorage.setItem('theme', i.value); } catch (e) { /* no-op */ } });
+  });
+  const btn = document.getElementById('prefs-open'), box = document.getElementById('prefs');
+  const place = () => {
+    const r = btn.getBoundingClientRect();
+    box.style.left = Math.max(16, Math.min(r.right - box.offsetWidth, window.innerWidth - box.offsetWidth - 16)) + 'px';
+    box.style.top = (r.bottom + 10) + 'px';
+  };
+  const open = show => {
+    box.hidden = !show;
+    btn.setAttribute('aria-expanded', String(show));
+    if (show) { place(); const c = box.querySelector('input:checked'); if (c) c.focus({ preventScroll: true }); }
+  };
+  btn.addEventListener('click', e => { e.stopPropagation(); open(box.hidden); });
+  document.addEventListener('click', e => { if (!box.hidden && !box.contains(e.target) && !btn.contains(e.target)) open(false); });
+  document.addEventListener('focusin', e => { if (!box.hidden && !box.contains(e.target) && e.target !== btn) open(false); });
+  box.addEventListener('keydown', e => { if (e.key === 'Escape') { open(false); btn.focus(); } });
+  window.addEventListener('resize', () => { if (!box.hidden) place(); });
+})();
+</script>
+</body>
+</html>

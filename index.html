@@ -1069,6 +1069,25 @@ html[data-theme="dark"] .card.has-art.is-open { box-shadow: none; }
   .card-app.is-live, .card-app.is-live:hover { transition: none; transform: none; }
 }
 
+/* ══════════════════════════════════════ 5c. blog ═════════════════════ */
+
+/* A post is a live app card (solid edge, page-coloured paper, lifts on
+   hover) with a date line over the title and a reading link at the foot. */
+.post-meta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--text-2);
+  margin-bottom: 14px;
+}
+.card-post .app-spark .tick { stroke-width: 1.2; }
+/* posts are wider than apps: two columns wherever the grid has two */
+@media (min-width: 601px) { .card-post { grid-column: span 2; } }
+#blog { scroll-margin-top: 72px; }   /* clears the sticky top bar on a #blog link */
+@media (max-width: 600px) { #blog { scroll-margin-top: 124px; } }   /* the bar wraps to two rows */
+
 /* ══════════════════════════════════════ 6. about ════════════════════ */
 
 /* Three stacked layers: a soft floral wash, a scrim for legibility, then the
@@ -1473,6 +1492,14 @@ html[data-theme="dark"] .swatches label { background: var(--acc-d); }
     <div class="grid" id="grid-apps"></div>
   </section>
 
+  <div class="section-gap"></div>
+
+  <section class="section wrap" id="blog" aria-labelledby="blog-title">
+    <h2 class="section-title" id="blog-title">Blog</h2>
+    <p class="apps-stage" id="blog-stage">Short essays</p>
+    <div class="grid" id="grid-blog"></div>
+  </section>
+
   <div class="wrap">
     <section class="about" aria-labelledby="about-label">
       <div class="about-label" id="about-label">About</div>
@@ -1494,7 +1521,7 @@ html[data-theme="dark"] .swatches label { background: var(--acc-d); }
   <div class="footer">
     <span class="footer-note">&copy; Karamjot Singh &middot; 2026</span>
     <span class="footer-note">GitHub: divine-benevolence (previously karam-nus)</span>
-    <span class="footer-note footer-links"><a href="#pathways">Pathways</a><a href="./evolution.html">Evolution</a></span>
+    <span class="footer-note footer-links"><a href="#pathways">Pathways</a><a href="#blog">Blog</a><a href="./evolution.html">Evolution</a></span>
   </div>
 </footer>
 
@@ -2581,6 +2608,14 @@ const apps = [
     blurb:'A personal stock tracker that runs locally — your watchlist, your notes, your layout' },
 ];
 
+/* ── blog: short essays, newest first. Each post is one page under blog/;
+   `date` is 'YYYY-MM-DD', `mins` the reading time. ── */
+const posts = [
+  { id:'equations', title:'Equations That Changed the World', date:'2026-12-08', mins:4,
+    url:'blog/equations-that-changed-the-world/',
+    blurb:'Seventeen lines of maths, from Pythagoras to chaos theory: what each one says, and what it set in motion' },
+];
+
 /* ═══════════════════════════════════════════════════════════════════════
    PATHWAYS — routes through the guides, drawn in 3D by assets/pathways.js
    and listed under each guide's chapter index.
@@ -3022,6 +3057,42 @@ apps.forEach(a => {
   stage.lastChild.nodeValue = nLive && nDev ? nLive + ' live · ' + nDev + ' in development'
     : nLive ? 'Live' : 'In development';
 }
+
+/* ── post cards ──
+   The foot sketch is the post's own timeline in miniature: one stem far
+   out at 530 BC, then the other sixteen crowded into the last 400 years. */
+const gridBlog = document.getElementById('grid-blog');
+const ERAS = (() => {
+  const x = y => (4 + (y + 600) / 2630 * 102).toFixed(1);
+  const years = [1614, 1668, 1687, 1746, 1750, 1751, 1809, 1822, 1845, 1865, 1865, 1905, 1926, 1948, 1973, 1976];
+  const ticks = years.map((y, i) => 'M' + x(y) + ' 34 V' + (27 - (i % 3) * 7)).join(' ');
+  return '<svg class="app-spark" viewBox="0 0 112 40" aria-hidden="true">' +
+    '<path class="line" d="M2 34 H110"/>' +
+    '<path class="line" d="M' + x(-530) + ' 34 V22"/><circle class="dot" cx="' + x(-530) + '" cy="18" r="3"/>' +
+    '<path class="line tick" d="' + ticks + '"/></svg>';
+})();
+const fmtDate = d => new Date(d + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+
+posts.forEach(p => {
+  const card = el('article', 'card-app is-live card-post');
+  card.id = 'post-' + p.id;
+  const body = el('div', 'card-body');
+  body.appendChild(el('p', 'post-meta', fmtDate(p.date) + ' · ' + p.mins + ' min read'));
+  body.appendChild(el('h3', 'card-title', p.title));
+  body.appendChild(el('p', 'card-desc', p.blurb));
+  card.appendChild(body);
+  const foot = el('div', 'app-foot');
+  /* the link stretches over the whole card (see .app-open::after) */
+  const open = el('a', 'app-open', 'Read →');
+  open.href = p.url;
+  open.setAttribute('aria-label', 'Read ' + p.title);
+  foot.appendChild(open);
+  foot.insertAdjacentHTML('beforeend', ERAS);
+  card.appendChild(foot);
+  gridBlog.appendChild(card);
+});
+document.getElementById('blog-stage').textContent =
+  'Short essays · ' + posts.length + (posts.length === 1 ? ' post' : ' posts');
 
 /* ═══════════════════════════════════════════════════════════════════════
    EXPANSION PANEL — one open at a time, inserted after the clicked
