@@ -34,7 +34,8 @@ Some of my work knowledge is available at **[divine-benevolence.github.io](https
 ## Start Here
 
 - 🗺️ **[Pathways](https://divine-benevolence.github.io/#pathways)** — new: a 3D map of seven learning routes through every guide. Pick a goal, follow the line
-- 🧠 **[Language Modelling](https://divine-benevolence.github.io/language-modelling/)** (43 chapters) — transformers end to end: attention, training, quantization, serving
+- 🏋️ **[Training](https://divine-benevolence.github.io/training/)** (40 chapters) — one GPU to ten thousand: the loop, every parallelism, LLM post-training, QAT, QAD and FP4
+- 🧠 **[Language Modelling](https://divine-benevolence.github.io/language-modelling/)** (43) — transformers end to end: attention, training, quantization, serving
 - 🔢 **[Quantization](https://divine-benevolence.github.io/quantization/)** (56) — the affine map to the accelerator: PTQ, QAT, GPTQ, AWQ, FP4, GGUF and kernels
 - 🪶 **[Model Optimization](https://divine-benevolence.github.io/model-optimization/)** (26) — ninety-nine ways to make a network smaller, faster and cheaper
 - 🎯 **[Object Detection](https://divine-benevolence.github.io/object-detection/)** (62) — IoU to YOLO26: assignment, losses, DETRs, open-vocabulary, edge deployment
@@ -46,6 +47,7 @@ Some of my work knowledge is available at **[divine-benevolence.github.io](https
 
 ### Models & Learning
 - 🧠 **[Language Modelling](https://divine-benevolence.github.io/language-modelling/)** — transformers end to end, from tokens to serving
+- 🏋️ **[Training](https://divine-benevolence.github.io/training/)** — how networks are trained, from a CNN on one GPU to LLMs on thousands, QAT and QAD
 - 🦙 **[Models](https://divine-benevolence.github.io/models/)** — architecture deep-dives across generations: Qwen, Llama, Gemma, ViT and more
 - 🔥 **[PyTorch Essentials](https://divine-benevolence.github.io/pytorch-essentials/)** — tensors to multi-GPU; code-first, minimal prose
 - 📈 **[Machine Learning](https://divine-benevolence.github.io/machine-learning/)** — statistical learning, ISLP-style: regression to trees, SVMs and deep nets
@@ -76,7 +78,6 @@ Some of my work knowledge is available at **[divine-benevolence.github.io](https
 - 🤖 **[Agents](https://divine-benevolence.github.io/agents/)** — zero to agent developer: tools, memory, planning, multi-agent systems
 
 ### Being written
-- 🏋️ **[training](https://github.com/divine-benevolence/training)** — training pipelines, recipes and scaling
 - 🤗 **[huggingface](https://github.com/divine-benevolence/huggingface)** — the Hub, Transformers, Datasets and the HF toolchain
 - ⚛️ **[jax-essentials](https://github.com/divine-benevolence/jax-essentials)** — JAX, XLA and functional numerical computing
 - 🔌 **[networking](https://github.com/divine-benevolence/networking)** — static IPs, multi-GPU fabrics, a DGX Spark QSFP link

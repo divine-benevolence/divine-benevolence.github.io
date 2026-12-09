@@ -227,7 +227,7 @@ Live cards (`color` token → surface / text):
 ### CARD ART
 
 On top of its colour, every live card gets a piece of generative art from `assets/card-art.js`: one
-WebGL shader with twenty motifs, one per guide (attention as warped silk, Chips as an iridescent wafer,
+WebGL shader with twenty-two motifs, one per guide (attention as warped silk, Chips as an iridescent wafer,
 Quantization as a field crushed into steps…). The art is rendered once as a still poster and plays as
 a live loop while the pointer is over the card (or, on phones, while the card crosses the middle of the
 screen). The `color` token stays in use for the chapter panel's tint and as the fallback when WebGL is
