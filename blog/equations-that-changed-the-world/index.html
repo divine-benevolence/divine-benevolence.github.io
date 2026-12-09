@@ -5,7 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Equations That Changed the World — Karamjot Singh</title>
 <meta name="description" content="Seventeen equations, from Pythagoras to chaos theory: what each one says in plain words, and what it set in motion.">
+<meta name="author" content="Karamjot Singh">
+<link rel="canonical" href="https://divine-benevolence.github.io/blog/equations-that-changed-the-world/">
 <meta property="og:type" content="article">
+<meta property="og:site_name" content="Karamjot Singh">
+<meta property="og:url" content="https://divine-benevolence.github.io/blog/equations-that-changed-the-world/">
+<meta property="og:image" content="https://divine-benevolence.github.io/blog/equations-that-changed-the-world/cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Equations That Changed the World: seventeen small sketches, from a right triangle to a chaos diagram.">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="Equations That Changed the World">
 <meta property="og:description" content="Seventeen equations, from Pythagoras to chaos theory: what each one says in plain words, and what it set in motion.">
 <meta property="article:published_time" content="2026-12-08">
@@ -23,8 +32,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" onload="typeset()" onerror="typeset()"></script>
+<!-- KaTeX is served from this site (assets/katex), so the maths never waits on a CDN -->
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<script defer src="../../assets/katex/katex.min.js" onload="typeset()" onerror="typeset()"></script>
 <style>
 *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
 
@@ -197,9 +207,19 @@ main, footer.wrap { position: relative; z-index: 1; }
 .eq-body { grid-column: 2; grid-row: 2; }
 .eq-n { font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: .1em; color: var(--accent); }
 .eq-name { margin-top: 2px; font-size: 23px; font-weight: 600; letter-spacing: -.02em; line-height: 1.15; }
-.eq-who { margin-top: 3px; font-family: var(--font-mono); font-size: 12px; color: var(--text-2); }
+.eq-who {
+  margin-top: 3px; font-family: var(--font-mono); font-size: 12px; color: var(--text-2);
+  /* two credits: each stays whole, and the dot between them is clipped away
+     (overflow) whenever the second one wraps to the start of a new line */
+  display: flex; flex-wrap: wrap; column-gap: 1.6em; overflow: hidden;
+}
+.eq-who > span { position: relative; white-space: nowrap; }
+.eq-who > span + span::before { content: '·'; position: absolute; left: -1.05em; }
 .tex { margin: 16px 0 14px; font-size: 1.3em; overflow-x: auto; overflow-y: hidden; padding: 2px 0 4px; scrollbar-width: thin; }
 .tex .katex { font-size: 1em; }
+/* a set of equations that may sit side by side, and stacks when it can't */
+.tex-row { display: flex; flex-wrap: wrap; gap: 6px 2.4em; margin: 16px 0 14px; font-size: 1.3em; }
+.tex-row .tex { flex: none; margin: 0; padding-right: 6px; font-size: 1em; max-width: 100%; }   /* never squeeze: wrap instead; the padding holds KaTeX's 2px overhang */
 .says { font-size: 17px; line-height: 1.55; }
 .did { margin-top: 8px; font-size: 16px; line-height: 1.55; color: var(--text-2); padding-left: 22px; position: relative; }
 .did::before { content: '→'; position: absolute; left: 0; top: 0; font-family: var(--font-mono); color: var(--accent); }
@@ -249,6 +269,7 @@ main, footer.wrap { position: relative; z-index: 1; }
   .eq-body { grid-column: 1 / -1; grid-row: 2; }
   .eq-name { font-size: 20px; }
   .tex { font-size: 1.08em; margin: 14px 0 12px; }
+  .tex-row { font-size: 1.08em; margin: 14px 0 12px; }
   .says { font-size: 16px; }
   .did { font-size: 15px; }
   .threads li { font-size: 16px; padding-left: 36px; }
@@ -366,7 +387,7 @@ main, footer.wrap { position: relative; z-index: 1; }
 <path d="M12 102.2 L92 60" stroke-width="2"/>
 <circle class="f" cx="106" cy="23.8" r="2.6" opacity="0.35"/><circle class="f" cx="84" cy="51.4" r="2.6" opacity="0.5"/><circle class="f" cx="64" cy="71" r="2.6" opacity="0.7"/>
 <circle class="f" cx="40" cy="87.4" r="3.6"/></svg></div>
-      <div class="eq-head"><div class="eq-n">03</div><h3 class="eq-name">Calculus</h3><div class="eq-who">Isaac Newton · 1668 &nbsp;·&nbsp; Gottfried Leibniz · 1684</div></div>
+      <div class="eq-head"><div class="eq-n">03</div><h3 class="eq-name">Calculus</h3><div class="eq-who"><span>Isaac Newton · 1668</span><span>Gottfried Leibniz · 1684</span></div></div>
       <div class="eq-body">
         <div class="tex">\frac{df}{dt} = \lim_{h \to 0} \frac{f(t+h) - f(t)}{h}</div>
         <p class="says">Shrink the step to nothing and an average rate of change becomes an instantaneous one.</p>
@@ -436,7 +457,7 @@ main, footer.wrap { position: relative; z-index: 1; }
       <div class="eq-body">
         <div class="tex">V - E + F = 2</div>
         <p class="says">For any solid without holes, vertices minus edges plus faces is always 2. A cube: 8 − 12 + 6.</p>
-        <p class="did">It was the first theorem of topology, the maths of shape that ignores size. Topology now turns up in DNA knots, robot motion-planning and data analysis.</p>
+        <p class="did">It helped found topology, the maths of shape that ignores size. Topology now turns up in DNA knots, robot motion-planning and data analysis.</p>
       </div>
     </section>
 
@@ -478,7 +499,7 @@ main, footer.wrap { position: relative; z-index: 1; }
 <path class="soft" d="M6 14.1 L8 14 L10 13.9 L12 13.8 L14 13.7 L16 13.6 L18 13.6 L20 13.5 L22 13.4 L24 13.3 L26 13.2 L28 13.2 L30 13.1 L32 13.1 L34 13 L36 13 L38 13 L40 12.9 L42 12.9 L44 12.9 L46 13 L48 13 L50 13 L52 13.1 L54 13.1 L56 13.2 L58 13.2 L60 13.3 L62 13.4 L64 13.5 L66 13.6 L68 13.6 L70 13.7 L72 13.8 L74 13.9 L76 14 L78 14.1 L80 14.1 L82 14.2 L84 14.3 L86 14.4 L88 14.4 L90 14.5 L92 14.6 L94 14.6 L96 14.7 L98 14.7 L100 14.8 L102 14.8 L104 14.9 L106 14.9 L108 15 L110 15 L112 15.1 L114 15.1" stroke-width="1.5"/><path class="soft" d="M6 26 L8 25.9 L10 25.8 L12 25.6 L14 25.5 L16 25.3 L18 25.2 L20 25 L22 24.9 L24 24.8 L26 24.6 L28 24.5 L30 24.4 L32 24.3 L34 24.2 L36 24.1 L38 24 L40 24 L42 24 L44 24 L46 24 L48 24.1 L50 24.2 L52 24.3 L54 24.4 L56 24.5 L58 24.6 L60 24.8 L62 24.9 L64 25 L66 25.2 L68 25.3 L70 25.5 L72 25.6 L74 25.8 L76 25.9 L78 26 L80 26.1 L82 26.2 L84 26.3 L86 26.4 L88 26.5 L90 26.6 L92 26.7 L94 26.7 L96 26.8 L98 26.9 L100 26.9 L102 27 L104 27 L106 27.1 L108 27.1 L110 27.2 L112 27.2 L114 27.2" stroke-width="1.5"/><path d="M6 37.2 L8 37 L10 36.9 L12 36.7 L14 36.5 L16 36.2 L18 36 L20 35.7 L22 35.5 L24 35.2 L26 34.9 L28 34.6 L30 34.4 L32 34.2 L34 33.9 L36 33.8 L38 33.7 L40 33.6 L42 33.6 L44 33.6 L46 33.7 L48 33.8 L50 33.9 L52 34.2 L54 34.4 L56 34.6 L58 34.9 L60 35.2 L62 35.5 L64 35.7 L66 36 L68 36.2 L70 36.5 L72 36.7 L74 36.9 L76 37 L78 37.2 L80 37.3 L82 37.5 L84 37.6 L86 37.7 L88 37.8 L90 37.9 L92 37.9 L94 38 L96 38.1 L98 38.1 L100 38.2 L102 38.2 L104 38.3 L106 38.3 L108 38.4 L110 38.4 L112 38.4 L114 38.5" stroke-width="1.5"/><path d="M6 46.7 L8 46.6 L10 46.4 L12 46.2 L14 45.9 L16 45.7 L18 45.3 L20 44.9 L22 44.5 L24 44 L26 43.5 L28 43 L30 42.4 L32 41.9 L34 41.5 L36 41.1 L38 40.8 L40 40.6 L42 40.6 L44 40.6 L46 40.8 L48 41.1 L50 41.5 L52 41.9 L54 42.4 L56 43 L58 43.5 L60 44 L62 44.5 L64 44.9 L66 45.3 L68 45.7 L70 45.9 L72 46.2 L74 46.4 L76 46.6 L78 46.7 L80 46.8 L82 46.9 L84 47 L86 47.1 L88 47.2 L90 47.3 L92 47.3 L94 47.4 L96 47.4 L98 47.5 L100 47.5 L102 47.5 L104 47.6 L106 47.6 L108 47.6 L110 47.6 L112 47.6 L114 47.7" stroke-width="1.5"/><path d="M6 54.4 L8 54.3 L10 54.2 L12 54.1 L14 53.9 L16 53.7 L18 53.5 L20 53.1 L22 52.7 L24 52 L26 51.2 L28 50.2 L30 49 L32 47.9 L34 47 L36 46.2 L38 45.7 L40 45.4 L42 45.2 L44 45.4 L46 45.7 L48 46.2 L50 47 L52 47.9 L54 49 L56 50.2 L58 51.2 L60 52 L62 52.7 L64 53.1 L66 53.5 L68 53.7 L70 53.9 L72 54.1 L74 54.2 L76 54.3 L78 54.4 L80 54.5 L82 54.5 L84 54.6 L86 54.6 L88 54.6 L90 54.7 L92 54.7 L94 54.7 L96 54.7 L98 54.8 L100 54.8 L102 54.8 L104 54.8 L106 54.8 L108 54.8 L110 54.8 L112 54.8 L114 54.9" stroke-width="1.5"/><path d="M6 65.6 L8 65.7 L10 65.8 L12 65.9 L14 66.1 L16 66.3 L18 66.5 L20 66.9 L22 67.3 L24 68 L26 68.8 L28 69.8 L30 71 L32 72.1 L34 73 L36 73.8 L38 74.3 L40 74.6 L42 74.8 L44 74.6 L46 74.3 L48 73.8 L50 73 L52 72.1 L54 71 L56 69.8 L58 68.8 L60 68 L62 67.3 L64 66.9 L66 66.5 L68 66.3 L70 66.1 L72 65.9 L74 65.8 L76 65.7 L78 65.6 L80 65.5 L82 65.5 L84 65.4 L86 65.4 L88 65.4 L90 65.3 L92 65.3 L94 65.3 L96 65.3 L98 65.2 L100 65.2 L102 65.2 L104 65.2 L106 65.2 L108 65.2 L110 65.2 L112 65.2 L114 65.1" stroke-width="1.5"/><path d="M6 73.3 L8 73.4 L10 73.6 L12 73.8 L14 74.1 L16 74.3 L18 74.7 L20 75.1 L22 75.5 L24 76 L26 76.5 L28 77 L30 77.6 L32 78.1 L34 78.5 L36 78.9 L38 79.2 L40 79.4 L42 79.4 L44 79.4 L46 79.2 L48 78.9 L50 78.5 L52 78.1 L54 77.6 L56 77 L58 76.5 L60 76 L62 75.5 L64 75.1 L66 74.7 L68 74.3 L70 74.1 L72 73.8 L74 73.6 L76 73.4 L78 73.3 L80 73.2 L82 73.1 L84 73 L86 72.9 L88 72.8 L90 72.7 L92 72.7 L94 72.6 L96 72.6 L98 72.5 L100 72.5 L102 72.5 L104 72.4 L106 72.4 L108 72.4 L110 72.4 L112 72.4 L114 72.3" stroke-width="1.5"/><path d="M6 82.8 L8 83 L10 83.1 L12 83.3 L14 83.5 L16 83.8 L18 84 L20 84.3 L22 84.5 L24 84.8 L26 85.1 L28 85.4 L30 85.6 L32 85.8 L34 86.1 L36 86.2 L38 86.3 L40 86.4 L42 86.4 L44 86.4 L46 86.3 L48 86.2 L50 86.1 L52 85.8 L54 85.6 L56 85.4 L58 85.1 L60 84.8 L62 84.5 L64 84.3 L66 84 L68 83.8 L70 83.5 L72 83.3 L74 83.1 L76 83 L78 82.8 L80 82.7 L82 82.5 L84 82.4 L86 82.3 L88 82.2 L90 82.1 L92 82.1 L94 82 L96 81.9 L98 81.9 L100 81.8 L102 81.8 L104 81.7 L106 81.7 L108 81.6 L110 81.6 L112 81.6 L114 81.5" stroke-width="1.5"/><path class="soft" d="M6 94 L8 94.1 L10 94.2 L12 94.4 L14 94.5 L16 94.7 L18 94.8 L20 95 L22 95.1 L24 95.2 L26 95.4 L28 95.5 L30 95.6 L32 95.7 L34 95.8 L36 95.9 L38 96 L40 96 L42 96 L44 96 L46 96 L48 95.9 L50 95.8 L52 95.7 L54 95.6 L56 95.5 L58 95.4 L60 95.2 L62 95.1 L64 95 L66 94.8 L68 94.7 L70 94.5 L72 94.4 L74 94.2 L76 94.1 L78 94 L80 93.9 L82 93.8 L84 93.7 L86 93.6 L88 93.5 L90 93.4 L92 93.3 L94 93.3 L96 93.2 L98 93.1 L100 93.1 L102 93 L104 93 L106 92.9 L108 92.9 L110 92.8 L112 92.8 L114 92.8" stroke-width="1.5"/><path class="soft" d="M6 105.9 L8 106 L10 106.1 L12 106.2 L14 106.3 L16 106.4 L18 106.4 L20 106.5 L22 106.6 L24 106.7 L26 106.8 L28 106.8 L30 106.9 L32 106.9 L34 107 L36 107 L38 107 L40 107.1 L42 107.1 L44 107.1 L46 107 L48 107 L50 107 L52 106.9 L54 106.9 L56 106.8 L58 106.8 L60 106.7 L62 106.6 L64 106.5 L66 106.4 L68 106.4 L70 106.3 L72 106.2 L74 106.1 L76 106 L78 105.9 L80 105.9 L82 105.8 L84 105.7 L86 105.6 L88 105.6 L90 105.5 L92 105.4 L94 105.4 L96 105.3 L98 105.3 L100 105.2 L102 105.2 L104 105.1 L106 105.1 L108 105 L110 105 L112 104.9 L114 104.9" stroke-width="1.5"/>
 <circle class="f" cx="42" cy="60" r="12"/>
 <path d="M78 53 L77.7 54.5 L77.1 55.8 L76.2 56.9 L75 57.7 L73.7 58.2 L72.4 58.4 L71.1 58.2 L69.8 57.7 L68.8 56.9 L68 56 L67.5 54.9 L67.3 53.7 L67.4 52.5 L67.7 51.4 L68.4 50.5 L69.2 49.7 L70.1 49.2 L71.1 49 L72.2 49 L73.1 49.2 L74 49.7 L74.6 50.4 L75.1 51.2 L75.4 52 L75.4 52.9 L75.2 53.7 L74.9 54.4 L74.3 55 L73.7 55.5 L73 55.7 L72.3 55.8 L71.6 55.7 L71 55.4 L70.5 55 L70.2 54.5 L69.9 53.9 L69.9 53.4 L70 52.8 L70.2 52.4 L70.4 52 L70.8 51.7 L71.2 51.6 L71.6 51.5 L72 51.6 L72.3 51.7 L72.6 51.9 L72.8 52.2 L72.9 52.5 L72.9 52.7 L72.8 52.9" stroke-width="1.3"/><path d="M96 67 L95.7 65.5 L95.1 64.2 L94.2 63.1 L93 62.3 L91.7 61.8 L90.4 61.6 L89.1 61.8 L87.8 62.3 L86.8 63.1 L86 64 L85.5 65.1 L85.3 66.3 L85.4 67.5 L85.7 68.6 L86.4 69.5 L87.2 70.3 L88.1 70.8 L89.1 71 L90.2 71 L91.1 70.8 L92 70.3 L92.6 69.6 L93.1 68.8 L93.4 68 L93.4 67.1 L93.2 66.3 L92.9 65.6 L92.3 65 L91.7 64.5 L91 64.3 L90.3 64.2 L89.6 64.3 L89 64.6 L88.5 65 L88.2 65.5 L87.9 66.1 L87.9 66.6 L88 67.2 L88.2 67.6 L88.4 68 L88.8 68.3 L89.2 68.4 L89.6 68.5 L90 68.4 L90.3 68.3 L90.6 68.1 L90.8 67.8 L90.9 67.5 L90.9 67.3 L90.8 67.1" stroke-width="1.3"/></svg></div>
-      <div class="eq-head"><div class="eq-n">10</div><h3 class="eq-name">Navier–Stokes Equations</h3><div class="eq-who">Claude-Louis Navier · 1822 &nbsp;·&nbsp; George Stokes · 1845</div></div>
+      <div class="eq-head"><div class="eq-n">10</div><h3 class="eq-name">Navier–Stokes Equations</h3><div class="eq-who"><span>Claude-Louis Navier · 1822</span><span>George Stokes · 1845</span></div></div>
       <div class="eq-body">
         <div class="tex">\rho\left(\frac{\partial \mathbf v}{\partial t} + \mathbf v \cdot \nabla \mathbf v\right) = -\nabla p + \nabla \cdot \mathbf T + \mathbf f</div>
         <p class="says">Newton’s second law for a fluid: how pressure, viscosity and outside forces move every parcel of air or water.</p>
@@ -494,9 +515,12 @@ main, footer.wrap { position: relative; z-index: 1; }
 <path d="M12 66 L12.1 66.9 L12.2 67.7 L12.3 68.5 L12.4 69.4 L12.5 70.2 L12.6 71 L12.7 71.7 L12.9 72.5 L13.1 73.2 L13.3 73.9 L13.5 74.6 L13.8 75.2 L14.1 75.8 L14.5 76.3 L14.9 76.8 L15.3 77.3 L15.7 77.7 L16.2 78 L16.8 78.3 L17.4 78.6 L18 78.8 L18.7 78.9 L19.4 79 L20.2 79 L21 79 L21.9 78.9 L22.8 78.8 L23.8 78.6 L24.8 78.3 L25.8 78 L26.9 77.7 L28.1 77.3 L29.3 76.8 L30.5 76.3 L31.7 75.8 L33 75.2 L34.3 74.6 L35.7 73.9 L37.1 73.2 L38.5 72.5 L39.9 71.7 L41.4 71 L42.9 70.2 L44.4 69.4 L45.9 68.5 L47.4 67.7 L48.9 66.9 L50.4 66 L51.9 65.1 L53.4 64.3 L54.9 63.5 L56.4 62.6 L57.9 61.8 L59.4 61 L60.9 60.3 L62.3 59.5 L63.7 58.8 L65.1 58.1 L66.5 57.4 L67.8 56.8 L69.1 56.2 L70.3 55.7 L71.5 55.2 L72.7 54.7 L73.9 54.3 L75 54 L76 53.7 L77 53.4 L78 53.2 L78.9 53.1 L79.8 53 L80.6 53 L81.4 53 L82.1 53.1 L82.8 53.2 L83.4 53.4 L84 53.7 L84.6 54 L85.1 54.3 L85.5 54.7 L85.9 55.2 L86.3 55.7 L86.7 56.2 L87 56.8 L87.3 57.4 L87.5 58.1 L87.7 58.8 L87.9 59.5 L88.1 60.3 L88.2 61 L88.3 61.8 L88.4 62.6 L88.5 63.5 L88.6 64.3 L88.7 65.1 L88.8 66 L88.9 66.9 L89 67.7 L89.1 68.5 L89.2 69.4 L89.3 70.2 L89.4 71 L89.5 71.7 L89.7 72.5 L89.9 73.2 L90.1 73.9 L90.3 74.6 L90.6 75.2 L90.9 75.8 L91.3 76.3 L91.7 76.8 L92.1 77.3 L92.5 77.7 L93 78 L93.6 78.3 L94.2 78.6 L94.8 78.8 L95.5 78.9 L96.2 79 L97 79" stroke-width="1.6" stroke-dasharray="3.5 2.5"/>
 <text x="38" y="28">E</text><text x="12" y="98">B</text>
 <path d="M96 104 L112 104 M108.1 106.2 L112 104 L108.1 101.8"/></svg></div>
-      <div class="eq-head"><div class="eq-n">11</div><h3 class="eq-name">Maxwell’s Equations</h3><div class="eq-who">James Clerk Maxwell · 1865 &nbsp;·&nbsp; in empty space</div></div>
+      <div class="eq-head"><div class="eq-n">11</div><h3 class="eq-name">Maxwell’s Equations</h3><div class="eq-who"><span>James Clerk Maxwell · 1865</span><span>in empty space</span></div></div>
       <div class="eq-body">
-        <div class="tex">\begin{aligned} \nabla \cdot \mathbf E &amp;= 0 &amp; \nabla \cdot \mathbf B &amp;= 0 \\ \nabla \times \mathbf E &amp;= -\frac{1}{c}\frac{\partial \mathbf B}{\partial t} &amp; \qquad \nabla \times \mathbf B &amp;= \frac{1}{c}\frac{\partial \mathbf E}{\partial t} \end{aligned}</div>
+        <div class="tex-row">
+          <div class="tex">\begin{aligned} \nabla \cdot \mathbf E &amp;= 0 \\ \nabla \times \mathbf E &amp;= -\frac{1}{c}\frac{\partial \mathbf B}{\partial t} \end{aligned}</div>
+          <div class="tex">\begin{aligned} \nabla \cdot \mathbf B &amp;= 0 \\ \nabla \times \mathbf B &amp;= \frac{1}{c}\frac{\partial \mathbf E}{\partial t} \end{aligned}</div>
+        </div>
         <p class="says">A changing electric field makes a magnetic one and the reverse, so together they travel as a wave at the speed of light.</p>
         <p class="did">They revealed that light is electromagnetic, and gave us radio, radar, television, Wi-Fi and everything else wireless.</p>
       </div>
@@ -510,7 +534,7 @@ main, footer.wrap { position: relative; z-index: 1; }
 <path class="soft" d="M60 57 L60 66 M58.3 62.9 L60 66 L61.7 62.9"/>
 <rect x="10" y="66" width="100" height="42" rx="3"/>
 <circle class="f" cx="100.4" cy="81.6" r="2.3"/><circle class="f" cx="95.3" cy="72.6" r="2.3"/><circle class="f" cx="79.1" cy="96.2" r="2.3"/><circle class="f" cx="99.5" cy="80.6" r="2.3"/><circle class="f" cx="30.7" cy="96" r="2.3"/><circle class="f" cx="99.4" cy="94" r="2.3"/><circle class="f" cx="104" cy="96" r="2.3"/><circle class="f" cx="54" cy="79.7" r="2.3"/><circle class="f" cx="70.2" cy="72.7" r="2.3"/><circle class="f" cx="99.8" cy="96.9" r="2.3"/><circle class="f" cx="46.9" cy="98.2" r="2.3"/><circle class="f" cx="16.1" cy="92" r="2.3"/><circle class="f" cx="99.7" cy="88.5" r="2.3"/><circle class="f" cx="75.8" cy="87.3" r="2.3"/><circle class="f" cx="91.1" cy="85" r="2.3"/><circle class="f" cx="97.6" cy="101.9" r="2.3"/><circle class="f" cx="53.4" cy="96.3" r="2.3"/><circle class="f" cx="60.7" cy="78.8" r="2.3"/></svg></div>
-      <div class="eq-head"><div class="eq-n">12</div><h3 class="eq-name">Second Law of Thermodynamics</h3><div class="eq-who">Rudolf Clausius · 1865 &nbsp;·&nbsp; Ludwig Boltzmann · 1877</div></div>
+      <div class="eq-head"><div class="eq-n">12</div><h3 class="eq-name">Second Law of Thermodynamics</h3><div class="eq-who"><span>Rudolf Clausius · 1865</span><span>Ludwig Boltzmann · 1877</span></div></div>
       <div class="eq-body">
         <div class="tex">dS \geq 0</div>
         <p class="says">In an isolated system, entropy (disorder) never goes down.</p>
@@ -754,9 +778,11 @@ setTimeout(typeset, 5000);
    then two, four, eight… then chaos at about 3.57. */
 (function () {
   const cv = document.getElementById('chaos');
+  /* sharp on any screen: the backing store tracks the pixel ratio */
+  cv.width = cv.height = Math.round(120 * Math.min(3, Math.max(2, window.devicePixelRatio || 1)));
   const ctx = cv.getContext('2d');
   const ink = getComputedStyle(cv).getPropertyValue('--ink').trim() || '#21100C';
-  const S = cv.width, m = S * 8 / 120, w = S - 2 * m;
+  const S = cv.width, m = S * 8 / 120, w = S - 2 * m, d = S / 120 * .7;
   ctx.fillStyle = ink;
   for (let px = 0; px <= w; px++) {
     const k = 2.6 + 1.4 * px / w;
@@ -765,7 +791,7 @@ setTimeout(typeset, 5000);
     ctx.globalAlpha = .4;
     for (let i = 0; i < 140; i++) {
       x = k * x * (1 - x);
-      ctx.fillRect(m + px, S - m - x * w, 1.4, 1.4);
+      ctx.fillRect(m + px, S - m - x * w, d, d);
     }
   }
 })();
