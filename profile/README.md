@@ -33,7 +33,7 @@ Some of my work knowledge is available at **[divine-benevolence.github.io](https
 
 ## Start Here
 
-- 🗺️ **[Pathways](https://divine-benevolence.github.io/#pathways)** — new: a 3D map of seven learning routes through every guide. Pick a goal, follow the line
+- 🗺️ **[Pathways](https://divine-benevolence.github.io/#pathways)** — new: eight learning routes through every guide, seen from above as a star, tilted into 3D, or ridden as a metro map. Pick a goal, follow the line
 - 🏋️ **[Training](https://divine-benevolence.github.io/training/)** (40 chapters) — one GPU to ten thousand: the loop, every parallelism, LLM post-training, QAT, QAD and FP4
 - 🧠 **[Language Modelling](https://divine-benevolence.github.io/language-modelling/)** (43) — transformers end to end: attention, training, quantization, serving
 - 🔢 **[Quantization](https://divine-benevolence.github.io/quantization/)** (56) — the affine map to the accelerator: PTQ, QAT, GPTQ, AWQ, FP4, GGUF and kernels
@@ -74,7 +74,7 @@ Some of my work knowledge is available at **[divine-benevolence.github.io](https
 - 🏗️ **[Software Engineering](https://divine-benevolence.github.io/software/)** — scripts to production: engineering practice for ML practitioners
 - 🧩 **[Design Patterns](https://divine-benevolence.github.io/design-patterns/)** — GoF to agentic AI, for Python, ML and production systems
 - 🐍 **[Programming](https://divine-benevolence.github.io/programming/)** — bytecode to dynamic programming: Python internals, metaprogramming, algorithms
-- 📋 **[Code](https://divine-benevolence.github.io/code/)** — a package-by-package ML coding reference, copy-paste ready
+- 📋 **[Code](https://divine-benevolence.github.io/code/)** — the interview guide: coding patterns, system design, ML coding and the big-tech loops, every pattern as a live trace
 - 🤖 **[Agents](https://divine-benevolence.github.io/agents/)** — zero to agent developer: tools, memory, planning, multi-agent systems
 
 ### Being written
