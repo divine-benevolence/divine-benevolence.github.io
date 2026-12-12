@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════════
-   PATHWAYS — an explorable 3D map of routes through the guides.
+   PATHWAYS — an explorable map of routes through the guides: flat, 3D, metro and list.
 
    Loaded on demand by index.html (the footer link, the "Find your path"
    link, or a #pathways URL) and drawn over the page as a full-screen
@@ -20,10 +20,21 @@
      · Every track casts a faint shadow on a ground plate, which is what
        makes the depth readable while it turns.
 
-   It is a small hand-written renderer on a 2D canvas (perspective
-   projection, depth sorting, additive glow) rather than a WebGL library,
-   so the page pulls nothing from a CDN and works offline. The List view
-   shows the same routes as plain, keyboard-friendly columns.
+   Four ways to look at it
+     · Flat (the entry view): the same 3D scene seen from straight above.
+       Nothing sits in front of anything else, and because the galaxy
+       widens as it rises, the tracks fan out from the foundations at the
+       centre to the deep end at the rim, like the spokes of a star.
+     · 3D: scroll down (or swipe up) and the camera tilts until height
+       becomes depth again; scroll back up to flatten it.
+     · Metro: a transit diagram in a scrollable pane. Left to right is
+       foundations to the deep end; every track keeps its own row and
+       interchanges sit where the lines meet.
+     · List: the same routes as plain, keyboard-friendly columns.
+
+   The canvas views are a small hand-written renderer on a 2D canvas
+   (perspective projection, depth sorting, additive glow) and Metro is
+   plain SVG, so the page pulls nothing from a CDN and works offline.
 
    URL: #pathways, #pathways/<track>, #pathways/<track>/<stop>.
    ═══════════════════════════════════════════════════════════════════════ */
@@ -188,7 +199,7 @@
 .pw :focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:6px}
 .pw:before{content:'';position:absolute;left:0;right:0;top:0;height:170px;z-index:1;pointer-events:none;
   background:linear-gradient(180deg,rgba(5,6,11,.92) 0%,rgba(5,6,11,.6) 55%,rgba(5,6,11,0) 100%)}
-.pw-top,.pw-tracks,.pw-card,.pw-step,.pw-hint{z-index:2}
+.pw-top,.pw-tracks,.pw-card,.pw-step,.pw-hint,.pw-tilt,.pw-zoom{z-index:2}
 .pw-stage{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 .pw-stage.is-dragging{cursor:grabbing}.pw-stage.is-pointing{cursor:pointer}
 .pw-stage:focus-visible{outline-offset:-4px}
@@ -280,6 +291,43 @@
 .pw-col h3{margin:0 0 2px;font-size:17px;display:flex;align-items:center;gap:10px}
 .pw-col p{margin:0 0 6px 19px;font-size:13px;color:#A3A8B8}
 .pw-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pw-tilt{position:absolute;left:50%;bottom:max(22px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:10px;
+  padding:9px 16px 9px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(14,16,26,.66);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);cursor:pointer;font-size:13px;color:#D6D9E3;white-space:nowrap;
+  transition:opacity .35s,transform .35s}
+.pw-tilt[hidden]{display:none}
+.pw-tilt:hover{color:#fff;border-color:rgba(255,255,255,.3)}
+.pw-tilt svg{width:18px;height:18px;flex-shrink:0}
+.pw-tilt .chev{animation:pw-nudge 1.8s ease-in-out infinite}
+.pw-tilt.up .chev{transform:rotate(180deg);animation-name:pw-nudge-up}
+@keyframes pw-nudge{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
+@keyframes pw-nudge-up{0%,100%{transform:rotate(180deg) translateY(-2px)}50%{transform:rotate(180deg) translateY(3px)}}
+.pw-zoom{position:absolute;right:max(22px,env(safe-area-inset-right));bottom:max(22px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:6px}
+.pw-zoom[hidden]{display:none}
+.pw-metro{position:absolute;inset:0;overflow:auto;padding:150px max(22px,env(safe-area-inset-right)) 40px 310px;cursor:grab;
+  scrollbar-color:rgba(255,255,255,.18) transparent}
+.pw-metro.is-dragging{cursor:grabbing;user-select:none}
+.pw-metro[hidden]{display:none}
+.pw-metro.has-card{padding-right:430px}
+.pw-metro-in{display:inline-block;border-radius:18px;background:rgba(10,12,20,.55);border:1px solid rgba(255,255,255,.07)}
+.pw-metro svg{display:block}
+.pw-metro text{font-family:var(--font-sans,'Space Grotesk',sans-serif)}
+.pw-ml path{fill:none;stroke-linecap:round;stroke-linejoin:round;transition:opacity .25s}
+.pw-ml .glow{opacity:.22}
+.pw-ml.dim{opacity:.13}
+.pw-ms{cursor:pointer;transition:opacity .25s}
+.pw-ms.dim{opacity:.26}
+.pw-ms .lbl{font-size:12.5px;fill:#D6D9E3;paint-order:stroke;stroke:#080A12;stroke-width:4px;stroke-linejoin:round}
+.pw-ms.ix .lbl{font-weight:600;fill:#fff}
+.pw-ms .sub{font:500 9.5px var(--font-mono,'JetBrains Mono',monospace);letter-spacing:.06em;fill:#8E93A6;paint-order:stroke;stroke:#080A12;stroke-width:4px}
+.pw-ms:hover .lbl,.pw-ms:focus-visible .lbl{fill:#fff;text-decoration:underline}
+.pw-ms:focus{outline:none}
+.pw-ms:focus-visible .hit{stroke:#fff;stroke-width:2}
+.pw-ms .ring{fill:none;stroke:#fff;stroke-width:2;opacity:0}
+.pw-ms.sel .ring{opacity:1;animation:pw-pulse 1.6s ease-in-out infinite}
+@keyframes pw-pulse{0%,100%{stroke-opacity:.85}50%{stroke-opacity:.25}}
+.pw-term text{font:600 12px var(--font-sans,'Space Grotesk',sans-serif)}
+.pw-axis{font:500 10px var(--font-mono,'JetBrains Mono',monospace);letter-spacing:.14em;fill:#7F8497}
 @media (max-width:860px){
   .pw-top{padding-top:12px}
   .pw-sub{display:none}
@@ -297,10 +345,24 @@
   .pw-step{bottom:auto;top:126px}
   .pw-step-name{display:none}
   .pw-hint{display:none}
-  .pw-list{padding:136px 12px 40px}
-  .pw-list.has-card{padding-right:12px;padding-bottom:56vh}
+  .pw-list,.pw-metro{padding:136px 12px 40px}
+  .pw-list.has-card,.pw-metro.has-card{padding-right:12px;padding-bottom:56vh}
+  .pw-seg button{padding:6px 10px}
+  .pw-zoom{display:none}
+  .pw-tilt{bottom:max(16px,env(safe-area-inset-bottom))}
 }
-@media (prefers-reduced-motion:reduce){.pw *{transition:none!important}}
+@media (max-width:560px){
+  .pw-top{flex-wrap:wrap;align-items:center;row-gap:10px}
+  .pw-top>div:first-child{flex:1}
+  .pw-title{font-size:38px}
+  .pw-tools{display:contents}
+  .pw-seg{order:5;flex:1 0 100%;display:flex}
+  .pw-seg button{flex:1;padding:7px 4px}
+  .pw-tracks{top:114px}
+  .pw-step{top:164px}
+  .pw-list,.pw-metro{padding-top:168px}
+}
+@media (prefers-reduced-motion:reduce){.pw *{transition:none!important;animation:none!important}}
 `;
 
   /* ───────────────────────────────────────────────────────── DOM ── */
@@ -319,24 +381,29 @@
   };
   const svgIcon = d => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); s.innerHTML = d; return s; };
 
-  let root, stage, ctx, tracksNav, card, stepper, listEl, hint, viewBtns = {};
+  let root, stage, ctx, tracksNav, card, stepper, listEl, metroEl, hint, tiltCue, zoomBox, viewBtns = {};
+  const NUM = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'];
+  const numWord = n => NUM[n] || String(n);
+  const coarse = matchMedia('(pointer: coarse)');
 
   function build() {
     document.head.append(h('style', { text: CSS }));
     root = h('div', { class: 'pw', id: 'pathways', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'pw-title' });
 
     stage = h('canvas', { class: 'pw-stage', tabindex: '0', role: 'img',
-      'aria-label': 'A 3D map of seven learning tracks through the guides. Drag or use the arrow keys to turn it, plus and minus to zoom. The List view shows the same routes as text.' });
+      'aria-label': 'A map of ' + numWord(tracks.length).toLowerCase() + ' learning tracks through the guides, seen from above. Scroll, or use the arrow keys, to tilt it into 3D; drag to turn it; plus and minus to zoom. The Metro and List views show the same routes as text.' });
     ctx = stage.getContext('2d');
 
     const top = h('div', { class: 'pw-top' }, [
       h('div', null, [
         h('h2', { class: 'pw-title', id: 'pw-title', text: 'Pathways' }),
-        h('p', { class: 'pw-sub', text: 'Seven routes through ' + KB.live.length + ' guides. Pick where you want to go, then follow the line — or drag to look around.' }),
+        h('p', { class: 'pw-sub', text: numWord(tracks.length) + ' routes through ' + KB.live.length + ' guides, seen from above. Scroll to tilt it into 3D, or pick where you want to go.' }),
       ]),
       h('div', { class: 'pw-tools' }, [
         h('div', { class: 'pw-seg', role: 'group', 'aria-label': 'View' }, [
-          viewBtns.map = h('button', { type: 'button', 'aria-pressed': 'true', text: '3D', onclick: () => setView('map') }),
+          viewBtns.flat = h('button', { type: 'button', 'aria-pressed': 'true', text: 'Flat', title: 'Seen from above', onclick: () => goFlat() }),
+          viewBtns.map = h('button', { type: 'button', 'aria-pressed': 'false', text: '3D', title: 'Tilt into 3D', onclick: () => go3D() }),
+          viewBtns.metro = h('button', { type: 'button', 'aria-pressed': 'false', text: 'Metro', title: 'Transit diagram', onclick: () => setView('metro') }),
           viewBtns.list = h('button', { type: 'button', 'aria-pressed': 'false', text: 'List', onclick: () => setView('list') }),
         ]),
         h('button', { type: 'button', class: 'pw-icon', 'aria-label': 'Reset the view', title: 'Reset the view', onclick: () => reset(true) },
@@ -355,9 +422,17 @@
     card = h('aside', { class: 'pw-card pw-glass', 'aria-live': 'polite', hidden: true });
     stepper = h('div', { class: 'pw-step pw-glass', hidden: true });
     listEl = h('div', { class: 'pw-list', hidden: true });
-    hint = h('p', { class: 'pw-hint', text: 'Drag to turn · scroll or pinch to zoom · right-drag to pan · click a stop' });
+    metroEl = h('div', { class: 'pw-metro', hidden: true });
+    hint = h('p', { class: 'pw-hint' });
+    tiltCue = h('button', { type: 'button', class: 'pw-tilt', onclick: () => isFlat() ? go3D() : goFlat() });
+    const zoomBtn = (label, k, path) => h('button', { type: 'button', class: 'pw-icon', 'aria-label': label, title: label,
+      onclick: () => { userInput(); fly = null; state.free = true; cam.dist = clampDist(cam.dist * k); kick(); } }, [svgIcon(path)]);
+    zoomBox = h('div', { class: 'pw-zoom' }, [
+      zoomBtn('Zoom in', .84, '<path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'),
+      zoomBtn('Zoom out', 1 / .84, '<path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'),
+    ]);
 
-    root.append(stage, listEl, top, tracksNav, card, stepper, hint);
+    root.append(stage, listEl, metroEl, top, tracksNav, card, stepper, tiltCue, zoomBox, hint);
     document.body.append(root);
     buildList();
     bindStage();
@@ -367,11 +442,22 @@
 
   /* ───────────────────────────────────────────────────────── state ── */
 
-  const state = { open: false, view: 'map', track: null, stop: null, hover: null, tour: null, auto: true };
+  /* `free` is false while the camera is in its overview: then the distance
+     follows the tilt, so the whole map fits whether it is flat or in 3D.
+     Zooming, panning or flying to a stop sets it; Flat, 3D and reset clear it. */
+  const state = { open: false, view: 'map', track: null, stop: null, hover: null, tour: null, auto: true, free: false };
   const cam = { yaw: .55, pitch: .38, dist: 13, target: [0, .1, 0], fov: 46 * Math.PI / 180 };
   const HOME = { yaw: .55, pitch: .38, dist: 13, target: [0, .1, 0] };
+  /* straight down, less a hair, so yaw still reads as a turn of the dial */
+  const FLAT = { pitch: Math.PI / 2 - .015 };
   let W = 0, H = 0, DPR = 1, F = 1, shiftX = 0, shiftTarget = 0, shiftY = 0, shiftYTarget = 0;
   let fly = null, raf = 0, last = 0, spin = 0, lastInput = 0, returnFocus = null, onCloseCb = null;
+  let tiltTo = null, flatDist = 16, maxDist = 22, wasFlat = null, flatOffX = 0, flatOffY = 0, baseShiftX = 0, baseShiftY = 0;
+
+  const clamp01 = x => Math.max(0, Math.min(1, x));
+  /* 0 in the 3D home view, 1 seen from straight above */
+  const flatness = () => clamp01((cam.pitch - HOME.pitch) / (FLAT.pitch - HOME.pitch));
+  const isFlat = () => flatness() > .5;
 
   function resize() {
     if (!state.open) return;
@@ -380,7 +466,46 @@
     stage.width = Math.round(W * DPR); stage.height = Math.round(H * DPR);
     F = (H / 2) / Math.tan(cam.fov / 2);
     if (W < 860) F *= Math.min(1, W / 760);   /* narrow screens: pull back */
+    fitFlat();
   }
+
+  /* The distance at which the flat view fits the space the panels leave.
+     Found by bisection on the real projection, so it holds at any size. */
+  function fitFlat() {
+    if (!W || !stopList.length) return;
+    let left = 14, right = W - 14, top = 130, bottom = H - 70;
+    if (W >= 860) {
+      left = tracksNav.getBoundingClientRect().right + 12;
+      right = card.hidden ? W - 14 : card.getBoundingClientRect().left - 12;
+      top = 118;
+    } else {
+      top = tracksNav.getBoundingClientRect().bottom + 12;
+      bottom = H - (card.hidden ? 64 : Math.max(64, card.getBoundingClientRect().height + 20));
+    }
+    const availW = Math.max(160, right - left - (W >= 860 ? 120 : 70));   /* labels hang off to the right */
+    const availH = Math.max(160, bottom - top);
+    const save = { pitch: cam.pitch, dist: cam.dist, target: cam.target, sx: shiftX, sy: shiftY };
+    cam.pitch = FLAT.pitch; cam.target = HOME.target.slice(); shiftX = 0; shiftY = 0;
+    let lo = 3, hi = 60;
+    for (let it = 0; it < 24; it++) {
+      cam.dist = (lo + hi) / 2;
+      let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+      stopList.forEach(s => { const q = project(s.pos); x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]); });
+      if (x1 - x0 <= availW && y1 - y0 <= availH) hi = cam.dist; else lo = cam.dist;
+    }
+    /* how far the star's box sits from the screen centre at that distance
+       (labels hang right, so allow for them), to centre it in the overview */
+    cam.dist = hi;
+    let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+    stopList.forEach(s => { const q = project(s.pos); x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]); });
+    flatOffX = (x0 + x1 + (W >= 860 ? 120 : 70)) / 2 - W / 2;
+    flatOffY = (y0 + y1) / 2 - H / 2 - (W >= 860 ? 0 : (top - 70) / 2);
+    cam.pitch = save.pitch; cam.dist = save.dist; cam.target = save.target; shiftX = save.sx; shiftY = save.sy;
+    flatDist = hi;
+    maxDist = Math.max(22, flatDist * 1.25);
+  }
+  /* the overview distance for the current tilt */
+  const overviewDist = () => HOME.dist + (flatDist - HOME.dist) * flatness();
 
   /* world → screen: [x, y, depth, scale] */
   function project(p) {
@@ -411,13 +536,49 @@
       if (k >= 1) fly = null;
       moving = true;
     }
+    if (tiltTo != null) {
+      const d = tiltTo - cam.pitch;
+      if (Math.abs(d) < .002 || reduceMotion.matches) { cam.pitch = tiltTo; tiltTo = null; }
+      else cam.pitch += d * Math.min(1, dt * 9);
+      moving = true;
+    }
+    /* overview: the camera backs off as it flattens so the whole star fits */
+    if (!state.free && !fly) {
+      const want = overviewDist();
+      if (Math.abs(want - cam.dist) > .002) { cam.dist += (want - cam.dist) * Math.min(1, dt * 10); moving = true; }
+      for (let c = 0; c < 3; c++) cam.target[c] += (HOME.target[c] - cam.target[c]) * Math.min(1, dt * 10);
+    }
     if (Math.abs(spin) > .0001) { cam.yaw += spin; spin *= .92; moving = true; }
-    if (state.auto && !reduceMotion.matches && now - lastInput > 4000 && !state.stop) { cam.yaw += dt * .06; moving = true; }
+    if (state.auto && !reduceMotion.matches && now - lastInput > 4000 && !state.stop && flatness() < .5) { cam.yaw += dt * .06; moving = true; }
+    syncTilt();
+    /* in the overview the flat star is centred by its own box, not its axis */
+    const ov = state.free ? 0 : flatness();
+    shiftTarget = baseShiftX - flatOffX * ov;
+    shiftYTarget = baseShiftY - flatOffY * ov;
     if (Math.abs(shiftTarget - shiftX) > .5) { shiftX += (shiftTarget - shiftX) * Math.min(1, dt * 8); moving = true; } else shiftX = shiftTarget;
     if (Math.abs(shiftYTarget - shiftY) > .5) { shiftY += (shiftYTarget - shiftY) * Math.min(1, dt * 8); moving = true; } else shiftY = shiftYTarget;
     if (state.view === 'map') draw(now);
     if (state.tour && now >= state.tour.next) tourStep();
-    if (moving || state.stop || state.hover || state.tour || state.auto) raf = requestAnimationFrame(frame);
+    if (state.view === 'map' ? (moving || state.stop || state.hover || state.tour || state.auto) : !!state.tour) raf = requestAnimationFrame(frame);
+  }
+
+  /* Flat and 3D are one canvas at two tilts: keep the buttons, the cue
+     and the hint in step with wherever the camera is. */
+  function syncTilt() {
+    if (state.view !== 'map') return;
+    const flat = isFlat();
+    if (flat === wasFlat) return;
+    wasFlat = flat;
+    viewBtns.flat.setAttribute('aria-pressed', String(flat));
+    viewBtns.map.setAttribute('aria-pressed', String(!flat));
+    const touch = coarse.matches;
+    tiltCue.classList.toggle('up', !flat);
+    tiltCue.replaceChildren(
+      svgIcon('<g class="chev"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>'),
+      flat ? (touch ? 'Swipe up to tilt into 3D' : 'Scroll to tilt into 3D') : (touch ? 'Swipe down to flatten' : 'Scroll up to flatten'));
+    hint.textContent = flat
+      ? 'Scroll to tilt · drag to turn · ± to zoom · click a stop'
+      : 'Scroll up to flatten · drag to turn · right-drag to pan · ± to zoom · click a stop';
   }
   const kick = () => { if (!raf && state.open) { last = performance.now(); raf = requestAnimationFrame(frame); } };
 
@@ -465,16 +626,30 @@
       ctx.strokeStyle = 'rgba(160,175,220,' + (r === 5 ? .16 : .08) + ')';
       ctx.stroke();
     });
+    /* In 3D the axis reads bottom-to-top; from above it collapses to a point,
+       so the labels move: foundations at the centre, the deep end on the rim. */
+    const fl = flatness();
     const a0 = project([0, y0, 0]), a1 = project([0, LAYOUT.height / 2 + .6, 0]);
-    ctx.strokeStyle = 'rgba(160,175,220,.14)';
-    ctx.setLineDash([2, 5]);
-    ctx.beginPath(); ctx.moveTo(a0[0], a0[1]); ctx.lineTo(a1[0], a1[1]); ctx.stroke();
-    ctx.setLineDash([]);
     ctx.font = '500 10px "JetBrains Mono", monospace';
-    ctx.fillStyle = 'rgba(160,175,220,.55)';
     ctx.textAlign = 'center';
-    ctx.fillText('DEEPER', a1[0], a1[1] - 8);
-    ctx.fillText('FOUNDATIONS', a0[0], a0[1] + 16);
+    if (fl < .8) {
+      const k = 1 - fl / .8;
+      ctx.strokeStyle = 'rgba(160,175,220,' + (.14 * k).toFixed(3) + ')';
+      ctx.setLineDash([2, 5]);
+      ctx.beginPath(); ctx.moveTo(a0[0], a0[1]); ctx.lineTo(a1[0], a1[1]); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = 'rgba(160,175,220,' + (.55 * k).toFixed(3) + ')';
+      ctx.fillText('DEEPER', a1[0], a1[1] - 8);
+      ctx.fillText('FOUNDATIONS', a0[0], a0[1] + 16);
+    } else {
+      const k = (fl - .8) / .2;
+      ctx.fillStyle = 'rgba(160,175,220,' + (.6 * k).toFixed(3) + ')';
+      ctx.fillText('FOUNDATIONS', a0[0], a0[1] + 4);
+      /* the rim label sits where ring 5 is highest on screen */
+      let best = null;
+      for (let i = 0; i < 72; i++) { const a = i / 72 * TAU, q = project([Math.cos(a) * 5, y0, Math.sin(a) * 5]); if (!best || q[1] < best[1]) best = q; }
+      ctx.fillText('THE DEEP END', best[0], best[1] - 7);
+    }
 
     const focus = state.track ? trackById[state.track] : null;
     const trackAlpha = t => !focus || focus === t ? 1 : .13;
@@ -674,12 +849,14 @@
       }
       drag = { x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, moved: 0, pan: e.button === 2 || e.shiftKey };
       spin = 0;
+      tiltTo = null;
     });
     stage.addEventListener('pointermove', e => {
       if (pointers.has(e.pointerId)) pointers.set(e.pointerId, [e.clientX, e.clientY]);
       if (pinch && pointers.size === 2) {
         const [a, b] = Array.from(pointers.values());
         const d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+        state.free = true;
         cam.dist = clampDist(pinch.dist * pinch.d / Math.max(d, 1));
         const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
         pan(mx - pinch.mx, my - pinch.my);
@@ -695,7 +872,7 @@
         if (drag.pan) pan(dx, dy);
         else {
           cam.yaw -= dx * .0065;
-          cam.pitch = Math.max(-.15, Math.min(1.35, cam.pitch + dy * .005));
+          cam.pitch = Math.max(-.15, Math.min(FLAT.pitch, cam.pitch + dy * .005));
           spin = -dx * .0065;
         }
         kick();
@@ -722,17 +899,28 @@
     stage.addEventListener('pointerup', end);
     stage.addEventListener('pointercancel', end);
     stage.addEventListener('pointerleave', () => { if (state.hover) { state.hover = null; kick(); } });
+    /* Scrolling tilts: down leans the flat map over into 3D, up flattens it
+       again. A pinch (ctrl + wheel on a trackpad) zooms; a sideways swipe turns. */
     stage.addEventListener('wheel', e => {
       e.preventDefault();
       userInput();
       fly = null;
-      cam.dist = clampDist(cam.dist * Math.exp(e.deltaY * (e.ctrlKey ? .01 : .0014)));
+      const unit = e.deltaMode === 1 ? 18 : e.deltaMode === 2 ? H : 1;
+      const dy = e.deltaY * unit, dx = e.deltaX * unit;
+      if (e.ctrlKey) {
+        state.free = true;
+        cam.dist = clampDist(cam.dist * Math.exp(dy * .01));
+      } else {
+        if (Math.abs(dy) >= Math.abs(dx)) tiltTo = Math.max(HOME.pitch, Math.min(FLAT.pitch, (tiltTo == null ? cam.pitch : tiltTo) - dy * .0017));
+        else cam.yaw += dx * .004;
+      }
       kick();
     }, { passive: false });
   }
 
-  const clampDist = d => Math.max(3.5, Math.min(22, d));
+  const clampDist = d => Math.max(3.5, Math.min(maxDist, d));
   function pan(dx, dy) {
+    state.free = true;
     const k = cam.dist / F;
     const cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw);
     cam.target[0] -= cy * dx * k;
@@ -746,10 +934,10 @@
     if (e.target !== stage) return;
     const step = e.shiftKey ? .3 : .1;
     const k = { ArrowLeft: () => { cam.yaw += step; }, ArrowRight: () => { cam.yaw -= step; },
-      ArrowUp: () => { cam.pitch = Math.min(1.35, cam.pitch + step * .6); }, ArrowDown: () => { cam.pitch = Math.max(-.15, cam.pitch - step * .6); },
-      '+': () => { cam.dist = clampDist(cam.dist * .88); }, '=': () => { cam.dist = clampDist(cam.dist * .88); },
-      '-': () => { cam.dist = clampDist(cam.dist / .88); } }[e.key];
-    if (k) { e.preventDefault(); userInput(); fly = null; k(); kick(); }
+      ArrowUp: () => { cam.pitch = Math.min(FLAT.pitch, cam.pitch + step * .6); }, ArrowDown: () => { cam.pitch = Math.max(-.15, cam.pitch - step * .6); },
+      '+': () => { state.free = true; cam.dist = clampDist(cam.dist * .88); }, '=': () => { state.free = true; cam.dist = clampDist(cam.dist * .88); },
+      '-': () => { state.free = true; cam.dist = clampDist(cam.dist / .88); } }[e.key];
+    if (k) { e.preventDefault(); userInput(); fly = null; tiltTo = null; k(); kick(); }
   }
 
   function trapTab(e) {
@@ -783,16 +971,32 @@
     const pts = t.stops.map(id => stops[id].pos);
     const c = [0, 1, 2].map(i => pts.reduce((a, p) => a + p[i], 0) / pts.length);
     const rad = Math.max(...pts.map(p => Math.hypot(p[0] - c[0], p[1] - c[1], p[2] - c[2])));
-    flyTo({ target: c, dist: clampDist(rad * 2.9 + 2), yaw: facingYaw(c) + .5, pitch: .38 }, 1100);
+    state.free = true; tiltTo = null;
+    /* seen from above, a track is framed without leaving the flat view */
+    if (isFlat()) flyTo({ target: c, dist: clampDist(Math.min(flatDist, rad * 3.1 + 3)), pitch: FLAT.pitch }, 1000);
+    else flyTo({ target: c, dist: clampDist(rad * 2.9 + 2), yaw: facingYaw(c) + .5, pitch: .38 }, 1100);
   }
+
+  /* back to the overview at a given tilt; keeps a chosen stop in frame */
+  function tiltView(pitch) {
+    if (state.view !== 'map') setView('map');
+    userInput(); tiltTo = null;
+    if (state.stop) { flyTo({ pitch }, 900); return; }
+    state.free = false;
+    const f = clamp01((pitch - HOME.pitch) / (FLAT.pitch - HOME.pitch));
+    flyTo({ pitch, dist: HOME.dist + (flatDist - HOME.dist) * f, target: HOME.target.slice() }, 950);
+  }
+  const goFlat = () => tiltView(FLAT.pitch);
+  const go3D = () => tiltView(HOME.pitch);
 
   function reset(animate) {
     stopTour();
-    state.track = null; state.stop = null;
+    state.track = null; state.stop = null; state.free = false; tiltTo = null;
     syncTracks();
     showIntro();
     setHash();
-    flyTo({ yaw: HOME.yaw, pitch: HOME.pitch, dist: HOME.dist, target: HOME.target.slice() }, animate ? 900 : 0);
+    if (state.view === 'map') flyTo({ yaw: HOME.yaw, pitch: FLAT.pitch, dist: flatDist, target: HOME.target.slice() }, animate ? 900 : 0);
+    else if (state.view === 'metro') metroEl.scrollTo({ left: 0, top: 0, behavior: animate && !reduceMotion.matches ? 'smooth' : 'auto' });
   }
 
   /* ───────────────────────────────────────────────────────── actions ── */
@@ -807,6 +1011,7 @@
       showTrackCard(t);
       if (frame && state.view === 'map') frameTrack(t);
       if (state.view === 'list') { const col = listEl.querySelector('[data-col="' + id + '"]'); if (col) col.scrollIntoView({ block: 'nearest', behavior: reduceMotion.matches ? 'auto' : 'smooth' }); }
+      if (state.view === 'metro') metroShow(t.stops[0], true);
     } else showIntro();
     setHash();
   }
@@ -822,8 +1027,11 @@
     showStopCard(s);
     if (state.view === 'map') {
       const p = s.pos;
-      flyTo({ target: p.slice(), dist: clampDist(Math.min(cam.dist, 7.2)), yaw: fromMap ? cam.yaw : facingYaw(p) + .35 }, 1000);
+      state.free = true; tiltTo = null;
+      if (isFlat()) flyTo({ target: p.slice(), dist: clampDist(Math.min(cam.dist, 9)), pitch: FLAT.pitch }, 1000);
+      else flyTo({ target: p.slice(), dist: clampDist(Math.min(cam.dist, 7.2)), yaw: fromMap ? cam.yaw : facingYaw(p) + .35 }, 1000);
     }
+    if (state.view === 'metro' && !fromMap) metroShow(id);
     setHash();
   }
 
@@ -866,13 +1074,15 @@
     if (W >= 860) {
       const left = tracksNav.getBoundingClientRect().right + 16;
       const right = card.hidden ? W - 16 : card.getBoundingClientRect().left - 16;
-      shiftTarget = (left + right) / 2 - W / 2;
-      shiftYTarget = 0;
+      baseShiftX = (left + right) / 2 - W / 2;
+      baseShiftY = 0;
     } else {
       /* phones: the card is a bottom sheet, so lift the map above it */
-      shiftTarget = 0;
-      shiftYTarget = card.hidden ? 0 : -Math.min(H * .24, card.getBoundingClientRect().height * .5);
+      baseShiftX = 0;
+      baseShiftY = card.hidden ? 0 : -Math.min(H * .24, card.getBoundingClientRect().height * .5);
     }
+    fitFlat();
+    syncMetro();
     renderStepper();
     kick();
   }
@@ -882,6 +1092,7 @@
     card.hidden = false;
     card.scrollTop = 0;
     listEl.classList.add('has-card');
+    metroEl.classList.add('has-card');
     syncTracks();
   }
 
@@ -898,7 +1109,7 @@
   };
 
   function showIntro() {
-    if (W && W < 860) { card.hidden = true; listEl.classList.remove('has-card'); syncTracks(); return; }
+    if ((W && W < 860) || state.view !== 'map') { card.hidden = true; listEl.classList.remove('has-card'); metroEl.classList.remove('has-card'); syncTracks(); return; }
     const first = trackById.swe ? trackById.swe : tracks[0];
     setCard([
       h('div', { class: 'pw-kicker', text: 'How to read the map' }),
@@ -907,7 +1118,7 @@
         h('li', null, [legendSvg('line'), h('span', { text: 'A track: one route from start to finish. Pick one on the left.' })]),
         h('li', null, [legendSvg('stop'), h('span', { text: 'A stop: a few chapters of one guide. Bigger dots hold more.' })]),
         h('li', null, [legendSvg('inter'), h('span', { text: 'An interchange: tracks meet here. Change lines to switch direction.' })]),
-        h('li', null, [legendSvg('height'), h('span', { text: 'Height is depth: foundations at the bottom, the deep end at the top.' })]),
+        h('li', null, [legendSvg('height'), h('span', { text: 'Depth: from above, foundations sit in the middle and the deep end at the rim. Tilt into 3D and the same depth becomes height.' })]),
         h('li', null, [legendSvg('wip'), h('span', { text: 'Dashed: a guide still being written.' })]),
       ]),
       h('p', { class: 'pw-skip' }, [
@@ -1006,7 +1217,7 @@
   function renderStepper() {
     const t = state.track ? trackById[state.track] : null;
     const i = t && state.stop ? t.stops.indexOf(state.stop) : -1;
-    if (!t || state.view !== 'map') { stepper.hidden = true; return; }
+    if (!t || state.view === 'list') { stepper.hidden = true; syncCue(); return; }
     stepper.hidden = false;
     stepper.style.setProperty('--c', t.color);
     const go = d => () => { stopTour(); const j = i < 0 ? 0 : i + d; if (j >= 0 && j < t.stops.length) selectStop(t.stops[j], t.id); };
@@ -1019,6 +1230,15 @@
       reduceMotion.matches ? null : h('button', { type: 'button', class: 'pw-play', onclick: () => state.tour ? stopTour() : startTour(t.id) },
         [state.tour ? 'Pause' : '▶ Fly']),
     );
+    syncCue();
+  }
+
+  /* the tilt cue and the zoom buttons belong to the canvas; the stepper
+     takes the cue's place while a track is chosen */
+  function syncCue() {
+    const map = state.view === 'map';
+    tiltCue.hidden = !map || !stepper.hidden;
+    zoomBox.hidden = !map;
   }
 
   function buildList() {
@@ -1046,18 +1266,263 @@
 
   function setView(v) {
     state.view = v;
-    viewBtns.map.setAttribute('aria-pressed', String(v === 'map'));
+    wasFlat = null;
+    if (v !== 'map') ['flat', 'map'].forEach(k => viewBtns[k].setAttribute('aria-pressed', 'false'));
+    viewBtns.metro.setAttribute('aria-pressed', String(v === 'metro'));
     viewBtns.list.setAttribute('aria-pressed', String(v === 'list'));
     listEl.hidden = v !== 'list';
+    if (v === 'metro' && !metro) buildMetro();
+    metroEl.hidden = v !== 'metro';
     stage.style.visibility = v === 'map' ? '' : 'hidden';
-    hint.hidden = v !== 'map';
+    hint.hidden = v === 'list';
+    if (v === 'metro') hint.textContent = 'Scroll or drag to ride along the lines · click a station';
     if (v === 'list') {
       stopTour();
       const col = state.track && listEl.querySelector('[data-col="' + state.track + '"]');
       if (col) col.scrollIntoView({ block: 'nearest' });
     }
+    if (!state.track && !state.stop) showIntro();
+    if (v === 'metro') { syncMetro(); if (state.stop) metroShow(state.stop); else if (state.track) metroShow(trackById[state.track].stops[0], true); }
+    syncTilt();
     renderStepper();
     kick();
+  }
+
+  /* ───────────────────────────────────────────────────────── metro ── */
+
+  /* A transit diagram of the same tracks. Columns are depth: a stop sits one
+     column right of every stop that comes before it on any track (longest
+     path through the union of the tracks). Rows are tracks: each track gets
+     a home row, the row order chosen so that tracks sharing interchanges sit
+     next to each other, and an interchange sits between its tracks' rows.
+     Lines run octilinear (flat, then 45°), side by side through stations. */
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  const sv = (tag, attrs, kids) => {
+    const n = document.createElementNS(SVGNS, tag);
+    if (attrs) Object.keys(attrs).forEach(k => {
+      if (k === 'text') n.textContent = attrs[k];
+      else if (k.slice(0, 2) === 'on') n.addEventListener(k.slice(2), attrs[k]);
+      else if (attrs[k] != null && attrs[k] !== false) n.setAttribute(k, attrs[k]);
+    });
+    (kids || []).forEach(c => { if (c) n.append(c); });
+    return n;
+  };
+  const MET = { col: 112, row: 84, left: 216, top: 150, off: 6, lw: 5, gap: .7 };
+  let metro = null;
+
+  function metroLayout() {
+    const ids = stopList.map(s => s.id);
+    const succ = {}, pred = {};
+    ids.forEach(id => { succ[id] = new Set(); pred[id] = new Set(); });
+    tracks.forEach(t => t.stops.forEach((id, i) => { if (i) { succ[t.stops[i - 1]].add(id); pred[id].add(t.stops[i - 1]); } }));
+    /* if two tracks ever disagree on order, drop the edge that closes the loop */
+    const mark = {};
+    const dfs = u => {
+      mark[u] = 1;
+      Array.from(succ[u]).forEach(v => { if (mark[v] === 1) { succ[u].delete(v); pred[v].delete(u); } else if (!mark[v]) dfs(v); });
+      mark[u] = 2;
+    };
+    ids.forEach(id => { if (!mark[id]) dfs(id); });
+    const layer = {}, indeg = {}, q = [];
+    ids.forEach(id => { layer[id] = 0; indeg[id] = pred[id].size; if (!indeg[id]) q.push(id); });
+    while (q.length) { const u = q.shift(); succ[u].forEach(v => { layer[v] = Math.max(layer[v], layer[u] + 1); if (--indeg[v] === 0) q.push(v); }); }
+    /* a line's first stop moves up to sit just before its next stop */
+    ids.forEach(id => { if (!pred[id].size && succ[id].size) layer[id] = Math.max(layer[id], Math.min(...Array.from(succ[id]).map(v => layer[v])) - 1); });
+
+    /* row order: try every order of the tracks (8! is small) and keep the one
+       where interchanges span the fewest rows */
+    const K = tracks.length;
+    const shared = stopList.filter(s => s.memberships.length > 1).map(s => s.memberships.map(m => m.track.k));
+    let bestOrder = tracks.map(t => t.k), bestCost = Infinity;
+    if (K <= 9) {
+      const perm = tracks.map(t => t.k), row = new Array(K), used = new Array(K).fill(false);
+      const rec = d => {
+        if (d === K) {
+          perm.forEach((k, r) => { row[k] = r; });
+          let c = 0;
+          for (let i = 0; i < shared.length; i++) { let lo = 99, hi = -1; const sh = shared[i]; for (let j = 0; j < sh.length; j++) { const r = row[sh[j]]; if (r < lo) lo = r; if (r > hi) hi = r; } c += (hi - lo) * (hi - lo); }
+          if (c < bestCost) { bestCost = c; bestOrder = perm.slice(); }
+          return;
+        }
+        for (let k = 0; k < K; k++) if (!used[k]) { used[k] = true; perm[d] = k; rec(d + 1); used[k] = false; }
+      };
+      rec(0);
+    }
+    const homeRow = {};
+    bestOrder.forEach((k, r) => { homeRow[k] = r; });
+
+    /* place: x from the layer, y from the mean home row, then spread apart
+       anything in one column that would sit too close */
+    const pos = {};
+    const byLayer = {};
+    stopList.forEach(s => {
+      const want = s.memberships.reduce((a, m) => a + homeRow[m.track.k], 0) / s.memberships.length;
+      (byLayer[layer[s.id]] = byLayer[layer[s.id]] || []).push({ s, want });
+    });
+    Object.keys(byLayer).forEach(L => {
+      const col = byLayer[L].sort((a, b) => a.want - b.want);
+      const y = col.map(c => c.want);
+      for (let i = 1; i < y.length; i++) y[i] = Math.max(y[i], y[i - 1] + MET.gap);
+      const shift = col.reduce((a, c, i) => a + c.want - y[i], 0) / col.length;
+      col.forEach((c, i) => { pos[c.s.id] = { x: MET.left + (+L) * MET.col, y: MET.top + Math.max(-.4, y[i] + shift) * MET.row }; });
+    });
+    const nLayers = Math.max(...ids.map(id => layer[id])) + 1;
+    return { pos, homeRow, nLayers, order: bestOrder };
+  }
+
+  /* a station's own offset for each line through it, so lines run side by side */
+  const lineOff = (s, t, homeRow) => {
+    const mem = s.memberships.slice().sort((a, b) => homeRow[a.track.k] - homeRow[b.track.k]);
+    const i = mem.findIndex(m => m.track === t);
+    return (i - (mem.length - 1) / 2) * MET.off;
+  };
+
+  /* flat, then 45°, then flat: the diagonal sits midway between stations */
+  function octi(a, b) {
+    const dx = b[0] - a[0], dy = b[1] - a[1], ady = Math.abs(dy);
+    if (ady < .5) return [a, b];
+    if (dx > ady + 8) { const m = (a[0] + b[0]) / 2; return [a, [m - ady / 2, a[1]], [m + ady / 2, b[1]], b]; }
+    return [a, b];
+  }
+  function roundPath(pts, r) {
+    let d = 'M' + pts[0][0].toFixed(1) + ' ' + pts[0][1].toFixed(1);
+    for (let i = 1; i < pts.length - 1; i++) {
+      const p = pts[i], a = pts[i - 1], b = pts[i + 1];
+      const la = Math.hypot(p[0] - a[0], p[1] - a[1]), lb = Math.hypot(b[0] - p[0], b[1] - p[1]);
+      const k = Math.min(r, la / 2, lb / 2);
+      const p1 = [p[0] - (p[0] - a[0]) / la * k, p[1] - (p[1] - a[1]) / la * k], p2 = [p[0] + (b[0] - p[0]) / lb * k, p[1] + (b[1] - p[1]) / lb * k];
+      d += ' L' + p1[0].toFixed(1) + ' ' + p1[1].toFixed(1) + ' Q' + p[0].toFixed(1) + ' ' + p[1].toFixed(1) + ' ' + p2[0].toFixed(1) + ' ' + p2[1].toFixed(1);
+    }
+    const e = pts[pts.length - 1];
+    return d + ' L' + e[0].toFixed(1) + ' ' + e[1].toFixed(1);
+  }
+
+  function buildMetro() {
+    const L = metroLayout(), pos = L.pos;
+    /* every point each line passes through, station by station */
+    const route = t => {
+      const pts = [];
+      const term = [MET.left - 70, MET.top + L.homeRow[t.k] * MET.row];
+      let prev = term;
+      pts.push(term);
+      t.stops.forEach(id => {
+        const s = stops[id], p = [pos[id].x, pos[id].y + lineOff(s, t, L.homeRow)];
+        octi(prev, p).slice(1).forEach(q => pts.push(q));
+        prev = p;
+      });
+      return { pts, term };
+    };
+    /* nudge stations off lines that merely pass by them (two rounds) */
+    for (let round = 0; round < 2; round++) {
+      tracks.forEach(t => {
+        const { pts } = route(t);
+        stopList.forEach(s => {
+          if (s.memberships.some(m => m.track === t)) return;
+          const P = pos[s.id];
+          for (let i = 0; i < pts.length - 1; i++) {
+            const a = pts[i], b = pts[i + 1];
+            if (P.x <= Math.min(a[0], b[0]) + 1 || P.x >= Math.max(a[0], b[0]) - 1) continue;
+            const y = a[1] + (b[1] - a[1]) * (P.x - a[0]) / (b[0] - a[0]);
+            const d = P.y - y;
+            if (Math.abs(d) < 15) P.y += (d >= 0 ? 1 : -1) * (15 - Math.abs(d));
+          }
+        });
+      });
+    }
+
+    const maxY = Math.max(...Object.values(pos).map(p => p.y));
+    const Wsv = MET.left + (L.nLayers - 1) * MET.col + 230, Hsv = maxY + 70;
+    const svg = sv('svg', { width: Wsv, height: Hsv, viewBox: '0 0 ' + Wsv + ' ' + Hsv, role: 'group', 'aria-label': 'Metro map of the tracks' });
+
+    /* depth columns and the axis along the top */
+    const grid = sv('g', { 'aria-hidden': 'true' });
+    for (let c = 0; c < L.nLayers; c++) grid.append(sv('line', { x1: MET.left + c * MET.col, x2: MET.left + c * MET.col, y1: 46, y2: Hsv - 20, stroke: 'rgba(160,175,220,.05)' }));
+    grid.append(sv('line', { x1: MET.left, x2: Wsv - 60, y1: 40, y2: 40, stroke: 'rgba(160,175,220,.22)' }));
+    grid.append(sv('path', { d: 'M' + (Wsv - 66) + ' 35 L' + (Wsv - 58) + ' 40 L' + (Wsv - 66) + ' 45', fill: 'none', stroke: 'rgba(160,175,220,.45)', 'stroke-width': 1.5 }));
+    grid.append(sv('text', { x: MET.left, y: 30, class: 'pw-axis', text: 'FOUNDATIONS' }));
+    grid.append(sv('text', { x: Wsv - 60, y: 30, class: 'pw-axis', 'text-anchor': 'end', text: 'THE DEEP END' }));
+    svg.append(grid);
+
+    /* lines: a soft glow under a solid core, one group per track */
+    const lines = [];
+    tracks.slice().sort((a, b) => L.homeRow[b.k] - L.homeRow[a.k]).forEach(t => {
+      const { pts, term } = route(t);
+      const d = roundPath(pts, 14);
+      const g = sv('g', { class: 'pw-ml', 'data-track': t.id, 'aria-hidden': 'true' }, [
+        sv('path', { d, class: 'glow', stroke: t.color, 'stroke-width': MET.lw + 9 }),
+        sv('path', { d, stroke: t.color, 'stroke-width': MET.lw }),
+      ]);
+      /* the terminus: a coloured roundel with the line's name */
+      const label = sv('text', { x: term[0] - 16, y: term[1] + 4, 'text-anchor': 'end', fill: t.color, text: t.name });
+      g.append(sv('g', { class: 'pw-term' }, [sv('circle', { cx: term[0], cy: term[1], r: 7, fill: '#05060B', stroke: t.color, 'stroke-width': 3.5 }), label]));
+      svg.append(g);
+      lines.push({ t, g });
+    });
+
+    /* stations */
+    const st = {};
+    const stations = sv('g');
+    stopList.forEach(s => {
+      const P = pos[s.id], mem = s.memberships;
+      const offs = mem.map(m => lineOff(s, m.track, L.homeRow));
+      const lo = Math.min(...offs), hi = Math.max(...offs);
+      const g = sv('g', { class: 'pw-ms' + (mem.length > 1 ? ' ix' : ''), tabindex: '0', role: 'button',
+        'aria-label': s.name + ', in ' + s.guide + (mem.length > 1 ? ', interchange for ' + mem.map(m => m.track.name).join(', ') : ', on ' + mem[0].track.name),
+        onclick: () => selectStop(s.id, state.track && mem.some(m => m.track.id === state.track) ? state.track : null, 'metro'),
+        onkeydown: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectStop(s.id, null, 'metro'); } } });
+      g.append(sv('title', { text: s.name + ' — ' + s.guide + ' · ' + countOf(s) }));
+      g.append(sv('rect', { class: 'hit', x: P.x - 14, y: P.y + lo - 14, width: 28, height: hi - lo + 28, rx: 14, fill: 'transparent' }));
+      g.append(sv('rect', { class: 'ring', x: P.x - 13, y: P.y + lo - 13, width: 26, height: hi - lo + 26, rx: 13 }));
+      if (s.wip) g.append(sv('circle', { cx: P.x, cy: P.y, r: 6.5, fill: '#05060B', stroke: '#C8CDDC', 'stroke-width': 2.2, 'stroke-dasharray': '3 3' }));
+      else if (mem.length > 1) g.append(sv('rect', { x: P.x - 7.5, y: P.y + lo - 7.5, width: 15, height: hi - lo + 15, rx: 7.5, fill: '#ECEEF4', stroke: '#05060B', 'stroke-width': 2.5 }));
+      else g.append(sv('circle', { cx: P.x, cy: P.y, r: 6.5, fill: '#05060B', stroke: mem[0].track.color, 'stroke-width': 3.5 }));
+      /* labels lean up and to the right, away from the lines */
+      const ty = P.y + lo - 11, tx = P.x + 6;
+      g.append(sv('text', { class: 'lbl', x: tx, y: ty, transform: 'rotate(-30 ' + tx + ' ' + ty + ')', text: s.name }));
+      if (mem.some(m => m.i === 0)) g.append(sv('text', { class: 'sub', x: P.x, y: P.y + hi + 22, 'text-anchor': 'middle', text: 'START' }));
+      stations.append(g);
+      st[s.id] = { g, s, x: P.x, y: P.y + (lo + hi) / 2 };
+    });
+    svg.append(stations);
+
+    const inner = h('div', { class: 'pw-metro-in' }, [svg]);
+    metroEl.append(inner);
+    metro = { svg, inner, st, lines };
+
+    /* drag the pane like a map (mouse); touch scrolls natively */
+    let md = null;
+    metroEl.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'mouse' || e.button !== 0 || e.target.closest('.pw-ms')) return;
+      md = { x: e.clientX, y: e.clientY, l: metroEl.scrollLeft, t: metroEl.scrollTop, moved: 0 };
+    });
+    window.addEventListener('pointermove', e => {
+      if (!md) return;
+      const dx = e.clientX - md.x, dy = e.clientY - md.y;
+      if (Math.abs(dx) + Math.abs(dy) > 3) metroEl.classList.add('is-dragging');
+      metroEl.scrollLeft = md.l - dx; metroEl.scrollTop = md.t - dy;
+    });
+    window.addEventListener('pointerup', () => { md = null; metroEl.classList.remove('is-dragging'); });
+  }
+
+  function syncMetro() {
+    if (!metro) return;
+    const f = state.track;
+    metro.lines.forEach(L => L.g.classList.toggle('dim', !!f && L.t.id !== f));
+    Object.values(metro.st).forEach(o => {
+      o.g.classList.toggle('dim', !!f && !o.s.memberships.some(m => m.track.id === f));
+      o.g.classList.toggle('sel', state.stop === o.s.id);
+    });
+  }
+
+  /* scroll a station into the part of the pane the panels leave clear */
+  function metroShow(id, start) {
+    if (!metro || !metro.st[id]) return;
+    const o = metro.st[id];
+    const left = W >= 860 ? 310 : 12, right = W >= 860 ? (card.hidden ? W - 22 : card.getBoundingClientRect().left - 16) : W - 12;
+    const top = W >= 860 ? 150 : tracksNav.getBoundingClientRect().bottom + 10, bottom = W >= 860 ? H - 40 : (card.hidden ? H - 40 : H - card.getBoundingClientRect().height - 20);
+    const cx = start ? left + 60 : (left + right) / 2, cy = (top + bottom) / 2;
+    metroEl.scrollTo({ left: Math.max(0, metro.inner.offsetLeft + o.x - cx), top: Math.max(0, metro.inner.offsetTop + o.y - cy),
+      behavior: reduceMotion.matches ? 'auto' : 'smooth' });
   }
 
   /* ───────────────────────────────────────────────────────── URL ── */
@@ -1094,11 +1559,16 @@
       resize();
       state.auto = true;
       lastInput = 0;
-      cam.yaw = HOME.yaw - .9; cam.pitch = HOME.pitch; cam.dist = HOME.dist * 1.6; cam.target = HOME.target.slice();
-      state.track = null; state.stop = null;
+      state.track = null; state.stop = null; state.free = false; tiltTo = null;
       syncTracks();
       showIntro();
-      flyTo({ yaw: HOME.yaw, dist: HOME.dist }, 1600);
+      /* the entry view: the whole star from above, swinging into place */
+      cam.yaw = HOME.yaw - .9; cam.pitch = FLAT.pitch; cam.target = HOME.target.slice();
+      cam.dist = flatDist * 1.5;
+      if (state.view === 'map') { wasFlat = null; syncTilt(); }
+      fly = null;
+      if (reduceMotion.matches) { cam.yaw = HOME.yaw; cam.dist = flatDist; }
+      else fly = { from: { yaw: cam.yaw, pitch: cam.pitch, dist: cam.dist, target: cam.target.slice() }, to: { yaw: HOME.yaw, dist: flatDist }, t0: performance.now(), dur: 1600 };
       stage.focus({ preventScroll: true });
     }
     if (opts.hash) applyHash(opts.hash);

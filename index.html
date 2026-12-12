@@ -1179,6 +1179,45 @@ html[data-theme="dark"] .card.has-art.is-open { box-shadow: none; }
 .footer-note a:hover { color: var(--text); border-color: currentColor; }
 .footer-links { display: inline-flex; gap: 20px; }
 
+/* The site directory: Apple-style columns of small links above the
+   copyright line. Desktop shows every section open; on phones each section
+   folds into a tap-to-open row (see the script that builds it). */
+.site-foot { margin-top: 8px; }
+.foot-fine { border-top: 1px solid var(--rule); padding: 22px 0 6px; }
+.foot-fine p { margin: 0 0 12px; font-size: 12.5px; line-height: 1.55; color: var(--text-3); max-width: 96ch; }
+.dir { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: 28px;
+       border-top: 1px solid var(--rule); padding: 26px 0 14px; }
+.dir-col { min-width: 0; }
+.dir-sec { margin: 0 0 26px; }
+.dir-sec > summary { list-style: none; display: block; margin: 0 0 12px; font-size: 13px; font-weight: 600;
+                     color: var(--text); letter-spacing: 0; cursor: default; pointer-events: none; }
+.dir-sec > summary::-webkit-details-marker { display: none; }
+.dir-list { list-style: none; margin: 0; padding: 0; }
+.dir-list li { margin: 0 0 10px; font-size: 13px; line-height: 1.35; color: var(--text-2); }
+.dir-list a { color: var(--text-2); text-decoration: none; transition: color .18s var(--ease); }
+.dir-list a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+.dir-list .dir-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 8px;
+                     vertical-align: 1px; background: var(--dc); }
+.dir-list .dir-off { color: var(--text-3); }
+.dir-list .dir-tag { margin-left: 6px; font: 500 10px var(--font-mono); letter-spacing: .06em; text-transform: uppercase;
+                     color: var(--text-3); }
+@media (max-width: 900px) {
+  .dir { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 734px) {
+  .dir { display: block; padding: 4px 0 18px; }
+  .dir-sec { margin: 0; border-bottom: 1px solid var(--rule); }
+  .dir-sec > summary { pointer-events: auto; cursor: pointer; margin: 0; padding: 13px 2px; font-size: 14px;
+                       display: flex; justify-content: space-between; align-items: center; }
+  .dir-sec > summary::after { content: ''; width: 8px; height: 8px; margin-right: 4px; border-right: 1.5px solid var(--text-2);
+                              border-bottom: 1.5px solid var(--text-2); transform: rotate(45deg) translateY(-3px);
+                              transition: transform .2s var(--ease); }
+  .dir-sec[open] > summary::after { transform: rotate(-135deg) translateY(-3px); }
+  .dir-list { padding: 0 0 12px 12px; }
+  .dir-list li { font-size: 14px; margin-bottom: 12px; }
+  .dir-col:last-child .dir-sec:last-child { border-bottom: 0; }
+}
+
 /* ══ ACCENT: the colour of the hero line and the section headings ══
    Chosen in the appearance panel. Each accent has a value per theme; all
    clear 4.5:1 on their page (light 4.9–6.7, sepia 5.4–6.9, dark 7.9–11.3),
@@ -1517,7 +1556,13 @@ html[data-theme="dark"] .swatches label { background: var(--acc-d); }
 
 </main>
 
-<footer class="wrap">
+<footer class="wrap site-foot">
+  <div class="foot-fine">
+    <p>Every guide here is free to read and open source on GitHub, figures and labs included. Chapters marked planned are not written yet and show dimmed in each guide&rsquo;s index.</p>
+    <p>Guides listed as in progress have a README only; their sites go live once the first chapters are ready. Pathways are suggested routes, not prerequisites: skip any stop you already know.</p>
+    <p>Appearance settings are saved in this browser only.</p>
+  </div>
+  <nav class="dir" id="site-dir" aria-label="Site directory"></nav>
   <div class="footer">
     <span class="footer-note">&copy; Karamjot Singh &middot; 2026</span>
     <span class="footer-note">GitHub: divine-benevolence (previously karam-nus)</span>
@@ -2290,29 +2335,95 @@ const repos = [
     ]
   },
   {
-    id:'code', label:'Code', color:'butter', status:'live',
-    blurb:'Package-by-package ML coding reference — copy-paste-ready patterns',
+    id:'code', label:'Code', color:'butter', status:'live', newUntil:'2027-01-12',
+    blurb:'The interview guide — coding patterns, system design, ML coding and the big-tech loops, every pattern as a live trace',
     url:'https://divine-benevolence.github.io/code/',
     base:'https://divine-benevolence.github.io/code/',
     groups:[
-      {name:'Data & Visualization',chs:[
-        {n:'01',t:'NumPy',u:'01_numpy',d:'array ops, broadcasting, indexing, memory layout, linear algebra'},
-        {n:'02',t:'OpenCV',u:'02_opencv',d:'image I/O, color spaces, transforms, video, contours, DNN module'},
-        {n:'03',t:'Matplotlib',u:'03_matplotlib',d:'figures, subplots, image display, annotations, styling'},
-        {n:'04',t:'tqdm',u:'04_tqdm',d:'progress bars, nested loops, pandas integration'},
+      {name:'Orientation',chs:[
+        {n:'00',t:'The Interview Map',u:'00_the_interview_map',d:'the loop at big tech, what each round scores, how to use this guide'},
+        {n:'01',t:'The Problem-Solving Loop',u:'01_the_problem_solving_loop',d:'clarify, examples, brute force, optimise, code, test — out loud'},
       ]},
-      {name:'Training & Models',chs:[
-        {n:'05',t:'TorchVision',u:'05_torchvision',d:'transforms v2, datasets, pretrained models, detection'},
-        {n:'06',t:'TorchAO',u:'06_torchao',d:'quantization, sparsity, int8/int4, autoquant, kernel fusion'},
-        {n:'07',t:'TorchMetrics',u:'07_torchmetrics',d:'classification, detection, segmentation metrics, DDP'},
+      {name:'Coding Patterns',chs:[
+        {n:'02',t:'Python for Interviews',u:'02_python_for_interviews',d:'collections, heapq, bisect, itertools, the costs hiding in one-liners'},
+        {n:'03',t:'Arrays, Hashing & Prefix Sums',u:'03_arrays_hashing_prefix_sums',d:'complements, frequency maps, prefix sums with a hash map'},
+        {n:'04',t:'Two Pointers',u:'04_two_pointers',d:'opposite ends, fast/slow, three-way partition, trapping rain water'},
+        {n:'05',t:'Sliding Window',u:'05_sliding_window',d:'fixed and variable windows, the monotonic-deque maximum'},
+        {n:'06',t:'Binary Search & Bisection',u:'06_binary_search',d:'invariants, lower_bound, rotated arrays, bisecting the answer'},
+        {n:'07',t:'Stacks & Monotonic Structures',u:'07_stacks_and_monotonic',d:'parentheses, next greater element, largest rectangle'},
+        {n:'08',t:'Linked Lists',u:'08_linked_lists',d:'dummy heads, reversal, Floyd’s cycle detection, merging'},
+        {n:'09',t:'Heaps & Top-K',u:'09_heaps_and_top_k',d:'sift up and down, size-k heaps, k-way merge, two heaps for a median'},
+        {n:'10',t:'Intervals & Sweep Line',u:'10_intervals_and_sweep',d:'merge, insert, meeting rooms, events on a line'},
+        {n:'11',t:'Trees & BSTs',u:'11_trees',d:'traversals, recursion that returns two things, BST invariants, LCA'},
+        {n:'12',t:'Graphs: BFS, DFS & Topological Sort',u:'12_graphs_traversal',d:'grids as graphs, multi-source BFS, Kahn’s algorithm, cycles'},
+        {n:'13',t:'Shortest Paths, MST & Union-Find',u:'13_shortest_paths_and_union_find',d:'Dijkstra, 0-1 BFS, Bellman-Ford, Kruskal, DSU'},
+        {n:'14',t:'Backtracking',u:'14_backtracking',d:'choose, explore, un-choose; subsets, permutations, N-Queens, pruning'},
+        {n:'15',t:'DP I: Foundations, 1D & 2D',u:'15_dp_foundations',d:'states and transitions, memo to table, edit distance, LIS'},
+        {n:'16',t:'DP II: The Knapsack Family',u:'16_dp_knapsack',d:'0/1, unbounded, coin change, subset sum — and loop order'},
+        {n:'17',t:'DP III: Intervals, Bitmasks, Trees & States',u:'17_dp_advanced',d:'interval DP, bitmask DP, DP on trees, state machines'},
+        {n:'18',t:'Greedy & Exchange Arguments',u:'18_greedy',d:'earliest finish, jump game, gas station, proving greedy right'},
+        {n:'19',t:'Tries & String Algorithms',u:'19_tries_and_strings',d:'tries, KMP, rolling hashes, palindromes'},
+        {n:'20',t:'Bits, Math & Randomness',u:'20_bits_math_randomness',d:'bit tricks, primes, gcd, fast power, reservoir sampling'},
+        {n:'21',t:'Range Queries: Fenwick & Segment Trees',u:'21_range_queries',d:'prefix sums that update, segment trees, sparse tables'},
       ]},
-      {name:'Experiment Tracking',chs:[
-        {n:'08',t:'Weights & Biases',u:'08_wandb',d:'logging, sweeps, artifacts, tables, model registry, reports'},
-        {n:'09',t:'MLflow',u:'09_mlflow',d:'tracking, model registry, serving, projects, recipes'},
+      {name:'Design in Code',chs:[
+        {n:'22',t:'Design-a-Data-Structure',u:'22_design_a_data_structure',d:'LRU and LFU caches, min stack, randomized set, time-keyed store'},
+        {n:'23',t:'Object-Oriented & Low-Level Design',u:'23_object_oriented_design',d:'parking lot, elevator, rate limiter class — entities, APIs, extension'},
+        {n:'24',t:'Concurrency in Interviews',u:'24_concurrency',d:'races, locks, producer-consumer, thread-safe caches, asyncio'},
       ]},
-      {name:'Detection & Deployment',chs:[
-        {n:'10',t:'Ultralytics',u:'10_ultralytics',d:'YOLOv8/11 — train, val, predict, export, track, pose'},
-        {n:'11',t:'TensorRT',u:'11_tensorrt',d:'ONNX conversion, engine building, INT8 calibration, dynamic shapes'},
+      {name:'System Design',chs:[
+        {n:'25',t:'The System Design Framework',u:'25_system_design_framework',d:'requirements, API, data model, high level, deep dives, trade-offs'},
+        {n:'26',t:'Back-of-the-Envelope Estimation',u:'26_back_of_the_envelope',d:'QPS, storage, bandwidth and the latency numbers to know'},
+        {n:'27',t:'Load Balancing, Caching & CDNs',u:'27_caching_and_load_balancing',d:'L4 vs L7, consistent hashing, cache patterns and invalidation'},
+        {n:'28',t:'Storage, Replication & Sharding',u:'28_data_storage_and_sharding',d:'SQL vs NoSQL, indexes, leaders and quorums, partitioning'},
+        {n:'29',t:'Queues, Streams & Rate Limiting',u:'29_async_queues_and_rate_limits',d:'queues vs logs, delivery guarantees, token and leaky buckets'},
+        {n:'30',t:'Reliability, Consensus & Observability',u:'30_reliability_and_consistency',d:'CAP and PACELC, Raft, retries with jitter, SLOs'},
+        {n:'31',t:'The Classic Designs Casebook',u:'31_classic_designs',d:'URL shortener, news feed, chat, rate limiter, search autocomplete'},
+        {n:'32',t:'ML System Design',u:'32_ml_system_design',d:'recommendation, ranking, fraud — data, features, training, serving, monitoring'},
+        {n:'33',t:'LLM & GenAI System Design',u:'33_llm_system_design',d:'RAG, serving with continuous batching, KV caches, guardrails, evals'},
+      ]},
+      {name:'ML Coding',chs:[
+        {n:'34',t:'Classic ML from Scratch',u:'34_classic_ml_from_scratch',d:'linear and logistic regression, k-means, kNN, a decision stump'},
+        {n:'35',t:'Neural Nets from Scratch',u:'35_neural_nets_from_scratch',d:'an MLP with backprop in NumPy, softmax-cross-entropy, conv2d'},
+        {n:'36',t:'Transformers from Scratch',u:'36_transformers_from_scratch',d:'attention, masks, multi-head, a KV cache, sampling'},
+        {n:'37',t:'Vision & Detection Coding',u:'37_vision_coding',d:'IoU, NMS, anchors, mAP, image ops without OpenCV'},
+        {n:'38',t:'Numerical & Performance Coding',u:'38_numerical_and_performance',d:'stable softmax, online softmax, vectorizing loops, matmul tiling'},
+      ]},
+      {name:'The Toolbox',chs:[
+        {n:'T1',t:'NumPy',u:'toolbox/numpy',d:'array ops, broadcasting, indexing, memory layout, linear algebra'},
+        {n:'T2',t:'OpenCV',u:'toolbox/opencv',d:'image I/O, color spaces, transforms, video, contours, DNN module'},
+        {n:'T3',t:'Matplotlib',u:'toolbox/matplotlib',d:'figures, subplots, image display, annotations, styling'},
+        {n:'T4',t:'tqdm',u:'toolbox/tqdm',d:'progress bars, nested loops, pandas integration'},
+        {n:'T5',t:'TorchVision',u:'toolbox/torchvision',d:'transforms v2, datasets, pretrained models, detection'},
+        {n:'T6',t:'TorchAO',u:'toolbox/torchao',d:'quantization, sparsity, int8/int4, autoquant, kernel fusion'},
+        {n:'T7',t:'TorchMetrics',u:'toolbox/torchmetrics',d:'classification, detection, segmentation metrics, DDP'},
+        {n:'T8',t:'Weights & Biases',u:'toolbox/wandb',d:'logging, sweeps, artifacts, tables, model registry, reports'},
+        {n:'T9',t:'MLflow',u:'toolbox/mlflow',d:'tracking, model registry, serving, projects, recipes'},
+        {n:'T10',t:'Ultralytics',u:'toolbox/ultralytics',d:'YOLOv8/11 — train, val, predict, export, track, pose'},
+        {n:'T11',t:'TensorRT',u:'toolbox/tensorrt',d:'ONNX conversion, engine building, INT8 calibration, dynamic shapes'},
+      ]},
+      {name:'What’s Coming Next',chs:[
+        {n:'39',t:'Interviews in the AI Era',u:'39_interviews_in_the_ai_era',d:'AI-assisted rounds, what is still tested, and what is new'},
+        {n:'40',t:'Drills: AI-Assisted, Debugging & Review Rounds',u:'40_ai_era_drills',d:'extend a codebase, find the bug, review a diff, steer a model'},
+      ]},
+      {name:'Company Casebook',chs:[
+        {n:'41',t:'Sample Questions Across Big Tech',u:'41_big_tech_question_bank',d:'publicly reported questions by company, mapped to patterns'},
+        {n:'42',t:'Spotlight: Apple & NVIDIA',u:'42_apple_and_nvidia',d:'team-driven loops, ML fundamentals, C++ and CUDA rounds'},
+        {n:'43',t:'Spotlight: OpenAI & Anthropic',u:'43_openai_and_anthropic',d:'practical progressive coding, system design, the AI-use policies'},
+        {n:'44',t:'Behavioral & Project Deep-Dives',u:'44_behavioral_and_deep_dives',d:'STAR stories, the project deep-dive, questions to ask'},
+      ]},
+      {name:'Model Optimization',chs:[
+        {n:'45',t:'The Concept Round',u:'45_model_optimization_concepts',d:'quantization, pruning, distillation and kernels, asked as questions'},
+        {n:'46',t:'Coding Drills',u:'46_model_optimization_coding',d:'fake-quantize, per-channel scales, 2:4 masks, fused kernels'},
+        {n:'47',t:'System Design for Optimization',u:'47_model_optimization_design',d:'design a quantization toolkit, an edge deployment, a serving budget'},
+      ]},
+      {name:'Instruments',chs:[
+        {n:'◇',t:'Pattern Atlas',u:'atlas',d:'from problem cues to the pattern that solves them'},
+        {n:'✓',t:'Problem Bank',u:'problems',d:'every problem in the guide, filterable, with a tracker'},
+        {n:'▦',t:'Study Plans',u:'plans',d:'two-, four- and eight-week plans'},
+        {n:'⚗',t:'The Lab Bench',u:'labs',d:'every calculator and live trace in one place'},
+        {n:'O',t:'Complexity Cheat Sheet',u:'cheatsheet',d:'what fits in the time limit, and the cost of every structure'},
+        {n:'§',t:'Sources & Further Reading',u:'sources',d:'every repo, book, paper and article used'},
       ]},
     ]
   },
@@ -2677,6 +2788,28 @@ const posts = [
     blurb:'Seventeen lines of maths, from Pythagoras to chaos theory: what each one says, and what it set in motion' },
 ];
 
+/* ── site directory: the footer's columns, laid out the way Apple ends its
+   home page. Each column stacks one or more sections. A section names guide
+   ids (labels and links come from `repos`, so they never drift) or one of
+   the lists above: `tracks`, `wip`, `apps`, `posts`. Any live guide that no
+   section mentions is added under "More guides", so a new guide is never
+   left out of the directory. ── */
+const directory = [
+  [ { title:'Foundations', guides:['math','programming','machine-learning','pytorch-essentials','metrics'] },
+    { title:'Engineering', guides:['software','design-patterns','code','vectorization'] } ],
+  [ { title:'Models', guides:['lm','models','training','vision','object-detection','evals','agents'] } ],
+  [ { title:'Efficiency', guides:['quantization','model-optimization','inference'] },
+    { title:'Hardware', guides:['chips','hardware','nvidia'] },
+    { title:'In Progress', list:'wip' } ],
+  [ { title:'Pathways', list:'tracks' } ],
+  [ { title:'Apps', list:'apps' },
+    { title:'Read', list:'posts', links:[ { t:'How this site evolved', u:'./evolution.html' } ] },
+    { title:'Elsewhere', links:[
+        { t:'GitHub', u:'https://github.com/divine-benevolence', ext:true },
+        { t:'HuggingFace', u:'https://huggingface.co/karamjotsingh', ext:true },
+        { t:'LinkedIn', u:'https://www.linkedin.com/in/karamjotsinghmalik/', ext:true } ] } ],
+];
+
 /* ═══════════════════════════════════════════════════════════════════════
    PATHWAYS — routes through the guides, drawn in 3D by assets/pathways.js
    and listed under each guide's chapter index.
@@ -2712,10 +2845,15 @@ const stops = {
   'dp-torch':    { repo:'design-patterns', groups:['PyTorch Design Patterns'], name:'PyTorch patterns', can:'structure modules, hooks, checkpoints and distributed code cleanly' },
   'dp-mlops':    { repo:'design-patterns', groups:['ML Pipeline & MLOps Patterns'], name:'MLOps patterns', can:'build pipelines, configs, tracking and serving that survive production' },
   'dp-agentic':  { repo:'design-patterns', groups:['Agentic & LLM Design Patterns'], name:'Agentic patterns', can:'compose ReAct, routers, orchestrators and evaluators into a reliable system' },
-  /* code */
-  'code-data':   { repo:'code', groups:['Data & Visualization'], name:'NumPy, OpenCV & plotting', can:'move, transform and plot arrays and images without looking anything up' },
-  'code-train':  { repo:'code', groups:['Training & Models','Experiment Tracking'], name:'Torch libraries & tracking', can:'use TorchVision, TorchAO, TorchMetrics, W&B and MLflow in a real project' },
-  'code-deploy': { repo:'code', groups:['Detection & Deployment'], name:'Ultralytics & TensorRT', can:'train a YOLO model and build a TensorRT engine from it' },
+  /* code — the interview guide */
+  'code-patterns': { repo:'code', groups:['Orientation','Coding Patterns'], name:'Coding interview patterns', can:'spot the pattern behind a LeetCode-style problem and code it cleanly, out loud, against the clock' },
+  'code-ml':     { repo:'code', groups:['ML Coding'], name:'ML coding rounds', can:'write k-means, backprop, attention and NMS from scratch in NumPy' },
+  'code-design': { repo:'code', groups:['Design in Code','System Design'], name:'System design interviews', can:'run a 45-minute design round: estimate, sketch, scale and defend the trade-offs' },
+  'code-loops':  { repo:'code', groups:['What’s Coming Next','Company Casebook'], name:'Big-tech interview loops', can:'prepare for AI-assisted rounds and the Apple, NVIDIA, OpenAI and Anthropic loops' },
+  'code-opt':    { repo:'code', groups:['Model Optimization'], name:'Optimization interviews', can:'answer quantization, sparsity and kernel questions on a whiteboard and in code' },
+  'code-data':   { repo:'code', chs:['T1','T2','T3','T4'], name:'NumPy, OpenCV & plotting', can:'move, transform and plot arrays and images without looking anything up' },
+  'code-train':  { repo:'code', chs:['T5','T6','T7','T8','T9'], name:'Torch libraries & tracking', can:'use TorchVision, TorchAO, TorchMetrics, W&B and MLflow in a real project' },
+  'code-deploy': { repo:'code', chs:['T10','T11'], name:'Ultralytics & TensorRT', can:'train a YOLO model and build a TensorRT engine from it' },
   /* mathematics */
   'math-la':     { repo:'math', groups:['B · Linear Algebra · Vector Calculus'], name:'Linear algebra & vector calculus', can:'work fluently with matrices, eigenvalues and gradients' },
   'math-prob':   { repo:'math', groups:['G · Probability · Statistics'], name:'Probability & statistics', can:'reason about distributions, estimators and uncertainty' },
@@ -2831,6 +2969,8 @@ const tracks = [
     stops:['chips-found','chips-mem','vec-mental','vec-legal','chips-zoo','hw-switch','hw-chip','hw-room','hw-rtl','hw-budget','nv-found','vec-tools','vec-accel','chips-dt','hw-exact','lm-hw','nv-scale','chips-usage','vec-prac','hw-arch','chips-ind','hw-verify','hw-system','wip-net'] },
   { id:'ai',    name:'AI Engineering', goal:'Build products and agents on LLMs', color:'#5AB1FF',
     stops:['prog-exec','lm-found','ag-found','ag-core','evals-bench','lm-reason','dp-agentic','ag-scale','met-rank','ag-prod'] },
+  { id:'job',   name:'Tech Interviews', goal:'Crack the coding, design and ML rounds', color:'#FF5466',
+    stops:['prog-exec','code-patterns','dp-core','prog-algo','ml-found','code-ml','code-design','swe-sys','lm-found','lm-inf','code-loops','code-opt'] },
 ];
 
 /* ═══════════════════════════════════════════════════════════════════════
@@ -3160,6 +3300,71 @@ posts.forEach(p => {
 document.getElementById('blog-stage').textContent =
   'Short essays · ' + posts.length + (posts.length === 1 ? ' post' : ' posts');
 
+/* ── site directory (footer): built from the same data as the cards, so it
+   lists exactly what the page shows. Sections are <details>: always open on
+   wide screens, folded on phones, the way Apple's footer behaves. ── */
+(function buildDirectory() {
+  const nav = document.getElementById('site-dir');
+  if (!nav) return;
+  const byId = {};
+  repos.forEach(r => { byId[r.id] = r; });
+  const named = new Set();
+  directory.forEach(col => col.forEach(sec => (sec.guides || []).forEach(id => named.add(id))));
+  const extra = live.filter(r => !named.has(r.id)).map(r => r.id);
+  const cols = directory.map(col => col.slice());
+  if (extra.length) cols[cols.length - 1].unshift({ title: 'More guides', guides: extra });
+
+  const link = (text, href, ext) => {
+    const a = el('a', null, text);
+    a.href = href;
+    if (ext) { a.target = '_blank'; a.rel = 'noopener'; a.textContent = text + ' ↗'; }
+    return a;
+  };
+  const itemsFor = sec => {
+    const out = [];
+    (sec.guides || []).forEach(id => { const r = byId[id]; if (r && r.status === 'live') out.push(link(r.label, r.url)); });
+    if (sec.list === 'tracks') tracks.forEach(t => {
+      const a = link(t.name, '#pathways/' + t.id);
+      const dot = el('span', 'dir-dot'); dot.style.setProperty('--dc', t.color); dot.setAttribute('aria-hidden', 'true');
+      a.prepend(dot);
+      out.push(a);
+    });
+    if (sec.list === 'wip') wip.forEach(r => out.push(el('span', 'dir-off', r.label)));
+    if (sec.list === 'apps') apps.forEach(a => {
+      if (a.url) out.push(link(a.label, a.url, true));
+      else { const sp = el('span', 'dir-off', a.label); sp.appendChild(el('span', 'dir-tag', 'soon')); out.push(sp); }
+    });
+    if (sec.list === 'posts') posts.forEach(p => out.push(link(p.title, p.url)));
+    (sec.links || []).forEach(l => out.push(link(l.t, l.u, l.ext)));
+    return out;
+  };
+
+  const narrow = window.matchMedia('(max-width: 734px)');
+  const secs = [];
+  cols.forEach(col => {
+    const c = el('div', 'dir-col');
+    col.forEach(sec => {
+      const items = itemsFor(sec);
+      if (!items.length) return;
+      const d = el('details', 'dir-sec');
+      d.appendChild(el('summary', null, sec.title));
+      const ul = el('ul', 'dir-list');
+      items.forEach(n => { const li = el('li'); li.appendChild(n); ul.appendChild(li); });
+      d.appendChild(ul);
+      c.appendChild(d);
+      secs.push(d);
+    });
+    nav.appendChild(c);
+  });
+  const sync = () => secs.forEach(d => { d.open = !narrow.matches; });
+  sync();
+  if (narrow.addEventListener) narrow.addEventListener('change', sync); else narrow.addListener(sync);
+  /* on wide screens a summary is a heading, not a toggle */
+  nav.addEventListener('click', e => {
+    if (!narrow.matches && e.target.closest('summary')) e.preventDefault();
+  });
+}());
+
 /* ═══════════════════════════════════════════════════════════════════════
    EXPANSION PANEL — one open at a time, inserted after the clicked
    card's grid row so it never lands mid-row at any breakpoint.
@@ -3378,7 +3583,7 @@ window.addEventListener('resize', () => {
 });
 
 /* ═══════════════════════════════════════════════════════════════════════
-   PATHWAYS — the 3D route map lives in assets/pathways.js and is only
+   PATHWAYS — the route map (flat, 3D, metro, list) lives in assets/pathways.js and is only
    fetched when someone asks for it (or hovers a link to it).
    ═══════════════════════════════════════════════════════════════════════ */
 let pathwaysLoading = null;

@@ -567,33 +567,105 @@ Architecture deep-dives across model generations and families
 ---
 
 <details>
-<summary><kbd>CODE</kbd> &nbsp;·&nbsp; 11 chapters &nbsp;<a href="https://divine-benevolence.github.io/code/">↗</a></summary>
+<summary><kbd>CODE</kbd> &nbsp;·&nbsp; 59 chapters &nbsp;<a href="https://divine-benevolence.github.io/code/">↗</a></summary>
 <br>
 
-Package-by-package ML coding reference — copy-paste-ready patterns
+The interview guide — coding patterns, system design, ML coding and the big-tech loops, every pattern as a live trace
 
-**Data & Visualization**
+**Orientation**
 
-`01` [NumPy](https://divine-benevolence.github.io/code/01_numpy) · array ops, broadcasting, indexing, memory layout, linear algebra  
-`02` [OpenCV](https://divine-benevolence.github.io/code/02_opencv) · image I/O, color spaces, transforms, video, contours, DNN module  
-`03` [Matplotlib](https://divine-benevolence.github.io/code/03_matplotlib) · figures, subplots, image display, annotations, styling  
-`04` [tqdm](https://divine-benevolence.github.io/code/04_tqdm) · progress bars, nested loops, pandas integration
+`00` [The Interview Map](https://divine-benevolence.github.io/code/00_the_interview_map) · the loop at big tech, what each round scores, how to use this guide  
+`01` [The Problem-Solving Loop](https://divine-benevolence.github.io/code/01_the_problem_solving_loop) · clarify, examples, brute force, optimise, code, test — out loud
 
-**Training & Models**
+**Coding Patterns**
 
-`05` [TorchVision](https://divine-benevolence.github.io/code/05_torchvision) · transforms v2, datasets, pretrained models, detection  
-`06` [TorchAO](https://divine-benevolence.github.io/code/06_torchao) · quantization, sparsity, int8/int4, autoquant, kernel fusion  
-`07` [TorchMetrics](https://divine-benevolence.github.io/code/07_torchmetrics) · classification, detection, segmentation metrics, DDP
+`02` [Python for Interviews](https://divine-benevolence.github.io/code/02_python_for_interviews) · collections, heapq, bisect, itertools, the costs hiding in one-liners  
+`03` [Arrays, Hashing & Prefix Sums](https://divine-benevolence.github.io/code/03_arrays_hashing_prefix_sums) · complements, frequency maps, prefix sums with a hash map  
+`04` [Two Pointers](https://divine-benevolence.github.io/code/04_two_pointers) · opposite ends, fast/slow, three-way partition, trapping rain water  
+`05` [Sliding Window](https://divine-benevolence.github.io/code/05_sliding_window) · fixed and variable windows, the monotonic-deque maximum  
+`06` [Binary Search & Bisection](https://divine-benevolence.github.io/code/06_binary_search) · invariants, lower_bound, rotated arrays, bisecting the answer  
+`07` [Stacks & Monotonic Structures](https://divine-benevolence.github.io/code/07_stacks_and_monotonic) · parentheses, next greater element, largest rectangle  
+`08` [Linked Lists](https://divine-benevolence.github.io/code/08_linked_lists) · dummy heads, reversal, Floyd’s cycle detection, merging  
+`09` [Heaps & Top-K](https://divine-benevolence.github.io/code/09_heaps_and_top_k) · sift up and down, size-k heaps, k-way merge, two heaps for a median  
+`10` [Intervals & Sweep Line](https://divine-benevolence.github.io/code/10_intervals_and_sweep) · merge, insert, meeting rooms, events on a line  
+`11` [Trees & BSTs](https://divine-benevolence.github.io/code/11_trees) · traversals, recursion that returns two things, BST invariants, LCA  
+`12` [Graphs: BFS, DFS & Topological Sort](https://divine-benevolence.github.io/code/12_graphs_traversal) · grids as graphs, multi-source BFS, Kahn’s algorithm, cycles  
+`13` [Shortest Paths, MST & Union-Find](https://divine-benevolence.github.io/code/13_shortest_paths_and_union_find) · Dijkstra, 0-1 BFS, Bellman-Ford, Kruskal, DSU  
+`14` [Backtracking](https://divine-benevolence.github.io/code/14_backtracking) · choose, explore, un-choose; subsets, permutations, N-Queens, pruning  
+`15` [DP I: Foundations, 1D & 2D](https://divine-benevolence.github.io/code/15_dp_foundations) · states and transitions, memo to table, edit distance, LIS  
+`16` [DP II: The Knapsack Family](https://divine-benevolence.github.io/code/16_dp_knapsack) · 0/1, unbounded, coin change, subset sum — and loop order  
+`17` [DP III: Intervals, Bitmasks, Trees & States](https://divine-benevolence.github.io/code/17_dp_advanced) · interval DP, bitmask DP, DP on trees, state machines  
+`18` [Greedy & Exchange Arguments](https://divine-benevolence.github.io/code/18_greedy) · earliest finish, jump game, gas station, proving greedy right  
+`19` [Tries & String Algorithms](https://divine-benevolence.github.io/code/19_tries_and_strings) · tries, KMP, rolling hashes, palindromes  
+`20` [Bits, Math & Randomness](https://divine-benevolence.github.io/code/20_bits_math_randomness) · bit tricks, primes, gcd, fast power, reservoir sampling  
+`21` [Range Queries: Fenwick & Segment Trees](https://divine-benevolence.github.io/code/21_range_queries) · prefix sums that update, segment trees, sparse tables
 
-**Experiment Tracking**
+**Design in Code**
 
-`08` [Weights & Biases](https://divine-benevolence.github.io/code/08_wandb) · logging, sweeps, artifacts, tables, model registry, reports  
-`09` [MLflow](https://divine-benevolence.github.io/code/09_mlflow) · tracking, model registry, serving, projects, recipes
+`22` [Design-a-Data-Structure](https://divine-benevolence.github.io/code/22_design_a_data_structure) · LRU and LFU caches, min stack, randomized set, time-keyed store  
+`23` [Object-Oriented & Low-Level Design](https://divine-benevolence.github.io/code/23_object_oriented_design) · parking lot, elevator, rate limiter class — entities, APIs, extension  
+`24` [Concurrency in Interviews](https://divine-benevolence.github.io/code/24_concurrency) · races, locks, producer-consumer, thread-safe caches, asyncio
 
-**Detection & Deployment**
+**System Design**
 
-`10` [Ultralytics](https://divine-benevolence.github.io/code/10_ultralytics) · YOLOv8/11 — train, val, predict, export, track, pose  
-`11` [TensorRT](https://divine-benevolence.github.io/code/11_tensorrt) · ONNX conversion, engine building, INT8 calibration, dynamic shapes
+`25` [The System Design Framework](https://divine-benevolence.github.io/code/25_system_design_framework) · requirements, API, data model, high level, deep dives, trade-offs  
+`26` [Back-of-the-Envelope Estimation](https://divine-benevolence.github.io/code/26_back_of_the_envelope) · QPS, storage, bandwidth and the latency numbers to know  
+`27` [Load Balancing, Caching & CDNs](https://divine-benevolence.github.io/code/27_caching_and_load_balancing) · L4 vs L7, consistent hashing, cache patterns and invalidation  
+`28` [Storage, Replication & Sharding](https://divine-benevolence.github.io/code/28_data_storage_and_sharding) · SQL vs NoSQL, indexes, leaders and quorums, partitioning  
+`29` [Queues, Streams & Rate Limiting](https://divine-benevolence.github.io/code/29_async_queues_and_rate_limits) · queues vs logs, delivery guarantees, token and leaky buckets  
+`30` [Reliability, Consensus & Observability](https://divine-benevolence.github.io/code/30_reliability_and_consistency) · CAP and PACELC, Raft, retries with jitter, SLOs  
+`31` [The Classic Designs Casebook](https://divine-benevolence.github.io/code/31_classic_designs) · URL shortener, news feed, chat, rate limiter, search autocomplete  
+`32` [ML System Design](https://divine-benevolence.github.io/code/32_ml_system_design) · recommendation, ranking, fraud — data, features, training, serving, monitoring  
+`33` [LLM & GenAI System Design](https://divine-benevolence.github.io/code/33_llm_system_design) · RAG, serving with continuous batching, KV caches, guardrails, evals
+
+**ML Coding**
+
+`34` [Classic ML from Scratch](https://divine-benevolence.github.io/code/34_classic_ml_from_scratch) · linear and logistic regression, k-means, kNN, a decision stump  
+`35` [Neural Nets from Scratch](https://divine-benevolence.github.io/code/35_neural_nets_from_scratch) · an MLP with backprop in NumPy, softmax-cross-entropy, conv2d  
+`36` [Transformers from Scratch](https://divine-benevolence.github.io/code/36_transformers_from_scratch) · attention, masks, multi-head, a KV cache, sampling  
+`37` [Vision & Detection Coding](https://divine-benevolence.github.io/code/37_vision_coding) · IoU, NMS, anchors, mAP, image ops without OpenCV  
+`38` [Numerical & Performance Coding](https://divine-benevolence.github.io/code/38_numerical_and_performance) · stable softmax, online softmax, vectorizing loops, matmul tiling
+
+**The Toolbox**
+
+`T1` [NumPy](https://divine-benevolence.github.io/code/toolbox/numpy) · array ops, broadcasting, indexing, memory layout, linear algebra  
+`T2` [OpenCV](https://divine-benevolence.github.io/code/toolbox/opencv) · image I/O, color spaces, transforms, video, contours, DNN module  
+`T3` [Matplotlib](https://divine-benevolence.github.io/code/toolbox/matplotlib) · figures, subplots, image display, annotations, styling  
+`T4` [tqdm](https://divine-benevolence.github.io/code/toolbox/tqdm) · progress bars, nested loops, pandas integration  
+`T5` [TorchVision](https://divine-benevolence.github.io/code/toolbox/torchvision) · transforms v2, datasets, pretrained models, detection  
+`T6` [TorchAO](https://divine-benevolence.github.io/code/toolbox/torchao) · quantization, sparsity, int8/int4, autoquant, kernel fusion  
+`T7` [TorchMetrics](https://divine-benevolence.github.io/code/toolbox/torchmetrics) · classification, detection, segmentation metrics, DDP  
+`T8` [Weights & Biases](https://divine-benevolence.github.io/code/toolbox/wandb) · logging, sweeps, artifacts, tables, model registry, reports  
+`T9` [MLflow](https://divine-benevolence.github.io/code/toolbox/mlflow) · tracking, model registry, serving, projects, recipes  
+`T10` [Ultralytics](https://divine-benevolence.github.io/code/toolbox/ultralytics) · YOLOv8/11 — train, val, predict, export, track, pose  
+`T11` [TensorRT](https://divine-benevolence.github.io/code/toolbox/tensorrt) · ONNX conversion, engine building, INT8 calibration, dynamic shapes
+
+**What’s Coming Next**
+
+`39` [Interviews in the AI Era](https://divine-benevolence.github.io/code/39_interviews_in_the_ai_era) · AI-assisted rounds, what is still tested, and what is new  
+`40` [Drills: AI-Assisted, Debugging & Review Rounds](https://divine-benevolence.github.io/code/40_ai_era_drills) · extend a codebase, find the bug, review a diff, steer a model
+
+**Company Casebook**
+
+`41` [Sample Questions Across Big Tech](https://divine-benevolence.github.io/code/41_big_tech_question_bank) · publicly reported questions by company, mapped to patterns  
+`42` [Spotlight: Apple & NVIDIA](https://divine-benevolence.github.io/code/42_apple_and_nvidia) · team-driven loops, ML fundamentals, C++ and CUDA rounds  
+`43` [Spotlight: OpenAI & Anthropic](https://divine-benevolence.github.io/code/43_openai_and_anthropic) · practical progressive coding, system design, the AI-use policies  
+`44` [Behavioral & Project Deep-Dives](https://divine-benevolence.github.io/code/44_behavioral_and_deep_dives) · STAR stories, the project deep-dive, questions to ask
+
+**Model Optimization**
+
+`45` [The Concept Round](https://divine-benevolence.github.io/code/45_model_optimization_concepts) · quantization, pruning, distillation and kernels, asked as questions  
+`46` [Coding Drills](https://divine-benevolence.github.io/code/46_model_optimization_coding) · fake-quantize, per-channel scales, 2:4 masks, fused kernels  
+`47` [System Design for Optimization](https://divine-benevolence.github.io/code/47_model_optimization_design) · design a quantization toolkit, an edge deployment, a serving budget
+
+**Instruments**
+
+`◇` [Pattern Atlas](https://divine-benevolence.github.io/code/atlas) · from problem cues to the pattern that solves them  
+`✓` [Problem Bank](https://divine-benevolence.github.io/code/problems) · every problem in the guide, filterable, with a tracker  
+`▦` [Study Plans](https://divine-benevolence.github.io/code/plans) · two-, four- and eight-week plans  
+`⚗` [The Lab Bench](https://divine-benevolence.github.io/code/labs) · every calculator and live trace in one place  
+`O` [Complexity Cheat Sheet](https://divine-benevolence.github.io/code/cheatsheet) · what fits in the time limit, and the cost of every structure  
+`§` [Sources & Further Reading](https://divine-benevolence.github.io/code/sources) · every repo, book, paper and article used
 
 </details>
 
