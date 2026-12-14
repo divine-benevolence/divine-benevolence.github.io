@@ -1011,10 +1011,11 @@ void main(){
     const vt = css(top.veil, top.alpha), vtc = css(top.veil, 0);
     const vf = css(foot.veil, foot.alpha), vfc = css(foot.veil, 0);
     const pc = v => (v * 100).toFixed(1) + '%';
-    e.veil.style.background = (top.alpha || foot.alpha)
+    /* No veil behind the footer (chapter count / arrow): it showed as a bar
+       over the artwork. Only the title/description zone may be veiled. */
+    e.veil.style.background = top.alpha
       ? 'linear-gradient(180deg,' + vt + ' 0%,' + vt + ' ' + pc(textEnd) + ',' + vtc + ' ' +
-        pc(Math.min(textEnd + .12, (textEnd + footStart) / 2)) + ',' + vfc + ' ' +
-        pc(Math.max(footStart - .12, (textEnd + footStart) / 2)) + ',' + vf + ' ' + pc(footStart) + ',' + vf + ' 100%)'
+        pc(Math.min(textEnd + .12, (textEnd + footStart) / 2)) + ',' + vtc + ' 100%)'
       : 'none';
     e.card.classList.toggle('ink-light', top.ink === e.inkLight);
   }
