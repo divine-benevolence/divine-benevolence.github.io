@@ -296,3 +296,22 @@ borrows a motif by hash — fine for a stub, but a shipped guide deserves its ow
 `floorplan` (a die on blueprint paper) is the most recent addition and a compact template: one function
 `m_<name>(vec2 p, vec2 uv, float t)`, a comment naming what each of the five colours does, and a branch in
 `main()`.
+
+---
+
+## Search
+
+The search box on the home page (`assets/search.js`) reads `search-index.json`: the plain
+text of every chapter of every `status:'live'` repo, split into sections. The chapter list
+comes from the `repos` array, so a promoted repo becomes searchable once the index is rebuilt.
+Chapter files that sit beside the listed ones but aren't on the home page yet are indexed too.
+
+Rebuild it after promoting a repo or when guides gain chapters:
+
+```bash
+mkdir -p /tmp/kb && for r in $(node scripts/build-search-index.js --list); do
+  git clone -q --depth 1 https://github.com/divine-benevolence/$r /tmp/kb/$r; done
+node scripts/build-search-index.js /tmp/kb search-index.json
+```
+
+It prints any listed chapter that has no source file in its repo.
