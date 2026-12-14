@@ -4,6 +4,10 @@ on:
   push:
     branches:
       - main
+  # Rebuild daily so the search index picks up new chapters in the guide repos.
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -23,6 +27,17 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      # search-index.json: the text of every chapter of every live guide, for
+      # the search box on the home page. The guide list comes from index.html.
+      - name: Build the search index
+        run: |
+          mkdir -p "$RUNNER_TEMP/kb"
+          for r in $(node scripts/build-search-index.js --list); do
+            git clone -q --depth 1 "https://github.com/divine-benevolence/$r" "$RUNNER_TEMP/kb/$r" \
+              || echo "::warning::could not clone $r; its chapters are not searchable"
+          done
+          node scripts/build-search-index.js "$RUNNER_TEMP/kb" search-index.json
 
       - name: Setup Pages
         uses: actions/configure-pages@v4
