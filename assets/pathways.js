@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════════
-   PATHWAYS — an explorable map of routes through the guides: flat, 3D, metro and list.
+   PATHWAYS — an explorable map of routes through the guides: flat, 3D, sky, metro and list.
 
    Loaded on demand by index.html (the footer link, the "Find your path"
    link, or a #pathways URL) and drawn over the page as a full-screen
@@ -20,7 +20,7 @@
      · Every track casts a faint shadow on a ground plate, which is what
        makes the depth readable while it turns.
 
-   Four ways to look at it
+   Five ways to look at it
      · Flat (the entry view): the same 3D scene seen from straight above.
        Nothing sits in front of anything else, and because the galaxy
        widens as it rises, the tracks fan out from the foundations at the
@@ -29,6 +29,12 @@
        runs behind the title (REST, below).
      · 3D: scroll down (or swipe up) and the camera tilts until height
        becomes depth again; scroll back up to flatten it.
+     · Sky: every track as a real constellation in the real night sky,
+       one star per stop, with a shooting star flying each route. The
+       figures can be laid side by side, set back in their true places
+       among real stars, galaxies and nebulae, or overlapped two at a time
+       so the stops they share flare gold. It lives in
+       assets/pathways-sky.js, fetched the first time Sky is picked.
      · Metro: a transit diagram in a scrollable pane. Left to right is
        foundations to the deep end; every track keeps its own row and
        interchanges sit where the lines meet.
@@ -47,6 +53,8 @@
   if (!KB || !KB.tracks || !KB.stops) return;
 
   const TAU = Math.PI * 2;
+  /* the folder this script was served from, for the Sky module beside it */
+  const skyBase = ((document.currentScript && document.currentScript.src) || 'assets/pathways.js').replace(/[^/]*$/, '');
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const GH = 'https://github.com/divine-benevolence/';
 
@@ -330,6 +338,21 @@
 @keyframes pw-pulse{0%,100%{stroke-opacity:.85}50%{stroke-opacity:.25}}
 .pw-term text{font:600 12px var(--font-sans,'Space Grotesk',sans-serif)}
 .pw-axis{font:500 10px var(--font-mono,'JetBrains Mono',monospace);letter-spacing:.14em;fill:#7F8497}
+.pw-sky[hidden],.pw-skybar[hidden]{display:none}
+.pw-skybar{position:absolute;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2;display:flex;
+  align-items:center;gap:6px;padding:5px;border-radius:999px;max-width:calc(100% - 24px)}
+.pw-skybar .pw-seg{border:0;background:none;padding:0}
+.pw-pair{display:flex;align-items:center;gap:4px;padding-left:6px;border-left:1px solid rgba(255,255,255,.12)}
+.pw-pair[hidden]{display:none}
+.pw-pair .pw-icon{width:32px;height:32px}
+.pw-pair-name{font:500 12px var(--font-mono,monospace);color:#D6D9E3;white-space:nowrap;padding:0 4px}
+.pw.is-sky .pw-step{bottom:calc(max(20px,env(safe-area-inset-bottom)) + 60px)}
+.pw.is-sky .pw-hint{bottom:calc(max(18px,env(safe-area-inset-bottom)) + 4px);max-width:calc(50% - 330px)}
+.pw-facts{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0 0 4px;font-size:13px;line-height:1.4}
+.pw-facts dt{font:500 10px var(--font-mono,monospace);letter-spacing:.1em;text-transform:uppercase;color:#8E93A6;padding-top:2px}
+.pw-facts dd{margin:0;color:#D6D9E3}
+.pw-star-line{margin:0 0 4px;font-size:13px;line-height:1.45;color:#C4C8D4}
+.pw-star-line:last-child{margin-bottom:0}
 @media (max-width:860px){
   .pw-top{padding-top:12px}
   .pw-sub{display:none}
@@ -352,6 +375,10 @@
   .pw-seg button{padding:6px 10px}
   .pw-zoom{display:none}
   .pw-tilt{bottom:max(16px,env(safe-area-inset-bottom))}
+  .pw-skybar{bottom:auto;top:124px}
+  .pw-skybar .pw-seg button{padding:6px 10px}
+  .pw.is-sky .pw-step{top:178px;bottom:auto}
+  .pw-pair-name{max-width:34vw;overflow:hidden;text-overflow:ellipsis}
 }
 @media (max-width:560px){
   .pw-top{flex-wrap:wrap;align-items:center;row-gap:10px}
@@ -362,6 +389,10 @@
   .pw-seg button{flex:1;padding:7px 4px}
   .pw-tracks{top:114px}
   .pw-step{top:164px}
+  .pw-skybar{top:160px;left:12px;right:12px;transform:none;flex-wrap:wrap;justify-content:center;border-radius:20px}
+  .pw-skybar .pw-seg{flex:1 0 100%}
+  .pw-pair{border-left:0;padding-left:0}
+  .pw.is-sky .pw-step{top:auto;bottom:max(12px,env(safe-area-inset-bottom))}
   .pw-list,.pw-metro{padding-top:168px}
 }
 @media (prefers-reduced-motion:reduce){.pw *{transition:none!important;animation:none!important}}
@@ -383,10 +414,16 @@
   };
   const svgIcon = d => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); s.innerHTML = d; return s; };
 
-  let root, stage, ctx, tracksNav, card, stepper, listEl, metroEl, hint, tiltCue, zoomBox, viewBtns = {};
+  let subEl, root, stage, ctx, tracksNav, card, stepper, listEl, metroEl, hint, tiltCue, zoomBox, viewBtns = {};
   const NUM = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'];
   const numWord = n => NUM[n] || String(n);
   const coarse = matchMedia('(pointer: coarse)');
+
+  const SUB = {
+    map: numWord(tracks.length) + ' routes through ' + KB.live.length + ' guides, seen from above. Scroll to tilt it into 3D, or pick where you want to go.',
+    sky: numWord(tracks.length) + ' routes as ' + numWord(tracks.length).toLowerCase() + ' real constellations. Every star is a stop; follow the shooting star from the first to the last.',
+    other: numWord(tracks.length) + ' routes through ' + KB.live.length + ' guides. Pick where you want to go.',
+  };
 
   function build() {
     document.head.append(h('style', { text: CSS }));
@@ -399,12 +436,13 @@
     const top = h('div', { class: 'pw-top' }, [
       h('div', null, [
         h('h2', { class: 'pw-title', id: 'pw-title', text: 'Pathways' }),
-        h('p', { class: 'pw-sub', text: numWord(tracks.length) + ' routes through ' + KB.live.length + ' guides, seen from above. Scroll to tilt it into 3D, or pick where you want to go.' }),
+        subEl = h('p', { class: 'pw-sub', text: SUB.map }),
       ]),
       h('div', { class: 'pw-tools' }, [
         h('div', { class: 'pw-seg', role: 'group', 'aria-label': 'View' }, [
           viewBtns.flat = h('button', { type: 'button', 'aria-pressed': 'true', text: 'Flat', title: 'Seen from above', onclick: () => goFlat() }),
           viewBtns.map = h('button', { type: 'button', 'aria-pressed': 'false', text: '3D', title: 'Tilt into 3D', onclick: () => go3D() }),
+          viewBtns.sky = h('button', { type: 'button', 'aria-pressed': 'false', text: 'Sky', title: 'The tracks as constellations', onclick: () => openSky() }),
           viewBtns.metro = h('button', { type: 'button', 'aria-pressed': 'false', text: 'Metro', title: 'Transit diagram', onclick: () => setView('metro') }),
           viewBtns.list = h('button', { type: 'button', 'aria-pressed': 'false', text: 'List', onclick: () => setView('list') }),
         ]),
@@ -473,6 +511,7 @@
     stage.width = Math.round(W * DPR); stage.height = Math.round(H * DPR);
     F = (H / 2) / Math.tan(cam.fov / 2);
     if (W < 860) F *= Math.min(1, W / 760);   /* narrow screens: pull back */
+    if (sky) sky.resize(W, H, DPR);
     fitFlat();
   }
 
@@ -558,8 +597,9 @@
     if (Math.abs(shiftTarget - shiftX) > .5) { shiftX += (shiftTarget - shiftX) * Math.min(1, dt * 8); moving = true; } else shiftX = shiftTarget;
     if (Math.abs(shiftYTarget - shiftY) > .5) { shiftY += (shiftYTarget - shiftY) * Math.min(1, dt * 8); moving = true; } else shiftY = shiftYTarget;
     if (state.view === 'map') draw(now);
+    else if (state.view === 'sky' && sky) sky.draw(now);
     if (state.tour && now >= state.tour.next) tourStep();
-    if (state.view === 'map' ? (moving || state.stop || state.hover || state.tour || state.auto) : !!state.tour) raf = requestAnimationFrame(frame);
+    if (state.view === 'map' ? (moving || state.stop || state.hover || state.tour || state.auto) : state.view === 'sky' || !!state.tour) raf = requestAnimationFrame(frame);
   }
 
   /* Flat and 3D are one canvas at two tilts: keep the buttons, the cue
@@ -1086,6 +1126,7 @@
     fitFlat();
     syncMetro();
     renderStepper();
+    if (sky) sky.onState();
     kick();
   }
 
@@ -1111,6 +1152,8 @@
   };
 
   function showIntro() {
+    const skyCard = state.view === 'sky' && sky && sky.introCard();
+    if (skyCard && (W >= 860 || sky.hasInfo())) { setCard(skyCard); return; }
     if ((W && W < 860) || state.view !== 'map') { card.hidden = true; listEl.classList.remove('has-card'); metroEl.classList.remove('has-card'); syncTracks(); return; }
     const first = trackById.swe ? trackById.swe : tracks[0];
     setCard([
@@ -1132,6 +1175,8 @@
   }
 
   function showTrackCard(t) {
+    const pair = state.view === 'sky' && sky && sky.trackCard();
+    if (pair) { setCard(pair); return; }
     const route = h('ol', { class: 'pw-route', style: '--c:' + t.color });
     t.stops.forEach((id, i) => {
       const s = stops[id];
@@ -1153,7 +1198,7 @@
       ]),
       h('div', { class: 'pw-h4', text: 'The route' }),
       route,
-    ]);
+    ].concat(state.view === 'sky' && sky ? sky.trackExtra(t) : []));
   }
 
   function showStopCard(s) {
@@ -1189,6 +1234,8 @@
         h('button', { type: 'button', class: 'pw-link', text: stops[jump].name, onclick: () => selectStop(jump, focus.id) }), '.']));
     }
 
+    if (state.view === 'sky' && sky) kids.push(...sky.stopExtra(s));
+
     const actions = h('div', { class: 'pw-actions' });
     if (s.wip) {
       actions.append(h('a', { class: 'pw-btn', href: GH + s.repoId, target: '_blank', rel: 'noopener', text: 'Follow it on GitHub ↗' }));
@@ -1223,7 +1270,7 @@
     stepper.hidden = false;
     stepper.style.setProperty('--c', t.color);
     const go = d => () => { stopTour(); const j = i < 0 ? 0 : i + d; if (j >= 0 && j < t.stops.length) selectStop(t.stops[j], t.id); };
-    stepper.replaceChildren(
+    stepper.replaceChildren(...[
       h('button', { type: 'button', class: 'pw-icon', 'aria-label': 'Previous stop', disabled: i <= 0, onclick: go(-1) },
         [svgIcon('<path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>')]),
       h('span', { class: 'pw-step-label', 'aria-live': 'polite' }, [h('i'), h('span', { class: 'pw-step-name', text: t.name + ' · ' }), i < 0 ? t.stops.length + ' stops' : (i + 1) + ' / ' + t.stops.length]),
@@ -1231,7 +1278,7 @@
         [svgIcon('<path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>')]),
       reduceMotion.matches ? null : h('button', { type: 'button', class: 'pw-play', onclick: () => state.tour ? stopTour() : startTour(t.id) },
         [state.tour ? 'Pause' : '▶ Fly']),
-    );
+    ].filter(Boolean));
     syncCue();
   }
 
@@ -1272,6 +1319,11 @@
     if (v !== 'map') ['flat', 'map'].forEach(k => viewBtns[k].setAttribute('aria-pressed', 'false'));
     viewBtns.metro.setAttribute('aria-pressed', String(v === 'metro'));
     viewBtns.list.setAttribute('aria-pressed', String(v === 'list'));
+    viewBtns.sky.setAttribute('aria-pressed', String(v === 'sky'));
+    root.classList.toggle('is-sky', v === 'sky');
+    subEl.textContent = SUB[v] || SUB.other;
+    if (sky) { sky.canvas.hidden = v !== 'sky'; sky.bar.hidden = v !== 'sky'; }
+    if (v === 'sky') { stopTour(); sky.enter(); }
     listEl.hidden = v !== 'list';
     if (v === 'metro' && !metro) buildMetro();
     metroEl.hidden = v !== 'metro';
@@ -1284,10 +1336,63 @@
       if (col) col.scrollIntoView({ block: 'nearest' });
     }
     if (!state.track && !state.stop) showIntro();
+    else refreshCard();
+    if (v === 'sky') sky.canvas.focus({ preventScroll: true });
     if (v === 'metro') { syncMetro(); if (state.stop) metroShow(state.stop); else if (state.track) metroShow(trackById[state.track].stops[0], true); }
     syncTilt();
     renderStepper();
     kick();
+  }
+
+  /* ───────────────────────────────────────────────────────── sky ── */
+
+  /* The Sky view is its own module, fetched the first time it is picked.
+     It draws on its own canvas and talks to the rest through `host`. */
+  let sky = null, skyLoading = null;
+  function loadSky() {
+    if (window.PathwaysSky) return Promise.resolve();
+    if (!skyLoading) skyLoading = new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = skyBase + 'pathways-sky.js';
+      s.onload = () => window.PathwaysSky ? resolve() : reject(new Error('Sky did not start'));
+      s.onerror = () => { skyLoading = null; reject(new Error('Sky did not load')); };
+      document.head.append(s);
+    });
+    return skyLoading;
+  }
+  function openSky() {
+    if (sky) { setView('sky'); return; }
+    viewBtns.sky.setAttribute('aria-busy', 'true');
+    hint.hidden = false;
+    hint.textContent = 'Loading the night sky…';
+    loadSky().then(() => {
+      if (!sky) {
+        sky = window.PathwaysSky({
+          h, rgba, hexRgb, tracks, stops, state, reduceMotion, root,
+          panels: () => ({
+            nav: tracksNav.getBoundingClientRect(),
+            card: card.hidden ? null : card.getBoundingClientRect(),
+            step: stepper.hidden ? null : stepper.getBoundingClientRect(),
+          }),
+          selectStop, focusTrack, clearStop, setCard, refreshCard,
+          userInput: () => { lastInput = performance.now(); state.auto = false; if (state.tour) stopTour(); },
+          setHint: t => { if (state.view === 'sky') { hint.hidden = false; hint.textContent = t; } },
+        });
+        sky.canvas.hidden = true; sky.bar.hidden = true;
+        root.insertBefore(sky.canvas, listEl);
+        root.append(sky.bar);
+        sky.resize(W, H, DPR);
+      }
+      setView('sky');
+    }).catch(err => { hint.textContent = 'The sky did not load. Try again in a moment.'; if (window.console) console.warn(err.message); })
+      .then(() => viewBtns.sky.removeAttribute('aria-busy'));
+  }
+
+  /* redraw whichever card belongs to the current choice */
+  function refreshCard() {
+    if (state.stop) showStopCard(stops[state.stop]);
+    else if (state.track) showTrackCard(trackById[state.track]);
+    else showIntro();
   }
 
   /* ───────────────────────────────────────────────────────── metro ── */
@@ -1568,6 +1673,7 @@
       cam.yaw = REST.yaw - .9; cam.pitch = FLAT.pitch; cam.target = HOME.target.slice();
       cam.dist = flatDist * 1.5;
       if (state.view === 'map') { wasFlat = null; syncTilt(); }
+      if (state.view === 'sky' && sky) sky.enter();
       fly = null;
       if (reduceMotion.matches) { cam.yaw = REST.yaw; cam.dist = restDist(); }
       else fly = { from: { yaw: cam.yaw, pitch: cam.pitch, dist: cam.dist, target: cam.target.slice() }, to: { yaw: REST.yaw, dist: restDist() }, t0: performance.now(), dur: 2200 };
