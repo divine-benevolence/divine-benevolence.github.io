@@ -259,10 +259,12 @@ vec3 m_orbits(vec2 p, vec2 uv, float t){
    c0 dark · c1 glow · c2 tint · c3 rim · c4 white */
 vec3 m_wafer(vec2 p, vec2 uv, float t){
   vec3 col = mix(u_c0, u_c1, sat(uv.y*.4 + uv.x*.2)*.6);
-  vec2 c = vec2(.40, -.58);
-  float R = .62;
+  /* a round wafer tucked into the lower right corner: no flat cut and only
+     a faint rim, so no straight edge runs across the footer as a bar */
+  vec2 c = vec2(.62, -.52);
+  float R = .58;
   vec2 d = p - c; float r = length(d);
-  float edge = max(r - R, (rot(.8)*d).y - (R - .04));
+  float edge = r - R;
   float disk = fill(edge);
   float th = r*2.2 + .4*fbm(d*2.2 + u_seed*4.) + .15*sin(atan(d.y, d.x)*2. + 1.) + t*.22;
   vec3 irid = mix(.5 + .5*cos(TAU*(th + vec3(0., .33, .67))), u_c2, .3);
@@ -273,7 +275,7 @@ vec3 m_wafer(vec2 p, vec2 uv, float t){
   vec3 w = irid*(.78 + .22*fbm(floor(g)*.37))*(1. - lines*.35);
   w = screen(w, vec3(exp(-pow(dot(d, normalize(vec2(1., .7))) + .1 - .3*sin(t*.5), 2.)*18.)*.45));
   col = mix(col, w, disk);
-  col = screen(col, u_c3*exp(-edge*edge*20000.)*.7);
+  col = screen(col, u_c3*exp(-edge*edge*2000.)*.25);
   return screen(col, u_c1*exp(-r*r*2.)*.25*(1. - disk));
 }
 
@@ -1001,22 +1003,20 @@ void main(){
     const badge = sampleBox(e, src, q('.card-badge'), 2);
     const arrow = sampleBox(e, src, q('.card-arrow'), -8);
     const top = solveZone(e, [[title, 3], [desc, 4.5], [sign, 3]]);
-    const foot = solveZone(e, [[badge, 4.5], [arrow, 3]]);
+    /* The veil is one even tint over the whole card. A veil that stopped
+       below the text left the art beneath it as a bright band behind the
+       chapter count. The footer ink is chosen against the same tint. */
+    const under = b => b && top.alpha ? { ...b, px: b.px.map(c => mixRgb(c, top.veil, top.alpha)) } : b;
+    const fb = under(badge), fa = under(arrow);
+    const foot = solveZone(e, [[fb, 4.5], [fa, 3]]);
+    const footOk = ink => Math.min(...[[fb, 4.5], [fa, 3]].filter(x => x[0] && x[0].px.length)
+      .map(([b, n]) => worstContrast(b.px, ink, null, 0) / n)) >= 1;
+    /* keep the footer in the top ink when that already reads */
+    const footInk = footOk(top.ink) ? top.ink : foot.ink;
     const st = e.card.style;
     st.setProperty('--art-fg', css(top.ink));
-    st.setProperty('--art-fg-foot', css(foot.ink));
-    /* the veil: one vertical gradient, solid behind each zone, clear between */
-    const textEnd = Math.min(1, Math.max(title ? title.bottom : 0, desc ? desc.bottom : 0) + .04);
-    const footStart = Math.max(0, Math.min(badge ? badge.top : 1, arrow ? arrow.top : 1) - .05);
-    const vt = css(top.veil, top.alpha), vtc = css(top.veil, 0);
-    const vf = css(foot.veil, foot.alpha), vfc = css(foot.veil, 0);
-    const pc = v => (v * 100).toFixed(1) + '%';
-    /* No veil behind the footer (chapter count / arrow): it showed as a bar
-       over the artwork. Only the title/description zone may be veiled. */
-    e.veil.style.background = top.alpha
-      ? 'linear-gradient(180deg,' + vt + ' 0%,' + vt + ' ' + pc(textEnd) + ',' + vtc + ' ' +
-        pc(Math.min(textEnd + .12, (textEnd + footStart) / 2)) + ',' + vtc + ' 100%)'
-      : 'none';
+    st.setProperty('--art-fg-foot', css(footInk));
+    e.veil.style.background = top.alpha ? css(top.veil, top.alpha) : 'none';
     e.card.classList.toggle('ink-light', top.ink === e.inkLight);
   }
 

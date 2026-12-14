@@ -3532,15 +3532,22 @@ function closePanel(returnFocus, immediate) {
   if (immediate || reduceMotion.matches) {
     panel.remove();
   } else {
+    /* Pin the open height with transitions off before dropping is-static.
+       Dropping it first let a 0 → open transition start, so the collapse
+       went 0 → 0, was cancelled, never fired transitionend, and left an
+       empty panel in the grid adding a row gap between the cards. */
+    panel.style.transition = 'none';
+    panel.style.height = panel.getBoundingClientRect().height + 'px';
     panel.classList.remove('is-static');
-    panel.style.height = panel.scrollHeight + 'px';
+    void panel.offsetHeight;
+    panel.style.transition = '';
     void panel.offsetHeight;          /* force a reflow so the transition runs */
     panel.style.height = '0px';
-    panel.addEventListener('transitionend', function done(e) {
-      if (e.propertyName !== 'height') return;
-      panel.removeEventListener('transitionend', done);
-      panel.remove();
-    });
+    let gone = false;
+    const finish = () => { if (gone) return; gone = true; panel.remove(); };
+    panel.addEventListener('transitionend', e => { if (e.target === panel && e.propertyName === 'height') finish(); });
+    panel.addEventListener('transitioncancel', e => { if (e.target === panel) finish(); });
+    setTimeout(finish, 600);          /* the panel never outlives its animation */
   }
 
   if (returnFocus && toggle) toggle.focus();
@@ -3909,6 +3916,6 @@ const arrival = (() => {
   paint();
 }());
 </script>
-<script src="assets/card-art.js?v=3" defer></script>
+<script src="assets/card-art.js?v=4" defer></script>
 </body>
 </html>
