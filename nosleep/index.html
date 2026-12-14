@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>No Sleep — Karamjot Singh</title>
+<meta name="description" content="Keep a screen or laptop awake behind a slow field of drifting dots. Nothing on screen, burn-in protection for OLED, works in any modern browser.">
+<meta name="theme-color" content="#FAF8F5">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<!-- Same boot as the home page: theme and accent are applied before first
+     paint so there is no flash, and so the dots arrive exactly as they left. -->
+<script>
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'dark' || t === 'sepia') document.documentElement.dataset.theme = t;
+    var a = localStorage.getItem('accent');
+    if (/^(terracotta|indigo|teal|moss|plum|ochre|rose)$/.test(a || '')) document.documentElement.dataset.accent = a;
+    if (localStorage.getItem('nosleep.night') === '1') document.documentElement.dataset.look = 'night';
+  } catch (e) { /* localStorage unavailable (private mode): defaults */ }
+</script>
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cstyle%3Epath%7Bstroke:%230E0E0E%7D@media(prefers-color-scheme:dark)%7Bpath%7Bstroke:%23F5F5F5%7D%7D%3C/style%3E%3Cpath d='M33 5Q30 31.5 15.7 54Q40.7 43.7 58.2 23Q32 17 6.3 25Q29.7 35.2 45.8 55' fill='none' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230E0E0E'/%3E%3Cpath d='M33 5Q30 31.5 15.7 54Q40.7 43.7 58.2 23Q32 17 6.3 25Q29.7 35.2 45.8 55' fill='none' stroke='%23FAF8F5' stroke-width='5.4' stroke-linecap='round' stroke-linejoin='round' transform='translate(32 32) scale(.8) translate(-32 -32)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap">
+
+<style>
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+/* Tokens: the same palette and three themes as the home page, plus "night":
+   true black with the dots turned right down, for OLED screens. */
+:root {
+  --font-sans: 'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', ui-monospace, monospace;
+
+  --bg:       #FAF8F5;
+  --text:     #0E0E0E;
+  --text-2:   #5A564F;
+  --rule:     #DCD6CC;
+  --focus:    #0E0E0E;
+  --bar-bg:   rgba(250,248,245,.82);
+  --dot:      #CBC3B4;
+  --panel:    rgba(250,248,245,.94);
+  --accent:   var(--text);
+  --ok:       #2F8A4A;
+  --warn:     #B26A12;
+
+  --tile: 26px;                 /* the dot pitch: must match the home page grid */
+  --ease: cubic-bezier(.4,0,.2,1);
+}
+html[data-theme="sepia"] {
+  --bg:#F9EBBE; --text:#33281A; --text-2:#67552F; --rule:#E6D296; --focus:#33281A;
+  --bar-bg:rgba(249,235,190,.84); --dot:#DCC183; --panel:rgba(251,241,204,.95);
+  --ok:#3A7A2C; --warn:#9A5A08;
+}
+html[data-theme="dark"] {
+  --bg:#0C0C0E; --text:#EDEDED; --text-2:#A8A29A; --rule:#2A2A2E; --focus:#F5F5F5;
+  --bar-bg:rgba(12,12,14,.84); --dot:#2E2E38; --panel:rgba(20,20,24,.95);
+  --ok:#5FCB7E; --warn:#E8A94B;
+}
+html[data-look="night"] {
+  --bg:#000; --text:#D8D8D8; --text-2:#8E8982; --rule:#1E1E22; --focus:#E8E8E8;
+  --bar-bg:rgba(0,0,0,.86); --dot:#25252C; --panel:rgba(10,10,12,.96);
+  --ok:#5FCB7E; --warn:#E8A94B;
+}
+html[data-accent="terracotta"] { --accent:#B04A26; }
+html[data-accent="indigo"]     { --accent:#4A4CC8; }
+html[data-accent="teal"]       { --accent:#0B766E; }
+html[data-accent="moss"]       { --accent:#4C7522; }
+html[data-accent="plum"]       { --accent:#8C3584; }
+html[data-accent="ochre"]      { --accent:#93640A; }
+html[data-accent="rose"]       { --accent:#B8325A; }
+html[data-theme="sepia"][data-accent="terracotta"] { --accent:#A1401F; }
+html[data-theme="sepia"][data-accent="indigo"]     { --accent:#4240B4; }
+html[data-theme="sepia"][data-accent="teal"]       { --accent:#09675F; }
+html[data-theme="sepia"][data-accent="moss"]       { --accent:#43681D; }
+html[data-theme="sepia"][data-accent="plum"]       { --accent:#7E2F78; }
+html[data-theme="sepia"][data-accent="ochre"]      { --accent:#7E5508; }
+html[data-theme="sepia"][data-accent="rose"]       { --accent:#A62B50; }
+html[data-theme="dark"][data-accent="terracotta"],
+html[data-look="night"][data-accent="terracotta"]  { --accent:#F0895F; }
+html[data-theme="dark"][data-accent="indigo"],
+html[data-look="night"][data-accent="indigo"]      { --accent:#A3A6FF; }
+html[data-theme="dark"][data-accent="teal"],
+html[data-look="night"][data-accent="teal"]        { --accent:#45CFBF; }
+html[data-theme="dark"][data-accent="moss"],
+html[data-look="night"][data-accent="moss"]        { --accent:#9AD268; }
+html[data-theme="dark"][data-accent="plum"],
+html[data-look="night"][data-accent="plum"]        { --accent:#E58ADB; }
+html[data-theme="dark"][data-accent="ochre"],
+html[data-look="night"][data-accent="ochre"]       { --accent:#F0BE4C; }
+html[data-theme="dark"][data-accent="rose"],
+html[data-look="night"][data-accent="rose"]        { --accent:#FF8FAF; }
+
+/* ═════════════════════════════ the page is only a background ═════════════
+   No scrolling, ever: scrolling down is the gesture that summons the bars. */
+html, body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;                 /* taps still click; swipes are ours */
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none; user-select: none;
+}
+body { position: fixed; inset: 0; }
+html:not(.chrome-on):not(.about-on) body { cursor: none; }
+
+/* ═════════════════════════════ the dotted field ══════════════════════════
+   The home page's paper grid, bigger than the screen by two tiles on every
+   side so it can be slid about without ever showing an edge. JS moves it with
+   a transform (compositor only, so it costs next to nothing to leave running
+   for hours); because the grid repeats every --tile pixels, wrapping the
+   offset to one tile is invisible. */
+.field {
+  position: fixed;
+  inset: calc(var(--tile) * -2);
+  z-index: 0;
+  pointer-events: none;
+  background-image: radial-gradient(circle at center, var(--dot) 1.9px, transparent 2px);
+  background-size: var(--tile) var(--tile);
+  will-change: transform, opacity;
+  transform: translate3d(0, 0, 0);
+}
+
+/* ═════════════════════════════ first-contact hint ════════════════════════
+   Only shown when the browser wants a tap before it will hold the screen
+   awake. It wanders (see the script) so it can never sit on one pixel. */
+.hint {
+  position: fixed;
+  left: 50%; top: 50%;
+  z-index: 2;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--bar-bg);
+  border: 1px solid var(--rule);
+  color: var(--text-2);
+  font-size: 14px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  transition: opacity .6s var(--ease);
+}
+.hint.is-on { opacity: .9; }
+
+/* ═════════════════════════════ the bars ══════════════════════════════════
+   Hidden by default (visibility keeps them out of the tab order and the
+   accessibility tree), slid in on a downward scroll, and gone again after
+   four seconds. */
+.chrome {
+  position: fixed;
+  left: 0; right: 0;
+  z-index: 10;
+  background: var(--bar-bg);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  opacity: 0;
+  visibility: hidden;
+  transition: transform .55s var(--ease), opacity .45s var(--ease), visibility 0s linear .55s;
+}
+.chrome.top    { top: 0;    transform: translateY(-100%); border-bottom: 1px solid var(--rule); }
+.chrome.bottom { bottom: 0; transform: translateY(100%);  border-top: 1px solid var(--rule); }
+html.chrome-on .chrome { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.chrome-in {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  gap: 8px 18px;
+  /* --jx/--jy: a few random pixels of offset each time the bars appear, so
+     the same text never lands on the same OLED pixels twice */
+  transform: translate(var(--jx, 0px), var(--jy, 0px));
+}
+.chrome.top .chrome-in {
+  padding: calc(10px + env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) 10px max(20px, env(safe-area-inset-left));
+}
+.chrome.bottom .chrome-in {
+  padding: 10px max(20px, env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+}
+
+.brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; min-width: 0; }
+.brand-mark { flex-shrink: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--text); display: grid; place-items: center; }
+.brand-mark svg { width: 17px; height: 17px; display: block; }
+.brand-mark path { stroke: var(--bg); }
+.brand-name { font-weight: 500; white-space: nowrap; }
+.brand-sub  { color: var(--text-2); font-weight: 400; }
+
+.status {
+  display: inline-flex; align-items: center; gap: 9px;
+  font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--text-2);
+}
+.status-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--warn); box-shadow: 0 0 0 4px transparent; flex-shrink: 0; }
+.status[data-on="1"] .status-dot { background: var(--ok); animation: awake 3.2s var(--ease) infinite; }
+@keyframes awake {
+  0%, 100% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 28%, transparent); }
+  50%      { box-shadow: 0 0 0 7px color-mix(in srgb, var(--ok) 6%, transparent); }
+}
+.status-how { color: var(--text-2); opacity: .8; text-transform: none; letter-spacing: 0; font-weight: 400; }
+
+.tools { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.btn {
+  font: inherit; font-size: 13px; font-weight: 500;
+  color: var(--text); background: transparent;
+  border: 1px solid var(--rule); border-radius: 999px;
+  padding: 6px 14px; cursor: pointer; text-decoration: none;
+  display: inline-flex; align-items: center; gap: 7px; white-space: nowrap;
+  touch-action: manipulation;
+  transition: background .18s var(--ease), border-color .18s var(--ease);
+}
+.btn:hover { border-color: var(--text-2); }
+.btn[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+.btn[hidden] { display: none; }
+.links { display: flex; gap: 18px; margin-left: 12px; }
+.links a, .foot-links a, .foot-home {
+  font-size: 14px; color: var(--text-2); text-decoration: none; white-space: nowrap;
+  touch-action: manipulation; transition: color .18s var(--ease);
+}
+.links a:hover, .foot-links a:hover, .foot-home:hover { color: var(--text); }
+.foot-links { display: flex; gap: 20px; flex-wrap: wrap; }
+.foot-left  { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.foot-note  { font-size: 13px; color: var(--text-2); }
+.timer { font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; color: var(--text-2); }
+
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
+
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+
+/* ═════════════════════════════ about ═════════════════════════════════════ */
+dialog.about {
+  border: 1px solid var(--rule);
+  border-radius: 18px;
+  background: var(--panel);
+  color: var(--text);
+  width: min(680px, calc(100vw - 28px));
+  max-height: min(82dvh, 720px);
+  padding: 0;
+  margin: auto;
+  overflow: hidden;
+  -webkit-user-select: text; user-select: text;
+  touch-action: pan-y;
+  box-shadow: 0 24px 80px rgba(0,0,0,.35);
+}
+dialog.about::backdrop { background: rgba(0,0,0,.42); }
+.about-scroll { max-height: min(82dvh, 720px); overflow-y: auto; overscroll-behavior: contain; padding: 28px 30px 26px; }
+.about h2 { padding-right: 90px; font-size: 24px; font-weight: 600; letter-spacing: -.02em; color: var(--accent); }
+.about .lede { margin-top: 8px; color: var(--text-2); font-size: 16px; }
+.about h3 {
+  margin: 24px 0 8px;
+  font-family: var(--font-mono); font-size: 11.5px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--text-2);
+}
+.about ul { list-style: none; display: grid; gap: 9px; }
+.about li { position: relative; padding-left: 20px; }
+.about li::before { content: ''; position: absolute; left: 2px; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.about b { font-weight: 600; }
+.about kbd {
+  font-family: var(--font-mono); font-size: 12px; padding: 1px 6px; border-radius: 5px;
+  border: 1px solid var(--rule); background: color-mix(in srgb, var(--text) 6%, transparent);
+}
+.about code { font-family: var(--font-mono); font-size: 13px; }
+.about-close { position: absolute; top: 14px; right: 14px; z-index: 1; padding: 4px 12px; background: var(--panel); }
+.about-actions { margin-top: 22px; display: flex; gap: 8px; flex-wrap: wrap; }
+
+@media (max-width: 820px) { .links { display: none; } }
+@media (max-width: 560px) {
+  .brand-sub { display: none; }
+  .status-how { display: none; }
+  .about-scroll { padding: 24px 20px 22px; }
+  .foot-note { display: none; }
+  .tools { width: 100%; gap: 5px; }
+  .btn { padding: 5px 11px; font-size: 12.5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chrome { transform: none !important; transition: opacity .2s linear, visibility 0s linear .2s; }
+  html.chrome-on .chrome { transition-delay: 0s; }
+  .status[data-on="1"] .status-dot { animation: none; }
+  .hint { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="field" id="field" aria-hidden="true"></div>
+
+<p class="hint" id="hint" aria-hidden="true">Tap anywhere to keep this screen awake</p>
+<p class="sr-only" id="live" role="status" aria-live="polite"></p>
+
+<header class="chrome top" id="top">
+  <div class="chrome-in">
+    <a class="brand" href="../" aria-label="Back to the home page">
+      <span class="brand-mark">
+        <svg viewBox="0 0 64 64" fill="none" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M33 5Q30 31.5 15.7 54Q40.7 43.7 58.2 23Q32 17 6.3 25Q29.7 35.2 45.8 55"/>
+        </svg>
+      </span>
+      <span class="brand-name">No Sleep <span class="brand-sub">· Karamjot Singh</span></span>
+    </a>
+
+    <span class="status" id="status" data-on="0">
+      <i class="status-dot" aria-hidden="true"></i>
+      <span id="status-text">Starting…</span>
+      <span class="status-how" id="status-how"></span>
+    </span>
+
+    <div class="tools">
+      <button class="btn" id="b-awake" type="button" aria-pressed="true" title="Hold the screen awake (Space)">Keep awake</button>
+      <button class="btn" id="b-night" type="button" aria-pressed="false" title="True black, dimmer dots: best for OLED (N)">Night</button>
+      <button class="btn" id="b-full" type="button" title="Full screen (F)" hidden>Full screen</button>
+      <button class="btn" id="b-about" type="button" aria-haspopup="dialog" title="What is this?">About</button>
+      <nav class="links" aria-label="Profiles">
+        <a href="https://github.com/divine-benevolence" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="https://huggingface.co/karamjotsingh" target="_blank" rel="noopener">HuggingFace ↗</a>
+        <a href="https://www.linkedin.com/in/karamjotsinghmalik/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<footer class="chrome bottom" id="bottom">
+  <div class="chrome-in">
+    <span class="foot-left">
+      <a class="foot-home" href="../">← Home</a>
+      <span class="timer" id="timer" aria-hidden="true"></span>
+    </span>
+    <span class="foot-note">&copy; Karamjot Singh &middot; 2026</span>
+    <nav class="foot-links" aria-label="Site">
+      <a href="../#pathways">Pathways</a>
+      <a href="../#blogs">Blogs</a>
+      <a href="../evolution.html">Evolution</a>
+    </nav>
+  </div>
+</footer>
+
+<dialog class="about" id="about" aria-labelledby="about-title">
+  <button class="btn about-close" id="about-x" type="button" aria-label="Close">Close ✕</button>
+  <div class="about-scroll" id="about-scroll">
+    <h2 id="about-title">No Sleep</h2>
+    <p class="lede">A screen that stays on, and a page that stays out of the way. Open it, bookmark it, forget it.</p>
+
+    <h3>What it does</h3>
+    <ul>
+      <li><b>Holds your screen awake</b> with the browser&rsquo;s Screen Wake Lock, and quietly takes it back if the browser lets go, say after you switch tabs and return.</li>
+      <li><b>Works nearly everywhere.</b> Where the Wake Lock API is missing or refused (older iPhones and iPads, some home-screen apps), it falls back to a silent, looping video, the trick the NoSleep.js library made famous.</li>
+      <li><b>Nothing on screen.</b> Just the drifting dots. Scroll down, swipe up, or press <kbd>Space</kbd>, <kbd>↓</kbd> or <kbd>Tab</kbd> and the bars slide in; four seconds later they&rsquo;re gone again. Double-click or double-tap works too.</li>
+    </ul>
+
+    <h3>Burn-in protection</h3>
+    <ul>
+      <li><b>No pixel stays put.</b> The dot lattice never stops moving, so every pixel spends its time half lit and half dark instead of holding one colour.</li>
+      <li><b>The drift turns.</b> Its heading rotates once every ten minutes, so the pattern never traces one path for long.</li>
+      <li><b>The dots breathe.</b> Brightness swells and fades on a slow cycle, and after a minute without input the whole field eases down to a dimmer glow.</li>
+      <li><b>Night mode</b> paints true black with the dots turned low. On an OLED panel the black pixels are simply off.</li>
+      <li><b>The bars never settle.</b> Each time they appear they land a few pixels off from last time, and they vanish on their own. Even this panel closes itself if left alone.</li>
+    </ul>
+
+    <h3>Good to know</h3>
+    <ul>
+      <li><b>The dots don&rsquo;t keep you awake, the wake lock does.</b> The motion is there for looks and for the OLED, not for the lock.</li>
+      <li><b>Keep the tab in front.</b> Browsers only honour a wake lock for a visible page. Minimise the window or switch tab and the screen may sleep; come back and it re-engages.</li>
+      <li><b>Some things are beyond a web page:</b> a manual screen lock, a power-saver mode that overrides the browser, or a company policy that forces a timeout.</li>
+      <li><b>Private by construction.</b> No accounts, no analytics, no network calls. The only thing stored, in your own browser, is whether Night mode is on. The page picks up your theme from the home page.</li>
+      <li>Shortcuts: <kbd>Space</kbd> toggles keep-awake, <kbd>N</kbd> night, <kbd>F</kbd> full screen, <kbd>Esc</kbd> closes this panel.</li>
+    </ul>
+
+    <h3>Coming later</h3>
+    <ul>
+      <li>More backgrounds, colours and patterns to choose from, all with the same burn-in care.</li>
+    </ul>
+  </div>
+</dialog>
+
+<script src="../assets/nosleep/media.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const store = {
+    get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } },
+  };
+
+  /* ═══════════════════════════════════════════════════════════════════════
+     THE FIELD — drift, turn, breathe, dim.
+     Everything here is in service of burn-in: no pixel may keep one value.
+     ═══════════════════════════════════════════════════════════════════════ */
+  const FIELD = {
+    tile: 26,                       /* the dot pitch (CSS --tile) */
+    speed: 4.2,                     /* px per second: the home page's drift (3.6, 2.2) has this length */
+    turnSecs: 600,                  /* one full turn of the drift heading */
+    breatheSecs: 80,                /* one slow swell of brightness */
+    breatheDepth: .14,              /* ±14% around the resting level */
+    idleAfter: 60,                  /* seconds without input before dimming */
+    idleLevel: .55,                 /* … to this brightness */
+    fps: 30,
+  };
+  const field = $('field');
+
+  /* Carry on from where the home page's dots were, if we came from there. */
+  let px = 0, py = 0, heading = Math.atan2(2.2, 3.6);
+  try {
+    const h = JSON.parse(sessionStorage.getItem('nosleep.handoff') || 'null');
+    sessionStorage.removeItem('nosleep.handoff');
+    if (h && Date.now() - h.t < 15000) { px = +h.x || 0; py = +h.y || 0; }
+  } catch (e) { /* no handoff */ }
+
+  let lastInput = performance.now(), dim = 1, lastTs = 0, acc = 0;
+  const speedNow = () => FIELD.speed * (reduce.matches ? .5 : 1);   /* the drift is the protection, so it stays, just gentler */
+
+  function tick(ts) {
+    requestAnimationFrame(tick);
+    if (!lastTs) lastTs = ts;
+    acc += ts - lastTs; lastTs = ts;
+    if (acc < 1000 / FIELD.fps - 1) return;
+    const dt = Math.min(acc, 250) / 1000; acc = 0;
+
+    heading += dt * 2 * Math.PI / FIELD.turnSecs;
+    const v = speedNow();
+    px = (px + Math.cos(heading) * v * dt) % FIELD.tile;
+    py = (py + Math.sin(heading) * v * dt) % FIELD.tile;
+    field.style.transform = 'translate3d(' + px.toFixed(2) + 'px,' + py.toFixed(2) + 'px,0)';
+
+    const idle = (performance.now() - lastInput) / 1000 > FIELD.idleAfter ? FIELD.idleLevel : 1;
+    dim += (idle - dim) * Math.min(1, dt * .8);                       /* ease, never snap */
+    const swell = 1 - FIELD.breatheDepth / 2 + (FIELD.breatheDepth / 2) * Math.sin(ts / 1000 * 2 * Math.PI / FIELD.breatheSecs);
+    field.style.opacity = (dim * swell).toFixed(3);
+  }
+  requestAnimationFrame(tick);
+
+  /* ═══════════════════════════════════════════════════════════════════════
+     KEEPING AWAKE
+       1. Screen Wake Lock API, where there is one.
+       2. Otherwise (or if it is refused) a silent looping <video>.
+       3. If the browser wants a gesture first, show a hint and wait for one.
+     ═══════════════════════════════════════════════════════════════════════ */
+  const Awake = {
+    want: true,           /* the Keep awake switch */
+    mode: 'starting',     /* lock | video | tap | off | blocked | starting | unsupported */
+    sentinel: null, video: null, since: 0, busy: false,
+  };
+  const hasLock = 'wakeLock' in navigator && typeof navigator.wakeLock.request === 'function';
+  const hasVideo = !!(window.NOSLEEP_MEDIA && document.createElement('video').canPlayType);
+
+  function makeVideo() {
+    const v = document.createElement('video');
+    v.setAttribute('title', 'No Sleep');
+    v.setAttribute('playsinline', '');
+    v.setAttribute('webkit-playsinline', '');
+    v.muted = true; v.loop = true;
+    ['webm', 'mp4'].forEach(t => {
+      const s = document.createElement('source');
+      s.src = window.NOSLEEP_MEDIA[t]; s.type = 'video/' + t;
+      v.appendChild(s);
+    });
+    /* the mp4 clip is a couple of seconds long and doesn't loop cleanly everywhere: bounce it */
+    v.addEventListener('timeupdate', () => { if (v.duration > 1 && v.currentTime > .5) v.currentTime = Math.random(); });
+    /* off-screen, never display:none (some browsers then stop counting it as playing) */
+    v.style.cssText = 'position:fixed;left:0;top:0;width:1px;height:1px;opacity:.01;pointer-events:none';
+    document.body.appendChild(v);
+    return v;
+  }
+
+  async function engage() {
+    if (!Awake.want || Awake.busy || document.hidden) return;
+    if (Awake.mode === 'lock' && Awake.sentinel && !Awake.sentinel.released) return;
+    if (Awake.mode === 'video' && Awake.video && !Awake.video.paused) return;
+    Awake.busy = true;
+    try {
+      if (hasLock) {
+        try {
+          const s = await navigator.wakeLock.request('screen');
+          if (!Awake.want) { s.release().catch(() => {}); return; }
+          Awake.sentinel = s;
+          s.addEventListener('release', () => {
+            if (Awake.sentinel === s) Awake.sentinel = null;
+            /* the browser lets go when the tab is hidden; visibilitychange takes it back */
+            if (Awake.want && !document.hidden) { setMode('starting'); engage(); }
+          });
+          return setMode('lock');
+        } catch (e) { /* refused (power saver, no gesture, iframe…): try the video */ }
+      }
+      if (hasVideo) {
+        try {
+          Awake.video = Awake.video || makeVideo();
+          await Awake.video.play();
+          return setMode('video');
+        } catch (e) { return setMode('tap'); }
+      }
+      setMode(hasLock ? 'blocked' : 'unsupported');
+    } finally { Awake.busy = false; }
+  }
+
+  function release() {
+    if (Awake.sentinel) { const s = Awake.sentinel; Awake.sentinel = null; s.release().catch(() => {}); }
+    if (Awake.video) Awake.video.pause();
+  }
+
+  /* ── status: what the header says, and what a screen reader hears ── */
+  const STATUS = {
+    starting:    ['Starting…', '', 0],
+    lock:        ['Awake', 'screen wake lock', 1],
+    video:       ['Awake', 'video fallback', 1],
+    tap:         ['Tap to start', 'your browser wants a tap first', 0],
+    blocked:     ['Blocked', 'check power saver or browser settings', 0],
+    unsupported: ['Not supported', 'this browser has no way to stay awake', 0],
+    off:         ['Sleep allowed', 'keep awake is off', 0],
+  };
+  let announced = '';
+  function setMode(m) {
+    Awake.mode = m;
+    const [text, how, on] = STATUS[m];
+    $('status-text').textContent = text;
+    $('status-how').textContent = how ? '· ' + how : '';
+    $('status').dataset.on = on;
+    if (on && !Awake.since) Awake.since = Date.now();
+    if (!on) Awake.since = 0;
+    $('hint').classList.toggle('is-on', m === 'tap' || m === 'blocked');
+    document.title = (on ? '● ' : '') + 'No Sleep — Karamjot Singh';
+    const say = text + (how ? ', ' + how : '');
+    if (say !== announced && m !== 'starting') { announced = say; $('live').textContent = say; }
+    paintTimer();
+  }
+
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { lastInput = performance.now(); engage(); } });
+  /* a gesture is what some browsers need before they will play the video */
+  ['pointerdown', 'touchend', 'keydown', 'click'].forEach(ev =>
+    window.addEventListener(ev, () => { if (Awake.want && (Awake.mode === 'tap' || Awake.mode === 'blocked')) engage(); }, { passive: true }));
+
+  function setWant(on) {
+    Awake.want = on;
+    $('b-awake').setAttribute('aria-pressed', String(on));
+    if (on) { setMode('starting'); engage(); } else { release(); setMode('off'); }
+  }
+  $('b-awake').addEventListener('click', () => setWant(!Awake.want));
+
+  const fmt = ms => {
+    const s = Math.floor(ms / 1000), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60);
+    return h ? h + 'h ' + String(m).padStart(2, '0') + 'm' : m ? m + 'm ' + String(s % 60).padStart(2, '0') + 's' : s + 's';
+  };
+  function paintTimer() { $('timer').textContent = Awake.since ? 'Awake ' + fmt(Date.now() - Awake.since) : ''; }
+
+  /* ═══════════════════════════════════════════════════════════════════════
+     THE BARS — summoned by a downward scroll, gone after four seconds.
+     ═══════════════════════════════════════════════════════════════════════ */
+  const HIDE_AFTER = 4000;
+  const bars = [$('top'), $('bottom')];
+  const about = $('about');
+  let hideTimer = 0, timerTick = 0;
+
+  const inBars = t => bars.some(b => b.contains(t));
+  /* only the About panel holds the bars; every key press or tap on them re-arms the four seconds */
+  function holdOpen() { return about.open; }
+
+  function armHide() {
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(() => { if (holdOpen()) armHide(); else hideBars(); }, HIDE_AFTER);
+  }
+  function showBars() {
+    if (!root.classList.contains('chrome-on')) {
+      /* land a few pixels off from last time (burn-in) */
+      const j = () => (Math.random() * 16 - 8).toFixed(1) + 'px';
+      bars.forEach(b => { b.firstElementChild.style.setProperty('--jx', j()); b.firstElementChild.style.setProperty('--jy', j()); });
+      root.classList.add('chrome-on');
+      paintTimer(); timerTick = setInterval(paintTimer, 1000);
+    }
+    armHide();
+  }
+  function hideBars() {
+    clearTimeout(hideTimer); clearInterval(timerTick);
+    root.classList.remove('chrome-on');
+    if (bars.some(b => b.contains(document.activeElement))) document.activeElement.blur();
+  }
+
+  bars.forEach(b => {
+    /* the bars stay while you are using them; a pointer that just rests on
+       them doesn't count, or a mouse parked at the screen edge would keep
+       them (and their pixels) up for good */
+    b.addEventListener('pointermove', () => { if (root.classList.contains('chrome-on')) armHide(); });
+    b.addEventListener('pointerdown', () => { if (root.classList.contains('chrome-on')) armHide(); });
+    b.addEventListener('focusin', () => { if (root.classList.contains('chrome-on')) armHide(); });
+    b.addEventListener('keydown', () => { if (root.classList.contains('chrome-on')) armHide(); });
+  });
+
+  /* No scrolling. A wheel or swipe is only ever read as "show me the bars". */
+  const noteInput = () => { lastInput = performance.now(); };
+  window.addEventListener('wheel', e => {
+    noteInput();
+    if (about.open && about.contains(e.target)) return;      /* the panel scrolls itself */
+    e.preventDefault();
+    const dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
+    if (dy > 0) showBars();
+  }, { passive: false });
+
+  let touchY = null;
+  window.addEventListener('touchstart', e => { noteInput(); touchY = e.touches.length === 1 ? e.touches[0].clientY : null; }, { passive: true });
+  window.addEventListener('touchmove', e => {
+    noteInput();
+    if (about.open && about.contains(e.target)) return;
+    if (e.cancelable) e.preventDefault();
+    if (touchY != null && touchY - e.touches[0].clientY > 28) { showBars(); touchY = null; }   /* finger up = scroll down */
+  }, { passive: false });
+  window.addEventListener('touchend', () => { touchY = null; }, { passive: true });
+
+  /* Double-click / double-tap: a gesture that works with no scroll wheel at all. */
+  window.addEventListener('dblclick', e => { if (!inBars(e.target) && !about.open) showBars(); });
+  let lastTap = 0;
+  window.addEventListener('touchend', e => {
+    if (inBars(e.target) || about.open) return;
+    const now = performance.now();
+    if (now - lastTap < 320) { showBars(); lastTap = 0; } else lastTap = now;
+  }, { passive: true });
+  ['pointermove', 'pointerdown', 'keydown'].forEach(ev => window.addEventListener(ev, noteInput, { passive: true }));
+
+  /* Keys: anything that would scroll down summons the bars; a few do jobs. */
+  window.addEventListener('keydown', e => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (about.open) return;                                   /* the panel is modal: only Esc (native) applies */
+    const typing = e.target.closest && e.target.closest('button, a, input, textarea, select');
+    switch (e.key) {
+      case 'ArrowDown': case 'PageDown': case 'End': case 'Tab':
+        if (e.key !== 'Tab') e.preventDefault();
+        showBars(); break;
+      case ' ': case 'Spacebar':
+        if (typing) { showBars(); break; }                     /* a focused button handles its own Space */
+        e.preventDefault(); setWant(!Awake.want); showBars(); break;
+      case 'n': case 'N': if (!typing) { setNight(!night); showBars(); } break;
+      case 'f': case 'F': if (!typing && fsOK) { toggleFull(); } break;
+    }
+  });
+
+  /* ═══════════════════════════════════════════════════════════════════════
+     NIGHT, FULL SCREEN, ABOUT
+     ═══════════════════════════════════════════════════════════════════════ */
+  let night = root.dataset.look === 'night';
+  function setNight(on) {
+    night = on;
+    if (on) root.dataset.look = 'night'; else delete root.dataset.look;
+    $('b-night').setAttribute('aria-pressed', String(on));
+    store.set('nosleep.night', on ? '1' : '0');
+    const bg = getComputedStyle(root).getPropertyValue('--bg').trim();
+    const tc = document.querySelector('meta[name="theme-color"]'); if (tc && bg) tc.content = bg;
+  }
+  $('b-night').addEventListener('click', () => setNight(!night));
+  setNight(night);
+
+  const fsEl = root, fsOK = !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+  const inFull = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+  function toggleFull() {
+    try {
+      if (inFull()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+      else (fsEl.requestFullscreen || fsEl.webkitRequestFullscreen).call(fsEl);
+    } catch (e) { /* refused */ }
+  }
+  if (fsOK) {
+    $('b-full').hidden = false;
+    $('b-full').addEventListener('click', toggleFull);
+    const sync = () => $('b-full').textContent = inFull() ? 'Exit full screen' : 'Full screen';
+    document.addEventListener('fullscreenchange', sync);
+    document.addEventListener('webkitfullscreenchange', sync);
+  }
+
+  /* The panel is static text, so it too gets out of the way when left alone. */
+  let aboutIdle = 0;
+  const armAbout = () => { clearTimeout(aboutIdle); aboutIdle = setTimeout(() => about.open && about.close(), 60000); };
+  $('b-about').addEventListener('click', () => {
+    if (typeof about.showModal === 'function') about.showModal(); else about.setAttribute('open', '');
+    root.classList.add('about-on'); armAbout(); showBars();
+  });
+  $('about-x').addEventListener('click', () => about.close());
+  about.addEventListener('close', () => { root.classList.remove('about-on'); clearTimeout(aboutIdle); armHide(); $('b-about').focus({ preventScroll: true }); });
+  about.addEventListener('click', e => { if (e.target === about) about.close(); });       /* a click on the backdrop */
+  ['pointermove', 'pointerdown', 'wheel', 'touchmove', 'keydown', 'scroll'].forEach(ev => about.addEventListener(ev, () => { if (about.open) armAbout(); }, { passive: true, capture: true }));
+
+  /* ═══════════════════════════════════════════════════════════════════════
+     The hint wanders, for the same reason everything else does.
+     ═══════════════════════════════════════════════════════════════════════ */
+  const hint = $('hint');
+  setInterval(() => {
+    const ang = Math.random() * 2 * Math.PI, r = 20 + Math.random() * 60;
+    hint.style.marginLeft = (Math.cos(ang) * r).toFixed(0) + 'px';
+    hint.style.marginTop = (Math.sin(ang) * r).toFixed(0) + 'px';
+  }, 20000);
+
+  /* ═══════════════════════════════════════════════════════════════════════
+     GO. Engage straight away (Chrome, Edge, Firefox and Safari all allow a
+     wake lock without a gesture); show the bars for four seconds so the
+     status is visible, then they vanish and only the dots remain.
+     ═══════════════════════════════════════════════════════════════════════ */
+  engage();
+  showBars();
+  window.addEventListener('pageshow', e => { if (e.persisted) { lastInput = performance.now(); engage(); } });
+  window.NoSleep = { state: Awake, engage, release };   /* handy from the console */
+}());
+</script>
+</body>
+</html>

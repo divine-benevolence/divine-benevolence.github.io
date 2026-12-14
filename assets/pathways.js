@@ -24,7 +24,9 @@
      · Flat (the entry view): the same 3D scene seen from straight above.
        Nothing sits in front of anything else, and because the galaxy
        widens as it rises, the tracks fan out from the foundations at the
-       centre to the deep end at the rim, like the spokes of a star.
+       centre to the deep end at the rim, like the spokes of a star. It
+       rests zoomed in, the map turned so the Hardware track's green line
+       runs behind the title (REST, below).
      · 3D: scroll down (or swipe up) and the camera tilts until height
        becomes depth again; scroll back up to flatten it.
      · Metro: a transit diagram in a scrollable pane. Left to right is
@@ -450,9 +452,14 @@
   const HOME = { yaw: .55, pitch: .38, dist: 13, target: [0, .1, 0] };
   /* straight down, less a hair, so yaw still reads as a turn of the dial */
   const FLAT = { pitch: Math.PI / 2 - .015 };
+  /* Where the flat view comes to rest: five presses of "+" in from the
+     fit-everything distance, with the map turned round until the Hardware
+     track's green line runs behind the title in the top left. Every way into
+     the flat view (opening, the Flat button, reset) settles here. */
+  const REST = { yaw: HOME.yaw + 3.05, zoom: Math.pow(.84, 5) };
   let W = 0, H = 0, DPR = 1, F = 1, shiftX = 0, shiftTarget = 0, shiftY = 0, shiftYTarget = 0;
   let fly = null, raf = 0, last = 0, spin = 0, lastInput = 0, returnFocus = null, onCloseCb = null;
-  let tiltTo = null, flatDist = 16, maxDist = 22, wasFlat = null, flatOffX = 0, flatOffY = 0, baseShiftX = 0, baseShiftY = 0;
+  let tiltTo = null, flatDist = 16, maxDist = 22, wasFlat = null, baseShiftX = 0, baseShiftY = 0;
 
   const clamp01 = x => Math.max(0, Math.min(1, x));
   /* 0 in the 3D home view, 1 seen from straight above */
@@ -493,19 +500,14 @@
       stopList.forEach(s => { const q = project(s.pos); x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]); });
       if (x1 - x0 <= availW && y1 - y0 <= availH) hi = cam.dist; else lo = cam.dist;
     }
-    /* how far the star's box sits from the screen centre at that distance
-       (labels hang right, so allow for them), to centre it in the overview */
-    cam.dist = hi;
-    let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
-    stopList.forEach(s => { const q = project(s.pos); x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]); });
-    flatOffX = (x0 + x1 + (W >= 860 ? 120 : 70)) / 2 - W / 2;
-    flatOffY = (y0 + y1) / 2 - H / 2 - (W >= 860 ? 0 : (top - 70) / 2);
     cam.pitch = save.pitch; cam.dist = save.dist; cam.target = save.target; shiftX = save.sx; shiftY = save.sy;
     flatDist = hi;
     maxDist = Math.max(22, flatDist * 1.25);
   }
+  /* the flat view's resting distance: the fit, zoomed in (see REST) */
+  const restDist = () => clampDist(flatDist * REST.zoom);
   /* the overview distance for the current tilt */
-  const overviewDist = () => HOME.dist + (flatDist - HOME.dist) * flatness();
+  const overviewDist = () => HOME.dist + (restDist() - HOME.dist) * flatness();
 
   /* world → screen: [x, y, depth, scale] */
   function project(p) {
@@ -551,10 +553,8 @@
     if (Math.abs(spin) > .0001) { cam.yaw += spin; spin *= .92; moving = true; }
     if (state.auto && !reduceMotion.matches && now - lastInput > 4000 && !state.stop && flatness() < .5) { cam.yaw += dt * .06; moving = true; }
     syncTilt();
-    /* in the overview the flat star is centred by its own box, not its axis */
-    const ov = state.free ? 0 : flatness();
-    shiftTarget = baseShiftX - flatOffX * ov;
-    shiftYTarget = baseShiftY - flatOffY * ov;
+    shiftTarget = baseShiftX;
+    shiftYTarget = baseShiftY;
     if (Math.abs(shiftTarget - shiftX) > .5) { shiftX += (shiftTarget - shiftX) * Math.min(1, dt * 8); moving = true; } else shiftX = shiftTarget;
     if (Math.abs(shiftYTarget - shiftY) > .5) { shiftY += (shiftYTarget - shiftY) * Math.min(1, dt * 8); moving = true; } else shiftY = shiftYTarget;
     if (state.view === 'map') draw(now);
@@ -984,7 +984,9 @@
     if (state.stop) { flyTo({ pitch }, 900); return; }
     state.free = false;
     const f = clamp01((pitch - HOME.pitch) / (FLAT.pitch - HOME.pitch));
-    flyTo({ pitch, dist: HOME.dist + (flatDist - HOME.dist) * f, target: HOME.target.slice() }, 950);
+    const to = { pitch, dist: HOME.dist + (restDist() - HOME.dist) * f, target: HOME.target.slice() };
+    if (pitch === FLAT.pitch) to.yaw = REST.yaw;
+    flyTo(to, pitch === FLAT.pitch ? 1300 : 950);
   }
   const goFlat = () => tiltView(FLAT.pitch);
   const go3D = () => tiltView(HOME.pitch);
@@ -995,7 +997,7 @@
     syncTracks();
     showIntro();
     setHash();
-    if (state.view === 'map') flyTo({ yaw: HOME.yaw, pitch: FLAT.pitch, dist: flatDist, target: HOME.target.slice() }, animate ? 900 : 0);
+    if (state.view === 'map') flyTo({ yaw: REST.yaw, pitch: FLAT.pitch, dist: restDist(), target: HOME.target.slice() }, animate ? 1300 : 0);
     else if (state.view === 'metro') metroEl.scrollTo({ left: 0, top: 0, behavior: animate && !reduceMotion.matches ? 'smooth' : 'auto' });
   }
 
@@ -1562,13 +1564,13 @@
       state.track = null; state.stop = null; state.free = false; tiltTo = null;
       syncTracks();
       showIntro();
-      /* the entry view: the whole star from above, swinging into place */
-      cam.yaw = HOME.yaw - .9; cam.pitch = FLAT.pitch; cam.target = HOME.target.slice();
+      /* the entry view: the whole star from above, diving in and swinging round to rest */
+      cam.yaw = REST.yaw - .9; cam.pitch = FLAT.pitch; cam.target = HOME.target.slice();
       cam.dist = flatDist * 1.5;
       if (state.view === 'map') { wasFlat = null; syncTilt(); }
       fly = null;
-      if (reduceMotion.matches) { cam.yaw = HOME.yaw; cam.dist = flatDist; }
-      else fly = { from: { yaw: cam.yaw, pitch: cam.pitch, dist: cam.dist, target: cam.target.slice() }, to: { yaw: HOME.yaw, dist: flatDist }, t0: performance.now(), dur: 1600 };
+      if (reduceMotion.matches) { cam.yaw = REST.yaw; cam.dist = restDist(); }
+      else fly = { from: { yaw: cam.yaw, pitch: cam.pitch, dist: cam.dist, target: cam.target.slice() }, to: { yaw: REST.yaw, dist: restDist() }, t0: performance.now(), dur: 2200 };
       stage.focus({ preventScroll: true });
     }
     if (opts.hash) applyHash(opts.hash);

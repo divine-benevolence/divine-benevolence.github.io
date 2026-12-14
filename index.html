@@ -1060,6 +1060,7 @@ html[data-theme="dark"] .card.has-art.is-open { box-shadow: none; }
 .app-spark .line { fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .app-spark .area { fill: var(--c-mint); opacity: .75; }
 .app-spark .dot  { fill: var(--text); }
+.app-spark .dim  { fill: var(--text); opacity: .28; }
 
 @media (max-width: 600px) {
   .card-app { min-height: 240px; padding: 24px 22px 20px; }
@@ -1067,6 +1068,28 @@ html[data-theme="dark"] .card.has-art.is-open { box-shadow: none; }
 @media (prefers-reduced-motion: reduce) {
   .apps-dot { animation: none; }
   .card-app.is-live, .card-app.is-live:hover { transition: none; transform: none; }
+}
+
+/* ── launching a local app (No Sleep) ──
+   Every piece of the page's UI dissolves, rippling out from the card that was
+   pressed, and what is left is the page itself: its colour and the drifting
+   dots. The script then carries the dots' position across to the app. The
+   delay each element waits (--vd) is set by the script from its distance. */
+@keyframes ui-vanish {
+  from { opacity: 1; transform: none; }
+  to   { opacity: 0; transform: translateY(-10px) scale(.95); }
+}
+@keyframes ui-return {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+html.is-leaving body { pointer-events: none; }
+html.is-leaving .vanish { animation: ui-vanish .55s var(--ease) var(--vd, 0ms) both; }
+html.is-returning main, html.is-returning .topbar, html.is-returning footer.wrap { animation: ui-return .5s var(--ease) both; }
+@media (prefers-reduced-motion: reduce) {
+  @keyframes ui-vanish { from { opacity: 1; } to { opacity: 0; } }
+  html.is-leaving .vanish { animation-duration: .2s; animation-delay: 0ms; }
+  html.is-returning main, html.is-returning .topbar, html.is-returning footer.wrap { animation-duration: .2s; }
 }
 
 /* ══════════════════════════════════════ 5c. blog ═════════════════════ */
@@ -2752,12 +2775,17 @@ const repos = [
 
 /* ── apps: things to use rather than read. `stage: 'dev'` renders an inert
    "in development" card; give an app a `url` once it ships and it becomes a
-   solid card that opens the app. `glyph` picks the foot sketch (spark|pulse|weave). ── */
+   solid card that opens the app. `glyph` picks the foot sketch
+   (spark|pulse|weave|dots). `local: true` marks an app that lives inside this
+   site: it opens in the same tab, after the page's UI has dissolved and only
+   the dotted background is left (see LAUNCH, below). ── */
 const apps = [
   { id:'mojo', label:'Mojo', url:'https://divine-benevolence.github.io/fitness/', glyph:'pulse',
     blurb:'Follow-along 10 and 20 minute workouts led by a live 3D coach, plus vegetarian nutrition, breathing and sleep' },
   { id:'ai-timeline', label:'AI Timeline', url:'https://divine-benevolence.github.io/timeline/', glyph:'weave',
     blurb:'Every thread that led here — 370 moments across nine dimensions, from Bayes to agent swarms, in five ways to read' },
+  { id:'nosleep', label:'No Sleep', url:'nosleep/', local:true, glyph:'dots',
+    blurb:'Keeps a screen or laptop awake behind a slow field of drifting dots — nothing on screen, burn-in protection for OLED' },
   { id:'stock-notes', label:'Stock Notes', stage:'dev',
     blurb:'A personal stock tracker that runs locally — your watchlist, your notes, your layout' },
 ];
@@ -3210,7 +3238,19 @@ const WEAVE = '<svg class="app-spark" viewBox="0 0 112 40" aria-hidden="true">' 
   '<path class="line" d="M2 20 C26 20 38 30 60 28 S88 12 104 8"/>' +
   '<path class="line" d="M2 36 C30 36 44 22 66 20 S92 14 104 8"/>' +
   '<circle class="dot" cx="104" cy="8" r="3"/></svg>';
-const GLYPHS = { spark: SPARK, pulse: PULSE, weave: WEAVE };
+/* a patch of the dotted grid, one dot lit, the way No Sleep drifts it */
+const DOTS = '<svg class="app-spark" viewBox="0 0 112 40" aria-hidden="true">' +
+  (() => {
+    let d = '';
+    for (let r = 0; r < 4; r++) for (let c = 0; c < 9; c++) {
+      const x = 8 + c * 12 + (r % 2 ? 6 : 0), y = 6 + r * 10;
+      if (x > 106) continue;
+      d += '<circle class="dim" cx="' + x + '" cy="' + y + '" r="1.9"/>';
+    }
+    return d;
+  })() +
+  '<circle class="dot" cx="68" cy="16" r="3.4"/></svg>';
+const GLYPHS = { spark: SPARK, pulse: PULSE, weave: WEAVE, dots: DOTS };
 
 apps.forEach(a => {
   const live = Boolean(a.url);
@@ -3223,11 +3263,16 @@ apps.forEach(a => {
   const foot = el('div', 'app-foot');
   if (live) {
     /* the link stretches over the whole card (see .app-open::after) */
-    const open = el('a', 'app-open', 'Open app ↗');
+    const open = el('a', 'app-open', a.local ? 'Open app →' : 'Open app ↗');
     open.href = a.url;
-    open.target = '_blank';
-    open.rel = 'noopener';
-    open.setAttribute('aria-label', 'Open ' + a.label + ' in a new tab');
+    if (a.local) {
+      open.dataset.launch = '';
+      open.setAttribute('aria-label', 'Open ' + a.label);
+    } else {
+      open.target = '_blank';
+      open.rel = 'noopener';
+      open.setAttribute('aria-label', 'Open ' + a.label + ' in a new tab');
+    }
     foot.appendChild(open);
   } else {
     foot.appendChild(el('span', 'app-soon', a.stage === 'dev' ? 'Coming soon' : ''));
@@ -3312,7 +3357,7 @@ document.getElementById('blog-stage').textContent =
     });
     if (sec.list === 'wip') wip.forEach(r => out.push(el('span', 'dir-off', r.label)));
     if (sec.list === 'apps') apps.forEach(a => {
-      if (a.url) out.push(link(a.label, a.url, true));
+      if (a.url) { const l = link(a.label, a.url, !a.local); if (a.local) l.dataset.launch = ''; out.push(l); }
       else { const sp = el('span', 'dir-off', a.label); sp.appendChild(el('span', 'dir-tag', 'soon')); out.push(sp); }
     });
     if (sec.list === 'posts') posts.forEach(p => out.push(link(p.title, p.url)));
@@ -3599,6 +3644,70 @@ requestAnimationFrame(() => {
     n.classList.add('in');
   });
 });
+
+/* ═══════════════════════════════════════════════════════════════════════
+   LAUNCH — opening an app that lives inside this site (No Sleep).
+   All the page's UI dissolves, rippling outward from what was pressed, until
+   only the background is left: the page colour and the drifting dots. The
+   dots' position is handed over through sessionStorage so the app carries
+   on from exactly where they were, and then we navigate in the same tab.
+   Anything that isn't a plain left click (new tab, copy link) is left alone.
+   ═══════════════════════════════════════════════════════════════════════ */
+(function () {
+  const root = document.documentElement;
+  const UI = '.topbar, .hero-title, .hero-sub, .section-head, .section > .section-title, ' +
+             '.apps-stage, .grid > *, .wip-banner, .about, .site-foot';
+  const RIPPLE = 460, FADE = 550;                      /* ms: longest wait, and each fade */
+
+  function launch(url, from) {
+    if (root.classList.contains('is-leaving')) return;
+    const quick = reduceMotion.matches;
+    const a = from.getBoundingClientRect();
+    const cx = a.left + a.width / 2, cy = a.top + a.height / 2;
+
+    /* the outermost UI pieces only: a banner fades as one, not as itself and its cards */
+    let els = Array.from(document.querySelectorAll(UI));
+    els = els.filter(e => !els.some(o => o !== e && o.contains(e)));
+    const far = Math.hypot(innerWidth, innerHeight) / 2;
+    els.forEach(e => {
+      const r = e.getBoundingClientRect();
+      const d = Math.hypot(r.left + r.width / 2 - cx, Math.max(r.top, Math.min(r.bottom, cy)) - cy);
+      e.style.setProperty('--vd', Math.round(Math.min(1, d / (far * 2)) * RIPPLE) + 'ms');
+      e.classList.add('vanish');
+    });
+    root.classList.add('is-leaving');
+
+    setTimeout(() => {
+      root.style.overflow = 'hidden';                  /* the scrollbar goes with everything else */
+      const dots = document.getElementById('dots');
+      try {
+        sessionStorage.setItem('nosleep.handoff', JSON.stringify({
+          x: parseFloat(dots.style.getPropertyValue('--bx')) || 0,
+          y: parseFloat(dots.style.getPropertyValue('--by')) || 0,
+          t: Date.now(),
+        }));
+      } catch (e) { /* no storage: the dots simply start fresh */ }
+      location.assign(url);
+    }, quick ? 220 : RIPPLE + FADE + 60);
+  }
+
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[data-launch]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    launch(a.href, a);
+  });
+
+  /* coming back with Back restores this page from memory, mid-vanish: undo it */
+  window.addEventListener('pageshow', e => {
+    if (!e.persisted) return;
+    root.classList.remove('is-leaving');
+    root.style.overflow = '';
+    document.querySelectorAll('.vanish').forEach(n => { n.classList.remove('vanish'); n.style.removeProperty('--vd'); });
+    root.classList.add('is-returning');
+    setTimeout(() => root.classList.remove('is-returning'), 700);
+  });
+}());
 
 /* ═══════════════════════════════════════════════════════════════════════
    DOTTED GRID — parallax on scroll, spotlight under the pointer.
