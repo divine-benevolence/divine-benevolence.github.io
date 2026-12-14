@@ -9,6 +9,8 @@
   try {
     var t = localStorage.getItem('theme');
     if (t === 'dark' || t === 'sepia') document.documentElement.dataset.theme = t;
+    /* Sepia warmth (Night Shift-style slider, assets/warmth.js): cached colours, applied before paint */
+    (function () { var w = JSON.parse(localStorage.getItem('warmth') || 'null'), D = document.documentElement; if (w && w.v && D.dataset.theme === 'sepia') for (var p in w.v) D.style.setProperty(p, w.v[p]); })();
     var a = localStorage.getItem('accent');   /* set on the home page */
     if (/^(terracotta|indigo|teal|moss|plum|ochre|rose)$/.test(a || '')) document.documentElement.dataset.accent = a;
   } catch (e) { /* localStorage unavailable — default to light */ }
@@ -201,6 +203,9 @@ html[data-theme="dark"][data-accent]  { --accent: var(--acc-d); }
             <input type="radio" name="theme" id="th-dark" value="dark"><label for="th-dark"><i class="sw sw-dark"></i>Dark</label>
           </div>
         </div>
+        <div class="pf-row" data-warmth="warmth" hidden>
+          <span class="pf-k">Warmth</span>
+        </div>
         <p class="pf-note">Accent, card art and blur are set on the home page. Saved in this browser only.</p>
       </div>
     </div>
@@ -371,5 +376,6 @@ document.getElementById('sites').append(...SITES.map(renderSite));
   window.addEventListener('resize', () => { if (!box.hidden) place(); });
 })();
 </script>
+<script src="assets/warmth.js" defer></script>
 </body>
 </html>
