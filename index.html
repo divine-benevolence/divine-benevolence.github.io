@@ -388,6 +388,153 @@ main, footer.wrap { position: relative; z-index: 1; }
   margin: 14px auto 0;
 }
 
+/* ── search: a box under the hero and a button in the top bar both open
+      the #search dialog (assets/search.js) ── */
+.hero-search {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  width: min(520px, 100%);
+  margin-top: 30px;
+  padding: 12px 14px 12px 18px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: var(--text-2);
+  font: inherit;
+  font-size: 15px;
+  text-align: left;
+  cursor: text;
+  transition: border-color .2s var(--ease), box-shadow .2s var(--ease), color .2s var(--ease);
+}
+.hero-search:hover {
+  border-color: var(--text-2);
+  color: var(--text);
+  box-shadow: 0 10px 30px -18px rgba(0,0,0,.35);
+}
+.hero-search svg, .search-field svg { width: 18px; height: 18px; flex-shrink: 0; }
+.hs-text { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hs-keys { display: flex; gap: 4px; }
+.hero-search kbd, .search kbd {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1;
+  padding: 4px 6px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  color: var(--text-2);
+  background: var(--bg);
+}
+@media (hover: none) { .hs-keys { display: none; } }
+
+.search {
+  margin: min(12vh, 110px) auto 0;
+  width: min(760px, calc(100vw - 24px));
+  max-height: calc(100vh - min(12vh, 110px) - 24px);
+  max-height: calc(100dvh - min(12vh, 110px) - 24px);
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: 18px;
+  background: var(--bg);
+  color: var(--text);
+  box-shadow: 0 30px 80px -24px rgba(0,0,0,.45), 0 2px 8px rgba(0,0,0,.08);
+  overflow: hidden;
+}
+.search[open] { display: flex; }
+.search::backdrop {
+  background: rgba(10,10,12,.28);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+html.search-open { overflow: hidden; }
+.search-box { display: flex; flex-direction: column; width: 100%; min-height: 0; }
+.search-field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 16px 14px 20px;
+  border-bottom: 1px solid var(--rule);
+  color: var(--text-2);
+}
+.search-field input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 18px;
+}
+.search-field input::-webkit-search-cancel-button { display: none; }
+.search-close { border: 0; background: none; cursor: pointer; padding: 2px; }
+.search-status {
+  padding: 10px 20px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+.search-status b { color: var(--text); font-weight: 600; }
+.search-results {
+  list-style: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 12px 14px;
+}
+.sr-doc {
+  padding: 10px 8px 12px;
+  border-top: 1px dashed var(--rule);
+}
+.sr-doc:first-child { border-top: 0; }
+.search-results a { color: inherit; text-decoration: none; border-radius: 10px; display: block; }
+.search-results a:focus-visible { outline-offset: 0; }
+.sr-head {
+  display: flex !important;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  padding: 4px 8px;
+}
+.sr-repo {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--sr-c);
+  color: var(--sr-t);
+  border: 1px solid var(--ink-border);
+  align-self: center;
+}
+.sr-title { font-size: 16px; font-weight: 600; flex: 1; min-width: 12ch; }
+.sr-n { font-family: var(--font-mono); font-weight: 400; color: var(--text-2); margin-right: 8px; font-size: 13px; }
+.sr-count { font-size: 12px; color: var(--text-3); }
+.sr-secs { list-style: none; margin-top: 2px; }
+.sr-sec { padding: 7px 10px 7px 12px; margin-left: 8px; border-left: 2px solid color-mix(in srgb, var(--sr-c) 80%, var(--rule)); border-radius: 0 10px 10px 0 !important; }
+.sr-head:hover, .sr-sec:hover, .sr-head:focus-visible, .sr-sec:focus-visible {
+  background: color-mix(in srgb, var(--sr-c) 28%, transparent);
+}
+.sr-h { display: block; font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 2px; }
+.sr-snip { display: block; font-size: 13.5px; line-height: 1.55; color: var(--text-2); overflow-wrap: anywhere; }
+.sr-snip mark {
+  background: color-mix(in srgb, var(--sr-c) 85%, transparent);
+  color: var(--sr-t);
+  border-radius: 3px;
+  padding: 0 2px;
+}
+.sr-more { font-size: 12px; color: var(--text-3); padding: 4px 0 0 22px; }
+.sr-cap { padding: 14px 8px 4px; border-top: 1px dashed var(--rule); }
+@media (max-width: 600px) {
+  .search { margin-top: 8px; max-height: calc(100dvh - 16px); }
+  .search-field input { font-size: 16px; }
+  .hero-search { margin-top: 22px; }
+  .sr-title { flex-basis: 100%; order: 2; }
+  .sr-count { order: 1; }
+}
+
 .rise { opacity: 0; transform: translateY(12px); }
 .rise.in {
   opacity: 1;
@@ -1467,6 +1614,12 @@ html[data-theme="dark"] .swatches label { background: var(--acc-d); }
         <a href="https://huggingface.co/karamjotsingh" target="_blank" rel="noopener">HuggingFace ↗</a>
         <a href="https://www.linkedin.com/in/karamjotsinghmalik/" target="_blank" rel="noopener">LinkedIn ↗</a>
       </nav>
+      <button class="prefs-btn" type="button" title="Search every chapter (/)" data-search-open
+              aria-haspopup="dialog" aria-controls="search">
+        <span class="sr-only">Search every chapter</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.4-4.4"/></svg>
+      </button>
       <button class="prefs-btn" id="prefs-open" type="button" title="Appearance"
               aria-haspopup="dialog" aria-expanded="false" aria-controls="prefs">
         <span class="sr-only">Appearance: theme, accent, card art and blur</span>
@@ -1524,6 +1677,13 @@ html[data-theme="dark"] .swatches label { background: var(--acc-d); }
       Chaptered guides to the models, hardware and engineering
       behind modern AI.
     </p>
+    <button class="hero-search rise" id="hero-search" type="button" data-search-open
+            aria-haspopup="dialog" aria-controls="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.4-4.4"/></svg>
+      <span class="hs-text">Search every chapter for a concept&hellip;</span>
+      <span class="hs-keys" aria-hidden="true"><kbd class="kbd-mod">Ctrl</kbd><kbd>K</kbd></span>
+    </button>
   </section>
 
   <section class="section wrap" aria-labelledby="kb-title">
@@ -1575,6 +1735,24 @@ html[data-theme="dark"] .swatches label { background: var(--acc-d); }
   </div>
 
 </main>
+
+<!-- SEARCH — see assets/search.js. The results are links; ↑/↓ move between
+     them and Enter in the box opens the first. -->
+<dialog class="search" id="search" aria-labelledby="search-label">
+  <div class="search-box">
+    <label class="search-field">
+      <span class="sr-only" id="search-label">Search every chapter</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.4-4.4"/></svg>
+      <input id="search-q" type="search" autocomplete="off" spellcheck="false"
+             placeholder="central limit theorem, KV cache, im2col…"
+             aria-describedby="search-status" aria-controls="search-results">
+      <button class="search-close" type="button"><kbd>esc</kbd><span class="sr-only">Close search</span></button>
+    </label>
+    <p class="search-status" id="search-status" role="status" aria-live="polite"></p>
+    <ul class="search-results" id="search-results" aria-label="Results"></ul>
+  </div>
+</dialog>
 
 <footer class="wrap site-foot">
   <nav class="dir" id="site-dir" aria-label="Site directory"></nav>
@@ -3681,7 +3859,7 @@ const arrival = (() => {
 
 (function () {
   const root = document.documentElement;
-  const UI = '.topbar, .hero-title, .hero-sub, .section-head, .section > .section-title, ' +
+  const UI = '.topbar, .hero-title, .hero-sub, .hero-search, .section-head, .section > .section-title, ' +
              '.apps-stage, .grid > *, .wip-banner, .about, .site-foot';
   const RIPPLE = 460, FADE = 550;                      /* ms: longest wait, and each fade */
 
@@ -3917,5 +4095,6 @@ const arrival = (() => {
 }());
 </script>
 <script src="assets/card-art.js?v=4" defer></script>
+<script src="assets/search.js?v=1" defer></script>
 </body>
 </html>
