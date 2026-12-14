@@ -22,6 +22,8 @@
       a = localStorage.getItem('accent');
     } catch (e) { /* localStorage unavailable (private mode): dark */ }
     document.documentElement.dataset.theme = t;
+    /* Sepia warmth chosen on the home page (assets/warmth.js), applied before paint */
+    try { var w = JSON.parse(localStorage.getItem('warmth') || 'null'), D = document.documentElement; if (t === 'sepia' && w && w.v) for (var p in w.v) D.style.setProperty(p, w.v[p]); } catch (e) {}
     if (/^(terracotta|indigo|teal|moss|plum|ochre|rose)$/.test(a || '')) document.documentElement.dataset.accent = a;
     var m = document.querySelector('meta[name="theme-color"]');
     if (m) m.content = { light: '#FAF8F5', sepia: '#F9EBBE', dark: '#0C0C0E' }[t];
@@ -666,5 +668,6 @@ html.chrome-on .chrome { opacity: 1; visibility: visible; transform: none; trans
   window.NoSleep = { state: Awake, engage };            /* handy from the console */
 }());
 </script>
+<script src="../assets/warmth.js" data-key="warmth" defer></script>
 </body>
 </html>

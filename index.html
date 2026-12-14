@@ -26,6 +26,8 @@
   try {
     var t = localStorage.getItem('theme');
     if (t === 'dark' || t === 'sepia') document.documentElement.dataset.theme = t;
+    /* Sepia warmth (Night Shift-style slider, assets/warmth.js): cached colours, applied before paint */
+    (function () { var w = JSON.parse(localStorage.getItem('warmth') || 'null'), D = document.documentElement; if (w && w.v && D.dataset.theme === 'sepia') for (var p in w.v) D.style.setProperty(p, w.v[p]); })();
     /* appearance panel: card style and art blur (see APPEARANCE, below) */
     var c = localStorage.getItem('cards'), b = localStorage.getItem('blur'), a = localStorage.getItem('accent');
     document.documentElement.dataset.cards = c === 'basic' ? 'basic' : 'art';
@@ -1635,6 +1637,9 @@ html[data-theme="dark"] .swatches label { background: var(--acc-d); }
             <input type="radio" name="theme" id="th-sepia" value="sepia"><label for="th-sepia"><i class="sw sw-sepia"></i>Sepia</label>
             <input type="radio" name="theme" id="th-dark" value="dark"><label for="th-dark"><i class="sw sw-dark"></i>Dark</label>
           </div>
+        </div>
+        <div class="pf-row" data-warmth="warmth" hidden>
+          <span class="pf-k">Warmth</span>
         </div>
         <div class="pf-row">
           <span class="pf-k" id="pf-accent">Accent</span>
@@ -4096,5 +4101,6 @@ const arrival = (() => {
 </script>
 <script src="assets/card-art.js?v=4" defer></script>
 <script src="assets/search.js?v=1" defer></script>
+<script src="assets/warmth.js" defer></script>
 </body>
 </html>
