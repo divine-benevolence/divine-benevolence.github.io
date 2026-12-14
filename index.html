@@ -33,6 +33,14 @@
     if (/^(terracotta|indigo|teal|moss|plum|ochre|rose)$/.test(a || '')) document.documentElement.dataset.accent = a;
   } catch (e) { /* localStorage unavailable (private mode) — defaults */ }
 
+  /* Coming back from No Sleep (Esc there): hide the UI until the script has
+     put the page where it was, then fade it up out of the bare background.
+     CSS reveals it by itself after 1.5s should the script never get there. */
+  try {
+    var r = JSON.parse(sessionStorage.getItem('nosleep.return') || 'null');
+    if (r && Date.now() - r.t < 15000) document.documentElement.classList.add('is-arriving');
+  } catch (e) { /* no-op */ }
+
   /* Arm the brand intro here, before <body> is parsed, so the animation's
      opening frame is the first thing painted — no flash of the settled state.
      The class gates every intro rule, so without JS (or with reduced motion)
@@ -1080,14 +1088,16 @@ html[data-theme="dark"] .card.has-art.is-open { box-shadow: none; }
   to   { opacity: 0; transform: translateY(-10px) scale(.95); }
 }
 @keyframes ui-return {
-  from { opacity: 0; }
-  to   { opacity: 1; }
+  from { opacity: 0; transform: scale(.985); }
+  to   { opacity: 1; transform: none; }
 }
 html.is-leaving body { pointer-events: none; }
 html.is-leaving .vanish { animation: ui-vanish .55s var(--ease) var(--vd, 0ms) both; }
-html.is-returning main, html.is-returning .topbar, html.is-returning footer.wrap { animation: ui-return .5s var(--ease) both; }
+html.is-returning main, html.is-returning .topbar, html.is-returning footer.wrap { animation: ui-return .6s var(--ease) both; }
+html.is-arriving main, html.is-arriving .topbar, html.is-arriving footer.wrap { opacity: 0; animation: ui-return .6s var(--ease) 1.5s both; }
 @media (prefers-reduced-motion: reduce) {
   @keyframes ui-vanish { from { opacity: 1; } to { opacity: 0; } }
+  @keyframes ui-return { from { opacity: 0; } to { opacity: 1; } }
   html.is-leaving .vanish { animation-duration: .2s; animation-delay: 0ms; }
   html.is-returning main, html.is-returning .topbar, html.is-returning footer.wrap { animation-duration: .2s; }
 }
@@ -3653,6 +3663,15 @@ requestAnimationFrame(() => {
    on from exactly where they were, and then we navigate in the same tab.
    Anything that isn't a plain left click (new tab, copy link) is left alone.
    ═══════════════════════════════════════════════════════════════════════ */
+/* the way back: No Sleep leaves its dots' position here when Esc is pressed */
+const arrival = (() => {
+  try {
+    const r = JSON.parse(sessionStorage.getItem('nosleep.return') || 'null');
+    sessionStorage.removeItem('nosleep.return');
+    return r && Date.now() - r.t < 15000 ? r : null;
+  } catch (e) { return null; }
+})();
+
 (function () {
   const root = document.documentElement;
   const UI = '.topbar, .hero-title, .hero-sub, .section-head, .section > .section-title, ' +
@@ -3698,6 +3717,18 @@ requestAnimationFrame(() => {
     launch(a.href, a);
   });
 
+  /* Arriving from No Sleep: land on its card (the page opens at the top
+     otherwise), then let the UI fade up out of the bare background. */
+  if (arrival) {
+    const card = document.getElementById('app-nosleep');
+    if (card) card.scrollIntoView({ block: 'center', behavior: 'instant' });
+    requestAnimationFrame(() => {
+      root.classList.remove('is-arriving');
+      root.classList.add('is-returning');
+      setTimeout(() => root.classList.remove('is-returning'), 800);
+    });
+  }
+
   /* coming back with Back restores this page from memory, mid-vanish: undo it */
   window.addEventListener('pageshow', e => {
     if (!e.persisted) return;
@@ -3724,12 +3755,15 @@ requestAnimationFrame(() => {
 
   let sy = window.scrollY, mx = 0, my = 0, spot = 0;
   let running = false, t0 = 0, elapsed = 0;
+  /* arriving from No Sleep: carry on from where its dots were */
+  const ox = arrival ? +arrival.x || 0 : 0;
+  const oy = arrival ? (+arrival.y || 0) + sy * PARALLAX : 0;   /* the page may open scrolled: cancel its parallax */
 
   /* Positions are wrapped to one tile, so the numbers stay small no matter
      how long the page has been open or how far it has been scrolled. */
   function paint() {
-    const x = (elapsed * DRIFT_X) % TILE;
-    const y = ((elapsed * DRIFT_Y) - (sy * PARALLAX)) % TILE;
+    const x = (ox + elapsed * DRIFT_X) % TILE;
+    const y = ((oy + elapsed * DRIFT_Y) - (sy * PARALLAX)) % TILE;
     dots.style.setProperty('--bx', x.toFixed(2) + 'px');
     dots.style.setProperty('--by', y.toFixed(2) + 'px');
     dots.style.setProperty('--mx', mx + 'px');
