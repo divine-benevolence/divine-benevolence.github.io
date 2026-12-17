@@ -1185,11 +1185,33 @@ html[data-theme="dark"] .card.has-art.is-open { box-shadow: none; }
 }
 .app-open::after { content: ''; position: absolute; inset: 0; border-radius: 16px; }
 .app-open:focus-visible { outline: none; }
+/* app cards: the open link is a round arrow in the top-right corner, and
+   the foot carries only the sketch, pushed to the right */
+.app-open-icon {
+  float: right;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  margin: -6px -8px 8px 14px;
+  padding: 0;
+  border: 1.5px solid var(--text);
+  border-radius: 50%;
+  font-family: var(--font-sans, inherit);
+  font-size: 17px;
+  line-height: 1;
+  transition: background .22s var(--ease), color .22s var(--ease);
+}
+.card-app.is-live:hover .app-open-icon { background: var(--text); color: var(--surface); }
+.card-app.is-live:not(.card-post) .app-foot { justify-content: flex-end; }
 .app-spark { width: 112px; height: 40px; flex-shrink: 0; }
-.app-spark .line { fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.app-spark .area { fill: var(--c-mint); opacity: .75; }
-.app-spark .dot  { fill: var(--text); }
-.app-spark .dim  { fill: var(--text); opacity: .28; }
+.app-spark .line { fill: none; stroke: var(--glyph, var(--text)); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.app-spark .area { fill: var(--glyph, var(--c-mint)); opacity: .75; }
+.card-app[style*="--glyph"] .app-spark .area { opacity: .28; }
+.card-app[style*="--glyph"] .card-title { color: var(--glyph); }
+.app-spark .dot  { fill: var(--glyph, var(--text)); }
+.app-spark .dim  { fill: var(--glyph, var(--text)); opacity: .32; }
 
 @media (max-width: 600px) {
   .card-app { min-height: 240px; padding: 24px 22px 20px; }
@@ -2934,19 +2956,19 @@ const repos = [
 /* ── apps: things to use rather than read. `stage: 'dev'` renders an inert
    "in development" card; give an app a `url` once it ships and it becomes a
    solid card that opens the app. `glyph` picks the foot sketch
-   (spark|pulse|weave|dots). `local: true` marks an app that lives inside this
+   (spark|pulse|weave|dots|shelf); `color` tints it. `local: true` marks an app that lives inside this
    site: it opens in the same tab, after the page's UI has dissolved and only
    the dotted background is left (see LAUNCH, below). ── */
 const apps = [
-  { id:'mojo', label:'Mojo', url:'https://divine-benevolence.github.io/fitness/', glyph:'pulse',
+  { id:'mojo', color:'#E5533D', label:'Mojo', url:'https://divine-benevolence.github.io/fitness/', glyph:'pulse',
     blurb:'Follow-along 10 and 20 minute workouts led by a live 3D coach, plus vegetarian nutrition, breathing and sleep' },
-  { id:'ai-timeline', label:'AI Timeline', url:'https://divine-benevolence.github.io/timeline/', glyph:'weave',
+  { id:'ai-timeline', color:'#7C5CE6', label:'AI Timeline', url:'https://divine-benevolence.github.io/timeline/', glyph:'weave',
     blurb:'Every thread that led here — 370 moments across nine dimensions, from Bayes to agent swarms, in five ways to read' },
-  { id:'library', label:'Library', url:'https://divine-benevolence.github.io/books/', glyph:'spark',
+  { id:'library', color:'#B86E0E', label:'Library', url:'https://divine-benevolence.github.io/books/', glyph:'shelf',
     blurb:'The books I have read, shelved on a walnut wall — open one for its index, the author\'s own ideas and my take' },
-  { id:'nosleep', label:'No Sleep', url:'nosleep/', local:true, glyph:'dots',
+  { id:'nosleep', color:'#2B8FD6', label:'No Sleep', url:'nosleep/', local:true, glyph:'dots',
     blurb:'Keeps a screen or laptop awake behind a slow field of drifting dots — nothing on screen, burn-in protection for OLED' },
-  { id:'stock-notes', label:'Stock Notes', stage:'dev',
+  { id:'stock-notes', color:'#1F9D57', label:'Stock Notes', stage:'dev',
     blurb:'A personal stock tracker that runs locally — your watchlist, your notes, your layout' },
 ];
 
@@ -3410,20 +3432,32 @@ const DOTS = '<svg class="app-spark" viewBox="0 0 112 40" aria-hidden="true">' +
     return d;
   })() +
   '<circle class="dot" cx="68" cy="16" r="3.4"/></svg>';
-const GLYPHS = { spark: SPARK, pulse: PULSE, weave: WEAVE, dots: DOTS };
+/* a run of spines on a shelf: one book pulled half out and lit, the last
+   one leaning on the rest, the way a real shelf never quite stands straight */
+const SHELF = '<svg class="app-spark" viewBox="0 0 112 40" aria-hidden="true">' +
+  '<path class="line" d="M24 37 H110"/>' +
+  '<rect class="line" x="30" y="12" width="8" height="25" rx="1.2"/>' +
+  '<rect class="line" x="40" y="7" width="10" height="30" rx="1.2"/>' +
+  '<rect class="area" x="53" y="3" width="11" height="31" rx="1.2"/>' +
+  '<rect class="line" x="53" y="3" width="11" height="31" rx="1.2"/>' +
+  '<path class="line" d="M53 10 H64 M53 27 H64"/>' +
+  '<rect class="line" x="67" y="14" width="7" height="23" rx="1.2"/>' +
+  '<rect class="line" x="76" y="9" width="9" height="28" rx="1.2"/>' +
+  '<rect class="line" x="87" y="13" width="8" height="24" rx="1.2" transform="rotate(16 95 37)"/>' +
+  '<circle class="dot" cx="58.5" cy="18.5" r="2.4"/></svg>';
+const GLYPHS = { spark: SPARK, pulse: PULSE, weave: WEAVE, dots: DOTS, shelf: SHELF };
 
 apps.forEach(a => {
   const live = Boolean(a.url);
   const card = el('article', live ? 'card-app is-live' : 'card-app');
   card.id = 'app-' + a.id;
+  if (a.color) card.style.setProperty('--glyph', a.color);
   const body = el('div', 'card-body');
-  body.appendChild(el('h3', 'card-title', a.label));
-  body.appendChild(el('p', 'card-desc', a.blurb));
-  card.appendChild(body);
   const foot = el('div', 'app-foot');
   if (live) {
-    /* the link stretches over the whole card (see .app-open::after) */
-    const open = el('a', 'app-open', a.local ? 'Open app →' : 'Open app ↗');
+    /* an arrow button in the top-right corner; the link stretches over the
+       whole card (see .app-open::after), so it is floated, not positioned */
+    const open = el('a', 'app-open app-open-icon', a.local ? '→' : '↗');
     open.href = a.url;
     if (a.local) {
       open.dataset.launch = '';
@@ -3433,10 +3467,13 @@ apps.forEach(a => {
       open.rel = 'noopener';
       open.setAttribute('aria-label', 'Open ' + a.label + ' in a new tab');
     }
-    foot.appendChild(open);
+    body.appendChild(open);
   } else {
     foot.appendChild(el('span', 'app-soon', a.stage === 'dev' ? 'Coming soon' : ''));
   }
+  body.appendChild(el('h3', 'card-title', a.label));
+  body.appendChild(el('p', 'card-desc', a.blurb));
+  card.appendChild(body);
   foot.insertAdjacentHTML('beforeend', GLYPHS[a.glyph] || SPARK);
   card.appendChild(foot);
   gridApps.appendChild(card);
