@@ -1199,18 +1199,24 @@ html[data-theme="dark"] .card.has-art.is-open { box-shadow: none; }
 .card-app.is-live:hover .app-open-icon { color: var(--glyph, var(--text)); transform: translate(2px, -2px); }
 .card-app.is-live:not(.card-post) .app-foot { justify-content: flex-end; }
 .app-spark { width: 112px; height: 40px; flex-shrink: 0; }
-.app-spark .line { fill: none; stroke: var(--glyph-paint, var(--text)); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.app-spark .area { fill: var(--glyph-paint, var(--c-mint)); opacity: .75; }
+.app-spark .line { fill: none; stroke: var(--glyph, var(--text)); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.app-spark .area { fill: var(--glyph, var(--c-mint)); opacity: .75; }
 .card-app[style*="--glyph"] .app-spark .area { opacity: .28; }
-.card-app[style*="--glyph"] .card-title {
-  background: linear-gradient(100deg, var(--glyph), var(--glyph-2));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  width: fit-content;
+.card-app[style*="--glyph"] .card-title { color: var(--glyph); }
+/* live app cards: a pastel iridescent edge (pink, lilac, sky, aqua, mint,
+   lime, peach), each card starting at a different point round the wheel */
+.card-app.is-live:not(.card-post) {
+  border: 2px solid transparent;
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    conic-gradient(from var(--edge-from, 0deg),
+      #F3A6CF, #C9B3F0, #A6D3F5, #9EE8DE, #BCEFAE, #E8EC8C, #F8CDB0, #F3A6CF) border-box;
 }
-.app-spark .dot  { fill: var(--glyph-paint, var(--text)); }
-.app-spark .dim  { fill: var(--glyph-paint, var(--text)); opacity: .32; }
+#app-ai-timeline { --edge-from: 90deg; }
+#app-library     { --edge-from: 180deg; }
+#app-nosleep     { --edge-from: 270deg; }
+.app-spark .dot  { fill: var(--glyph, var(--text)); }
+.app-spark .dim  { fill: var(--glyph, var(--text)); opacity: .32; }
 
 /* the sketches move all the time: a bright run along a faint track, a dot
    that beats, a book pulled out and pushed back, a dot drifting the grid */
@@ -2985,19 +2991,20 @@ const repos = [
 /* ── apps: things to use rather than read. `stage: 'dev'` renders an inert
    "in development" card; give an app a `url` once it ships and it becomes a
    solid card that opens the app. `glyph` picks the foot sketch
-   (spark|pulse|weave|dots|shelf); `color` is the [from, to] gradient for its sketch and heading. `local: true` marks an app that lives inside this
+   (spark|pulse|weave|dots|shelf); `color` tints its sketch and heading (hues lifted from a pastel
+   iridescent palette that also runs round every live card's edge). `local: true` marks an app that lives inside this
    site: it opens in the same tab, after the page's UI has dissolved and only
    the dotted background is left (see LAUNCH, below). ── */
 const apps = [
-  { id:'mojo', color:['#FF4E6A','#FF9F1C'], label:'Mojo', url:'https://divine-benevolence.github.io/fitness/', glyph:'pulse',
+  { id:'mojo', color:'#E0569B', label:'Mojo', url:'https://divine-benevolence.github.io/fitness/', glyph:'pulse',
     blurb:'Follow-along 10 and 20 minute workouts led by a live 3D coach, plus vegetarian nutrition, breathing and sleep' },
-  { id:'ai-timeline', color:['#6D5DFC','#D946EF'], label:'AI Timeline', url:'https://divine-benevolence.github.io/timeline/', glyph:'weave',
+  { id:'ai-timeline', color:'#8A6FE0', label:'AI Timeline', url:'https://divine-benevolence.github.io/timeline/', glyph:'weave',
     blurb:'Every thread that led here — 370 moments across nine dimensions, from Bayes to agent swarms, in five ways to read' },
-  { id:'library', color:['#E0531F','#D99A06'], label:'Library', url:'https://divine-benevolence.github.io/books/', glyph:'shelf',
+  { id:'library', color:'#DE7F3A', label:'Library', url:'https://divine-benevolence.github.io/books/', glyph:'shelf',
     blurb:'The books I have read, shelved on a walnut wall — open one for its index, the author\'s own ideas and my take' },
-  { id:'nosleep', color:['#2563EB','#06B6D4'], label:'No Sleep', url:'nosleep/', local:true, glyph:'dots',
+  { id:'nosleep', color:'#3A9BE0', label:'No Sleep', url:'nosleep/', local:true, glyph:'dots',
     blurb:'Keeps a screen or laptop awake behind a slow field of drifting dots — nothing on screen, burn-in protection for OLED' },
-  { id:'stock-notes', color:['#0D9488','#65A30D'], label:'Stock Notes', stage:'dev',
+  { id:'stock-notes', color:'#1FB39A', label:'Stock Notes', stage:'dev',
     blurb:'A personal stock tracker that runs locally — your watchlist, your notes, your layout' },
 ];
 
@@ -3491,11 +3498,7 @@ apps.forEach(a => {
   const live = Boolean(a.url);
   const card = el('article', live ? 'card-app is-live' : 'card-app');
   card.id = 'app-' + a.id;
-  if (a.color) {
-    card.style.setProperty('--glyph', a.color[0]);
-    card.style.setProperty('--glyph-2', a.color[1]);
-    card.style.setProperty('--glyph-paint', 'url(#grad-' + a.id + ')');
-  }
+  if (a.color) card.style.setProperty('--glyph', a.color);
   const body = el('div', 'card-body');
   const foot = el('div', 'app-foot');
   if (live) {
@@ -3518,14 +3521,7 @@ apps.forEach(a => {
   body.appendChild(el('h3', 'card-title', a.label));
   body.appendChild(el('p', 'card-desc', a.blurb));
   card.appendChild(body);
-  let svg = GLYPHS[a.glyph] || SPARK;
-  /* one gradient per card, laid across the whole sketch (userSpaceOnUse, so
-     a flat line or a lone dot still picks up its slice of it) */
-  if (a.color) svg = svg.replace('aria-hidden="true">', 'aria-hidden="true"><defs>' +
-    '<linearGradient id="grad-' + a.id + '" gradientUnits="userSpaceOnUse" x1="0" y1="40" x2="112" y2="0">' +
-    '<stop offset="0" style="stop-color:var(--glyph)"/><stop offset="1" style="stop-color:var(--glyph-2)"/>' +
-    '</linearGradient></defs>');
-  foot.insertAdjacentHTML('beforeend', svg);
+  foot.insertAdjacentHTML('beforeend', GLYPHS[a.glyph] || SPARK);
   card.appendChild(foot);
   gridApps.appendChild(card);
 });
