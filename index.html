@@ -3016,8 +3016,11 @@ const apps = [
 /* ── blog: short essays, newest first. Each post is one page under blog/;
    `date` is 'YYYY-MM-DD', `mins` the reading time. ── */
 const posts = [
+  { id:'einsum', title:'Einsum, Visualized', date:'2026-12-17', mins:25,
+    url:'blog/einsum-visualized/', sketch:'box',
+    blurb:'One string for a dot product, a 1×1 convolution or a whole attention layer: einsum in 3D, from Einstein’s 1916 shorthand to the GEMM it becomes under the hood' },
   { id:'equations', title:'Equations That Changed the World', date:'2026-12-08', mins:4,
-    url:'blog/equations-that-changed-the-world/',
+    url:'blog/equations-that-changed-the-world/', sketch:'eras',
     blurb:'Seventeen lines of maths, from Pythagoras to chaos theory: what each one says, and what it set in motion' },
 ];
 
@@ -3541,8 +3544,11 @@ apps.forEach(a => {
 }
 
 /* ── post cards ──
-   The foot sketch is the post's own timeline in miniature: one stem far
-   out at 530 BC, then the other sixteen crowded into the last 400 years. */
+   Each post's foot sketch (its `sketch` key) is the post in miniature.
+   eras: the equations' timeline, one stem far out at 530 BC, then the
+   other sixteen crowded into the last 400 years.
+   box: einsum's box of products, a 3×3×3 cube squashed along one letter
+   onto a 3×3 floor, where one cell is lit. */
 const gridBlog = document.getElementById('grid-blog');
 const ERAS = (() => {
   const x = y => (4 + (y + 600) / 2630 * 102).toFixed(1);
@@ -3553,6 +3559,30 @@ const ERAS = (() => {
     '<path class="line" d="M' + x(-530) + ' 34 V22"/><circle class="dot" cx="' + x(-530) + '" cy="18" r="3"/>' +
     '<path class="line tick" d="' + ticks + '"/></svg>';
 })();
+const BOX = (() => {
+  /* cube: front face 24 px, depth drawn as a (+10, -10) offset */
+  const t = 10 / 3, f = v => +v.toFixed(2);
+  const cube = 'M4 14 H28 V38 H4 Z M4 14 L14 4 H38 V28 L28 38 M28 14 L38 4';
+  const grid = [
+    'M12 14 V38 M20 14 V38 M4 22 H28 M4 30 H28',                         // front face
+    'M12 14 L22 4 M20 14 L30 4',                                            // top, across
+    'M' + f(4 + t) + ' ' + f(14 - t) + ' H' + f(28 + t) +
+      ' M' + f(4 + 2 * t) + ' ' + f(14 - 2 * t) + ' H' + f(28 + 2 * t),     // top, in depth
+    'M' + f(28 + t) + ' ' + f(14 - t) + ' V' + f(38 - t) +
+      ' M' + f(28 + 2 * t) + ' ' + f(14 - 2 * t) + ' V' + f(38 - 2 * t),    // side, in depth
+    'M28 22 L38 12 M28 30 L38 20'                                           // side, across
+  ].join(' ');
+  const floor = 'M70 34 H94 L104 24 H80 Z';
+  const floorGrid = 'M78 34 L88 24 M86 34 L96 24' +
+    ' M' + f(70 + t) + ' ' + f(34 - t) + ' H' + f(94 + t) +
+    ' M' + f(70 + 2 * t) + ' ' + f(34 - 2 * t) + ' H' + f(94 + 2 * t);
+  return '<svg class="app-spark" viewBox="0 0 112 40" aria-hidden="true">' +
+    '<path class="line" d="' + cube + '"/><path class="line tick" d="' + grid + '"/>' +
+    '<path class="line" d="M46 22 H62 M57 17 L62 22 L57 27"/>' +
+    '<path class="line" d="' + floor + '"/><path class="line tick" d="' + floorGrid + '"/>' +
+    '<circle class="dot beat" cx="87" cy="29" r="2.4"/></svg>';
+})();
+const SKETCHES = { eras: ERAS, box: BOX };
 const fmtDate = d => new Date(d + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 
 posts.forEach(p => {
@@ -3569,7 +3599,7 @@ posts.forEach(p => {
   open.href = p.url;
   open.setAttribute('aria-label', 'Read ' + p.title);
   foot.appendChild(open);
-  foot.insertAdjacentHTML('beforeend', ERAS);
+  foot.insertAdjacentHTML('beforeend', SKETCHES[p.sketch] || ERAS);
   card.appendChild(foot);
   gridBlog.appendChild(card);
 });
