@@ -1,0 +1,2450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Einsum, Visualized — Karamjot Singh</title>
+<meta name="description" content="What einsum is, who invented it and why, 42 examples you can turn in 3D (from dot products to 1×1 convolutions, attention and mixture-of-experts), and what NumPy and PyTorch actually run under the hood.">
+<meta name="author" content="Karamjot Singh">
+<link rel="canonical" href="https://divine-benevolence.github.io/blog/einsum-visualized/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Karamjot Singh">
+<meta property="og:url" content="https://divine-benevolence.github.io/blog/einsum-visualized/">
+<meta property="og:image" content="https://divine-benevolence.github.io/blog/einsum-visualized/cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Einsum, visualized: a 3D box of products, two matrices on its walls and the result on its floor.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Einsum, Visualized">
+<meta property="og:description" content="What einsum is, where it came from, 42 examples in 3D, and what NumPy and PyTorch run under the hood.">
+<meta property="article:published_time" content="2026-12-17">
+<script>
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'dark' || t === 'sepia') document.documentElement.dataset.theme = t;
+    /* Sepia warmth (Night Shift-style slider, assets/warmth.js): cached colours, applied before paint */
+    (function () { var w = JSON.parse(localStorage.getItem('warmth') || 'null'), D = document.documentElement; if (w && w.v && D.dataset.theme === 'sepia') for (var p in w.v) D.style.setProperty(p, w.v[p]); })();
+    var a = localStorage.getItem('accent');   /* set on the home page */
+    if (/^(terracotta|indigo|teal|moss|plum|ochre|rose)$/.test(a || '')) document.documentElement.dataset.accent = a;
+  } catch (e) { /* localStorage unavailable — default to light */ }
+  /* hide the raw TeX until KaTeX has typeset it (see MATH, below) */
+  document.documentElement.classList.add('math-wait');
+</script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cstyle%3Epath%7Bstroke:%230E0E0E%7D@media(prefers-color-scheme:dark)%7Bpath%7Bstroke:%23F5F5F5%7D%7D%3C/style%3E%3Cpath d='M33 5Q30 31.5 15.7 54Q40.7 43.7 58.2 23Q32 17 6.3 25Q29.7 35.2 45.8 55' fill='none' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap">
+<!-- KaTeX is served from this site (assets/katex), so the maths never waits on a CDN -->
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<script defer src="../../assets/katex/katex.min.js" onload="typeset()" onerror="typeset()"></script>
+<style>
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+/* Tokens: the same palette, themes and accents as index.html. */
+:root {
+  --font-script: 'Dancing Script', cursive;
+  --font-sans:   'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono:   'JetBrains Mono', 'SF Mono', ui-monospace, monospace;
+
+  --bg:     #FAF8F5;
+  --text:   #0E0E0E;
+  --text-2: #5A564F;
+  --text-3: #605C55;
+  --rule:   #DCD6CC;
+  --focus:  #0E0E0E;
+  --bar-bg: rgba(250,248,245,.8);
+  --dot:    #CBC3B4;
+  --sheet-edge: rgba(14,14,14,.07);
+
+  /* card palette: identical in every theme, as on the home page */
+  --c-mint:#C3E8C9;        --t-mint:#0F1A11;
+  --c-teal:#A8DED2;        --t-teal:#06201A;
+  --c-sky:#B8E4F0;         --t-sky:#0C1A1F;
+  --c-periwinkle:#C9C6F9;  --t-periwinkle:#12102A;
+  --c-pink:#F6BFE9;        --t-pink:#20101C;
+  --c-salmon:#F3BCAF;      --t-salmon:#21100C;
+  --c-peach:#F6CFB2;       --t-peach:#20140A;
+  --c-sand:#EDD9AE;        --t-sand:#1E1808;
+  --c-butter:#F0E5A6;      --t-butter:#1E1A04;
+  --c-ink:#0E0E0E;         --t-ink:#F5F5F5;
+  --ink-border: transparent;
+
+  --ease: cubic-bezier(.4,0,.2,1);
+}
+html[data-theme="sepia"] {
+  --bg: #F9EBBE; --text: #33281A; --text-2: #67552F; --text-3: #655336;
+  --rule: #E6D296; --focus: #33281A; --bar-bg: rgba(249,235,190,.8); --dot: #DCC183;
+  --sheet-edge: rgba(51,40,26,.10);
+}
+html[data-theme="dark"] {
+  --bg: #0C0C0E; --text: #EDEDED; --text-2: #A8A29A; --text-3: #A5A098;
+  --rule: #2A2A2E; --focus: #F5F5F5; --bar-bg: rgba(12,12,14,.8); --dot: #2E2E38;
+  --sheet-edge: rgba(255,255,255,.09);
+  --c-ink: #1A1A1E; --ink-border: #333333;
+}
+
+:root { --accent: var(--text); }
+html[data-accent="terracotta"] { --acc-l: #B04A26; --acc-s: #A1401F; --acc-d: #F0895F; }
+html[data-accent="indigo"]     { --acc-l: #4A4CC8; --acc-s: #4240B4; --acc-d: #A3A6FF; }
+html[data-accent="teal"]       { --acc-l: #0B766E; --acc-s: #09675F; --acc-d: #45CFBF; }
+html[data-accent="moss"]       { --acc-l: #4C7522; --acc-s: #43681D; --acc-d: #9AD268; }
+html[data-accent="plum"]       { --acc-l: #8C3584; --acc-s: #7E2F78; --acc-d: #E58ADB; }
+html[data-accent="ochre"]      { --acc-l: #93640A; --acc-s: #7E5508; --acc-d: #F0BE4C; }
+html[data-accent="rose"]       { --acc-l: #B8325A; --acc-s: #A62B50; --acc-d: #FF8FAF; }
+html[data-accent]                     { --accent: var(--acc-l); }
+html[data-theme="sepia"][data-accent] { --accent: var(--acc-s); }
+html[data-theme="dark"][data-accent]  { --accent: var(--acc-d); }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--bg); color: var(--text); font-family: var(--font-sans);
+  font-size: 16px; line-height: 1.5; min-height: 100vh; overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+.dots {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image: radial-gradient(circle at center, var(--dot) 1.9px, transparent 2px);
+  background-size: 26px 26px;
+}
+main, footer.wrap { position: relative; z-index: 1; }
+.wrap { max-width: 1200px; margin: 0 auto; padding-left: max(24px, env(safe-area-inset-left)); padding-right: max(24px, env(safe-area-inset-right)); }
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+
+/* top bar — same structure as the home page */
+.topbar { position: sticky; top: 0; z-index: 50; background: var(--bar-bg); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.topbar-inner { max-width: 1200px; margin: 0 auto; padding: 12px max(24px, env(safe-area-inset-right)) 12px max(24px, env(safe-area-inset-left)); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 16px; }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; text-decoration: none; color: inherit; }
+.brand-mark { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--text); display: grid; place-items: center; }
+.brand-mark svg { width: 19px; height: 19px; display: block; }
+.brand-mark path { stroke: var(--bg); }
+.topbar-name { font-size: 15px; font-weight: 500; color: var(--text); white-space: nowrap; }
+.topbar-right { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+.topbar-links { display: flex; gap: 20px; flex-wrap: wrap; }
+.topbar-links a { font-size: 14px; color: var(--text-2); text-decoration: none; transition: color .18s var(--ease); white-space: nowrap; }
+.topbar-links a:hover { color: var(--text); }
+.prefs-btn { display: grid; place-items: center; width: 36px; height: 36px; flex-shrink: 0; border: 1px solid var(--rule); border-radius: 50%; background: transparent; color: var(--text); cursor: pointer; transition: background .2s var(--ease), border-color .2s var(--ease); }
+.prefs-btn:hover, .prefs-btn[aria-expanded="true"] { background: color-mix(in srgb, var(--text) 7%, transparent); border-color: var(--text-2); }
+.prefs-btn svg { width: 18px; height: 18px; display: block; }
+.prefs { position: fixed; z-index: 60; width: min(340px, calc(100vw - 32px)); padding: 14px 16px 10px; background: var(--bg); border: 1px solid var(--rule); border-radius: 16px; box-shadow: 0 18px 50px -18px rgba(0,0,0,.35), 0 2px 6px rgba(0,0,0,.06); font-size: 13px; color: var(--text-2); }
+.prefs[hidden] { display: none; }
+.pf-row { display: flex; align-items: center; gap: 12px; padding: 10px 0; }
+.pf-k { width: 68px; flex: none; font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-2); }
+.pf-note { margin: 6px 0 2px; font-size: 12px; color: var(--text-2); }
+.seg { display: inline-flex; gap: 2px; padding: 2px; border-radius: 10px; background: color-mix(in srgb, var(--text) 6%, transparent); }
+.seg input { position: absolute; opacity: 0; width: 0; height: 0; }
+.seg label { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 8px; cursor: pointer; font-size: 13px; color: var(--text-2); white-space: nowrap; }
+.seg label:hover { color: var(--text); }
+.seg input:checked + label { background: var(--bg); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.14); }
+.seg input:focus-visible + label { outline: 3px solid var(--focus); outline-offset: 1px; }
+.sw { width: 11px; height: 11px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--text) 30%, transparent); }
+.sw-light { background: #FAF8F5; } .sw-sepia { background: #F2DFA4; } .sw-dark { background: #1A1A1E; }
+/* ══════════════════════════════════════ post header ═════════════════ */
+.post-hero { max-width: 880px; padding-top: clamp(48px, 9vh, 110px); padding-bottom: clamp(28px, 5vh, 52px); }
+.kicker { font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--text-2); }
+.kicker a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--rule); }
+.kicker a:hover { color: var(--text); border-color: currentColor; }
+.post-title { margin-top: 18px; font-size: clamp(38px, 6.4vw, 72px); font-weight: 600; letter-spacing: -.035em; line-height: 1.02; }
+.post-title .script { display: block; font-family: var(--font-script); font-weight: 700; font-size: 1.22em; letter-spacing: 0; line-height: 1.05; color: var(--accent); padding-bottom: .06em; }
+.dek { margin-top: 18px; max-width: 62ch; font-size: 19px; line-height: 1.55; color: var(--text-2); }
+.dek code { font-size: .86em; }
+
+/* ══════════════════════════════════════ the sheet ═══════════════════ */
+.sheet {
+  max-width: 880px; margin: 0 auto 72px;
+  padding: clamp(24px, 5vw, 56px);
+  background: var(--bg); border: 1px solid var(--sheet-edge); border-radius: 24px;
+  box-shadow: 0 30px 80px -50px rgba(0,0,0,.35);
+}
+
+/* ── colours for letters and operands ──
+   Kept letters are cool, summed letters warm, so a summed letter reads as
+   "about to vanish" wherever it appears: in specs, code, tables and the 3D.
+   Operand colours: inputs in order, then the result. */
+:root {
+  --lk0:#1C66B8; --lk1:#0A766A; --lk2:#6B45C4; --lk3:#3A6B17; --lk4:#A02F78; --lk5:#3A4FAE;
+  --ls0:#C2410C; --ls1:#BE1E52; --ls2:#8A5A00;
+  --op0:#3B8FD9; --op1:#E0567A; --op2:#D9932B; --op3:#8A63E0; --op4:#13A0A0;
+  --opout:#2FA36B; --opprod:#8A63E0;
+}
+html[data-theme="sepia"] {
+  --lk0:#18599F; --lk1:#08665B; --lk2:#5E3AB0; --lk3:#325C12; --lk4:#8C2868; --lk5:#334597;
+  --ls0:#A93708; --ls1:#A51846; --ls2:#764C00;
+}
+html[data-theme="dark"] {
+  --lk0:#7DB5F5; --lk1:#4FD1BE; --lk2:#B79BF5; --lk3:#93CF6A; --lk4:#EE8ACB; --lk5:#9AA9F5;
+  --ls0:#FF9A5C; --ls1:#FF85A8; --ls2:#F2C14E;
+}
+
+/* ── type inside the sheet ── */
+/* only the article's own paragraphs and lists: cards, captions and panels keep their own sizes */
+.prose > p, .prose > ul > li, .prose > ol > li { font-size: 17px; line-height: 1.66; }
+.prose > p { margin: 14px 0; }
+.prose > ul, .prose > ol { margin: 12px 0 14px 22px; }
+.prose > ul > li, .prose > ol > li { margin: 6px 0; }
+.prose li::marker { color: var(--text-2); }
+.prose p { margin-top: 0; margin-bottom: 0; }
+.prose > p { margin: 14px 0; }
+.prose a, .src a { color: inherit; text-decoration-color: color-mix(in srgb, var(--text) 35%, transparent); text-underline-offset: 3px; }
+.prose a:hover, .src a:hover { text-decoration-color: currentColor; }
+.prose b, .prose strong { font-weight: 600; }
+.prose em { font-style: italic; }
+code, pre, .sp, .dx-in, .dx-sizes input, .live, .ex-cap, .fig svg, .net, canvas, .mono { font-variant-ligatures: none !important; font-feature-settings: "calt" 0, "liga" 0 !important; }
+code { font-family: var(--font-mono); font-size: .84em; padding: .08em .36em; border-radius: 5px; background: color-mix(in srgb, var(--text) 6.5%, transparent); white-space: nowrap; }
+.muted { color: var(--text-2); }
+
+/* section heads */
+.era {
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px;
+  margin-top: 64px; padding-bottom: 12px; border-bottom: 1.5px solid var(--text);
+  font-size: clamp(22px, 2.6vw, 28px); font-weight: 600; letter-spacing: -.02em; line-height: 1.15; color: var(--accent);
+  scroll-margin-top: 80px;
+}
+.era:first-of-type { margin-top: 36px; }
+.era-n { font-family: var(--font-mono); font-size: 13px; font-weight: 500; letter-spacing: .1em; color: var(--text-2); }
+.era .sp { font-size: .82em; }
+.sub { margin-top: 40px; font-size: 20px; font-weight: 600; letter-spacing: -.015em; line-height: 1.25; scroll-margin-top: 80px; }
+.sub .sp, .sub code { font-size: .86em; }
+.sub-n { font-family: var(--font-mono); font-size: 12px; font-weight: 500; color: var(--accent); margin-right: 10px; letter-spacing: .08em; }
+
+/* contents */
+.toc { margin: 4px 0 8px; padding: 18px 20px; border: 1px solid var(--rule); border-radius: 16px; }
+.toc-k { font-family: var(--font-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--text-2); }
+.toc ol { list-style: none; margin-top: 10px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 24px; counter-reset: toc; }
+.toc li { counter-increment: toc; font-size: 15px; line-height: 1.4; display: flex; gap: 10px; }
+.toc li::before { content: counter(toc, upper-roman); font-family: var(--font-mono); font-size: 11px; color: var(--accent); min-width: 2.2em; padding-top: 3px; }
+.toc a { color: var(--text); text-decoration: none; border-bottom: 1px solid transparent; }
+.toc a:hover { border-color: currentColor; }
+
+/* ── an einsum spec, coloured letter by letter ── */
+.sp { font-family: var(--font-mono); font-weight: 500; white-space: nowrap; letter-spacing: .01em; }
+.sp .L, .L { color: var(--lc, var(--text)); }
+.sp .L.sum, .L.sum { text-decoration: underline dotted; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
+.sp .p { color: var(--text-2); }
+code .L { font-weight: 600; }
+
+/* the anatomy of one spec */
+.anatomy { margin: 26px 0 8px; padding: 26px 20px 20px; border-radius: 18px; background: color-mix(in srgb, var(--text) 3.5%, var(--bg)); border: 1px solid var(--rule); text-align: center; }
+.anatomy .call { font-family: var(--font-mono); font-size: clamp(17px, 3.2vw, 30px); font-weight: 500; white-space: nowrap; overflow-x: auto; }
+.anatomy .call .fn { color: var(--text-2); }
+.anatomy .notes { margin-top: 18px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; text-align: left; }
+.anatomy .notes div { font-size: 13.5px; line-height: 1.45; color: var(--text-2); padding: 10px 12px; border-radius: 12px; background: var(--bg); border: 1px solid var(--rule); }
+.anatomy .notes b { display: block; font-family: var(--font-mono); font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 3px; }
+
+.rules { list-style: none; margin: 22px 0 0; counter-reset: r; display: grid; gap: 0; }
+.rules li { counter-increment: r; position: relative; padding: 14px 0 14px 46px; border-bottom: 1px solid var(--rule); font-size: 17px; line-height: 1.6; }
+.rules li:last-child { border-bottom: 0; }
+.rules li::before { content: counter(r, decimal-leading-zero); position: absolute; left: 0; top: 17px; font-family: var(--font-mono); font-size: 12px; color: var(--accent); letter-spacing: .1em; }
+.rules b { font-weight: 600; }
+
+/* maths */
+.tex { margin: 18px 0; font-size: 1.22em; overflow-x: auto; overflow-y: hidden; padding: 4px 2px 6px; scrollbar-width: thin; text-align: center; }
+.tex .katex { font-size: 1em; }
+.math-wait .tex { visibility: hidden; }
+.tex.raw { font-family: var(--font-mono); font-size: 14px; color: var(--text-2); white-space: pre-wrap; text-align: left; }
+
+/* code */
+pre.code {
+  margin: 18px 0; padding: 14px 16px; border-radius: 14px; overflow-x: auto;
+  background: color-mix(in srgb, var(--text) 4%, var(--bg)); border: 1px solid var(--rule);
+  font-family: var(--font-mono); font-size: 13px; line-height: 1.65; color: var(--text); tab-size: 4;
+}
+pre.code .c { color: var(--text-2); }
+pre.code .s { color: var(--lk2); }
+pre.code .kw { color: var(--text-2); }
+pre.code .bad { color: var(--ls1); font-weight: 600; }
+pre.code .good { color: var(--lk1); font-weight: 600; }
+.code-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.code-pair pre.code { margin: 0; }
+.code-label { font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--text-2); margin: 0 0 6px 2px; }
+
+/* callouts */
+.note { margin: 22px 0; padding: 16px 18px 16px 20px; border-radius: 14px; border: 1px solid var(--rule); border-left: 3px solid var(--accent); background: color-mix(in srgb, var(--text) 2.5%, var(--bg)); }
+.note p { margin: 0; font-size: 16px; line-height: 1.6; }
+.note p + p { margin-top: 10px; }
+.note .k { display: block; font-family: var(--font-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+.quote { margin: 24px 0; padding: 4px 0 4px 22px; border-left: 2px solid var(--text); }
+.quote p { font-size: 19px; line-height: 1.55; font-style: italic; }
+.quote cite { display: block; margin-top: 8px; font-style: normal; font-size: 13.5px; color: var(--text-2); }
+
+/* tables */
+.tbl-wrap { overflow-x: auto; margin: 18px 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 1.45; }
+table.t th { text-align: left; font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--text-2); padding: 8px 10px; border-bottom: 1.5px solid var(--text); white-space: nowrap; }
+table.t td { padding: 9px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+table.t td.num { font-family: var(--font-mono); text-align: right; white-space: nowrap; }
+table.t td .sp, table.t td code { font-size: 13px; }
+table.t tr.hl td { background: color-mix(in srgb, var(--text) 4%, transparent); }
+.role { display: inline-block; font-family: var(--font-mono); font-size: 11.5px; padding: 2px 8px; border-radius: 99px; border: 1px solid currentColor; white-space: nowrap; }
+
+/* history */
+.hist { list-style: none; margin: 22px 0 6px; }
+.hist li { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+.hist li:last-child { border-bottom: 0; }
+.hist .yr { font-family: var(--font-mono); font-size: 14px; font-weight: 500; color: var(--accent); padding-top: 2px; }
+.hist .who { font-weight: 600; }
+.hist p { margin: 0; font-size: 16px; line-height: 1.6; }
+
+/* ══════════════════════════════════════ 3D stages ═══════════════════ */
+.stage { margin: 26px 0 30px; border: 1px solid var(--rule); border-radius: 20px; overflow: hidden; background: color-mix(in srgb, var(--text) 2.2%, var(--bg)); }
+.stage-head { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; padding: 12px 14px 0; }
+.stage-title { font-family: var(--font-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--text-2); }
+.stage-spec { font-size: 19px; }
+.stage canvas { display: block; width: 100%; height: 440px; touch-action: pan-y; cursor: grab; outline: none; }
+.stage canvas.grabbing, .ex canvas.grabbing { cursor: grabbing; }
+.stage canvas:focus-visible, .ex canvas:focus-visible { box-shadow: inset 0 0 0 3px var(--focus); }
+.stage-bar { display: flex; align-items: center; gap: 8px 10px; flex-wrap: wrap; padding: 10px 12px 12px; border-top: 1px solid var(--rule); }
+.stage-cap { padding: 0 14px 14px; font-size: 14.5px; line-height: 1.55; color: var(--text-2); }
+.stage-cap b { color: var(--text); font-weight: 600; }
+.live { min-height: 1.6em; padding: 10px 14px 0; font-family: var(--font-mono); font-size: 13px; line-height: 1.55; color: var(--text); overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+.live b { font-weight: 600; }
+.live .dim { color: var(--text-2); }
+
+.btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 99px; border: 1px solid var(--rule); background: var(--bg); color: var(--text); font: 500 13px var(--font-sans); cursor: pointer; transition: border-color .15s var(--ease), background .15s var(--ease); white-space: nowrap; }
+.btn:hover { border-color: var(--text-2); }
+.btn[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+.btn svg { width: 13px; height: 13px; display: block; }
+.btn .sp { font-size: 13px; }
+.seg2 { display: inline-flex; gap: 2px; padding: 2px; border-radius: 99px; background: color-mix(in srgb, var(--text) 7%, transparent); }
+.seg2 .btn { border-color: transparent; background: transparent; padding: 5px 12px; }
+.seg2 .btn[aria-pressed="true"] { background: var(--bg); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.16); border-color: transparent; }
+.bar-gap { flex: 1; }
+.scrub { flex: 1 1 160px; min-width: 120px; accent-color: var(--accent, var(--text)); }
+.steps { display: flex; gap: 6px; flex-wrap: wrap; }
+.steps span { font-family: var(--font-mono); font-size: 11.5px; padding: 4px 9px; border-radius: 99px; color: var(--text-2); border: 1px solid var(--rule); transition: all .2s var(--ease); }
+.steps span.on { color: var(--bg); background: var(--text); border-color: var(--text); }
+.steps span.done { color: var(--text); }
+.hint { font-size: 12px; color: var(--text-2); }
+
+/* ══════════════════════════════════════ gallery ═════════════════════ */
+.gal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 20px 0 8px; }
+.ex { display: flex; flex-direction: column; border: 1px solid var(--rule); border-radius: 18px; overflow: hidden; background: var(--bg); scroll-margin-top: 90px; }
+.ex.flash { animation: flash 1.4s var(--ease); }
+@keyframes flash { 0%, 40% { box-shadow: 0 0 0 3px var(--accent); } 100% { box-shadow: 0 0 0 0 transparent; } }
+.ex-fig { background: color-mix(in srgb, var(--text) 2.4%, var(--bg)); border-bottom: 1px solid var(--rule); }
+.ex canvas { display: block; width: 100%; height: 178px; touch-action: pan-y; cursor: grab; outline: none; }
+.ex-cap { min-height: 1.5em; padding: 0 12px 8px; font-family: var(--font-mono); font-size: 11.5px; line-height: 1.5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text); }
+.ex-cap .dim { color: var(--text-2); }
+.ex-body { display: flex; flex-direction: column; gap: 6px; padding: 13px 15px 15px; flex: 1; }
+.ex-spec { font-size: 16.5px; overflow-x: auto; scrollbar-width: none; }
+.ex-title { font-size: 16px; font-weight: 600; letter-spacing: -.01em; line-height: 1.3; }
+.ex-desc { font-size: 14px; line-height: 1.5; color: var(--text-2); }
+.ex-eq { font-size: 12.5px; color: var(--text-2); }
+.ex-eq code { font-size: 12px; white-space: normal; }
+.ex-foot { margin-top: auto; padding-top: 6px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.ex-shape { font-family: var(--font-mono); font-size: 11px; color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ex-go { font: 500 12.5px var(--font-sans); color: var(--text); background: none; border: 1px solid var(--rule); border-radius: 99px; padding: 4px 10px; cursor: pointer; white-space: nowrap; }
+.ex-go:hover { border-color: var(--text-2); }
+.ex.star { border-color: color-mix(in srgb, var(--accent) 55%, var(--rule)); }
+.ex .tag { display: inline-block; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+
+/* ══════════════════════════════════════ figures (svg) ═══════════════ */
+.fig { margin: 24px 0; }
+.fig svg { display: block; width: 100%; height: auto; font-family: var(--font-mono); overflow: visible; }
+.fig figcaption { margin-top: 10px; font-size: 14.5px; line-height: 1.55; color: var(--text-2); }
+.fig figcaption b { color: var(--text); font-weight: 600; }
+.fig .cell { stroke: color-mix(in srgb, var(--text) 30%, transparent); stroke-width: 1; }
+.fig .lab { fill: var(--text-2); font-size: 11px; }
+.fig .labk { fill: var(--text); font-size: 12px; font-weight: 500; }
+.fig .ink { fill: var(--text); }
+.fig .arc { fill: none; stroke: var(--accent, var(--text)); stroke-width: 1.6; }
+.fig .arcl { fill: var(--accent, var(--text)); font-size: 11px; font-weight: 500; }
+.fig .hot { stroke: var(--text); stroke-width: 2.4; }
+
+/* pipeline chips */
+.pipe { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 18px 0; }
+.pipe span { font-family: var(--font-mono); font-size: 13px; padding: 7px 12px; border-radius: 10px; border: 1px solid var(--rule); background: color-mix(in srgb, var(--text) 3%, var(--bg)); }
+.pipe span.main { background: var(--text); color: var(--bg); border-color: var(--text); }
+.pipe i { font-style: normal; color: var(--text-2); }
+
+/* cost bars */
+.bars { margin: 14px 0 4px; display: grid; gap: 10px; }
+.bar-row { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr) 86px; gap: 12px; align-items: center; font-size: 13.5px; }
+.bar-row .bl { color: var(--text-2); line-height: 1.35; }
+.bar-row .bl b { color: var(--text); font-weight: 600; }
+.bar-track { height: 14px; border-radius: 99px; background: color-mix(in srgb, var(--text) 7%, transparent); overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 99px; background: var(--text); min-width: 4px; transition: width .5s var(--ease); }
+.bar-row.best .bar-fill { background: var(--lk1); }
+.bar-row.bad .bar-fill { background: var(--ls1); }
+.bar-row .bv { font-family: var(--font-mono); font-size: 12.5px; text-align: right; white-space: nowrap; }
+.bars-note { font-size: 12.5px; color: var(--text-2); }
+
+/* ══════════════════════════════════════ dissector ═══════════════════ */
+.dx { margin: 24px 0; border: 1px solid var(--rule); border-radius: 20px; overflow: hidden; }
+.dx-top { padding: 16px 16px 12px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; background: color-mix(in srgb, var(--text) 2.2%, var(--bg)); border-bottom: 1px solid var(--rule); }
+.dx-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.dx-in { flex: 1 1 260px; min-width: 0; font: 500 18px var(--font-mono); padding: 10px 14px; border-radius: 12px; border: 1px solid var(--rule); background: var(--bg); color: var(--text); }
+.dx-in:focus { outline: 3px solid var(--focus); outline-offset: 1px; }
+.dx-sel { flex: 0 1 260px; min-width: 0; font: 14px var(--font-sans); padding: 10px 12px; border-radius: 12px; border: 1px solid var(--rule); background: var(--bg); color: var(--text); }
+.dx-spec { font-size: 18px; min-height: 1.4em; overflow-x: auto; scrollbar-width: none; }
+.dx-err { color: var(--ls1); font-size: 14px; }
+.dx-err:empty { display: none; }
+.dx-sizes { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.dx-sizes .k { font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--text-2); margin-right: 2px; }
+.dx-sizes label { display: inline-flex; align-items: center; gap: 6px; padding: 3px 4px 3px 10px; border-radius: 99px; border: 1px solid var(--rule); background: var(--bg); font: 600 14px var(--font-mono); }
+.dx-sizes input { width: 62px; font: 13px var(--font-mono); padding: 3px 6px; border-radius: 99px; border: 1px solid transparent; background: color-mix(in srgb, var(--text) 6%, transparent); color: var(--text); }
+.dx canvas { display: block; width: 100%; height: 380px; touch-action: pan-y; cursor: grab; outline: none; }
+.dx-fig { border-bottom: 1px solid var(--rule); background: color-mix(in srgb, var(--text) 1.6%, var(--bg)); }
+.dx-fig .live { padding-bottom: 10px; }
+.dx-panels { display: grid; grid-template-columns: minmax(0, 1fr); }
+.dx-panel { padding: 14px 16px 16px; border-bottom: 1px solid var(--rule); min-width: 0; }
+.dx-panel:last-child { border-bottom: 0; }
+.dx-k { font-family: var(--font-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--text-2); margin-bottom: 8px; }
+.dx-panel pre.code { margin: 0; font-size: 12.5px; }
+.dx-panel table.t { font-size: 13.5px; }
+.dx-panel p { font-size: 14.5px; line-height: 1.55; color: var(--text-2); margin: 8px 0 0; }
+.dx-panel p b { color: var(--text); font-weight: 600; }
+.net { display: block; width: 100%; height: auto; max-height: 230px; font-family: var(--font-mono); }
+.net .node { fill: var(--bg); stroke: var(--text); stroke-width: 1.6; }
+.net .nname { fill: var(--text); font-size: 13px; font-weight: 500; }
+.net .edge { fill: none; stroke-width: 2.2; stroke-linecap: round; }
+.net .elab { font-size: 12px; font-weight: 600; }
+.net .esz { font-size: 10px; fill: var(--text-2); }
+.net .hub { stroke: none; }
+
+/* ── coda ── */
+.coda { margin-top: 56px; }
+.coda h2 { font-size: clamp(22px, 2.6vw, 28px); font-weight: 600; letter-spacing: -.02em; color: var(--accent); padding-bottom: 12px; border-bottom: 1.5px solid var(--text); }
+.threads { list-style: none; counter-reset: t; }
+.threads li { counter-increment: t; position: relative; padding: 16px 0 16px 44px; border-bottom: 1px solid var(--rule); font-size: 17px; line-height: 1.6; color: var(--text-2); }
+.threads li::before { content: counter(t, decimal-leading-zero); position: absolute; left: 0; top: 19px; font-family: var(--font-mono); font-size: 12px; color: var(--accent); letter-spacing: .1em; }
+.threads b { color: var(--text); font-weight: 600; }
+.src p { font-size: 13.5px; }
+.src { margin-top: 40px; font-size: 13.5px; line-height: 1.65; color: var(--text-2); }
+.src h3 { font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--text-2); margin-bottom: 8px; }
+.src ol { margin-left: 20px; }
+.src li { margin: 4px 0; }
+.src i { font-style: italic; }
+
+.footer { border-top: 1px solid var(--rule); padding: 22px 0 40px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.footer-note { font-size: 14px; color: var(--text-2); }
+.footer-note a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--rule); transition: color .18s var(--ease), border-color .18s var(--ease); }
+.footer-note a:hover { color: var(--text); border-color: currentColor; }
+.footer-links { display: inline-flex; gap: 20px; }
+
+@media (max-width: 760px) {
+  .anatomy .notes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .code-pair { grid-template-columns: minmax(0, 1fr); }
+  .bar-row { grid-template-columns: minmax(0, 1fr) 80px; }
+  .bar-row .bar-track { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (max-width: 640px) {
+  .sheet { border-radius: 0; border-left: 0; border-right: 0; margin-left: 0; margin-right: 0; padding: 24px max(18px, env(safe-area-inset-left)) 32px; box-shadow: none; }
+  .post-hero { padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right)); }
+  .dek { font-size: 17px; }
+  .gal { grid-template-columns: minmax(0, 1fr); }
+  .toc ol { grid-template-columns: minmax(0, 1fr); }
+  .prose > p, .prose > ul > li, .prose > ol > li, .rules li { font-size: 16px; }
+  .stage canvas { height: 340px; }
+  .dx canvas { height: 300px; }
+  .hist li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .topbar-links { gap: 14px; }
+  .stage { margin-left: -6px; margin-right: -6px; }
+  .prose code { white-space: normal; overflow-wrap: anywhere; }
+  .stage .live { white-space: normal; min-height: 3.2em; }
+  .dx-sizes input { width: 52px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+
+<div class="dots" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../" aria-label="Back to the home page">
+      <span class="brand-mark">
+        <svg viewBox="0 0 64 64" fill="none" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M33 5Q30 31.5 15.7 54Q40.7 43.7 58.2 23Q32 17 6.3 25Q29.7 35.2 45.8 55"/>
+        </svg>
+      </span>
+      <span class="topbar-name">Karamjot Singh</span>
+    </a>
+    <div class="topbar-right">
+      <nav class="topbar-links" aria-label="Site">
+        <a href="../../#blogs">Blogs</a>
+        <a href="../../">All guides</a>
+      </nav>
+      <button class="prefs-btn" id="prefs-open" type="button" title="Appearance" aria-haspopup="dialog" aria-expanded="false" aria-controls="prefs">
+        <span class="sr-only">Appearance: theme</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".6"/><circle cx="17.5" cy="10.5" r=".6"/><circle cx="8.5" cy="7.5" r=".6"/><circle cx="6.5" cy="12.5" r=".6"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.83-.44-1.12-.29-.29-.44-.65-.44-1.12a1.64 1.64 0 0 1 1.67-1.67h2c3.05 0 5.55-2.5 5.55-5.55C21.97 6.01 17.46 2 12 2z"/></svg>
+      </button>
+      <div class="prefs" id="prefs" role="dialog" aria-label="Appearance" hidden>
+        <div class="pf-row">
+          <span class="pf-k" id="pf-theme">Theme</span>
+          <div class="seg" role="radiogroup" aria-labelledby="pf-theme">
+            <input type="radio" name="theme" id="th-light" value="light"><label for="th-light"><i class="sw sw-light"></i>Light</label>
+            <input type="radio" name="theme" id="th-sepia" value="sepia"><label for="th-sepia"><i class="sw sw-sepia"></i>Sepia</label>
+            <input type="radio" name="theme" id="th-dark" value="dark"><label for="th-dark"><i class="sw sw-dark"></i>Dark</label>
+          </div>
+        </div>
+        <div class="pf-row" data-warmth="warmth" hidden>
+          <span class="pf-k">Warmth</span>
+        </div>
+        <p class="pf-note">The accent colour is set on the home page. Saved in this browser only.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<article>
+
+  <header class="post-hero wrap">
+    <p class="kicker"><a href="../../#blogs">Blogs</a> · <time datetime="2026-12-17">17 Dec 2026</time> · 25 min read</p>
+    <h1 class="post-title">Einsum, <span class="script">visualized</span></h1>
+    <p class="dek">
+      One short string can stand in for a dot product, a convolution or a whole attention layer.
+      Here is einsum taken apart: where the notation came from, what every letter does,
+      forty-two examples you can turn in 3D, and what NumPy and PyTorch actually run when you call it.
+    </p>
+  </header>
+
+  <div class="sheet prose">
+
+    <nav class="toc" aria-label="Contents">
+      <span class="toc-k">Contents</span>
+      <ol>
+        <li><a href="#what">What einsum is</a></li>
+        <li><a href="#history">Who invented it, when and why</a></li>
+        <li><a href="#loops">Reading it as loops</a></li>
+        <li><a href="#gallery">Forty-two examples</a></li>
+        <li><a href="#conv">Up close: <span class="sp" data-spec="nchw,oc->nohw">nchw,oc-&gt;nohw</span></a></li>
+        <li><a href="#hood">Under the hood</a></li>
+        <li><a href="#dissector">The dissector: try your own</a></li>
+      </ol>
+    </nav>
+
+    <noscript><div class="note"><p>The 3D figures and examples on this page are drawn with JavaScript. The text reads fine without it.</p></div></noscript>
+
+    <!-- ═══════════════════════════════════════════════════════════ I ═══ -->
+    <h2 class="era" id="what"><span class="era-n">I</span>What einsum is</h2>
+
+    <p>
+      <code>einsum</code> is short for <em>Einstein summation</em>. It is one function with the same name
+      almost everywhere: <code>np.einsum</code>, <code>torch.einsum</code>, <code>jnp.einsum</code>,
+      <code>tf.einsum</code>. It takes a short string and some arrays. The string gives every axis of every array a
+      one-letter name and says which names the answer keeps. From that alone the library works out the loops.
+    </p>
+
+    <div class="anatomy" aria-label="The parts of an einsum call">
+      <div class="call"><span class="fn">np.einsum("</span><span class="sp" data-spec="ik,kj->ij">ik,kj-&gt;ij</span><span class="fn">", A, B)</span></div>
+      <div class="notes">
+        <div><b><span class="L" style="--lc:var(--lk0)">i</span><span class="L sum" style="--lc:var(--ls0)">k</span></b>the axes of <b style="display:inline">A</b>: rows <span class="L" style="--lc:var(--lk0)">i</span>, columns <span class="L sum" style="--lc:var(--ls0)">k</span></div>
+        <div><b><span class="L sum" style="--lc:var(--ls0)">k</span><span class="L" style="--lc:var(--lk1)">j</span></b>the axes of <b style="display:inline">B</b>. The shared <span class="L sum" style="--lc:var(--ls0)">k</span> lines them up</div>
+        <div><b>-&gt;</b>everything after the arrow is the shape of the answer</div>
+        <div><b><span class="L" style="--lc:var(--lk0)">i</span><span class="L" style="--lc:var(--lk1)">j</span></b><span class="L sum" style="--lc:var(--ls0)">k</span> is missing here, so it is summed away</div>
+      </div>
+    </div>
+
+    <ol class="rules">
+      <li><b>Name the axes.</b> Each letter labels one axis. The same letter on two arrays means the same axis, so the two sizes must match.</li>
+      <li><b>Keep what is on the right.</b> The result has exactly the axes listed after the arrow, in that order.</li>
+      <li><b>Multiply, then sum what is missing.</b> For every combination of letters, multiply the matching entries of all the inputs. Any letter that does not reach the right of the arrow is summed over.</li>
+    </ol>
+
+    <p>For <span class="sp" data-spec="ik,kj->ij">ik,kj-&gt;ij</span> that is the definition of a matrix product, and the general rule is the same sentence in symbols:</p>
+    <div class="tex">C_{ij} \;=\; \sum_{k} A_{ik}\,B_{kj}
+      \qquad\qquad
+      \text{out}[\,\text{kept letters}\,] \;=\; \sum_{\text{summed letters}} \;\prod_{\text{inputs } t} X_t[\,\text{letters of } t\,]</div>
+    <p>
+      That is the whole language. Three rules, and most of the linear algebra inside a neural network falls out of them:
+      transposes, sums, dot products, outer products, matrix multiplies, batched versions of all of these, and a few
+      useful things that have no name of their own.
+    </p>
+
+    <section class="stage" id="cube-stage" aria-labelledby="cube-title">
+      <div class="stage-head">
+        <span class="stage-title" id="cube-title">Figure 1 · the box of products</span>
+        <span class="steps" id="cube-steps" aria-hidden="true"><span>1 align</span><span>2 stretch</span><span>3 multiply</span><span>4 sum</span></span>
+      </div>
+      <div class="live" id="cube-live" aria-live="polite"></div>
+      <canvas id="cube-cv" tabindex="0" role="img" aria-label="A 3D box with one axis per letter. The two inputs sit on its walls, are stretched through the box, multiplied cell by cell, and the box is squashed along the summed letter onto the floor, where the result appears."></canvas>
+      <div class="stage-bar">
+        <div class="seg2" role="group" aria-label="Which einsum" id="cube-presets">
+          <button class="btn" type="button" data-p="dot"><span class="sp" data-spec="i,i->">i,i-&gt;</span></button>
+          <button class="btn" type="button" data-p="outer"><span class="sp" data-spec="i,j->ij">i,j-&gt;ij</span></button>
+          <button class="btn" type="button" data-p="matvec"><span class="sp" data-spec="ij,j->i">ij,j-&gt;i</span></button>
+          <button class="btn" type="button" data-p="matmul" aria-pressed="true"><span class="sp" data-spec="ik,kj->ij">ik,kj-&gt;ij</span></button>
+        </div>
+        <button class="btn" type="button" id="cube-play" aria-label="Pause">Pause</button>
+        <input class="scrub" id="cube-scrub" type="range" min="0" max="1000" value="0" aria-label="Scrub through the animation">
+      </div>
+      <p class="stage-cap"><b>Every einsum is a box of products.</b> Give each letter its own axis and the inputs become walls of a box.
+        Each one is stretched along the letters it lacks until the box is full, every cell multiplies whatever reached it,
+        and then the box is squashed along the letters that vanish. Drag to turn it, double-click to reset, or pick another einsum.</p>
+    </section>
+
+    <p>
+      Hold on to that picture; everything else in this post is a variation of it. The <em>box</em> has one axis per
+      distinct letter, so its volume is the number of multiplications. The <em>stretching</em> is broadcasting.
+      The <em>squash</em> is the sum. A matrix multiply is a box squashed along <span class="L sum" style="--lc:var(--ls0)">k</span>; an outer product is a box nothing
+      squashes; a dot product is a single column squashed to a point.
+    </p>
+
+    <!-- ═══════════════════════════════════════════════════════════ II ══ -->
+    <h2 class="era" id="history"><span class="era-n">II</span>Who invented it, when and why</h2>
+
+    <p>The notation is a century older than any computer that runs it. It comes from physics, and from one physicist’s impatience with the summation sign.</p>
+
+    <ol class="hist">
+      <li><span class="yr">1900</span><p><span class="who">Gregorio Ricci-Curbastro and Tullio Levi-Civita</span> publish <i>Méthodes de calcul différentiel absolu et leurs applications</i>: the tensor calculus, with quantities written as letters carrying indices, like <i>g<sub>ij</sub></i>. Every sum is still written out with a Σ.</p></li>
+      <li><span class="yr">1912</span><p><span class="who">Einstein</span>, stuck on a theory of gravity that needed curved geometry, asks his old classmate <span class="who">Marcel Grossmann</span> for help. Grossmann points him to Ricci and Levi-Civita’s calculus.</p></li>
+      <li><span class="yr">1916</span><p>In <i>Die Grundlage der allgemeinen Relativitätstheorie</i> (Annalen der Physik), <span class="who">Albert Einstein</span> sets out the rule: an index that appears twice in a term is summed over, so the Σ can be left out.</p></li>
+      <li><span class="yr">1971</span><p><span class="who">Roger Penrose</span> draws tensors as shapes and indices as wires: joining two wires is a summation. Today’s tensor-network diagrams, like the ones in Part VI, descend from it.</p></li>
+      <li><span class="yr">2011</span><p><span class="who">NumPy 1.6</span> ships <code>numpy.einsum</code>, written by <span class="who">Mark Wiebe</span>. It adds the explicit <code>-&gt;</code> output, so the string says what to keep instead of leaving it implied.</p></li>
+      <li><span class="yr">2017</span><p><span class="who">NumPy 1.12</span> adds <code>optimize=</code> and <code>np.einsum_path</code>, which choose the order of contractions. The work came from <span class="who">Daniel Smith</span> and grew into the <code>opt_einsum</code> package, written with <span class="who">Johnnie Gray</span>.</p></li>
+      <li><span class="yr">2018</span><p><span class="who">PyTorch 0.4</span> adds <code>torch.einsum</code>; TensorFlow and later JAX have it too. <span class="who">Alex Rogozhnikov</span>’s <code>einops</code> extends the same notation to reshapes and repeats.</p></li>
+      <li><span class="yr">2020</span><p>The <span class="who">GShard</span> paper (Lepikhin et al.) writes its mixture-of-experts layers directly as einsums, and the habit spreads through large-model code.</p></li>
+      <li><span class="yr">2022</span><p><span class="who">PyTorch 1.13</span> starts using <code>opt_einsum</code>, when it is installed, to order contractions of three or more operands.</p></li>
+    </ol>
+
+    <h3 class="sub">Why drop the Σ?</h3>
+    <p>
+      General relativity lives in four dimensions, and nearly every quantity in it carries two, three or four indices.
+      Even the distance between two nearby points of spacetime, the line element, hides two sums and sixteen terms:
+    </p>
+    <div class="tex">ds^2 \;=\; \sum_{\mu=0}^{3}\,\sum_{\nu=0}^{3} g_{\mu\nu}\,dx^{\mu}\,dx^{\nu}
+      \qquad\longrightarrow\qquad
+      ds^2 \;=\; g_{\mu\nu}\,dx^{\mu}\,dx^{\nu}</div>
+    <p>
+      Einstein noticed that in his equations an index appearing twice in a term was <em>always</em> summed, and an
+      index appearing once never was. The Σ carried no information, so he stopped writing it. The equations became
+      shorter and nothing was lost.
+    </p>
+    <blockquote class="quote">
+      <p>“I have made a great discovery in mathematics; I have suppressed the summation sign every time that the summation must be made over an index which occurs twice.”</p>
+      <cite>Einstein, joking to a friend, as the story is usually told</cite>
+    </blockquote>
+
+    <div class="note">
+      <span class="k">Physics vs. code</span>
+      <p>Two differences. In physics an index is summed only when it appears once <em>up</em> and once <em>down</em> (<i>g</i><sub>μν</sub><i>dx</i><sup>μ</sup>); einsum has no up or down. And physics has no arrow: whatever is left over is the answer.</p>
+      <p>NumPy’s <em>implicit</em> mode, a string with no arrow, follows the physics rule: letters seen twice are summed, and the rest are kept <em>in alphabetical order</em>. The explicit arrow says exactly what to keep, including keeping a letter that appears twice: <span class="sp" data-spec="ij,ij->ij">ij,ij-&gt;ij</span> is an element-wise product, which Einstein’s rule cannot express.</p>
+    </div>
+
+    <h3 class="sub">Why machine learning adopted it</h3>
+    <ul>
+      <li><b>One function, dozens of operations.</b> Sum, transpose, trace, diagonal, dot, outer, matmul, batched matmul and their combinations are all one call.</li>
+      <li><b>The string documents the shapes.</b> <span class="sp" data-spec="bhqd,bhkd->bhqk">bhqd,bhkd-&gt;bhqk</span> tells a reader what attention does to which axis, which <code>q @ k.transpose(-2, -1)</code> leaves to a comment.</li>
+      <li><b>No transposes by hand.</b> The axes are named, not numbered, so there is no <code>.permute(0, 2, 3, 1)</code> to get wrong.</li>
+      <li><b>Room to optimise.</b> The call says <em>what</em> to compute, not <em>how</em>, so the library is free to pick the order, the layout and the kernel (Part VI).</li>
+    </ul>
+
+    <!-- ═══════════════════════════════════════════════════════════ III ═ -->
+    <h2 class="era" id="loops"><span class="era-n">III</span>Reading it as loops</h2>
+
+    <p>
+      The most literal reading of an einsum is a loop nest: one loop per distinct letter, the kept letters outside,
+      the summed letters inside, and a body that multiplies and accumulates. Here are the two einsums this post keeps
+      coming back to:
+    </p>
+
+    <div class="code-pair">
+      <div><p class="code-label">ik,kj-&gt;ij · matrix multiply</p><pre class="code" id="loops-mm"></pre></div>
+      <div><p class="code-label">nchw,oc-&gt;nohw · 1×1 convolution</p><pre class="code" id="loops-cv"></pre></div>
+    </div>
+
+    <p>Three things follow straight from the loops.</p>
+    <ul>
+      <li><b>The work is the product of every letter’s size.</b> The innermost line runs once per point of the box: <i>I·J·K</i> times for the matmul, <i>N·O·H·W·C</i> times for the convolution, however the letters are arranged in the string.</li>
+      <li><b>Summed letters need an accumulator.</b> The <code>+=</code> is the squash in Figure 1. Its type matters more than it looks (Part V).</li>
+      <li><b>The loops are a specification, not a schedule.</b> Their order, the memory layout and whether the inner loops become one call to a tuned matrix-multiply kernel are all up to the library. That freedom is where the speed comes from, and where the surprises hide.</li>
+    </ul>
+
+    <!-- ═══════════════════════════════════════════════════════════ IV ══ -->
+    <h2 class="era" id="gallery"><span class="era-n">IV</span>Forty-two examples</h2>
+
+    <p>
+      Each picture shows the inputs on the left and the result on the right, laid out in the order of the string
+      (<code>,</code> between inputs, <code>→</code> before the result). It fills the result one cell at a time: the glowing
+      cells of the inputs are the ones that multiply and add into the glowing cell of the result, and the line underneath
+      writes out that sum. Kept letters are cool colours; summed letters are warm and underlined.
+      <span class="muted">Drag a picture to turn it, tap it to pause, or open it in the dissector (Part VII) for its loops, its letter roles and what it compiles to.</span>
+    </p>
+    <p class="muted" style="font-size:14.5px">Axes are drawn small (two to five cells) so that every cell stays visible. Tensors with four or five axes are drawn as a stack of 3D blocks.</p>
+
+    <h3 class="sub" id="g-simple-h"><span class="sub-n">IV·1</span>The simple ones</h3>
+    <p>Twelve that replace a familiar function. Read the string, find the vanishing letters, and the picture follows.</p>
+    <div class="gal" id="g-simple"></div>
+
+    <h3 class="sub" id="g-cnn-h"><span class="sub-n">IV·2</span>Convolutional networks</h3>
+    <p>Images arrive as <code>(n, c, h, w)</code>: batch, channels, height, width. Most of a CNN either mixes channels at each pixel or mixes pixels in each channel, and einsum says which in four letters.</p>
+    <div class="gal" id="g-cnn"></div>
+
+    <h3 class="sub" id="g-llm-h"><span class="sub-n">IV·3</span>Language models</h3>
+    <p>Transformers are einsums with softmaxes in between. Letters: <code>b</code> batch, <code>t</code>/<code>q</code>/<code>k</code>/<code>s</code> positions, <code>h</code> heads, <code>d</code> head or model width, <code>e</code> experts.</p>
+    <div class="gal" id="g-llm"></div>
+
+    <h3 class="sub" id="g-odd-h"><span class="sub-n">IV·4</span>The unusual ones</h3>
+    <p>Less common, but each one replaces a few lines of reshaping, or does something that is awkward to say any other way.</p>
+    <div class="gal" id="g-odd"></div>
+
+    <!-- ═══════════════════════════════════════════════════════════ V ═══ -->
+    <h2 class="era" id="conv"><span class="era-n">V</span>Up close: <span class="sp" data-spec="nchw,oc->nohw">nchw,oc-&gt;nohw</span></h2>
+
+    <p>This one shows up constantly in kernel work, usually in exactly this form:</p>
+    <pre class="code">dot = np.einsum(<span class="s">"nchw,oc->nohw"</span>, qa, qw)</pre>
+    <p>Read it letter by letter.</p>
+
+    <div class="tbl-wrap"><table class="t">
+      <thead><tr><th>letter</th><th>means</th><th>in</th><th>in the output?</th><th>so</th></tr></thead>
+      <tbody>
+        <tr><td><b class="L" style="--lc:var(--lk0)">n</b></td><td>image in the batch</td><td><code>qa</code></td><td>yes</td><td>kept: every image is separate</td></tr>
+        <tr class="hl"><td><b class="L sum" style="--lc:var(--ls0)">c</b></td><td>input channel</td><td><code>qa</code>, <code>qw</code></td><td>no</td><td><b>summed</b>: the only letter that vanishes</td></tr>
+        <tr><td><b class="L" style="--lc:var(--lk2)">h</b>, <b class="L" style="--lc:var(--lk3)">w</b></td><td>pixel row, column</td><td><code>qa</code></td><td>yes</td><td>kept: every pixel is separate</td></tr>
+        <tr><td><b class="L" style="--lc:var(--lk1)">o</b></td><td>output channel</td><td><code>qw</code></td><td>yes</td><td>kept: one result per filter</td></tr>
+      </tbody>
+    </table></div>
+
+    <p>
+      Only <span class="L sum" style="--lc:var(--ls0)">c</span> disappears. So for every image, every pixel and every output channel, the answer is one dot product:
+      the <i>C</i> numbers stacked behind that pixel, its <em>channel fiber</em>, against row <span class="L" style="--lc:var(--lk1)">o</span> of the weights.
+    </p>
+    <div class="tex">\text{dot}[n,o,h,w] \;=\; \sum_{c=0}^{C-1} \text{qa}[n,c,h,w]\;\cdot\;\text{qw}[o,c]</div>
+
+    <section class="stage" id="conv-stage" aria-labelledby="conv-title">
+      <div class="stage-head">
+        <span class="stage-title" id="conv-title">Figure 2 · one fiber, one filter, one output</span>
+        <span class="hint" id="conv-count"></span>
+      </div>
+      <div class="live" id="conv-live" aria-live="off"></div>
+      <canvas id="conv-cv" tabindex="0" role="img" aria-label="The activations qa as two 3D blocks of channels by height by width, the weights qw as rods along the channel axis, and the output as blocks of output channels by height by width. Each step lights one channel fiber of qa and one weight rod, and fills one output cell. In GEMM view the same cubes rearrange into flat matrices."></canvas>
+      <div class="stage-bar">
+        <button class="btn" type="button" id="conv-play">Pause</button>
+        <button class="btn" type="button" id="conv-step">Step</button>
+        <div class="seg2" role="group" aria-label="View">
+          <button class="btn" type="button" id="conv-tensor" aria-pressed="true">Tensor view</button>
+          <button class="btn" type="button" id="conv-gemm" aria-pressed="false">GEMM view</button>
+        </div>
+      </div>
+      <p class="stage-cap"><b>qa</b> (blue) is drawn as two images of <i>C</i> = 4 channels deep, <b>qw</b> (pink) as <i>O</i> = 3 rods running along the channel axis, and <b>dot</b> (green) as two blocks of <i>O</i> output channels.
+        Each step lights one fiber of qa and one rod of qw; their dot product fills one cell of dot. <b>GEMM view</b> rearranges the very same cubes into the matrix multiply that actually runs.</p>
+    </section>
+
+    <h3 class="sub"><span class="sub-n">V·1</span>It is a 1×1 convolution</h3>
+    <p>
+      A convolution with a 1×1 kernel looks at one pixel at a time, so all it can do is mix channels, and mixing
+      channels is all this einsum does. It is the pointwise half of a depthwise-separable convolution (MobileNet),
+      the squeeze and expand layers of a ResNet bottleneck, and, if you read the pixels as tokens, a Transformer’s
+      linear layer. All of these give the same numbers:
+    </p>
+<pre class="code">dot = np.einsum(<span class="s">"nchw,oc->nohw"</span>, qa, qw)
+dot = F.conv2d(qa, qw[:, :, <span class="kw">None</span>, <span class="kw">None</span>])                     <span class="c"># a 1×1 kernel</span>
+dot = (qw @ qa.reshape(N, C, H*W)).reshape(N, O, H, W)        <span class="c"># one GEMM per image</span>
+dot = (qa.permute(0, 2, 3, 1) @ qw.T).permute(0, 3, 1, 2)     <span class="c"># a linear layer on channels-last</span></pre>
+    <p>
+      The cost is one multiply-add per point of the box, <i>N·O·H·W·C</i>. The first 1×1 layer in a ResNet-50 bottleneck
+      at 56×56, taking 256 channels to 64, is 256 · 64 · 56 · 56 ≈ 51 million multiply-adds per image.
+    </p>
+
+    <h3 class="sub"><span class="sub-n">V·2</span>It is a matrix multiply</h3>
+    <p>
+      Number the pixels <i>p</i> = <i>h·W</i> + <i>w</i> and each image becomes a <i>C</i> × <i>HW</i> matrix. The einsum is then the
+      weight matrix (<i>O</i> × <i>C</i>) times that image matrix, once per image: a GEMM with
+      <i>M</i> = <i>O</i>, <i>K</i> = <i>C</i>, <i>N</i> = <i>H·W</i>. Switch Figure 2 to <b>GEMM view</b> and watch each 3D channel fiber
+      become a column of the image matrix, and each weight rod a row of the weight matrix.
+    </p>
+    <p>
+      In NCHW memory that flattening is free: the <i>H·W</i> pixels of one channel are already next to each other,
+      so <code>qa.reshape(N, C, H*W)</code> is a view, and the per-image GEMM reads <code>qa</code> exactly as it lies.
+      That is not what <code>torch.einsum</code> does.
+    </p>
+
+    <h3 class="sub"><span class="sub-n">V·3</span>What <code>torch.einsum</code> actually runs</h3>
+    <p>
+      PyTorch reduces every pair of operands to one batched matrix multiply, in a C++ function called
+      <code>sumproduct_pair</code>. It sorts the letters that survive into three bins (in both inputs, only the left,
+      only the right) plus the summed ones, lays the left input out as <i>(batch, left-only, summed)</i> and the right
+      as <i>(batch, summed, right-only)</i>, and calls <code>bmm</code>. For this einsum:
+    </p>
+    <div class="tbl-wrap"><table class="t">
+      <thead><tr><th>bin</th><th>letters</th><th>becomes</th></tr></thead>
+      <tbody>
+        <tr><td>in both inputs and the output</td><td>none</td><td>bmm batch = 1</td></tr>
+        <tr><td>left input and the output</td><td><b class="L" style="--lc:var(--lk0)">n</b> <b class="L" style="--lc:var(--lk2)">h</b> <b class="L" style="--lc:var(--lk3)">w</b></td><td>M = N·H·W rows</td></tr>
+        <tr><td>summed</td><td><b class="L sum" style="--lc:var(--ls0)">c</b></td><td>K = C</td></tr>
+        <tr><td>right input and the output</td><td><b class="L" style="--lc:var(--lk1)">o</b></td><td>N = O columns</td></tr>
+      </tbody>
+    </table></div>
+<pre class="code">a   = qa.permute(0, 2, 3, 1).reshape(1, N*H*W, C)  <span class="c"># n h w | c : n, h, w are not adjacent in NCHW → <b class="bad">a full copy</b></span>
+b   = qw.permute(1, 0).reshape(1, C, O)            <span class="c"># c | o     : only strides change → a view</span>
+y   = torch.bmm(a, b)                              <span class="c"># (1, N·H·W, O): one big GEMM</span>
+dot = y.view(N, H, W, O).permute(0, 3, 1, 2)       <span class="c"># n h w o → n o h w : a view, channels-last strides</span></pre>
+    <p>Two consequences matter in a kernel:</p>
+    <ul>
+      <li><b>The input is copied first.</b> For an NCHW <code>qa</code>, putting <span class="L" style="--lc:var(--lk0)">n</span>, <span class="L" style="--lc:var(--lk2)">h</span>, <span class="L" style="--lc:var(--lk3)">w</span> next to each other means rewriting the whole activation in channels-last order: an extra full read and write before the GEMM starts. A channels-last <code>qa</code> makes that reshape a view and the copy disappears.</li>
+      <li><b>The result is a strided view.</b> <code>dot.is_contiguous()</code> is <code>False</code>; <code>dot.is_contiguous(memory_format=torch.channels_last)</code> is <code>True</code>. The next op either copes with channels-last or pays for a copy.</li>
+    </ul>
+
+    <figure class="fig" id="fig-layout">
+      <svg id="svg-layout" role="img" aria-label="Memory order of a tensor with 3 channels and 4 pixels, in NCHW and NHWC. The channel fiber of pixel 1 is strided by 4 elements in NCHW and contiguous in NHWC."></svg>
+      <figcaption><b>Where one channel fiber lives.</b> A tensor with <i>C</i> = 3 channels and 2×2 pixels, as it lies in memory. The fiber a 1×1 convolution reads at pixel 1 is three elements four apart in NCHW (stride <i>H·W</i>), and three neighbours in NHWC. That is why channels-last suits pointwise convolutions, and why <code>sumproduct_pair</code> copies an NCHW input.</figcaption>
+    </figure>
+
+    <h3 class="sub"><span class="sub-n">V·4</span>What <code>np.einsum</code> actually runs</h3>
+    <p>
+      NumPy is a different story: by default <code>np.einsum</code> does not call a matrix-multiply kernel at all (Part VI
+      explains why). Timed on a 4-core cloud machine (NumPy 2.5 with OpenBLAS), with <i>N</i> = 8, <i>C</i> = <i>O</i> = 256,
+      <i>H</i> = <i>W</i> = 28 in float32, which is 411 million multiply-adds:
+    </p>
+    <div class="tbl-wrap"><table class="t">
+      <thead><tr><th>call</th><th style="text-align:right">time</th><th style="text-align:right">vs. GEMM</th></tr></thead>
+      <tbody>
+        <tr><td><code>np.einsum("nchw,oc-&gt;nohw", qa, qw)</code></td><td class="num">56.4 ms</td><td class="num">23×</td></tr>
+        <tr><td><code>np.einsum("nchw,oc-&gt;nohw", qa, qw, optimize=True)</code></td><td class="num">2.7 ms</td><td class="num">1.1×</td></tr>
+        <tr class="hl"><td><code>(qw @ qa.reshape(N, C, H*W)).reshape(N, O, H, W)</code></td><td class="num">2.4 ms</td><td class="num">1×</td></tr>
+      </tbody>
+    </table></div>
+    <p>Same arithmetic, same answer, a 23× spread. For anything large, pass <code>optimize=True</code> or write the matmul.</p>
+
+    <h3 class="sub"><span class="sub-n">V·5</span>The int8 trap</h3>
+    <p>
+      The <code>q</code> in <code>qa</code> and <code>qw</code> usually means <em>quantized</em>: <code>int8</code> or <code>uint8</code> arrays. NumPy computes
+      in the inputs’ common type, so the sum of <code>int8 × int8</code> products is accumulated, and returned, in <code>int8</code>.
+      It wraps around silently:
+    </p>
+<pre class="code">qa = rng.integers(-128, 128, (1, 64, 4, 4), dtype=np.int8)
+qw = rng.integers(-128, 128, (8, 64), dtype=np.int8)
+
+np.einsum(<span class="s">"nchw,oc->nohw"</span>, qa, qw).ravel()[:4]
+<span class="bad">→ [   19     13   -111     75]   int8, wrapped</span>
+np.einsum(<span class="s">"nchw,oc->nohw"</span>, qa, qw, dtype=np.int32).ravel()[:4]
+<span class="good">→ [17939   2317 -14703 -23989]   int32, correct</span></pre>
+    <p>
+      One <code>int8 × int8</code> product can reach 16,384 (2<sup>14</sup>), and a sum of <i>C</i> of them needs about
+      log<sub>2</sub><i>C</i> more bits. An <code>int32</code> accumulator holds 2<sup>31</sup>, enough for 131,072 channels of worst-case
+      products, which is why int8 kernels and int8 tensor cores accumulate in <code>int32</code>. Pass <code>dtype=np.int32</code>
+      (or cast first). PyTorch keeps the input dtype as well; dedicated int8 kernels such as <code>torch._int_mm</code> return <code>int32</code>.
+    </p>
+
+    <h3 class="sub"><span class="sub-n">V·6</span>Zero points are einsums too</h3>
+    <p>
+      With affine quantization a real value is <i>r</i> = <i>s</i>·(<i>q</i> − <i>z</i>), a scale and a zero point. Put that into the
+      einsum and multiply out the bracket:
+    </p>
+    <div class="tex">\sum_c (q_a - z_a)(q_w - z_w) \;=\; \underbrace{\sum_c q_a q_w}_{\texttt{nchw,oc->nohw}} \;-\; z_w \underbrace{\sum_c q_a}_{\texttt{nchw->nhw}} \;-\; z_a \underbrace{\sum_c q_w}_{\texttt{oc->o}} \;+\; C\,z_a z_w</div>
+    <p>
+      Every term is itself an einsum. The first is the integer GEMM. The second is one sum per pixel, the third one
+      constant per filter that can be computed once, the fourth a single number. With symmetric weights
+      (<i>z<sub>w</sub></i> = 0, the usual choice) the second and fourth vanish, and what is left folds into the bias:
+    </p>
+<pre class="code">acc  = np.einsum(<span class="s">"nchw,oc->nohw"</span>, qa, qw, dtype=np.int32)              <span class="c"># the int32 GEMM</span>
+acc -= za * np.einsum(<span class="s">"oc->o"</span>, qw, dtype=np.int32)[<span class="kw">None</span>, :, <span class="kw">None</span>, <span class="kw">None</span>]  <span class="c"># per-filter constant: fold into bias</span>
+out  = (sa * sw)[<span class="kw">None</span>, :, <span class="kw">None</span>, <span class="kw">None</span>] * acc                          <span class="c"># per-channel scales back to real</span></pre>
+
+    <!-- ═══════════════════════════════════════════════════════════ VI ══ -->
+    <h2 class="era" id="hood"><span class="era-n">VI</span>Under the hood</h2>
+
+    <p>
+      Every einsum implementation does the same four jobs. It parses the string, sorts the letters into roles,
+      picks an order when there are more than two operands, and then runs each step, either as one large strided loop
+      or as a matrix multiply. Here is each job, with what NumPy and PyTorch actually do.
+    </p>
+
+    <div class="pipe" aria-label="The four stages of einsum">
+      <span>1 parse</span><i>→</i><span>2 sort the letters</span><i>→</i><span>3 plan the order</span><i>→</i><span class="main">4 run: loop or GEMM</span>
+    </div>
+
+    <h3 class="sub" id="h-parse"><span class="sub-n">VI·1</span>Parse and check</h3>
+    <p>
+      The string is split at the arrow and the commas. Each input’s letter count must equal its number of axes, unless
+      <code>...</code> soaks up the leading ones. Every use of a letter must have the same size (a size of 1 broadcasts).
+      Output letters must come from the inputs and may not repeat. Letters are case-sensitive, <code>a</code>–<code>z</code> and
+      <code>A</code>–<code>Z</code>: 52 axis names per expression in both NumPy and PyTorch.
+    </p>
+    <p>
+      Without an arrow (implicit mode) the output is every letter that appears exactly once, <em>sorted alphabetically</em>.
+      This catches people: <code>np.einsum("ji", A)</code> is <code>A.T</code>, and <code>np.einsum("ij,jh", A, B)</code> is <code>(A @ B).T</code>,
+      because <code>h</code> sorts before <code>i</code>. Always write the arrow.
+    </p>
+
+    <h3 class="sub" id="h-roles"><span class="sub-n">VI·2</span>Sort the letters into roles</h3>
+    <p>Once parsed, each letter falls into one of six roles, and the role alone decides what happens to it:</p>
+    <div class="tbl-wrap"><table class="t">
+      <thead><tr><th>role</th><th>where the letter appears</th><th>example</th><th>what the library does</th></tr></thead>
+      <tbody>
+        <tr><td><span class="role" style="color:var(--lk0)">batch</span></td><td>every input and the output</td><td><code>b</code>, <code>h</code> in <span class="sp" data-spec="bhqd,bhkd->bhqk">bhqd,bhkd-&gt;bhqk</span></td><td>the batch axis of <code>bmm</code>: one independent product per value</td></tr>
+        <tr><td><span class="role" style="color:var(--lk2)">free (left)</span></td><td>one input and the output</td><td><code>n h w</code> in <span class="sp" data-spec="nchw,oc->nohw">nchw,oc-&gt;nohw</span></td><td>merged into <i>M</i>, the rows of the GEMM</td></tr>
+        <tr><td><span class="role" style="color:var(--lk1)">free (right)</span></td><td>the other input and the output</td><td><code>o</code> in the same</td><td>merged into <i>N</i>, the columns</td></tr>
+        <tr><td><span class="role" style="color:var(--ls0)">contracted</span></td><td>two or more inputs, not the output</td><td><code>c</code>; <code>d</code> in attention</td><td>merged into <i>K</i>: multiplied and summed inside the GEMM</td></tr>
+        <tr><td><span class="role" style="color:var(--ls2)">lone</span></td><td>one input only, not the output</td><td><code>i</code> in <span class="sp" data-spec="ij,j->j">ij,j-&gt;j</span></td><td>summed away first, before any multiplying</td></tr>
+        <tr><td><span class="role" style="color:var(--ls1)">repeated</span></td><td>twice in the same input</td><td><code>i</code> in <span class="sp" data-spec="ii->i">ii-&gt;i</span></td><td>a diagonal: a strided view, no copy</td></tr>
+      </tbody>
+    </table></div>
+    <p>
+      The roles explain why so many different einsums run at matrix-multiply speed. However many letters there are,
+      a pair of operands only ever has four kinds of kept-or-summed axes, and those collapse to the four numbers a
+      batched GEMM needs: batch, <i>M</i>, <i>N</i>, <i>K</i>. A five-letter attention einsum is a single <code>bmm</code> call.
+    </p>
+
+    <h3 class="sub" id="h-order"><span class="sub-n">VI·3</span>Plan the order</h3>
+    <p>
+      With three or more operands, einsum contracts two at a time, and the order can change the cost by orders of
+      magnitude. Take a LoRA update, <span class="sp" data-spec="td,rd,or->to">td,rd,or-&gt;to</span>: 4,096 tokens <code>x</code> of width 4,096,
+      a rank-16 down-projection <code>A</code> and up-projection <code>B</code>.
+    </p>
+    <figure class="fig"><svg id="svg-lora" class="net" role="img" aria-label="Tensor network of the LoRA einsum: x connected to A by d, A to B by r, with open legs t on x and o on B."></svg></figure>
+    <div class="bars" id="lora-bars"></div>
+    <p>
+      Contract <code>x</code> with <code>A</code> first and the intermediate is a thin <i>t</i> × <i>r</i> matrix. Contract <code>A</code> with <code>B</code> first
+      and you build the full 4,096 × 4,096 weight update, then multiply every token by it: 128 times the work. Run all
+      four letters as one loop nest, which is what <code>np.einsum</code> does by default, and it is 2,048 times.
+    </p>
+    <p>
+      Finding the best order is NP-hard in general (it is the ordering problem for tensor networks), so libraries search.
+      <code>opt_einsum</code>’s <code>"optimal"</code> tries every order and is fine for a handful of operands; <code>"greedy"</code>
+      repeatedly contracts the cheapest pair; <code>"auto"</code> picks by problem size. NumPy plans only when you pass
+      <code>optimize=</code>, and <code>np.einsum_path</code> prints the plan:
+    </p>
+<pre class="code">&gt;&gt;&gt; print(np.einsum_path(<span class="s">"td,rd,or->to"</span>, x, A, B, optimize=<span class="s">"optimal"</span>)[1])
+  Naive FLOP count:  3.299e+12
+  Optimized FLOP count:  1.074e+09
+   Theoretical speedup:  3072.000
+<span class="c">...</span>
+   3                   rd,td->rt                                or,rt->to
+   3                   rt,or->to                                   to->to</pre>
+    <p>
+      PyTorch plans with <code>opt_einsum</code> when it is installed and there are three or more operands; otherwise
+      it goes left to right, which happens to be right here and badly wrong for <span class="sp" data-spec="rd,or,td->to">rd,or,td-&gt;to</span>.
+      JAX always plans.
+    </p>
+
+    <h3 class="sub" id="h-gemm"><span class="sub-n">VI·4</span>Run a pair as one GEMM</h3>
+    <p>Each pairwise step then goes through the same five moves in PyTorch’s <code>sumproduct_pair</code>, and in NumPy’s <code>optimize</code> path:</p>
+    <div class="pipe" aria-label="The five moves">
+      <span>permute</span><i>→</i><span>reshape to 3D</span><i>→</i><span class="main">bmm</span><i>→</i><span>view</span><i>→</i><span>permute back</span>
+    </div>
+    <ul>
+      <li><b>Permute</b> each input so its letters are grouped as <i>(batch, free, contracted)</i> or <i>(batch, contracted, free)</i>. This only changes strides.</li>
+      <li><b>Reshape</b> each group into one axis. If a group’s letters are already adjacent and in order in memory, this is a view; if not, it is a <em>copy</em>. This is the hidden cost from Part V.</li>
+      <li><b>bmm</b>: one batched GEMM, which on a GPU is cuBLAS and on a CPU is MKL, OpenBLAS or oneDNN. All the arithmetic happens here.</li>
+      <li><b>View and permute back</b> to the requested output order, without copying, so the result can be a strided view.</li>
+    </ul>
+    <p>
+      Two refinements in PyTorch: if the right operand’s letters all come before the left’s in the output, the operands are
+      swapped so that <code>bmm</code> writes the result in the right order, and if no letter is contracted it skips <code>bmm</code> entirely and
+      calls a broadcast multiply. Recent NumPy versions do the same reduction in <code>bmm_einsum</code>, which ends in <code>np.matmul</code>
+      (older versions used <code>np.tensordot</code>).
+    </p>
+
+    <h3 class="sub" id="h-loop"><span class="sub-n">VI·5</span>Or run it as one big loop</h3>
+    <p>
+      With <code>optimize=False</code>, the default, <code>np.einsum</code> hands the whole expression to one C routine Mark Wiebe wrote
+      in 2011. It builds a single multi-dimensional iterator (<code>nditer</code>) with one axis per letter. Each input
+      gets its real stride along its own letters and a stride of <b>0</b> along the letters it lacks, which is
+      broadcasting, the stretch in Figure 1. The output is given a stride of <b>0</b> along every summed letter
+      (a <em>reduction axis</em>), so successive products land on the same element and add up: the squash in Figure 1,
+      done by pointer arithmetic.
+    </p>
+    <p>
+      The innermost loop is a small hand-specialised <em>sum of products</em> kernel, with versions for one, two and three
+      operands and for contiguous or zero-stride output, vectorised for the common float types. It never calls BLAS.
+      It does exactly the multiply-adds a GEMM does, but without the cache blocking, register tiling and threads, which
+      is the 23× in Part V. It shines on small arrays and on odd patterns BLAS cannot express.
+    </p>
+    <p>
+      Repeated letters cost nothing in that routine. For <span class="sp" data-spec="ii->i">ii-&gt;i</span> NumPy merges the two axes into one
+      whose stride is the <em>sum</em> of theirs, and when nothing else is needed it returns that view directly:
+      <code>np.einsum("ii-&gt;i", A)</code> shares memory with <code>A</code> and is writeable, and <code>np.einsum("ij-&gt;ji", A)</code>
+      is a free transpose.
+    </p>
+    <figure class="fig" id="fig-diag">
+      <svg id="svg-diag" role="img" aria-label="A 3 by 3 float64 matrix and its nine elements in memory. Rows are 24 bytes apart, columns 8 bytes, so the diagonal elements are 32 bytes apart."></svg>
+      <figcaption><b>A diagonal is just a stride.</b> In a 3×3 float64 matrix, rows are 24 bytes apart and columns 8. Stepping both at once moves 24 + 8 = 32 bytes, so <span class="sp" data-spec="ii->i">ii-&gt;i</span> is a view with one stride of 32 bytes: no loop, no copy.</figcaption>
+    </figure>
+
+    <h3 class="sub" id="h-gotchas"><span class="sub-n">VI·6</span>Things that bite</h3>
+    <ol class="rules">
+      <li><b>Integer inputs accumulate in their own type.</b> <code>int8</code> in, <code>int8</code> sums out. Pass <code>dtype=np.int32</code>.</li>
+      <li><b>Implicit mode sorts the output.</b> <code>"ij,jh"</code> returns <code>(A @ B).T</code>. Always write the arrow.</li>
+      <li><b><code>np.einsum</code> is slow by default.</b> Fine for small arrays; for big ones use <code>optimize=True</code> or <code>@</code>.</li>
+      <li><b>Permute + reshape can hide a full copy</b>, and the result can be a strided view. Profile the memory traffic, not just the FLOPs.</li>
+      <li><b>Order matters past two operands.</b> Check <code>np.einsum_path</code>, or make sure <code>opt_einsum</code> is installed for PyTorch.</li>
+      <li><b>A letter cannot repeat on the right.</b> <code>"i-&gt;ii"</code> is an error; build a diagonal matrix with <code>np.diag</code> instead.</li>
+    </ol>
+
+    <!-- ═══════════════════════════════════════════════════════════ VII ═ -->
+    <h2 class="era" id="dissector"><span class="era-n">VII</span>The dissector: try your own</h2>
+
+    <p>
+      Type any einsum, or pick one of the forty-two. The dissector draws it, writes its loops, sorts its letters into
+      roles, shows the <code>bmm</code> it turns into, and counts the work. Sizes are editable; the picture caps each axis
+      at four cells so it stays readable, but the counts use the real sizes.
+    </p>
+
+    <div class="dx" id="dx">
+      <div class="dx-top">
+        <div class="dx-row">
+          <input class="dx-in" id="dx-in" type="text" value="nchw,oc->nohw" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Einsum string">
+          <select class="dx-sel" id="dx-sel" aria-label="Pick an example"></select>
+        </div>
+        <div class="dx-spec sp" id="dx-spec" aria-hidden="true"></div>
+        <div class="dx-err" id="dx-err" role="alert"></div>
+        <div class="dx-sizes" id="dx-sizes"></div>
+      </div>
+      <div class="dx-fig">
+        <canvas id="dx-cv" tabindex="0" role="img" aria-label="3D drawing of the einsum typed above."></canvas>
+        <div class="live" id="dx-live"></div>
+      </div>
+      <div class="dx-panels">
+        <div class="dx-panel"><div class="dx-k">As loops</div><pre class="code" id="dx-loops"></pre></div>
+        <div class="dx-panel"><div class="dx-k">Letter roles</div><div class="tbl-wrap" style="margin:0" id="dx-roles"></div></div>
+        <div class="dx-panel wide"><div class="dx-k" id="dx-lower-k">What torch.einsum boils down to</div><pre class="code" id="dx-lower"></pre><p id="dx-lower-note"></p></div>
+        <div class="dx-panel wide"><div class="dx-k">Work and order</div><div id="dx-cost"></div></div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════ coda ═ -->
+    <section class="coda" aria-labelledby="coda-title">
+      <h2 id="coda-title">The short version</h2>
+      <ol class="threads">
+        <li><b>Name every axis, keep what is on the right, multiply and sum the rest.</b> That is the whole language.</li>
+        <li><b>Picture a box with one axis per letter.</b> Stretch the inputs through it, multiply each cell, squash the letters that vanish. Its volume is the work.</li>
+        <li><b>Underneath, almost every pair is one batched GEMM</b> (batch, <i>M</i>, <i>N</i>, <i>K</i>), plus re-striding that is usually free and sometimes a full copy.</li>
+        <li><b>For kernels, watch three things:</b> the accumulator type, the memory layout the GEMM wants, and the contraction order once there are three operands.</li>
+      </ol>
+    </section>
+
+    <div class="src">
+      <h3>Sources and further reading</h3>
+      <ol>
+        <li>A. Einstein, <i>Die Grundlage der allgemeinen Relativitätstheorie</i>, Annalen der Physik 49 (1916).</li>
+        <li>G. Ricci-Curbastro and T. Levi-Civita, <i>Méthodes de calcul différentiel absolu et leurs applications</i>, Mathematische Annalen 54 (1900).</li>
+        <li>D. G. A. Smith and J. Gray, <i>opt_einsum: a Python package for optimizing contraction order for einsum-like expressions</i>, Journal of Open Source Software 3 (2018); <a href="https://optimized-einsum.readthedocs.io/en/stable/path_finding.html">path-finding documentation</a>.</li>
+        <li>NumPy: <a href="https://numpy.org/doc/stable/reference/generated/numpy.einsum.html"><code>numpy.einsum</code></a>; the C implementation, <a href="https://github.com/numpy/numpy/blob/main/numpy/_core/src/multiarray/einsum.c.src"><code>einsum.c.src</code></a>.</li>
+        <li>PyTorch: <a href="https://docs.pytorch.org/docs/stable/generated/torch.einsum.html"><code>torch.einsum</code></a>; <code>einsum</code> and <code>sumproduct_pair</code> in <a href="https://github.com/pytorch/pytorch/blob/main/aten/src/ATen/native/Linear.cpp"><code>aten/src/ATen/native/Linear.cpp</code></a>.</li>
+        <li>D. Lepikhin et al., <i>GShard: Scaling Giant Models with Conditional Computation and Automatic Sharding</i> (2020).</li>
+        <li>A. Rogozhnikov, <i>Einops: Clear and Reliable Tensor Manipulations with Einstein-like Notation</i>, ICLR (2022).</li>
+      </ol>
+      <p style="margin-top:12px">Every equivalence on this page was checked numerically with NumPy 2.5; timings are from one run on one machine and will differ on yours.</p>
+    </div>
+
+  </div>
+</article>
+</main>
+
+<footer class="wrap">
+  <div class="footer">
+    <span class="footer-note">&copy; Karamjot Singh &middot; 2026</span>
+    <span class="footer-note footer-links"><a href="../../#blogs">&larr; All posts</a><a href="../../">Home</a></span>
+  </div>
+</footer>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════ MATH ══
+   Typeset every .tex with KaTeX. Called by the KaTeX script's onload (and
+   onerror); the timer is a backstop in case neither fires. */
+let typesetDone = false;
+function typeset() {
+  if (typesetDone) return;
+  typesetDone = true;
+  document.querySelectorAll('.tex').forEach(n => {
+    const src = n.textContent.trim();
+    try {
+      if (!window.katex) throw new Error('KaTeX unavailable');
+      katex.render('\\displaystyle ' + src, n, { throwOnError: true });
+    } catch (e) {
+      n.textContent = src;
+      n.classList.add('raw');
+    }
+  });
+  document.documentElement.classList.remove('math-wait');
+}
+setTimeout(typeset, 5000);
+
+/* ══════════════════════════════════════════════════════ theme switch ══
+   Same storage key and values as the home page, so the choice carries over. */
+(function () {
+  const html = document.documentElement;
+  const apply = theme => { if (theme === 'light') delete html.dataset.theme; else html.dataset.theme = theme; };
+  let stored = 'light';
+  try { stored = localStorage.getItem('theme') || 'light'; } catch (e) { /* no-op */ }
+  document.querySelectorAll('.prefs input[name="theme"]').forEach(i => {
+    if (i.value === stored) i.checked = true;
+    i.addEventListener('change', () => { apply(i.value); try { localStorage.setItem('theme', i.value); } catch (e) { /* no-op */ } });
+  });
+  const btn = document.getElementById('prefs-open'), box = document.getElementById('prefs');
+  const place = () => {
+    const r = btn.getBoundingClientRect();
+    box.style.left = Math.max(16, Math.min(r.right - box.offsetWidth, window.innerWidth - box.offsetWidth - 16)) + 'px';
+    box.style.top = (r.bottom + 10) + 'px';
+  };
+  const open = show => {
+    box.hidden = !show;
+    btn.setAttribute('aria-expanded', String(show));
+    if (show) { place(); const c = box.querySelector('input:checked'); if (c) c.focus({ preventScroll: true }); }
+  };
+  btn.addEventListener('click', e => { e.stopPropagation(); open(box.hidden); });
+  document.addEventListener('click', e => { if (!box.hidden && !box.contains(e.target) && !btn.contains(e.target)) open(false); });
+  document.addEventListener('focusin', e => { if (!box.hidden && !box.contains(e.target) && e.target !== btn) open(false); });
+  box.addEventListener('keydown', e => { if (e.key === 'Escape') { open(false); btn.focus(); } });
+  window.addEventListener('resize', () => { if (!box.hidden) place(); });
+})();
+</script>
+<script>
+/* ═══════════════════════════════════════════════════════════════════════
+   EINSUM, VISUALIZED — everything on this page that moves.
+
+   ·  core      parse an einsum string, sort its letters into roles,
+                enumerate its loop nest, write it as loops / as bmm, cost it
+   ·  View      a small hand-written 3D renderer on a 2D canvas: cubes,
+                lines and labels, perspective, depth-sorted, drag to turn
+                (the same approach as the home page's Pathways map, so the
+                page pulls nothing from a CDN and works offline)
+   ·  stages    Figure 1 (the box of products), Figure 2 (the 1×1 conv),
+                the 42 gallery cards and the dissector. A stage only
+                animates while it is on screen.
+   ═══════════════════════════════════════════════════════════════════════ */
+(function () {
+'use strict';
+
+const RM = matchMedia('(prefers-reduced-motion: reduce)');
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const prod = a => a.reduce((x, y) => x * y, 1);
+const fmtInt = n => Math.round(n).toLocaleString('en-US');
+function fmtBig(n) {
+  if (n >= 1e12) return (n / 1e12).toFixed(n >= 1e13 ? 0 : 1) + ' T';
+  if (n >= 1e9) return (n / 1e9).toFixed(n >= 1e10 ? 0 : 1) + ' G';
+  if (n >= 1e6) return (n / 1e6).toFixed(n >= 1e7 ? 0 : 1) + ' M';
+  if (n >= 1e4) return (n / 1e3).toFixed(n >= 1e5 ? 0 : 1) + ' k';
+  return fmtInt(n);
+}
+
+/* ═══════════════════════════════════════════════════════════ colour ══ */
+const probe = document.createElement('canvas').getContext('2d');
+function toRGB(css) {
+  probe.fillStyle = '#000'; probe.fillStyle = css;
+  const s = probe.fillStyle;
+  if (s[0] === '#') return [parseInt(s.slice(1, 3), 16), parseInt(s.slice(3, 5), 16), parseInt(s.slice(5, 7), 16)];
+  const m = s.match(/[\d.]+/g);
+  return m ? [+m[0], +m[1], +m[2]] : [128, 128, 128];
+}
+const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+const rgba = (c, a = 1) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`;
+let PAL = null;
+function readPalette() {
+  const cs = getComputedStyle(document.documentElement);
+  const g = n => toRGB(cs.getPropertyValue(n).trim() || '#888');
+  PAL = {
+    bg: g('--bg'), text: g('--text'), text2: g('--text-2'), rule: g('--rule'),
+    dark: document.documentElement.dataset.theme === 'dark',
+    op: [0, 1, 2, 3, 4].map(i => g('--op' + i)), out: g('--opout'), prod: g('--opprod'),
+    lk: [0, 1, 2, 3, 4, 5].map(i => g('--lk' + i)), ls: [0, 1, 2].map(i => g('--ls' + i)),
+  };
+}
+const hueOf = c => c === 'out' ? PAL.out : c === 'prod' ? PAL.prod : PAL.op[c % PAL.op.length];
+function voxColor(v) {
+  const h = hueOf(v.c);
+  const ghost = mix(h, PAL.bg, .9), pastel = mix(h, PAL.bg, PAL.dark ? .52 : .6);
+  const vivid = PAL.dark ? mix(h, [255, 255, 255], .12) : h;
+  return mix(mix(ghost, pastel, v.lv), vivid, v.hl);
+}
+const ckey = k => Array.isArray(k) ? PAL[k[0]][k[1]] : PAL[k];
+
+/* ═══════════════════════════════════════════════════════════ core ════ */
+const ELL = '…';
+function parse(spec) {
+  const s = String(spec).replace(/\s+/g, '');
+  if (!s) throw new Error('Type an einsum, for example ik,kj->ij');
+  const parts = s.split('->');
+  if (parts.length > 2) throw new Error('Only one "->" is allowed.');
+  const tok = str => {
+    const t = [];
+    for (let i = 0; i < str.length; i++) {
+      if (str.startsWith('...', i)) {
+        if (t.includes(ELL)) throw new Error('Only one "..." per operand.');
+        t.push(ELL); i += 2;
+      } else if (/[A-Za-z]/.test(str[i])) t.push(str[i]);
+      else throw new Error(`"${str[i]}" is not a letter. Axis names are a–z and A–Z.`);
+    }
+    return t;
+  };
+  const ins = parts[0].split(',').map(tok);
+  const count = {};
+  ins.forEach(op => op.forEach(l => { count[l] = (count[l] || 0) + 1; }));
+  let out;
+  if (parts.length === 2) {
+    out = tok(parts[1]);
+    const seen = new Set();
+    out.forEach(l => {
+      if (seen.has(l)) throw new Error(`"${l}" appears twice after the arrow. An output letter can only appear once.`);
+      seen.add(l);
+      if (!(l in count)) throw new Error(`"${l}" is in the output but in none of the inputs.`);
+    });
+  } else {
+    /* implicit mode: letters seen once, alphabetical (uppercase first, as in NumPy) */
+    out = Object.keys(count).filter(l => l !== ELL && count[l] === 1).sort();
+    if (ELL in count) out.unshift(ELL);
+  }
+  const summed = [];
+  ins.forEach(op => op.forEach(l => { if (!out.includes(l) && !summed.includes(l)) summed.push(l); }));
+  return { spec: s, ins, out, summed, letters: [...out, ...summed], explicit: parts.length === 2 };
+}
+
+/* kept letters take the cool colours in output order, summed letters the warm ones */
+function letterColors(P) {
+  const map = {};
+  P.out.forEach((l, i) => { map[l] = { css: `var(--lk${i % 6})`, key: ['lk', i % 6], sum: false }; });
+  P.summed.forEach((l, i) => { map[l] = { css: `var(--ls${i % 3})`, key: ['ls', i % 3], sum: true }; });
+  return map;
+}
+function specHTML(spec) {
+  let P;
+  try { P = parse(spec); } catch (e) { return esc(spec); }
+  const cm = letterColors(P), s = P.spec;
+  let h = '';
+  for (let i = 0; i < s.length; i++) {
+    if (s.startsWith('...', i)) { const c = cm[ELL]; h += `<span class="L${c.sum ? ' sum' : ''}" style="--lc:${c.css}">...</span>`; i += 2; continue; }
+    if (s.startsWith('->', i)) { h += '<span class="p">-&gt;</span>'; i++; continue; }
+    const ch = s[i];
+    if (cm[ch]) h += `<span class="L${cm[ch].sum ? ' sum' : ''}" style="--lc:${cm[ch].css}">${ch}</span>`;
+    else h += `<span class="p">${esc(ch)}</span>`;
+  }
+  return h;
+}
+const Lsp = (cm, l) => `<span class="L${cm[l].sum ? ' sum' : ''}" style="--lc:${cm[l].css}">${l === ELL ? '…' : l}</span>`;
+
+function roleOf(P, l) {
+  const ops = []; let repeated = false;
+  P.ins.forEach((op, i) => { const c = op.filter(x => x === l).length; if (c) ops.push(i); if (c > 1) repeated = true; });
+  const kept = P.out.includes(l), n = P.ins.length;
+  let role, becomes;
+  if (kept) {
+    if (n === 1) { role = 'kept'; becomes = 'stays, maybe moved'; }
+    else if (ops.length === n) { role = 'batch'; becomes = 'bmm batch'; }
+    else if (n === 2) { role = ops[0] === 0 ? 'free (left)' : 'free (right)'; becomes = ops[0] === 0 ? 'M (rows)' : 'N (columns)'; }
+    else { role = ops.length > 1 ? 'shared, kept' : 'free'; becomes = 'kept through the path'; }
+  } else if (ops.length >= 2) { role = 'contracted'; becomes = 'K (summed in the GEMM)'; }
+  else { role = 'lone'; becomes = 'summed first'; }
+  if (repeated) becomes = 'diagonal (a view), then ' + becomes;
+  return { l, kept, ops, repeated, role, becomes };
+}
+const ROLE_COLOR = { 'batch': '--lk0', 'free (left)': '--lk2', 'free (right)': '--lk1', 'free': '--lk2', 'kept': '--lk2', 'shared, kept': '--lk0', 'contracted': '--ls0', 'lone': '--ls2' };
+
+/* every (output cell → the input cells that multiply into it), in loop order */
+function enumerate(P, sz) {
+  const L = P.letters, dims = L.map(l => sz[l]), total = prod(dims);
+  const pos = {}; L.forEach((l, i) => { pos[l] = i; });
+  const strides = tokens => { const s = tokens.map(l => sz[l]); const st = new Array(s.length); let acc = 1; for (let k = s.length - 1; k >= 0; k--) { st[k] = acc; acc *= s[k]; } return st; };
+  const opSt = P.ins.map(strides), outSt = strides(P.out);
+  const idx = new Array(L.length).fill(0);
+  const cells = []; let cur = null;
+  for (let t = 0; t < total; t++) {
+    let r = t;
+    for (let k = L.length - 1; k >= 0; k--) { idx[k] = r % dims[k]; r = Math.floor(r / dims[k]); }
+    let of = 0; P.out.forEach((l, k) => { of += idx[pos[l]] * outSt[k]; });
+    if (!cur || cur.of !== of) {
+      cur = { of, vals: {}, terms: [], tvals: [] };
+      P.out.forEach(l => { cur.vals[l] = idx[pos[l]]; });
+      cells.push(cur);
+    }
+    cur.terms.push(P.ins.map((op, i) => { let f = 0; op.forEach((l, k) => { f += idx[pos[l]] * opSt[i][k]; }); return f; }));
+    const tv = {}; P.summed.forEach(l => { tv[l] = idx[pos[l]]; }); cur.tvals.push(tv);
+  }
+  return cells;
+}
+
+/* the loop nest, as Python, coloured */
+function sizeSym(l) { return l === ELL ? 'E' : (l === l.toLowerCase() ? l.toUpperCase() : 'n_' + l); }
+function loopsHTML(P, names) {
+  const cm = letterColors(P);
+  const Lc = l => `<span class="L" style="--lc:${cm[l].css}">${l === ELL ? 'e' : l}</span>`;
+  const lines = [];
+  lines.push(P.out.length ? `${names.out} = zeros(${P.out.map(sizeSym).join(', ')})` : `${names.out} = 0`);
+  let ind = '';
+  P.out.forEach(l => { lines.push(`${ind}<span class="kw">for</span> ${Lc(l)} <span class="kw">in</span> range(${sizeSym(l)}):`); ind += '    '; });
+  P.summed.forEach((l, i) => { lines.push(`${ind}<span class="kw">for</span> ${Lc(l)} <span class="kw">in</span> range(${sizeSym(l)}):${i === 0 ? '   <span class="c"># summed: not in the output</span>' : ''}`); ind += '    '; });
+  const ref = (n, op) => op.length ? `${n}[${op.map(Lc).join(', ')}]` : n;
+  const body = P.ins.map((op, i) => ref(names[i], op)).join(' * ');
+  lines.push(`${ind}${ref(names.out, P.out)} ${P.summed.length ? '+=' : '='} ${body}`);
+  if (P.out.includes(ELL) || P.summed.includes(ELL)) lines.push('<span class="c"># e stands for the axes under "..."</span>');
+  return lines.join('\n');
+}
+
+/* ── the lowering: what torch.einsum boils down to (after ATen's einsum
+   and sumproduct_pair in aten/src/ATen/native/Linear.cpp) ── */
+function lowerHTML(P, names, sz) {
+  const cm = letterColors(P);
+  const sizeOf = g => prod(g.map(l => sz[l]));
+  const C = s => `<span class="c"># ${s}</span>`;
+  const word = g => g.length ? g.map(l => Lsp(cm, l)).join('') : '·';
+  const rows = [];
+  const ops = P.ins.map((op, i) => ({ name: names[i], letters: [...op] }));
+  if (ops.length > 2) return null;
+  /* 1 · repeated letters → diagonal views */
+  ops.forEach(o => {
+    for (let guard = 0; guard < 8; guard++) {
+      let hit = false;
+      for (let p = 0; p < o.letters.length && !hit; p++) {
+        const q = o.letters.indexOf(o.letters[p], p + 1);
+        if (q > 0) {
+          const l = o.letters[p];
+          rows.push([`${o.name} = ${o.name}.diagonal(dim1=${p}, dim2=${q})`, C(`${Lsp(cm, l)} twice: a strided view, moved to the end`)]);
+          o.letters = o.letters.filter((_, k) => k !== p && k !== q).concat([l]);
+          hit = true;
+        }
+      }
+      if (!hit) break;
+    }
+  });
+  /* 2 · lone summed letters → summed first */
+  ops.forEach((o, i) => {
+    const other = ops.length > 1 ? ops[1 - i].letters : [];
+    const lone = o.letters.filter(l => !P.out.includes(l) && !other.includes(l));
+    if (lone.length) {
+      const dims = lone.map(l => o.letters.indexOf(l));
+      rows.push([`${o.name} = ${o.name}.sum(dim=${dims.length === 1 ? dims[0] : '(' + dims.join(', ') + ')'})`, C(`${word(lone)} only here: summed before anything else`)]);
+      o.letters = o.letters.filter(l => !lone.includes(l));
+    }
+  });
+  const fin = (src, letters) => {
+    const perm = P.out.map(l => letters.indexOf(l));
+    const ident = perm.every((p, i) => p === i);
+    return [`${names.out} = ${src}${ident ? '' : `.permute(${perm.join(', ')})`}`, C(ident ? 'already in output order' : `${word(letters)} → ${word(P.out)}: a strided view`)];
+  };
+  if (ops.length === 1) {
+    rows.push(fin(ops[0].name, ops[0].letters));
+    return { rows, note: 'One operand: no multiplication at all. Diagonals and permutes only change strides; only a sum touches the data.' };
+  }
+  let [A, B] = ops;
+  const K = A.letters.filter(l => B.letters.includes(l) && !P.out.includes(l)).sort();
+  if (!K.length) {
+    const align = o => {
+      const present = P.out.filter(l => o.letters.includes(l));
+      const perm = present.map(l => o.letters.indexOf(l));
+      const ident = perm.every((p, i) => p === i);
+      const idx = P.out.map(l => o.letters.includes(l) ? ':' : 'None');
+      return `${o.name}${ident ? '' : `.permute(${perm.join(', ')})`}${idx.includes('None') ? `[${idx.join(', ')}]` : ''}`;
+    };
+    rows.push([`${names.out} = ${align(A)} * ${align(B)}`, C('nothing to sum: a broadcast multiply, no bmm')]);
+    return { rows, note: `No letter is shared <i>and</i> summed, so there is nothing for a GEMM to do: <code>sumproduct_pair</code> returns <code>at::mul</code> of the two operands, lined up by <code>permute</code> and new axes of size 1. Work: ${fmtBig(prod(P.out.map(l => sz[l])))} multiplies.` };
+  }
+  let batch = P.out.filter(l => A.letters.includes(l) && B.letters.includes(l));
+  let lo = P.out.filter(l => A.letters.includes(l) && !B.letters.includes(l));
+  let ro = P.out.filter(l => B.letters.includes(l) && !A.letters.includes(l));
+  const swap = lo.length && ro.length && P.out.indexOf(ro[ro.length - 1]) < P.out.indexOf(lo[0]);
+  if (swap) { [A, B] = [B, A]; [lo, ro] = [ro, lo]; }
+  const Bs = sizeOf(batch), M = sizeOf(lo), Ks = sizeOf(K), N = sizeOf(ro);
+  let copies = 0;
+  const prep = (o, groups, tag) => {
+    const target = groups.flat();
+    const perm = target.map(l => o.letters.indexOf(l));
+    const ident = perm.every((p, i) => p === i);
+    const bad = groups.find(g => g.length > 1 && g.some((l, k) => k > 0 && o.letters.indexOf(l) !== o.letters.indexOf(g[k - 1]) + 1));
+    if (bad) copies++;
+    return [`${tag} = ${o.name}${ident ? '' : `.permute(${perm.join(', ')})`}.reshape(${groups.map(sizeOf).join(', ')})`,
+      C(`${groups.map(word).join(' | ')} → ${bad ? `<b class="bad">copies</b> (${word(bad)} not adjacent in ${esc(o.name)})` : 'a view, no copy'}`)];
+  };
+  rows.push(prep(A, [batch, lo, K], 'a'));
+  rows.push(prep(B, [batch, K, ro], 'b'));
+  rows.push(['y = torch.bmm(a, b)', C(`(${fmtInt(Bs)}, ${fmtInt(M)}, ${fmtInt(N)}) · ${fmtBig(Bs * M * N * Ks)} multiply-adds`)]);
+  const mid = [...batch, ...lo, ...ro];
+  const operm = P.out.map(l => mid.indexOf(l));
+  const oident = operm.every((p, i) => p === i);
+  rows.push([`${names.out} = y.${mid.length ? `view(${mid.map(l => sz[l]).join(', ')})` : 'reshape(())'}${oident ? '' : `.permute(${operm.join(', ')})`}`,
+    C(oident ? 'contiguous' : `${word(mid)} → ${word(P.out)}: a strided view`)]);
+  const notes = [`One batched GEMM: batch ${fmtInt(Bs)}, <i>M</i> = ${fmtInt(M)}, <i>N</i> = ${fmtInt(N)}, <i>K</i> = ${fmtInt(Ks)}.`];
+  if (swap) notes.push(`The operands were swapped (${names[1]} first) so that <code>bmm</code> writes the output in order.`);
+  if (copies) notes.push(`${copies === 1 ? 'One reshape' : 'Both reshapes'} must copy for a contiguous input; laying the input out with those letters adjacent would make it free.`);
+  return { rows, note: notes.join(' ') };
+}
+
+/* cost of a contraction path: each pairwise step costs the product of the
+   sizes of every letter either operand has */
+function pathCosts(P, sz) {
+  const outSet = new Set(P.out);
+  const sets = P.ins.map(op => new Set(op));
+  const step = (list, i, j) => {
+    const a = list[i], b = list[j];
+    const u = new Set([...a, ...b]);
+    const rest = list.filter((_, k) => k !== i && k !== j);
+    const keep = [...u].filter(l => outSet.has(l) || rest.some(s => s.has(l)));
+    return { macs: prod([...u].map(l => sz[l])), res: new Set(keep), a, b, rest };
+  };
+  let best = null;
+  const rec = (list, acc, steps) => {
+    if (list.length === 1) { if (!best || acc < best.total) best = { total: acc, steps: steps.slice() }; return; }
+    if (best && acc >= best.total) return;
+    for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) {
+      const s = step(list, i, j);
+      steps.push(s); rec([...s.rest, s.res], acc + s.macs, steps); steps.pop();
+    }
+  };
+  if (sets.length <= 6) rec(sets, 0, []);
+  /* PyTorch's default without opt_einsum: the first two, result to the front */
+  let list = sets.slice(), ltr = 0; const ltrSteps = [];
+  while (list.length > 1) { const s = step(list, 0, 1); ltr += s.macs; ltrSteps.push(s); list = [s.res, ...list.slice(2)]; }
+  const naive = prod(P.letters.map(l => sz[l]));
+  return { best, ltr, ltrSteps, naive };
+}
+const stepSpec = s => [...s.a].join('') + ',' + [...s.b].join('') + '->' + [...s.res].join('');
+
+/* ═══════════════════════════════════════════════════════════ 3D view ═ */
+const LIGHT = (() => { const v = [-.35, .85, .45], n = Math.hypot(...v); return v.map(x => x / n); })();
+const FONT_AX = '600 13px "JetBrains Mono", ui-monospace, monospace';
+const FONT_NAME = '500 12px "JetBrains Mono", ui-monospace, monospace';
+const FONT_SYM = '400 22px "Space Grotesk", sans-serif';
+
+class View {
+  constructor(cv, o = {}) {
+    this.cv = cv; this.ctx = cv.getContext('2d');
+    this.yaw0 = o.yaw ?? -.62; this.pitch0 = o.pitch ?? .45;
+    this.yaw = this.yaw0; this.pitch = this.pitch0;
+    this.pad = o.pad ?? 16; this.spread = o.spread ?? .15; this.vox = []; this.lines = []; this.labels = [];
+    this.frame = null; this.userTurned = false; this.onTap = null; this.onTurn = null;
+    this.W = 0; this.H = 0; this.dpr = 1;
+    this._bind();
+  }
+  _bind() {
+    const cv = this.cv; let d = null;
+    cv.addEventListener('pointerdown', e => {
+      if (e.button > 0) return;
+      d = { x: e.clientX, y: e.clientY, yaw: this.yaw, pitch: this.pitch, moved: false, touch: e.pointerType === 'touch' };
+      try { cv.setPointerCapture(e.pointerId); } catch (_) { /* no-op */ }
+    });
+    cv.addEventListener('pointermove', e => {
+      if (!d) return;
+      const dx = e.clientX - d.x, dy = e.clientY - d.y;
+      if (!d.moved && Math.abs(dx) + Math.abs(dy) > 5) { d.moved = true; cv.classList.add('grabbing'); }
+      if (!d.moved) return;
+      this.yaw = d.yaw + dx * .009;
+      if (!d.touch) this.pitch = clamp(d.pitch + dy * .009, -.2, 1.45);
+      this.userTurned = true; this.onTurn && this.onTurn();
+    });
+    const end = () => { if (d && !d.moved && this.onTap) this.onTap(); d = null; cv.classList.remove('grabbing'); };
+    cv.addEventListener('pointerup', end);
+    cv.addEventListener('pointercancel', () => { d = null; cv.classList.remove('grabbing'); });
+    cv.addEventListener('dblclick', () => { this.resetCam(); });
+    cv.addEventListener('keydown', e => {
+      const k = e.key;
+      if (k === 'ArrowLeft') this.yaw -= .15;
+      else if (k === 'ArrowRight') this.yaw += .15;
+      else if (k === 'ArrowUp') this.pitch = clamp(this.pitch - .12, -.2, 1.45);
+      else if (k === 'ArrowDown') this.pitch = clamp(this.pitch + .12, -.2, 1.45);
+      else if (k === ' ' || k === 'Enter') { this.onTap && this.onTap(); e.preventDefault(); return; }
+      else if (k === 'Home' || k === '0') { this.resetCam(); e.preventDefault(); return; }
+      else return;
+      e.preventDefault(); this.userTurned = true; this.onTurn && this.onTurn();
+    });
+  }
+  resetCam() { this.yaw = this.yaw0; this.pitch = this.pitch0; this.userTurned = false; this.onTurn && this.onTurn(); }
+  resize() {
+    const r = this.cv.getBoundingClientRect();
+    if (!r.width || !r.height) return false;
+    this.W = r.width; this.H = r.height; this.dpr = Math.min(2, window.devicePixelRatio || 1);
+    this.cv.width = Math.round(this.W * this.dpr); this.cv.height = Math.round(this.H * this.dpr);
+    return true;
+  }
+  static basis(yaw, pitch) {
+    const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+    return [[cy, sy * sp, -sy * cp], [0, cp, sp], [sy, -cy * sp, cy * cp]];
+  }
+  /* frame the given points ([x, y, z, radius]) so they fit at the resting
+     angle and at a little turn either side of it */
+  fit(points, yaw = this.yaw0, pitch = this.pitch0, spread = this.spread) {
+    const mn = [1e9, 1e9, 1e9], mx = [-1e9, -1e9, -1e9];
+    points.forEach(p => { for (let k = 0; k < 3; k++) { mn[k] = Math.min(mn[k], p[k] - p[3]); mx[k] = Math.max(mx[k], p[k] + p[3]); } });
+    const center = [(mn[0] + mx[0]) / 2, (mn[1] + mx[1]) / 2, (mn[2] + mx[2]) / 2];
+    const R = Math.hypot(mx[0] - mn[0], mx[1] - mn[1], mx[2] - mn[2]) / 2 + .5;
+    const D = R * 3.6;
+    let best = { scale: Infinity, offX: 0, offY: 0 };
+    for (const yw of [yaw - spread, yaw, yaw + spread]) {
+      const [ex, ey, ez] = View.basis(yw, pitch);
+      let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+      for (const p of points) for (let c = 0; c < 8; c++) {
+        const px = p[0] - center[0] + (c & 1 ? p[3] : -p[3]), py = p[1] - center[1] + (c & 2 ? p[3] : -p[3]), pz = p[2] - center[2] + (c & 4 ? p[3] : -p[3]);
+        const vx = px * ex[0] + py * ey[0] + pz * ez[0], vy = px * ex[1] + py * ey[1] + pz * ez[1], vz = px * ex[2] + py * ey[2] + pz * ez[2];
+        const k = D / (D - vz);
+        x0 = Math.min(x0, vx * k); x1 = Math.max(x1, vx * k); y0 = Math.min(y0, vy * k); y1 = Math.max(y1, vy * k);
+      }
+      const s = Math.min((this.W - 2 * this.pad) / (x1 - x0), (this.H - 2 * this.pad) / (y1 - y0));
+      if (yw === yaw) { best.offX = (x0 + x1) / 2; best.offY = (y0 + y1) / 2; }
+      best.scale = Math.min(best.scale, s);
+    }
+    return { center, D, scale: best.scale, offX: best.offX, offY: best.offY };
+  }
+  draw() {
+    const ctx = this.ctx, F = this.frame;
+    if (!F || !this.W) return;
+    ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    ctx.clearRect(0, 0, this.W, this.H);
+    const [ex, ey, ez] = View.basis(this.yaw, this.pitch);
+    const D = F.D, f = F.scale * D;
+    const cxs = this.W / 2 - F.offX * F.scale, cys = this.H / 2 + F.offY * F.scale;
+    const view = (x, y, z) => {
+      const px = x - F.center[0], py = y - F.center[1], pz = z - F.center[2];
+      return [px * ex[0] + py * ey[0] + pz * ez[0], px * ex[1] + py * ey[1] + pz * ez[1], px * ex[2] + py * ey[2] + pz * ez[2]];
+    };
+    const proj = (v) => { const k = f / (D - v[2]); return [cxs + v[0] * k, cys - v[1] * k]; };
+    for (const l of this.lines) if (l.back) this._line(l, view, proj);
+    const items = [];
+    for (const v of this.vox) {
+      if (v.a <= .01) continue;
+      items.push({ v, c: view(v.x, v.y, v.z) });
+    }
+    items.sort((a, b) => a.c[2] - b.c[2]);
+    const axes = [ex, ey, ez];
+    for (const it of items) this._vox(it, axes, D, proj);
+    for (const l of this.lines) if (!l.back) this._line(l, view, proj);
+    for (const l of this.labels) this._label(l, view, proj);
+  }
+  _vox(it, axes, D, proj) {
+    const v = it.v, c = it.c, ctx = this.ctx, s = v.s ?? 1;
+    const h = [(v.hx ?? .5) * s, (v.hy ?? .5) * s, (v.hz ?? .5) * s];
+    const toCam = [-c[0], -c[1], D - c[2]];
+    const col = voxColor(v), hue = hueOf(v.c);
+    const edge = mix(hue, PAL.text, PAL.dark ? .05 : .4);
+    const glow = v.hl > .05;
+    for (let a = 0; a < 3; a++) {
+      const n = axes[a];
+      const dn = n[0] * toCam[0] + n[1] * toCam[1] + n[2] * toCam[2];
+      if (Math.abs(dn) <= h[a]) continue;
+      const sg = dn > 0 ? 1 : -1;
+      const u = axes[(a + 1) % 3], w = axes[(a + 2) % 3], hu = h[(a + 1) % 3], hw = h[(a + 2) % 3];
+      const fc = [c[0] + sg * n[0] * h[a], c[1] + sg * n[1] * h[a], c[2] + sg * n[2] * h[a]];
+      const p = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([i, j]) => proj([fc[0] + i * u[0] * hu + j * w[0] * hw, fc[1] + i * u[1] * hu + j * w[1] * hw, fc[2] + i * u[2] * hu + j * w[2] * hw]));
+      const lum = .8 + .2 * sg * (n[0] * LIGHT[0] + n[1] * LIGHT[1] + n[2] * LIGHT[2]);
+      ctx.beginPath(); ctx.moveTo(p[0][0], p[0][1]);
+      for (let i = 1; i < 4; i++) ctx.lineTo(p[i][0], p[i][1]);
+      ctx.closePath();
+      if (glow) { ctx.shadowColor = rgba(hue, .6 * v.hl); ctx.shadowBlur = 12 * v.hl; }
+      ctx.fillStyle = rgba(col.map(x => Math.min(255, x * lum)), v.a);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.lineWidth = glow ? .8 + 1.2 * v.hl : .7;
+      ctx.strokeStyle = rgba(glow ? mix(edge, hue, .5) : edge, v.a * (glow ? .9 : (PAL.dark ? .55 : .42)));
+      ctx.stroke();
+    }
+  }
+  _line(l, view, proj) {
+    if ((l.alpha ?? 1) <= .01) return;
+    const ctx = this.ctx;
+    const a = proj(view(...l.a)), b = proj(view(...l.b));
+    ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]);
+    ctx.setLineDash(l.dash || []);
+    ctx.lineWidth = l.w || 1;
+    ctx.strokeStyle = rgba(ckey(l.ck || 'text2'), l.alpha ?? 1);
+    ctx.stroke(); ctx.setLineDash([]);
+  }
+  _label(l, view, proj) {
+    const a = l.alpha ?? 1;
+    if (a <= .02) return;
+    const ctx = this.ctx, p = proj(view(...l.pos));
+    ctx.font = l.font === 'name' ? FONT_NAME : l.font === 'sym' ? FONT_SYM : FONT_AX;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    if (l.font !== 'sym') {
+      const w = ctx.measureText(l.text).width + 10, hh = l.font === 'name' ? 18 : 19;
+      ctx.fillStyle = rgba(PAL.bg, .78 * a);
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(p[0] - w / 2, p[1] - hh / 2, w, hh, 6); else ctx.rect(p[0] - w / 2, p[1] - hh / 2, w, hh);
+      ctx.fill();
+    }
+    ctx.fillStyle = rgba(ckey(l.ck || 'text2'), a);
+    ctx.fillText(l.text, p[0], p[1] + .5);
+  }
+}
+
+/* ── tensor blocks: the last axis runs across (x), the one before it down
+   (y), the third back in depth (z); a fourth axis stacks blocks
+   vertically, a fifth side by side ── */
+const PITCH = 1.16, TGAP = .95;
+function layoutTensor(tokens, dsz, tile = 'y') {
+  const d = tokens.length;
+  if (d > 5) throw new Error('The picture can only draw up to five axes per array.');
+  const s = tokens.map(l => dsz[l]);
+  const get = k => d - k >= 0 ? s[d - k] : 1;
+  const KY = tile === 'y' ? 4 : 5, KX = tile === 'y' ? 5 : 4;
+  const nx = get(1), ny = get(2), nz = get(3), ty = get(KY), tx = get(KX);
+  const tileW = nx * PITCH, tileH = ny * PITCH;
+  const W = tx * tileW + (tx - 1) * TGAP, H = ty * tileH + (ty - 1) * TGAP, D = nz * PITCH;
+  const cells = [], total = prod(s);
+  for (let f = 0; f < total; f++) {
+    const idx = new Array(d); let r = f;
+    for (let k = d - 1; k >= 0; k--) { idx[k] = r % s[k]; r = Math.floor(r / s[k]); }
+    const at = k => d - k >= 0 ? idx[d - k] : 0;
+    cells.push({
+      idx,
+      x: at(KX) * (tileW + TGAP) + at(1) * PITCH + PITCH / 2 - W / 2,
+      y: -(at(KY) * (tileH + TGAP) + at(2) * PITCH + PITCH / 2) + H / 2,
+      z: -(at(3) * PITCH + PITCH / 2) + D / 2,
+    });
+  }
+  const axes = [];
+  const put = (k, pos) => { if (d - k >= 0) axes.push({ l: tokens[d - k], pos }); };
+  put(1, [-W / 2 + tileW / 2, H / 2 + .72, D / 2]);
+  put(2, [-W / 2 - .72, H / 2 - tileH / 2, D / 2]);
+  put(3, [-W / 2 + tileW + .5, H / 2 + .42, 0]);
+  put(KY, [-W / 2 - 1.75, 0, D / 2]);
+  put(KX, [0, H / 2 + 1.75, D / 2]);
+  /* how far the axis labels reach past the block, left and right */
+  const left = (d >= 5 || (d >= 4 && tile === 'y')) ? 2.15 : d >= 2 ? 1.15 : .35;
+  const right = d >= 3 && tx === 1 ? .85 : .35;
+  return { cells, W, H, D, axes, left, right };
+}
+
+/* shrink every axis until the picture and its loop are small enough */
+function capSizes(P, sz) {
+  for (let cap = 5; cap >= 1; cap--) {
+    const d = {};
+    P.letters.forEach(l => { d[l] = Math.max(1, Math.min(sz[l] || 1, cap)); });
+    const cells = [...P.ins, P.out].reduce((a, op) => a + prod(op.map(l => d[l])), 0);
+    if (prod(P.letters.map(l => d[l])) <= 1600 && cells <= 420) return d;
+  }
+  const d = {}; P.letters.forEach(l => { d[l] = 1; }); return d;
+}
+
+/* ═══════════════════════════════════════════════ generic tensor anim ═ */
+class TensorAnim {
+  constructor(view, spec, sz, names, opts = {}) {
+    this.view = view; this.P = parse(spec); this.names = names;
+    this.cm = letterColors(this.P);
+    this.dsz = capSizes(this.P, sz);
+    this.capped = this.P.letters.some(l => this.dsz[l] < sz[l]);
+    this.onCaption = opts.onCaption || null;
+    this.build();
+    this.time = 0; this.unit = -2;
+    this.playing = !RM.matches;
+  }
+  build() {
+    const P = this.P, v = this.view, SYM = 1.75;
+    v.vox = []; v.labels = []; v.lines = [];
+    const blocks = P.ins.map((op, i) => ({ tokens: op, name: this.names[i], c: i }));
+    blocks.push({ tokens: P.out, name: this.names.out, c: 'out' });
+    /* a fourth axis stacks blocks downwards or sideways, whichever suits the canvas */
+    v.resize();
+    const want = v.W && v.H ? v.W / v.H : 2;
+    const gapAt = (lays, i) => lays[i].right + SYM + lays[i + 1].left;
+    const plan = tile => {
+      const lays = blocks.map(b => layoutTensor(b.tokens, this.dsz, tile));
+      let w = lays.reduce((s, L) => s + L.W, 0); for (let i = 0; i < lays.length - 1; i++) w += gapAt(lays, i);
+      const h = Math.max(...lays.map(L => L.H)) + 2.2;
+      return { lays, w, score: Math.abs(Math.log((w + lays[0].left + 1) / h / want)) };
+    };
+    const py = plan('y'), px = blocks.some(b => b.tokens.length >= 4) ? plan('x') : py;
+    const { lays, w: totalW } = px.score < py.score ? px : py;
+    let cursor = -totalW / 2;
+    const pts = [];
+    blocks.forEach((b, bi) => {
+      const L = lays[bi], ox = cursor + L.W / 2;
+      b.vox = L.cells.map(cell => {
+        const vx = { x: cell.x + ox, y: cell.y, z: cell.z, c: b.c, lv: b.c === 'out' ? 0 : 1, hl: 0, hlT: 0, a: b.c === 'out' ? .5 : 1 };
+        v.vox.push(vx); pts.push([vx.x, vx.y, vx.z, .55]);
+        return vx;
+      });
+      L.axes.forEach(ax => {
+        const pos = [ax.pos[0] + ox, ax.pos[1], ax.pos[2]];
+        v.labels.push({ pos, text: ax.l === ELL ? '…' : ax.l, ck: this.cm[ax.l].key, font: 'axis' }); pts.push([...pos, .35]);
+      });
+      const np = [ox, -L.H / 2 - .9, L.D / 2];
+      v.labels.push({ pos: np, text: b.name, ck: 'text2', font: 'name' }); pts.push([...np, .3]);
+      if (bi < blocks.length - 1) {
+        const sx = cursor + L.W + L.right + SYM / 2;
+        v.labels.push({ pos: [sx, 0, 0], text: bi === blocks.length - 2 ? '→' : ',', ck: 'text2', font: 'sym' });
+        cursor += L.W + gapAt(lays, bi);
+      }
+    });
+    this.blocks = blocks; this.points = pts;
+    const cells = enumerate(P, this.dsz);
+    if (cells.length < 4 && P.summed.length) {
+      this.mode = 'steps';
+      this.units = cells.flatMap(c => c.terms.map((t, k) => ({ of: c.of, terms: [t], vals: c.vals, tv: c.tvals[k], frac: (k + 1) / c.terms.length, n: c.terms.length })));
+    } else {
+      this.mode = 'cells';
+      this.units = cells.map(c => ({ of: c.of, terms: c.terms, vals: c.vals, frac: 1, n: c.terms.length }));
+    }
+    const n = this.units.length;
+    this.unitDur = clamp(8 / n, .085, .8);
+    this.intro = .5; this.hold = 1.8;
+    this.total = this.intro + n * this.unitDur + this.hold;
+    this.refit();
+  }
+  refit() { if (this.view.resize()) this.view.frame = this.view.fit(this.points); }
+  setTime(t) { this.time = ((t % this.total) + this.total) % this.total; this.apply(true); }
+  stepBy(k) {
+    const u = clamp(Math.max(0, this.unit) + k, 0, this.units.length - 1);
+    this.setTime(this.intro + (u + .5) * this.unitDur);
+  }
+  tick(dt) {
+    if (this.playing) this.time = (this.time + dt) % this.total;
+    this.apply(false, dt);
+  }
+  apply(snap, dt = 0) {
+    const n = this.units.length;
+    let u = Math.floor((this.time - this.intro) / this.unitDur);
+    if (this.time < this.intro) u = -1;
+    if (u >= n) u = n;
+    const out = this.blocks[this.blocks.length - 1];
+    this.blocks.forEach(b => b.vox.forEach(vx => { vx.hlT = 0; }));
+    out.vox.forEach(vx => { vx.lvT = 0; });
+    /* which output cells are done */
+    if (this.mode === 'cells') {
+      for (let k = 0; k < Math.min(u, n); k++) out.vox[this.units[k].of].lvT = 1;
+    } else {
+      for (let k = 0; k < Math.min(u + 1, n); k++) out.vox[this.units[k].of].lvT = Math.max(out.vox[this.units[k].of].lvT, this.units[k].frac * (k <= u ? 1 : 0));
+    }
+    if (u >= 0 && u < n) {
+      const U = this.units[u];
+      U.terms.forEach(term => term.forEach((fi, oi) => { this.blocks[oi].vox[fi].hlT = 1; }));
+      out.vox[U.of].hlT = 1;
+    }
+    if (u >= n) out.vox.forEach(vx => { vx.lvT = 1; });
+    const k = snap ? 1 : 1 - Math.exp(-dt * 16);
+    this.blocks.forEach(b => b.vox.forEach(vx => {
+      vx.hl += (vx.hlT - vx.hl) * k;
+      if (b.c === 'out') { vx.lv += (vx.lvT - vx.lv) * k; vx.a = .5 + .5 * Math.max(vx.lv, vx.hl); }
+    }));
+    if (u !== this.unit) { this.unit = u; this.caption(); }
+  }
+  caption() {
+    if (!this.onCaption) return;
+    const P = this.P, cm = this.cm, names = this.names, u = this.unit;
+    if (u < 0 || u >= this.units.length) { this.onCaption(this.mode === 'cells' && u >= 0 ? `<span class="dim">all ${fmtInt(this.units.length)} cells of ${esc(names.out)} done · tap to pause, drag to turn</span>` : '<span class="dim">&nbsp;</span>'); return; }
+    const U = this.units[u];
+    const vals = Object.assign({}, U.vals, this.mode === 'steps' ? U.tv : {});
+    const ref = (n, op) => op.length ? `${esc(n)}[${op.map(l => (l in vals) ? `<b>${vals[l]}</b>` : Lsp(cm, l)).join(',')}]` : esc(n);
+    const lhs = P.out.length ? `${esc(names.out)}[${P.out.map(l => `${Lsp(cm, l)}=<b>${vals[l]}</b>`).join(', ')}]` : esc(names.out);
+    let s;
+    if (this.mode === 'steps') s = `${lhs} += ${P.ins.map((op, i) => ref(names[i], op)).join(' · ')}`;
+    else {
+      const sum = P.summed.length ? `Σ<sub>${P.summed.map(l => Lsp(cm, l)).join('')}</sub> ` : '';
+      s = `${lhs} = ${sum}${P.ins.map((op, i) => ref(names[i], op)).join(' · ')}`;
+      if (U.n > 1) s += ` <span class="dim">· ${U.n} products</span>`;
+    }
+    this.onCaption(s);
+  }
+}
+
+/* ═══════════════════════════════════════════ Figure 1: the cube anim ═ */
+const CUBE = {
+  matmul: { spec: 'ik,kj->ij', sz: { i: 3, k: 4, j: 3 }, ax: { z: 'i', x: 'j', y: 'k' }, walls: ['x', 'z'], names: ['A', 'B', 'C'] },
+  matvec: { spec: 'ij,j->i', sz: { i: 3, j: 4 }, ax: { z: 'i', x: null, y: 'j' }, walls: ['x', 'z'], names: ['A', 'v', 'u'] },
+  outer: { spec: 'i,j->ij', sz: { i: 3, j: 4 }, ax: { z: 'i', x: 'j', y: null }, walls: ['x', 'z'], names: ['a', 'b', 'C'] },
+  dot: { spec: 'i,i->', sz: { i: 5 }, ax: { z: null, x: null, y: 'i' }, walls: ['x', 'z'], names: ['a', 'b', 's'] },
+};
+class CubeAnim {
+  constructor(view, key, ui) {
+    this.view = view; this.ui = ui; this.playing = !RM.matches; this.time = 0; this.phase = -1;
+    this.load(key);
+  }
+  load(key) {
+    const C = CUBE[key], v = this.view; this.C = C; this.P = parse(C.spec); this.cm = letterColors(this.P);
+    v.vox = []; v.lines = []; v.labels = [];
+    const n = a => C.ax[a] ? C.sz[C.ax[a]] : 1;
+    const nx = n('x'), ny = n('y'), nz = n('z'); this.n = { x: nx, y: ny, z: nz };
+    const X = i => (i - (nx - 1) / 2) * PITCH, Z = i => (i - (nz - 1) / 2) * PITCH, Y = i => (i + .5) * PITCH;
+    const g = 1.15, xMin = X(0) - PITCH / 2, xMax = X(nx - 1) + PITCH / 2, zMin = Z(0) - PITCH / 2, zMax = Z(nz - 1) + PITCH / 2, yTop = ny * PITCH;
+    const yF = this.P.summed.length ? -1.05 : null;
+    this.geo = { X, Y, Z, xMin, xMax, zMin, zMax, yTop, yF };
+    const boxIdx = []; for (let iy = 0; iy < ny; iy++) for (let iz = 0; iz < nz; iz++) for (let ix = 0; ix < nx; ix++) boxIdx.push({ ix, iy, iz });
+    const letterVal = (b, l) => C.ax.x === l ? b.ix : C.ax.y === l ? b.iy : b.iz;
+    /* each input: a wall of solid cubes, plus one travelling copy per box cell */
+    this.ops = this.P.ins.map((op, oi) => {
+      const wall = C.walls[oi];
+      const home = b => [
+        op.includes(C.ax.x) ? X(b.ix) : (wall === 'x' ? xMin - g : X(b.ix)),
+        op.includes(C.ax.y) ? Y(b.iy) : (C.ax.y ? yTop + g : Y(b.iy)),
+        op.includes(C.ax.z) ? Z(b.iz) : (wall === 'z' ? zMin - g : Z(b.iz)),
+      ];
+      const seen = new Map(), wallVox = [];
+      boxIdx.forEach(b => {
+        const key = op.map(l => letterVal(b, l)).join(',');
+        if (!seen.has(key)) { const p = home(b); const vx = { x: p[0], y: p[1], z: p[2], c: oi, lv: 1, hl: 0, a: 1 }; seen.set(key, vx); wallVox.push(vx); v.vox.push(vx); }
+      });
+      const copies = boxIdx.map(b => {
+        const from = home(b), to = [X(b.ix), Y(b.iy), Z(b.iz)];
+        const delay = wall === 'x' ? b.ix / nx : b.iz / nz;
+        const vx = { x: from[0], y: from[1], z: from[2], c: oi, lv: 1, hl: .55, a: 0, s: .9, from, to, delay, b };
+        v.vox.push(vx); return vx;
+      });
+      return { wallVox, copies };
+    });
+    this.prods = boxIdx.map(b => { const vx = { x: X(b.ix), y: Y(b.iy), z: Z(b.iz), c: 'prod', lv: 1, hl: 0, a: 0, b }; v.vox.push(vx); return vx; });
+    if (yF !== null) {
+      this.outs = []; this.outOf = new Map();
+      for (let iz = 0; iz < nz; iz++) for (let ix = 0; ix < nx; ix++) {
+        const vx = { x: X(ix), y: yF, z: Z(iz), c: 'out', lv: 0, hl: 0, a: .45, hy: .5 }; this.outs.push(vx); this.outOf.set(ix + ',' + iz, vx); v.vox.push(vx);
+      }
+    } else {
+      this.outs = boxIdx.map(b => { const vx = { x: X(b.ix), y: Y(b.iy), z: Z(b.iz), c: 'out', lv: 1, hl: 0, a: 0, b }; v.vox.push(vx); return vx; });
+    }
+    /* the box, as a faint wireframe */
+    const y0 = 0, y1 = yTop, cs = [[xMin, y0, zMin], [xMax, y0, zMin], [xMax, y0, zMax], [xMin, y0, zMax], [xMin, y1, zMin], [xMax, y1, zMin], [xMax, y1, zMax], [xMin, y1, zMax]];
+    [[0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [6, 7], [7, 4], [0, 4], [1, 5], [2, 6], [3, 7]].forEach(([a, b]) => v.lines.push({ a: cs[a], b: cs[b], back: true, dash: [3, 4], w: 1, ck: 'text2', alpha: .45 }));
+    /* labels: the axis letters along the near edges, the operand names by their walls */
+    const lab = (pos, text, ck, font) => { const l = { pos, text, ck, font }; v.labels.push(l); return l; };
+    if (C.ax.x) lab([(xMin + xMax) / 2, yTop + .55, zMax + .35], C.ax.x, this.cm[C.ax.x].key, 'axis');
+    if (C.ax.z) lab([xMax + .55, yTop + .45, (zMin + zMax) / 2], C.ax.z, this.cm[C.ax.z].key, 'axis');
+    if (C.ax.y) lab([xMax + .5, yTop / 2, zMax + .35], C.ax.y, this.cm[C.ax.y].key, 'axis');
+    const opName = (oi) => `${C.names[oi]}[${this.P.ins[oi].join(',')}]`;
+    const opAt = oi => {
+      const lift = this.P.ins[oi].includes(C.ax.y) || !C.ax.y ? .95 : g + .8;
+      return C.walls[oi] === 'x' ? [xMin - g, yTop + lift, (zMin + zMax) / 2] : [(xMin + xMax) / 2, yTop + lift, zMin - g];
+    };
+    lab(opAt(0), opName(0), 'text2', 'name');
+    lab(opAt(1), opName(1), 'text2', 'name');
+    this.outLabel = lab(yF !== null ? [(xMin + xMax) / 2, yF - .95, zMax + .5] : [(xMin + xMax) / 2, -.85, zMax + .5], `${C.names[2]}${this.P.out.length ? '[' + this.P.out.join(',') + ']' : ''}`, 'text2', 'name');
+    const pts = v.vox.map(q => [q.x, q.y, q.z, .6]).concat(v.labels.map(l => [...l.pos, .4]));
+    this.points = pts;
+    /* timeline (seconds) */
+    this.T = { intro: .9, cast: 2.6, mul: 1.0, sum: this.P.summed.length ? 2.4 : 1.0, hold: 2.4, fade: .6 };
+    this.total = Object.values(this.T).reduce((a, b) => a + b, 0);
+    this.time = 0; this.phase = -1;
+    this.refit();
+    this.ui.onLoad && this.ui.onLoad(this);
+  }
+  refit() { if (this.view.resize()) this.view.frame = this.view.fit(this.points); }
+  tick(dt) { if (this.playing) this.time = (this.time + dt) % this.total; this.apply(); }
+  setTime(t) { this.time = clamp(t, 0, this.total - .001); this.apply(); }
+  apply() {
+    const T = this.T, t = this.time;
+    const t1 = T.intro, t2 = t1 + T.cast, t3 = t2 + T.mul, t4 = t3 + T.sum, t5 = t4 + T.hold;
+    const cast = clamp((t - t1) / T.cast, 0, 1), mul = clamp((t - t2) / T.mul, 0, 1), sum = clamp((t - t3) / T.sum, 0, 1);
+    const fade = t > t5 ? clamp((t - t5) / T.fade, 0, 1) : 0;
+    const phase = t < t1 ? 0 : t < t2 ? 1 : t < t3 ? 2 : t < t4 ? 3 : 4;
+    const ny = this.n.y, hasSum = this.P.summed.length > 0, G = this.geo;
+    this.ops.forEach(o => {
+      o.wallVox.forEach(vx => { vx.hl = phase === 1 ? .35 : 0; });
+      o.copies.forEach(vx => {
+        const p = ease(clamp((cast - .55 * vx.delay) / .45, 0, 1));
+        vx.x = lerp(vx.from[0], vx.to[0], p); vx.y = lerp(vx.from[1], vx.to[1], p); vx.z = lerp(vx.from[2], vx.to[2], p);
+        vx.a = cast > 0 && mul < 1 ? (p > 0 ? .82 * (1 - mul) : 0) : 0;
+        vx.s = .88 - .1 * p;
+      });
+    });
+    const colFill = new Map();
+    this.prods.forEach(vx => {
+      const b = vx.b;
+      vx.x = G.X(b.ix); vx.z = G.Z(b.iz);
+      vx.s = 1 + .22 * Math.sin(Math.PI * mul);
+      if (hasSum) {
+        const p = ease(clamp((sum - .4 * (1 - (b.iy + 1) / ny)) / .6, 0, 1));
+        vx.y = lerp(G.Y(b.iy), G.yF, p);
+        vx.hy = lerp(.5, .16, p);
+        vx.a = mul > 0 ? (p < 1 ? .92 : 0) : 0;
+        vx.hl = .35 * Math.sin(Math.PI * mul);
+        const key = b.ix + ',' + b.iz; colFill.set(key, (colFill.get(key) || 0) + (p >= 1 ? 1 / ny : 0));
+      } else {
+        vx.y = G.Y(b.iy);
+        vx.a = mul > 0 ? .92 * (1 - sum) : 0;
+        vx.hl = .35 * Math.sin(Math.PI * mul);
+      }
+    });
+    if (hasSum) this.outs.forEach((vx, i) => {
+      const f = phase >= 3 ? (colFill.get(vx.x === undefined ? '' : this._key(i)) || 0) : 0;
+      vx.lv = f; vx.a = .45 + .55 * f; vx.hl = phase === 3 && f > 0 && f < 1 ? .6 : (phase === 3 && f >= 1 ? .25 * (1 - sum) : 0);
+    });
+    else this.outs.forEach(vx => { vx.a = sum; vx.hl = .3 * Math.sin(Math.PI * sum); });
+    /* the fade at the end of the loop */
+    if (fade > 0) { const f = 1 - fade; this.outs.forEach(vx => { vx.a = hasSum ? .45 + (vx.a - .45) * f : vx.a * f; vx.lv *= f; }); }
+    if (phase !== this.phase) { this.phase = phase; this.ui.onPhase && this.ui.onPhase(phase, this); }
+  }
+  _key(i) { const nx = this.n.x; return (i % nx) + ',' + Math.floor(i / nx); }
+}
+
+/* ═══════════════════════════════════════════ Figure 2: the 1×1 conv ══ */
+class ConvAnim {
+  constructor(view, ui) {
+    this.view = view; this.ui = ui;
+    const S = this.S = { n: 2, c: 4, h: 3, w: 3, o: 3 };
+    const P = this.P = parse('nchw,oc->nohw'); this.cm = letterColors(P);
+    const v = view; v.vox = []; v.labels = []; v.lines = [];
+    /* tensor view */
+    const LA = layoutTensor(['n', 'c', 'h', 'w'], S), LO = layoutTensor(['n', 'o', 'h', 'w'], S);
+    const GAP = 3.3, wW = PITCH;
+    const totalW = LA.W + GAP + wW + GAP + LO.W;
+    const oxA = -totalW / 2 + LA.W / 2, oxW = -totalW / 2 + LA.W + GAP + wW / 2, oxO = totalW / 2 - LO.W / 2;
+    /* gemm view: W (o×c) left, X_n (c×hw) above Y_n (o×hw), images side by side */
+    const HW = S.h * S.w, gY = .95, gW = 1.3, gN = 1.4;
+    const x0 = S.c * PITCH + gW;
+    const gx = (n, p) => x0 + n * (HW * PITCH + gN) + p * PITCH;
+    const gyX = c => PITCH + gY + (S.c - 1 - c) * PITCH, gyY = o => -o * PITCH;
+    const gemmW = x0 + 2 * HW * PITCH + gN, gemmH = S.c * PITCH + gY + S.o * PITCH;
+    const gcx = gemmW / 2 - PITCH / 2, gcy = (PITCH + gY + (S.c - 1) * PITCH - (S.o - 1) * PITCH) / 2;
+    const G = (x, y) => [x - gcx, y - gcy, 0];
+    this.qa = LA.cells.map(cell => {
+      const [n, c, h, w] = cell.idx;
+      const vx = { x: 0, y: 0, z: 0, c: 0, lv: 1, hl: 0, hlT: 0, a: 1, n, cc: c, h, w,
+        tp: [cell.x + oxA, cell.y, cell.z], gp: G(gx(n, h * S.w + w), gyX(c)) };
+      v.vox.push(vx); return vx;
+    });
+    this.qw = [];
+    for (let o = 0; o < S.o; o++) for (let c = 0; c < S.c; c++) {
+      const vx = { x: 0, y: 0, z: 0, c: 1, lv: 1, hl: 0, hlT: 0, a: 1, o, cc: c,
+        tp: [oxW, ((S.o - 1) / 2 - o) * PITCH, ((S.c - 1) / 2 - c) * PITCH], gp: G(c * PITCH, gyY(o)) };
+      v.vox.push(vx); this.qw.push(vx);
+    }
+    this.out = LO.cells.map(cell => {
+      const [n, o, h, w] = cell.idx;
+      const vx = { x: 0, y: 0, z: 0, c: 'out', lv: 0, lvT: 0, hl: 0, hlT: 0, a: .5, n, o, h, w,
+        tp: [cell.x + oxO, cell.y, cell.z], gp: G(gx(n, h * S.w + w), gyY(o)) };
+      v.vox.push(vx); return vx;
+    });
+    /* labels: tensor view */
+    const L = (pos, text, ck, font, view) => { const l = { pos, text, ck, font, view, alpha: 1 }; v.labels.push(l); return l; };
+    LA.axes.forEach(ax => L([ax.pos[0] + oxA, ax.pos[1], ax.pos[2]], ax.l, this.cm[ax.l].key, 'axis', 't'));
+    LO.axes.forEach(ax => L([ax.pos[0] + oxO, ax.pos[1], ax.pos[2]], ax.l, this.cm[ax.l].key, 'axis', 't'));
+    const rodH = S.o * PITCH, rodD = S.c * PITCH;
+    L([oxW - .7, 0, rodD / 2], 'o', this.cm.o.key, 'axis', 't');
+    L([oxW + .62, rodH / 2 + .4, 0], 'c', this.cm.c.key, 'axis', 't');
+    L([oxA, -LA.H / 2 - .95, LA.D / 2], 'qa', 'text2', 'name', 't');
+    L([oxW, -rodH / 2 - .95, rodD / 2], 'qw', 'text2', 'name', 't');
+    L([oxO, -LO.H / 2 - .95, LO.D / 2], 'dot', 'text2', 'name', 't');
+    L([(oxA + LA.W / 2 + oxW - wW / 2) / 2, 0, 0], ',', 'text2', 'sym', 't');
+    L([(oxW + wW / 2 + oxO - LO.W / 2) / 2, 0, 0], '→', 'text2', 'sym', 't');
+    /* labels: gemm view */
+    const yX = gyX(0) + .95, yYb = gyY(S.o - 1) - 1.0;
+    L(G((S.c - 1) * PITCH / 2, yYb), 'qw · O×C', 'text2', 'name', 'g');
+    L(G((S.c - 1) * PITCH / 2, gyY(0) + .95), 'c → K', this.cm.c.key, 'axis', 'g');
+    for (let n = 0; n < S.n; n++) {
+      L(G(gx(n, (HW - 1) / 2), yX), `qa[${n}] · C×HW`, 'text2', 'name', 'g');
+      L(G(gx(n, (HW - 1) / 2), yYb), `dot[${n}] · O×HW`, 'text2', 'name', 'g');
+    }
+    L(G(-1.0, gyX((S.c - 1) / 2)), 'c', this.cm.c.key, 'axis', 'g');
+    L(G(-1.0, gyY((S.o - 1) / 2)), 'o', this.cm.o.key, 'axis', 'g');
+    this.labels = v.labels;
+    /* beams from the lit fiber and rod to the output cell */
+    this.beamA = { a: [0, 0, 0], b: [0, 0, 0], ck: ['op', 0], w: 1.6, dash: [4, 4], alpha: 0 };
+    this.beamW = { a: [0, 0, 0], b: [0, 0, 0], ck: ['op', 1], w: 1.6, dash: [4, 4], alpha: 0 };
+    v.lines.push(this.beamA, this.beamW);
+    /* the sequence: image, then output channel, then pixel */
+    this.steps = [];
+    for (let n = 0; n < S.n; n++) for (let o = 0; o < S.o; o++) for (let h = 0; h < S.h; h++) for (let w = 0; w < S.w; w++) this.steps.push({ n, o, h, w });
+    this.durs = this.steps.map((_, i) => i < 5 ? .75 : i < 9 ? .3 : .1);
+    this.starts = []; let acc = .6; this.durs.forEach(d => { this.starts.push(acc); acc += d; });
+    this.total = acc + 2;
+    this.time = 0; this.cur = -2; this.m = 0; this.mT = 0;
+    this.playing = !RM.matches;
+    this.pointsT = v.vox.map(q => [...q.tp, .6]).concat(v.labels.filter(l => l.view === 't').map(l => [...l.pos, .4]));
+    this.pointsG = v.vox.map(q => [...q.gp, .6]).concat(v.labels.filter(l => l.view === 'g').map(l => [...l.pos, .4]));
+    this.refit();
+    this.apply(true, 0);
+  }
+  refit() {
+    const v = this.view;
+    if (!v.resize()) return;
+    this.fT = v.fit(this.pointsT, -.55, .38, .12);
+    this.fG = v.fit(this.pointsG, 0, .02, .08);
+  }
+  setView(g) { this.mT = g ? 1 : 0; this.view.userTurned = false; }
+  stepIndex() { for (let i = this.steps.length - 1; i >= 0; i--) if (this.time >= this.starts[i]) return i; return -1; }
+  step() { this.playing = false; const i = clamp(this.cur + 1, 0, this.steps.length - 1); this.time = this.starts[i] + .01; if (this.cur >= this.steps.length - 1) this.time = this.starts[0] + .01; this.ui.onPlay && this.ui.onPlay(false); }
+  tick(dt) {
+    if (this.playing) this.time = (this.time + dt) % this.total;
+    this.apply(false, dt);
+  }
+  apply(snap, dt) {
+    const k = snap ? 1 : 1 - Math.exp(-dt * 14);
+    /* morph between the two layouts, and swing the camera with it */
+    const km = snap ? 1 : 1 - Math.exp(-dt * 3.2);
+    this.m += (this.mT - this.m) * km; if (Math.abs(this.mT - this.m) < .001) this.m = this.mT;
+    const e = ease(this.m), v = this.view;
+    if (!v.userTurned) { v.yaw = lerp(-.55, 0, e); v.pitch = lerp(.38, .02, e); }
+    v.yaw0 = lerp(-.55, 0, e); v.pitch0 = lerp(.38, .02, e);
+    if (this.fT && this.fG) {
+      const a = this.fT, b = this.fG;
+      v.frame = { center: [0, 1, 2].map(i => lerp(a.center[i], b.center[i], e)), D: lerp(a.D, b.D, e), scale: lerp(a.scale, b.scale, e), offX: lerp(a.offX, b.offX, e), offY: lerp(a.offY, b.offY, e) };
+    }
+    v.vox.forEach(q => { q.x = lerp(q.tp[0], q.gp[0], e); q.y = lerp(q.tp[1], q.gp[1], e); q.z = lerp(q.tp[2], q.gp[2], e); });
+    this.labels.forEach(l => { l.alpha = l.view === 't' ? clamp(1 - 2 * e, 0, 1) : l.view === 'g' ? clamp(2 * e - 1, 0, 1) : 1; });
+    /* highlight the current step */
+    const i = this.time < this.starts[0] ? -1 : this.stepIndex();
+    const done = this.time >= this.starts[this.steps.length - 1] + this.durs[this.steps.length - 1];
+    v.vox.forEach(q => { q.hlT = 0; });
+    this.out.forEach((q, j) => { q.lvT = done || j < i ? 1 : 0; });
+    let sA = null, sW = null, oc = null;
+    if (i >= 0 && !done) {
+      const s = this.steps[i];
+      sA = this.qa.filter(q => q.n === s.n && q.h === s.h && q.w === s.w);
+      sW = this.qw.filter(q => q.o === s.o);
+      oc = this.out.find(q => q.n === s.n && q.o === s.o && q.h === s.h && q.w === s.w);
+      sA.forEach(q => { q.hlT = 1; }); sW.forEach(q => { q.hlT = 1; }); oc.hlT = 1;
+    }
+    v.vox.forEach(q => { q.hl += (q.hlT - q.hl) * k; });
+    this.out.forEach(q => { q.lv += (q.lvT - q.lv) * k; q.a = .5 + .5 * Math.max(q.lv, q.hl); });
+    const mid = arr => [0, 1, 2].map(d => arr.reduce((s, q) => s + [q.x, q.y, q.z][d], 0) / arr.length);
+    if (oc) {
+      const o = [oc.x, oc.y, oc.z];
+      this.beamA.a = mid(sA); this.beamA.b = o; this.beamW.a = mid(sW); this.beamW.b = o;
+      this.beamA.alpha = this.beamW.alpha = .75 * oc.hl;
+    } else this.beamA.alpha = this.beamW.alpha = 0;
+    if (i !== this.cur || done !== this.done) { this.cur = i; this.done = done; this.ui.onStep && this.ui.onStep(i, done, this); }
+  }
+}
+
+/* ═══════════════════════════════════════════════ stage registry ══════ */
+const stages = new Set();
+let palDirty = true;
+function addStage(st) {
+  stages.add(st);
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    st.visible = e.isIntersecting;
+    if (st.visible && !st.ready) { st.init(); st.ready = true; }
+  }), { rootMargin: '120px 0px' });
+  io.observe(st.el);
+  const ro = new ResizeObserver(() => { if (st.ready) { st.anim && st.anim.refit(); st.dirty = true; } });
+  ro.observe(st.el);
+}
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  if (palDirty) { readPalette(); palDirty = false; stages.forEach(s => { s.dirty = true; }); }
+  if (!document.hidden) stages.forEach(s => {
+    if (!s.visible || !s.ready || !s.anim) return;
+    s.anim.tick(dt);
+    s.anim.view.draw();
+  });
+  requestAnimationFrame(frame);
+}
+new MutationObserver(() => { palDirty = true; }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'style', 'data-accent'] });
+
+/* ═══════════════════════════════════════════════════════ gallery data ═ */
+const EX = [
+  /* simple */
+  { g: 'simple', s: 'i->', t: 'Sum of a vector', d: 'The only letter vanishes, so every entry is added into one number.', eq: 'x.sum()', n: ['x'], o: 's', sz: { i: 5 } },
+  { g: 'simple', s: 'ij->ji', t: 'Transpose', d: 'Nothing is summed; the letters just trade places. NumPy returns a view, so no data moves.', eq: 'A.T', n: ['A'], o: 'At', sz: { i: 3, j: 4 } },
+  { g: 'simple', s: 'ij->i', t: 'Row sums', d: 'j vanishes, so each row collapses to its total.', eq: 'A.sum(axis=1)', n: ['A'], o: 'r', sz: { i: 3, j: 4 } },
+  { g: 'simple', s: 'i,i->', t: 'Dot product', d: 'The shared letter lines the two vectors up; it vanishes, so the products are summed.', eq: 'a @ b', n: ['a', 'b'], o: 's', sz: { i: 5 } },
+  { g: 'simple', s: 'i,j->ij', t: 'Outer product', d: 'No shared letter and nothing summed: every pair multiplies once.', eq: 'np.outer(a, b)', n: ['a', 'b'], o: 'C', sz: { i: 3, j: 4 } },
+  { g: 'simple', s: 'ij,ij->ij', t: 'Element-wise product', d: 'Shared letters that stay on the right are matched, not summed.', eq: 'A * B', n: ['A', 'B'], o: 'C', sz: { i: 3, j: 4 } },
+  { g: 'simple', s: 'ij,ij->', t: 'Frobenius inner product', d: 'Match every entry, multiply, and add the lot: two letters vanish at once.', eq: '(A * B).sum()', n: ['A', 'B'], o: 's', sz: { i: 3, j: 3 } },
+  { g: 'simple', s: 'ij,j->i', t: 'Matrix times vector', d: 'j is shared and vanishes: each row of A is dotted with v.', eq: 'A @ v', n: ['A', 'v'], o: 'u', sz: { i: 3, j: 4 } },
+  { g: 'simple', s: 'ik,kj->ij', t: 'Matrix multiply', d: 'k is shared and vanishes: row i of A meets column j of B.', eq: 'A @ B', n: ['A', 'B'], o: 'C', sz: { i: 3, k: 4, j: 3 }, real: { i: 1024, k: 1024, j: 1024 } },
+  { g: 'simple', s: 'bik,bkj->bij', t: 'Batched matrix multiply', d: 'b is on every array, so it is carried along: one matrix multiply per b.', eq: 'torch.bmm(A, B)', n: ['A', 'B'], o: 'C', sz: { b: 2, i: 3, k: 3, j: 3 } },
+  { g: 'simple', s: 'ii->', t: 'Trace', d: 'A letter repeated within one array walks its diagonal; vanishing, it sums it.', eq: 'np.trace(A)', n: ['A'], o: 's', sz: { i: 4 } },
+  { g: 'simple', s: 'ii->i', t: 'Diagonal', d: 'The same diagonal walk, kept. NumPy returns a writeable view of A.', eq: 'np.diag(A)', n: ['A'], o: 'd', sz: { i: 4 } },
+  /* cnn */
+  { g: 'cnn', s: 'nchw,oc->nohw', t: '1×1 convolution', d: 'Mixes channels at every pixel. Up close in Part V.', eq: 'F.conv2d(qa, qw[:, :, None, None])', n: ['qa', 'qw'], o: 'dot', sz: { n: 2, c: 3, h: 3, w: 3, o: 2 }, real: { n: 8, c: 256, h: 28, w: 28, o: 256 }, star: true },
+  { g: 'cnn', s: 'nchw,c->nchw', t: 'Per-channel scale', d: 'BatchNorm at inference: one multiplier per channel, broadcast over images and pixels.', eq: 'x * g[None, :, None, None]', n: ['x', 'g'], o: 'y', sz: { n: 2, c: 3, h: 3, w: 3 } },
+  { g: 'cnn', s: 'nchw,nc->nchw', t: 'Squeeze-and-excitation gate', d: 'One weight per image and channel, broadcast over its pixels.', eq: 'x * s[:, :, None, None]', n: ['x', 's'], o: 'y', sz: { n: 2, c: 3, h: 3, w: 3 } },
+  { g: 'cnn', s: 'nchw->nc', t: 'Global average pooling', d: 'h and w vanish, leaving one number per channel; divide by H·W.', eq: 'x.mean((2, 3)) * H * W', n: ['x'], o: 'p', sz: { n: 2, c: 3, h: 3, w: 3 } },
+  { g: 'cnn', s: 'nchw,ndhw->ncd', t: 'Gram matrix', d: 'Channel-by-channel correlations summed over pixels: the “style” in neural style transfer.', eq: 'F @ F.transpose(1, 2), F = x.flatten(2)', n: ['x', 'x'], o: 'G', sz: { n: 2, c: 3, d: 3, h: 2, w: 2 } },
+  { g: 'cnn', s: 'ngchw,goc->ngohw', t: 'Grouped 1×1 convolution', d: 'g is on both sides, so it is carried along: G channel mixers that never talk to each other.', eq: 'F.conv2d(x, w, groups=G)  # 1×1', n: ['x', 'w'], o: 'y', sz: { n: 1, g: 2, c: 2, h: 2, w: 3, o: 2 } },
+  { g: 'cnn', s: 'chwyx,ocyx->ohw', t: 'A full k×k convolution', d: 'On a sliding-window view of one image, c and both kernel offsets y, x vanish. That is conv2d.', eq: 'win = sliding_window_view(img, (k, k), axis=(1, 2))', n: ['win', 'w'], o: 'y', sz: { c: 2, h: 3, w: 3, y: 2, x: 2, o: 2 } },
+  { g: 'cnn', s: 'chwyx,cyx->chw', t: 'Depthwise convolution', d: 'The same windows, but c is kept: every channel has its own filter.', eq: 'F.conv2d(x, w, groups=C)', n: ['win', 'w'], o: 'y', sz: { c: 2, h: 3, w: 3, y: 2, x: 2 } },
+  /* llm */
+  { g: 'llm', s: 'btd,fd->btf', t: 'Linear layer', d: 'nn.Linear stores its weight as (out, in), so d vanishes against the weight’s second axis.', eq: 'x @ W.T', n: ['x', 'W'], o: 'y', sz: { b: 1, t: 3, d: 4, f: 3 }, real: { b: 8, t: 2048, d: 4096, f: 11008 } },
+  { g: 'llm', s: 'btm,mhd->bhtd', t: 'Q, K or V projection', d: 'Project and split into heads in one step: m vanishes, h and d appear.', eq: '(x @ Wq).view(B, T, H, D).transpose(1, 2)', n: ['x', 'Wq'], o: 'q', sz: { b: 1, t: 3, m: 3, h: 2, d: 2 } },
+  { g: 'llm', s: 'bhqd,bhkd->bhqk', t: 'Attention scores', d: 'Every query meets every key; d vanishes. Scaling and softmax come next.', eq: 'q @ k.transpose(-2, -1)', n: ['q', 'k'], o: 'S', sz: { b: 1, h: 2, q: 3, k: 3, d: 2 }, real: { b: 8, h: 32, q: 2048, k: 2048, d: 128 } },
+  { g: 'llm', s: 'bhqk,bhkd->bhqd', t: 'Attention output', d: 'Attention weights over keys meet the values; k vanishes.', eq: 'P @ v', n: ['P', 'v'], o: 'o', sz: { b: 1, h: 2, q: 3, k: 3, d: 2 } },
+  { g: 'llm', s: 'bhtd,hdm->btm', t: 'Output projection', d: 'Two letters vanish together, h and d: merge the heads and project in one step.', eq: 'ctx.transpose(1, 2).reshape(B, T, H*D) @ Wo', n: ['ctx', 'Wo'], o: 'y', sz: { b: 1, h: 2, t: 3, d: 2, m: 3 } },
+  { g: 'llm', s: 'bgrtd,bgsd->bgrts', t: 'Grouped-query attention', d: 'r query heads share each of g key heads, and the keys are never copied r times.', eq: 'q @ k.repeat_interleave(r, dim=1).mT', n: ['q', 'k'], o: 'S', sz: { b: 1, g: 2, r: 2, t: 2, s: 3, d: 2 } },
+  { g: 'llm', s: 'bhd,bhsd->bhs', t: 'Decoding against the KV cache', d: 'One new query per head meets the S cached keys.', eq: '(K @ q[..., None])[..., 0]', n: ['q', 'K'], o: 'S', sz: { b: 1, h: 2, d: 2, s: 4 } },
+  { g: 'llm', s: 'btv,vd->btd', t: 'Embedding lookup, as a matmul', d: 'A one-hot row times the table picks out one row: what an embedding does, the slow way.', eq: 'E[ids]', n: ['onehot', 'E'], o: 'x', sz: { b: 1, t: 3, v: 4, d: 3 } },
+  { g: 'llm', s: 'btd,vd->btv', t: 'Tied output head', d: 'Reuse the embedding table to score every token in the vocabulary.', eq: 'h @ E.T', n: ['h', 'E'], o: 'logits', sz: { b: 1, t: 3, d: 3, v: 4 } },
+  { g: 'llm', s: 'tec,tm->ecm', t: 'Mixture of experts: dispatch', d: 'A one-hot (token, expert, slot) mask gathers tokens into each expert’s slots; t vanishes.', eq: 'as in GShard and Switch Transformer', n: ['mask', 'x'], o: 'xe', sz: { t: 4, e: 2, c: 2, m: 3 } },
+  { g: 'llm', s: 'ecm,emf->ecf', t: 'Mixture of experts: the experts', d: 'e is carried along: every expert runs its own matmul on its own slots.', eq: 'torch.bmm(xe, W1)', n: ['xe', 'W1'], o: 'he', sz: { e: 2, c: 2, m: 3, f: 3 } },
+  { g: 'llm', s: 'tec,ecm->tm', t: 'Mixture of experts: combine', d: 'Gate weights send expert outputs back to their tokens; e and c both vanish.', eq: 'weighted scatter-add', n: ['gate', 'ye'], o: 'y', sz: { t: 4, e: 2, c: 2, m: 3 } },
+  { g: 'llm', s: 'td,rd,or->to', t: 'LoRA update', d: 'Three operands, and the order of contraction changes the work by 128×. See Part VI.', eq: '(x @ A.T) @ B.T', n: ['x', 'A', 'B'], o: 'y', sz: { t: 3, d: 4, r: 2, o: 3 }, real: { t: 4096, d: 4096, r: 16, o: 4096 } },
+  /* odd */
+  { g: 'odd', s: 'ij,ji->', t: 'Trace of a product', d: 'tr(AB) without ever forming AB: I·J multiplies instead of I·J·I.', eq: 'np.trace(A @ B)', n: ['A', 'B'], o: 's', sz: { i: 3, j: 4 } },
+  { g: 'odd', s: 'bi,oij,bj->bo', t: 'Bilinear layer', d: 'nn.Bilinear: x₁ᵀ W<sub>o</sub> x₂ for every output o, for every row b, in one line.', eq: 'nn.Bilinear(I, J, O)', n: ['x1', 'W', 'x2'], o: 'y', sz: { b: 2, i: 2, o: 2, j: 3 } },
+  { g: 'odd', s: 'ij,kl->ikjl', t: 'Kronecker product', d: 'An outer product of two matrices with the axes interleaved; reshape to (IK, JL).', eq: 'np.kron(A, B)', n: ['A', 'B'], o: 'K', sz: { i: 2, j: 2, k: 2, l: 2 } },
+  { g: 'odd', s: 'bii->bi', t: 'Batched diagonal', d: 'The diagonal of every matrix in a batch, as a view.', eq: 'torch.diagonal(A, dim1=1, dim2=2)', n: ['A'], o: 'd', sz: { b: 2, i: 3 } },
+  { g: 'odd', s: '...ij,...jk->...ik', t: 'Matmul over any batch', d: 'The ellipsis stands for whatever leading axes there are, here drawn as one.', eq: 'A @ B', n: ['A', 'B'], o: 'C', sz: { '…': 2, i: 2, j: 3, k: 2 } },
+  { g: 'odd', s: 'ab,bc,cd,da->', t: 'Trace of a ring', d: 'Four matrices in a loop: tr(ABCD). A tensor network in one string.', eq: 'np.trace(A @ B @ C @ D)', n: ['A', 'B', 'C', 'D'], o: 's', sz: { a: 2, b: 2, c: 2, d: 2 } },
+  { g: 'odd', s: 'id,jd->ij', t: 'All pairwise dot products', d: 'The costly part of every pairwise distance: ‖x‖² + ‖y‖² − 2x·y.', eq: 'X @ Y.T', n: ['X', 'Y'], o: 'G', sz: { i: 3, j: 3, d: 2 } },
+  { g: 'odd', s: 'i,j,k->ijk', t: 'Triple outer product', d: 'Three vectors make a rank-1 cube: the building block of CP decompositions.', eq: 'a[:, None, None] * b[:, None] * c', n: ['a', 'b', 'c'], o: 'T', sz: { i: 2, j: 3, k: 3 } },
+  { g: 'odd', s: 'ni,nj->ij', t: 'Scatter matrix', d: 'A sum of outer products over samples, XᵀX: the core of a covariance.', eq: 'X.T @ X', n: ['X', 'X'], o: 'S', sz: { n: 4, i: 3, j: 3 } },
+];
+EX.forEach((e, i) => { e.id = 'ex' + (i + 1); });
+
+function namesOf(e) { const n = e.n.slice(); n.out = e.o; return n; }
+
+/* ═══════════════════════════════════════════════════════ gallery ═════ */
+function buildGallery() {
+  EX.forEach((e, i) => {
+    const host = document.getElementById('g-' + e.g);
+    if (!host) return;
+    const P = parse(e.s);
+    const card = document.createElement('article');
+    card.className = 'ex' + (e.star ? ' star' : '');
+    card.id = e.id;
+    const shape = [...P.ins.map((op, k) => `${e.n[k]}(${op.map(l => l === ELL ? '…' : l).join('')})`), `→ ${e.o}(${P.out.map(l => l === ELL ? '…' : l).join('')})`].join(' ');
+    card.innerHTML =
+      `<div class="ex-fig"><canvas tabindex="0" role="img" aria-label="${esc(e.t)}: ${esc(e.s)}, drawn in 3D"></canvas><p class="ex-cap"></p></div>` +
+      `<div class="ex-body">` +
+      (e.star ? '<span class="tag">The one this post is about</span>' : '') +
+      `<p class="ex-spec sp">${specHTML(e.s)}</p>` +
+      `<h4 class="ex-title">${String(i + 1).padStart(2, '0')} · ${esc(e.t)}</h4>` +
+      `<p class="ex-desc">${e.d}</p>` +
+      `<p class="ex-eq">same as <code>${esc(e.eq)}</code></p>` +
+      `<div class="ex-foot"><span class="ex-shape" title="${esc(shape)}">${esc(shape)}</span><button class="ex-go" type="button">Dissect ↘</button></div>` +
+      `</div>`;
+    host.appendChild(card);
+    const cv = card.querySelector('canvas'), cap = card.querySelector('.ex-cap');
+    card.querySelector('.ex-go').addEventListener('click', () => dissect(e));
+    const st = { el: cv, visible: false, ready: false, anim: null };
+    st.init = () => {
+      const view = new View(cv, { yaw: -.36, pitch: .36, pad: 10, spread: .08 });
+      st.anim = new TensorAnim(view, e.s, e.sz, namesOf(e), { onCaption: h => { cap.innerHTML = h; } });
+      view.onTap = () => { st.anim.playing = !st.anim.playing; };
+      if (!st.anim.playing) st.anim.setTime(st.anim.intro + st.anim.unitDur * .5);
+    };
+    addStage(st);
+  });
+}
+
+/* ═══════════════════════════════════════════════════════ dissector ═══ */
+let dx = null;
+function setupDissector() {
+  const inp = $('#dx-in'), sel = $('#dx-sel'), sizesEl = $('#dx-sizes'), err = $('#dx-err'), specEl = $('#dx-spec');
+  const groups = { simple: 'The simple ones', cnn: 'Convolutional networks', llm: 'Language models', odd: 'The unusual ones' };
+  sel.innerHTML = '<option value="">Pick one of the 42…</option>' + Object.keys(groups).map(g =>
+    `<optgroup label="${groups[g]}">${EX.filter(e => e.g === g).map(e => `<option value="${e.id}">${esc(e.s)} · ${esc(e.t)}</option>`).join('')}</optgroup>`).join('');
+  let sizes = {}, names = null, current = null;
+  const st = { el: $('#dx-cv'), visible: false, ready: false, anim: null };
+  st.init = () => {
+    st.view = new View($('#dx-cv'), { yaw: -.4, pitch: .38, pad: 18, spread: .1 });
+    st.view.onTap = () => { if (st.anim) st.anim.playing = !st.anim.playing; };
+    render();
+  };
+  addStage(st);
+  function defaultsFor(P, ex) {
+    const out = {};
+    P.letters.forEach(l => { out[l] = (ex && ex.real && ex.real[l]) || (ex && ex.sz[l]) || sizes[l] || 3; });
+    return out;
+  }
+  function render() {
+    const spec = inp.value;
+    let P;
+    try { P = parse(spec); err.textContent = ''; }
+    catch (e) { err.textContent = e.message; return; }
+    const ex = EX.find(e => e.s === P.spec);
+    if (ex && current !== ex.id) { sizes = defaultsFor(P, ex); names = namesOf(ex); current = ex.id; }
+    else if (!ex) {
+      current = null;
+      const nn = P.ins.map((_, i) => 'ABCDEFGH'[i] || 'X' + i); nn.out = 'out'; names = nn;
+      P.letters.forEach(l => { if (!sizes[l]) sizes[l] = 3; });
+    }
+    sel.value = ex ? ex.id : '';
+    specEl.innerHTML = specHTML(P.spec);
+    /* size chips */
+    const cm = letterColors(P);
+    sizesEl.innerHTML = '<span class="k">sizes</span>' + P.letters.map(l =>
+      `<label><span class="L${cm[l].sum ? ' sum' : ''}" style="--lc:${cm[l].css}">${l === ELL ? '…' : l}</span><input type="number" min="1" max="1000000" step="1" value="${sizes[l]}" data-l="${esc(l)}" aria-label="size of ${esc(l)}"></label>`).join('');
+    $$('input', sizesEl).forEach(i => i.addEventListener('change', () => {
+      const v = Math.max(1, Math.min(1e6, Math.round(+i.value || 1))); i.value = v; sizes[i.dataset.l] = v; panels(P); draw3d(P);
+    }));
+    panels(P); draw3d(P);
+  }
+  function draw3d(P) {
+    if (!st.view) return;
+    try {
+      st.anim = new TensorAnim(st.view, P.spec, sizes, names, { onCaption: h => { $('#dx-live').innerHTML = h; } });
+      if (!st.anim.playing) st.anim.setTime(st.anim.intro + st.anim.unitDur * .5);
+      st.view.resetCam();
+    } catch (e) { st.anim = null; err.textContent = e.message; const c = st.view.ctx; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, st.view.cv.width, st.view.cv.height); $('#dx-live').textContent = ''; }
+  }
+  function panels(P) {
+    const sz = sizes;
+    $('#dx-loops').innerHTML = loopsHTML(P, names);
+    const cm = letterColors(P);
+    $('#dx-roles').innerHTML = '<table class="t"><thead><tr><th>letter</th><th class="num">size</th><th>in</th><th>role</th><th>becomes</th></tr></thead><tbody>' +
+      P.letters.map(l => { const r = roleOf(P, l); return `<tr><td><b>${Lsp(cm, l)}</b></td><td class="num">${fmtInt(sz[l])}</td><td>${r.ops.map(i => esc(names[i])).join(', ')}${r.kept ? ', ' + esc(names.out) : ''}</td><td><span class="role" style="color:var(${ROLE_COLOR[r.role] || '--text-2'})">${r.role}</span></td><td>${r.becomes}</td></tr>`; }).join('') + '</tbody></table>';
+    const low = lowerHTML(P, names, sz);
+    if (low) {
+      $('#dx-lower-k').textContent = 'What torch.einsum boils down to';
+      const w = Math.max(...low.rows.map(r => r[0].length));
+      $('#dx-lower').innerHTML = low.rows.map(r => esc(r[0]).padEnd(w + 2 + (esc(r[0]).length - r[0].length)) + r[1]).join('\n');
+      $('#dx-lower-note').innerHTML = low.note;
+    } else {
+      $('#dx-lower-k').textContent = 'What torch.einsum boils down to: one pair at a time';
+      const pc = pathCosts(P, sz);
+      const lines = (pc.best || { steps: pc.ltrSteps }).steps.map((s, i) => `step ${i + 1}: einsum("${stepSpec(s)}", …)`.padEnd(40) + `<span class="c"># ${fmtBig(s.macs)} multiply-adds, then one bmm</span>`);
+      $('#dx-lower').innerHTML = lines.join('\n');
+      $('#dx-lower-note').innerHTML = `With three or more operands, einsum contracts two at a time, and each pair becomes one <code>bmm</code> as above. This is the cheapest order for these sizes; see the costs below.`;
+    }
+    $('#dx-cost').innerHTML = costHTML(P, sz, names);
+  }
+  inp.addEventListener('input', () => { clearTimeout(inp._t); inp._t = setTimeout(render, 220); });
+  sel.addEventListener('change', () => { const ex = EX.find(e => e.id === sel.value); if (ex) { inp.value = ex.s; current = null; render(); } });
+  dx = { load(ex) { inp.value = ex.s; current = null; render(); } };
+  render();   /* the text panels now; the canvas when it comes on screen */
+}
+function dissect(ex) {
+  if (!dx) return;
+  dx.load(ex);
+  $('#dissector').scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth', block: 'start' });
+}
+
+function costHTML(P, sz, names) {
+  const n = P.ins.length;
+  const all = prod(P.letters.map(l => sz[l]));
+  let h = '';
+  if (n === 1) {
+    return `<p>No multiplications: one pass over ${fmtBig(prod(P.ins[0].map(l => sz[l])))} elements${P.summed.length ? ', adding' : ', and possibly none at all if the result is a view'}.</p>`;
+  }
+  if (n === 2) {
+    const K = P.summed.filter(l => P.ins[0].includes(l) && P.ins[1].includes(l));
+    const sizeOf = g => prod(g.map(l => sz[l]));
+    if (K.length && !P.summed.some(l => !K.includes(l)) && !P.ins.some(op => new Set(op).size !== op.length)) {
+      const batch = P.out.filter(l => P.ins[0].includes(l) && P.ins[1].includes(l));
+      const lo = P.out.filter(l => P.ins[0].includes(l) && !P.ins[1].includes(l)), ro = P.out.filter(l => P.ins[1].includes(l) && !P.ins[0].includes(l));
+      const B = sizeOf(batch), M = sizeOf(lo), N = sizeOf(ro), Kz = sizeOf(K);
+      const flops = 2 * B * M * N * Kz, bytes = 4 * (sizeOf(P.ins[0]) + sizeOf(P.ins[1]) + sizeOf(P.out));
+      h += `<p><b>${fmtBig(B * M * N * Kz)} multiply-adds</b> (${fmtBig(flops)}FLOP), one per point of the box. The least memory traffic possible in float32 is reading both inputs and writing the output once: <b>${fmtBig(bytes)}B</b>, an arithmetic intensity of <b>${(flops / bytes).toFixed(flops / bytes < 10 ? 1 : 0)} FLOP per byte</b>${flops / bytes > 60 ? ': compute-bound on most hardware, the good case for a GEMM' : flops / bytes < 10 ? ': memory-bound; the GEMM will wait on memory' : ''}.</p>`;
+    } else {
+      h += `<p><b>${fmtBig(all)} multiply-adds</b> in the loop nest, one per point of the box.</p>`;
+    }
+  } else {
+    const pc = pathCosts(P, sz);
+    const best = pc.best || { steps: pc.ltrSteps, total: pc.ltr };
+    const rows = [
+      { k: 'best order', d: best.steps.map(stepSpec).join(' then '), v: best.total, cls: 'best' },
+      { k: 'left to right', d: 'PyTorch without opt_einsum: ' + pc.ltrSteps.map(stepSpec).join(' then '), v: pc.ltr, cls: pc.ltr > best.total * 1.01 ? 'bad' : '' },
+      { k: 'one loop over every letter', d: 'np.einsum with optimize=False', v: pc.naive, cls: 'bad' },
+    ];
+    h += barsHTML(rows) + `<p class="bars-note">Bars are on a log scale. Each pairwise step costs the product of the sizes of every letter its two operands carry.</p>`;
+  }
+  h += networkSVG(P, sz, names);
+  return h;
+}
+function barsHTML(rows) {
+  const lo = Math.log10(Math.max(1, Math.min(...rows.map(r => r.v)))) - .6, hi = Math.log10(Math.max(...rows.map(r => r.v)));
+  return '<div class="bars">' + rows.map(r => {
+    const w = hi > lo ? 6 + 94 * (Math.log10(Math.max(1, r.v)) - lo) / (hi - lo) : 100;
+    return `<div class="bar-row ${r.cls}"><div class="bl"><b>${esc(r.k)}</b><br>${esc(r.d)}</div><div class="bar-track"><div class="bar-fill" style="width:${w.toFixed(1)}%"></div></div><div class="bv">${fmtBig(r.v)}</div></div>`;
+  }).join('') + '</div>';
+}
+
+/* the tensor network: operands are nodes, shared letters are wires, kept
+   letters are open wires, a letter on three or more operands meets at a hub */
+function networkSVG(P, sz, names) {
+  const cm = letterColors(P), n = P.ins.length;
+  const W = 560, H = n >= 3 ? 230 : 170, cx = W / 2, cy = n >= 3 ? 100 : 74;
+  const nodes = P.ins.map((op, i) => {
+    if (n === 1) return { x: cx, y: cy };
+    if (n === 2) return { x: cx + (i ? 1 : -1) * 120, y: cy };
+    const a = -Math.PI / 2 + i * 2 * Math.PI / n + (n === 4 ? Math.PI / 4 : 0);
+    return { x: cx + 150 * Math.cos(a), y: cy + 68 * Math.sin(a) };
+  });
+  const col = l => `var(${cm[l].sum ? '--ls' : '--lk'}${cm[l].key[1]})`;
+  let edges = '', labels = '';
+  const pairCount = {};
+  const legCount = nodes.map(() => 0);
+  const leg = (from, l, base) => {
+    const k = legCount[from.i] = (legCount[from.i] || 0) + 1;
+    let dx = from.x - cx, dy = from.y - cy; const len = Math.hypot(dx, dy);
+    if (len < 1) { dx = 0; dy = 1; } else { dx /= len; dy /= len; }
+    if (n === 2) { dx = 0; dy = 1; }
+    const spread = k === 1 ? 0 : (k % 2 ? -1 : 1) * Math.ceil((k - 1) / 2) * .5;
+    const ang = Math.atan2(dy, dx) + spread;
+    const ex = (base || from).x + 54 * Math.cos(ang), ey = (base || from).y + 54 * Math.sin(ang);
+    edges += `<path class="edge" d="M${(base || from).x.toFixed(1)} ${(base || from).y.toFixed(1)} L${ex.toFixed(1)} ${ey.toFixed(1)}" style="stroke:${col(l)}" stroke-dasharray="0"/>`;
+    labels += `<text class="elab" x="${(ex + 10 * Math.cos(ang)).toFixed(1)}" y="${(ey + 10 * Math.sin(ang) + 4).toFixed(1)}" text-anchor="middle" style="fill:${col(l)}">${l === ELL ? '…' : esc(l)}</text>`;
+    labels += `<text class="esz" x="${(ex + 10 * Math.cos(ang)).toFixed(1)}" y="${(ey + 10 * Math.sin(ang) + 16).toFixed(1)}" text-anchor="middle">${fmtBig(sz[l])}</text>`;
+  };
+  nodes.forEach((nd, i) => { nd.i = i; });
+  P.letters.forEach(l => {
+    const ops = [...new Set(P.ins.map((op, i) => op.includes(l) ? i : -1).filter(i => i >= 0))];
+    const kept = P.out.includes(l);
+    if (ops.length === 2 && !kept) {
+      const [a, b] = ops.map(i => nodes[i]); const key = ops.join('-');
+      const k = pairCount[key] = (pairCount[key] || 0) + 1;
+      const off = k === 1 ? 0 : (k % 2 ? -1 : 1) * Math.ceil((k - 1) / 2) * 24;
+      const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2, dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1;
+      const qx = mx - dy / L * off * 1.6, qy = my + dx / L * off * 1.6;
+      edges += `<path class="edge" d="M${a.x} ${a.y} Q${qx.toFixed(1)} ${qy.toFixed(1)} ${b.x} ${b.y}" style="stroke:${col(l)}"/>`;
+      const tx = (mx + qx) / 2, ty = (my + qy) / 2;
+      labels += `<text class="elab" x="${tx.toFixed(1)}" y="${(ty - 8).toFixed(1)}" text-anchor="middle" style="fill:${col(l)}">${esc(l)}</text><text class="esz" x="${tx.toFixed(1)}" y="${(ty + 14).toFixed(1)}" text-anchor="middle">${fmtBig(sz[l])}</text>`;
+    } else if (ops.length === 1 && kept) {
+      leg(nodes[ops[0]], l);
+    } else if (ops.length === 1 && !kept) {
+      const nd = nodes[ops[0]];
+      edges += `<path class="edge" d="M${nd.x} ${nd.y} l0 -44" style="stroke:${col(l)}"/><circle class="hub" cx="${nd.x}" cy="${nd.y - 44}" r="4" style="fill:${col(l)}"/>`;
+      labels += `<text class="elab" x="${nd.x + 12}" y="${nd.y - 40}" style="fill:${col(l)}">${esc(l)}</text>`;
+    } else {
+      const hx = ops.reduce((s, i) => s + nodes[i].x, 0) / ops.length, hy0 = ops.reduce((s, i) => s + nodes[i].y, 0) / ops.length;
+      const hy = n === 2 ? hy0 + 44 : hy0 + (kept ? 30 : 0);
+      ops.forEach(i => { edges += `<path class="edge" d="M${nodes[i].x} ${nodes[i].y} L${hx.toFixed(1)} ${hy.toFixed(1)}" style="stroke:${col(l)}"/>`; });
+      edges += `<circle class="hub" cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="4.5" style="fill:${col(l)}"/>`;
+      if (kept) leg({ x: hx, y: hy, i: 'hub' + l }, l);
+      else labels += `<text class="elab" x="${(hx + 10).toFixed(1)}" y="${(hy - 8).toFixed(1)}" style="fill:${col(l)}">${esc(l)}</text>`;
+    }
+  });
+  const nodeSvg = nodes.map((nd, i) => `<circle class="node" cx="${nd.x}" cy="${nd.y}" r="24"/><text class="nname" x="${nd.x}" y="${nd.y + 4.5}" text-anchor="middle">${esc(names[i])}</text>`).join('');
+  return `<svg class="net" viewBox="0 0 ${W} ${H}" role="img" aria-label="Tensor network diagram: one circle per input, one wire per letter; open wires are kept letters.">${edges}${nodeSvg}${labels}</svg>`;
+}
+
+/* ═══════════════════════════════════════════════ static figures ══════ */
+function svgLayout() {
+  const svg = $('#svg-layout'); if (!svg) return;
+  const cw = 40, chh = 34, x0 = 92, C = 3, Pn = 4, hot = 1;
+  const fills = ['var(--op0)', 'var(--op1)', 'var(--op2)'];
+  let s = '';
+  const strip = (y, order, title, sub) => {
+    s += `<text class="labk" x="0" y="${y + chh / 2 - 2}">${title}</text><text class="lab" x="0" y="${y + chh / 2 + 13}">${sub}</text>`;
+    order.forEach(([c, p], i) => {
+      const x = x0 + i * cw, isHot = p === hot;
+      s += `<rect class="cell${isHot ? ' hot' : ''}" x="${x}" y="${y}" width="${cw - 3}" height="${chh}" rx="5" style="fill:color-mix(in srgb, ${fills[c]} ${isHot ? 62 : 26}%, var(--bg))"/>`;
+      s += `<text class="lab" x="${x + (cw - 3) / 2}" y="${y + 14}" text-anchor="middle" style="fill:var(--text)">c${c}</text><text class="lab" x="${x + (cw - 3) / 2}" y="${y + 27}" text-anchor="middle">p${p}</text>`;
+      s += `<text class="lab" x="${x + (cw - 3) / 2}" y="${y + chh + 13}" text-anchor="middle" style="font-size:9.5px">${i}</text>`;
+    });
+  };
+  const nchw = [], nhwc = [];
+  for (let c = 0; c < C; c++) for (let p = 0; p < Pn; p++) nchw.push([c, p]);
+  for (let p = 0; p < Pn; p++) for (let c = 0; c < C; c++) nhwc.push([c, p]);
+  strip(26, nchw, 'NCHW', 'stride H·W');
+  strip(124, nhwc, 'NHWC', 'contiguous');
+  /* hops between the hot cells in NCHW */
+  const hotN = nchw.map((q, i) => q[1] === hot ? i : -1).filter(i => i >= 0);
+  for (let k = 0; k < hotN.length - 1; k++) {
+    const a = x0 + hotN[k] * cw + (cw - 3) / 2, b = x0 + hotN[k + 1] * cw + (cw - 3) / 2;
+    s += `<path class="arc" d="M${a} 22 Q${(a + b) / 2} -4 ${b} 22"/><text class="arcl" x="${(a + b) / 2}" y="5" text-anchor="middle">+4</text>`;
+  }
+  const hotC = nhwc.map((q, i) => q[1] === hot ? i : -1).filter(i => i >= 0);
+  const a = x0 + hotC[0] * cw, b = x0 + hotC[hotC.length - 1] * cw + cw - 3;
+  s += `<path class="arc" d="M${a} 118 L${a} 112 L${b} 112 L${b} 118"/><text class="arcl" x="${(a + b) / 2}" y="106" text-anchor="middle">one read</text>`;
+  svg.setAttribute('viewBox', `0 -12 ${x0 + 12 * cw} 190`);
+  svg.innerHTML = s;
+}
+function svgDiag() {
+  const svg = $('#svg-diag'); if (!svg) return;
+  const c = 34, gx = 0, gy = 22;
+  let s = '<text class="lab" x="0" y="10">A (3×3, float64)</text>';
+  for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) {
+    const d = i === j;
+    s += `<rect class="cell${d ? ' hot' : ''}" x="${gx + j * c}" y="${gy + i * c}" width="${c - 3}" height="${c - 3}" rx="5" style="fill:color-mix(in srgb, var(--op${d ? 3 : 0}) ${d ? 55 : 18}%, var(--bg))"/>`;
+    s += `<text class="lab" x="${gx + j * c + (c - 3) / 2}" y="${gy + i * c + 20}" text-anchor="middle" style="fill:var(--text)">${i * 3 + j}</text>`;
+  }
+  const mx = 150, my = 62, mw = 44;
+  s += `<text class="lab" x="${mx}" y="10">the same nine values in memory (byte offsets below)</text>`;
+  for (let k = 0; k < 9; k++) {
+    const d = k % 4 === 0;
+    s += `<rect class="cell${d ? ' hot' : ''}" x="${mx + k * mw}" y="${my}" width="${mw - 3}" height="${c - 3}" rx="5" style="fill:color-mix(in srgb, var(--op${d ? 3 : 0}) ${d ? 55 : 18}%, var(--bg))"/>`;
+    s += `<text class="lab" x="${mx + k * mw + (mw - 3) / 2}" y="${my + 20}" text-anchor="middle" style="fill:var(--text)">${k}</text><text class="lab" x="${mx + k * mw + (mw - 3) / 2}" y="${my + c + 12}" text-anchor="middle" style="font-size:9.5px">${k * 8}</text>`;
+  }
+  [[0, 4], [4, 8]].forEach(([p, q]) => {
+    const a = mx + p * mw + (mw - 3) / 2, b = mx + q * mw + (mw - 3) / 2;
+    s += `<path class="arc" d="M${a} ${my - 4} Q${(a + b) / 2} ${my - 34} ${b} ${my - 4}"/><text class="arcl" x="${(a + b) / 2}" y="${my - 22}" text-anchor="middle">+32 B</text>`;
+  });
+  s += `<text class="lab" x="${mx}" y="${my + c + 34}">row stride 24 B + column stride 8 B = diagonal stride 32 B</text>`;
+  svg.setAttribute('viewBox', `0 0 ${mx + 9 * mw + 4} ${my + c + 44}`);
+  svg.innerHTML = s;
+}
+function figLora() {
+  const P = parse('td,rd,or->to'), sz = { t: 4096, d: 4096, r: 16, o: 4096 };
+  const svg = $('#svg-lora');
+  if (svg) {
+    const tmp = document.createElement('div'); tmp.innerHTML = networkSVG(P, sz, Object.assign(['x', 'A', 'B'], { out: 'y' }));
+    const g = tmp.firstChild; svg.setAttribute('viewBox', g.getAttribute('viewBox')); svg.innerHTML = g.innerHTML;
+  }
+  const xa = 4096 * 4096 * 16, xab = xa + 4096 * 16 * 4096, ab = 4096 * 16 * 4096 + 4096 * 4096 * 4096, naive = 4096 * 4096 * 16 * 4096;
+  const host = $('#lora-bars');
+  if (host) host.innerHTML = barsHTML([
+    { k: 'x with A first', d: 'td,rd→tr then tr,or→to', v: xab, cls: 'best' },
+    { k: 'A with B first', d: 'rd,or→do (the full 4,096² update) then td,do→to', v: ab, cls: 'bad' },
+    { k: 'one loop over t, d, r, o', d: 'np.einsum with optimize=False', v: naive, cls: 'bad' },
+  ]) + '<p class="bars-note">Multiply-adds, log scale. NumPy’s own printout below counts a three-operand multiply-add as three FLOPs, hence its 3,072× rather than 2,048×.</p>';
+}
+function loopsStatic() {
+  const mm = parse('ik,kj->ij'), cv = parse('nchw,oc->nohw');
+  const a = $('#loops-mm'), b = $('#loops-cv');
+  if (a) a.innerHTML = loopsHTML(mm, Object.assign(['A', 'B'], { out: 'C' }));
+  if (b) b.innerHTML = loopsHTML(cv, Object.assign(['qa', 'qw'], { out: 'dot' }));
+}
+
+/* ═══════════════════════════════════════════════════════ wiring ══════ */
+function setupCube() {
+  const cv = $('#cube-cv'); if (!cv) return;
+  const chips = $$('#cube-steps span'), live = $('#cube-live'), scrub = $('#cube-scrub'), play = $('#cube-play');
+  const st = { el: cv, visible: false, ready: false, anim: null };
+  const phaseText = (ph, A) => {
+    const P = A.P, cm = A.cm, nm = A.C.names;
+    const ins = P.ins.map((op, i) => `${nm[i]}[${op.map(l => Lsp(cm, l)).join(',')}]`).join(' and ');
+    const lack = P.ins.map((op, i) => { const miss = P.letters.filter(l => !op.includes(l)); return miss.length ? `${nm[i]} along ${miss.map(l => Lsp(cm, l)).join(', ')}` : `${nm[i]} slides in`; }).join('; ');
+    const sum = P.summed.map(l => Lsp(cm, l)).join(', ');
+    return [
+      `<span class="dim">one axis per letter:</span> ${P.letters.map(l => Lsp(cm, l)).join(' × ')} <span class="dim">· ${fmtInt(prod(P.letters.map(l => A.C.sz[l])))} cells, one per multiplication</span>`,
+      `<span class="dim">stretch each input along the letters it lacks:</span> ${lack}`,
+      `<span class="dim">every cell multiplies what reached it:</span> ${P.ins.map((op, i) => `${nm[i]}[${op.map(l => Lsp(cm, l)).join(',')}]`).join(' · ')}`,
+      P.summed.length ? `<span class="dim">squash the box along</span> ${sum} <span class="dim">— the letter missing after the arrow — and add up each column</span>` : `<span class="dim">no letter vanishes, so nothing is squashed: the box itself is the answer</span>`,
+      `${nm[2]}${P.out.length ? '[' + P.out.map(l => Lsp(cm, l)).join(',') + ']' : ''} = ${P.summed.length ? 'Σ<sub>' + sum + '</sub> ' : ''}${ins.replace(' and ', ' · ')}`,
+    ][ph];
+  };
+  const ui = {
+    onPhase(ph, A) {
+      chips.forEach((c, i) => { c.classList.toggle('on', i === ph); c.classList.toggle('done', i < ph); });
+      chips[3].textContent = A.P.summed.length ? '4 sum ' + A.P.summed.join('') : '4 nothing to sum';
+      live.innerHTML = phaseText(ph, A);
+    },
+  };
+  st.init = () => {
+    const view = new View(cv, { yaw: -.68, pitch: .5, pad: 16, spread: .12 });
+    st.anim = new CubeAnim(view, 'matmul', ui);
+    view.onTap = () => { st.anim.playing = !st.anim.playing; sync(); };
+    if (!st.anim.playing) st.anim.setTime(st.anim.T.intro + st.anim.T.cast * .6);
+    sync();
+  };
+  const sync = () => { if (!st.anim) return; play.textContent = st.anim.playing ? 'Pause' : 'Play'; play.setAttribute('aria-label', st.anim.playing ? 'Pause' : 'Play'); };
+  play.addEventListener('click', () => { if (!st.anim) return; st.anim.playing = !st.anim.playing; sync(); });
+  scrub.addEventListener('input', () => { if (!st.anim) return; st.anim.playing = false; st.anim.setTime(scrub.value / 1000 * st.anim.total); sync(); });
+  $$('#cube-presets .btn').forEach(b => b.addEventListener('click', () => {
+    $$('#cube-presets .btn').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    if (!st.anim) return;
+    st.anim.load(b.dataset.p); st.anim.view.resetCam();
+    if (!st.anim.playing) st.anim.setTime(st.anim.T.intro + st.anim.T.cast * .6);
+  }));
+  addStage(st);
+  /* keep the slider in step while playing */
+  setInterval(() => { if (st.anim && st.anim.playing && st.visible) scrub.value = Math.round(st.anim.time / st.anim.total * 1000); }, 120);
+}
+
+function setupConv() {
+  const cv = $('#conv-cv'); if (!cv) return;
+  const live = $('#conv-live'), count = $('#conv-count'), play = $('#conv-play'), stepB = $('#conv-step'), bT = $('#conv-tensor'), bG = $('#conv-gemm');
+  const st = { el: cv, visible: false, ready: false, anim: null };
+  const P = parse('nchw,oc->nohw'), cm = letterColors(P);
+  const L = l => Lsp(cm, l);
+  const ui = {
+    onStep(i, done, A) {
+      if (done) { live.innerHTML = `<span class="dim">all ${A.steps.length} outputs done: 2 images × 3 filters × 3×3 pixels, each a ${A.S.c}-term dot product</span>`; count.textContent = `${A.steps.length} / ${A.steps.length}`; return; }
+      if (i < 0) { live.innerHTML = '<span class="dim">&nbsp;</span>'; count.textContent = ''; return; }
+      const s = A.steps[i];
+      live.innerHTML = `dot[${L('n')}=<b>${s.n}</b>, ${L('o')}=<b>${s.o}</b>, ${L('h')}=<b>${s.h}</b>, ${L('w')}=<b>${s.w}</b>] = Σ<sub>${L('c')}</sub> qa[<b>${s.n}</b>,${L('c')},<b>${s.h}</b>,<b>${s.w}</b>] · qw[<b>${s.o}</b>,${L('c')}]` +
+        (A.mT ? ` <span class="dim">· row ${s.o} of qw × column ${s.h * A.S.w + s.w} of qa[${s.n}]</span>` : ` <span class="dim">· fiber (${s.h},${s.w}) × filter ${s.o}</span>`);
+      count.textContent = `step ${i + 1} / ${A.steps.length}`;
+    },
+    onPlay(p) { play.textContent = p ? 'Pause' : 'Play'; },
+  };
+  st.init = () => {
+    const view = new View(cv, { yaw: -.55, pitch: .38, pad: 18 });
+    st.anim = new ConvAnim(view, ui);
+    view.onTap = () => { st.anim.playing = !st.anim.playing; ui.onPlay(st.anim.playing); };
+    if (!st.anim.playing) { st.anim.time = st.anim.starts[0] + .01; }
+    ui.onPlay(st.anim.playing);
+  };
+  play.addEventListener('click', () => { if (!st.anim) return; st.anim.playing = !st.anim.playing; ui.onPlay(st.anim.playing); });
+  stepB.addEventListener('click', () => { if (st.anim) st.anim.step(); });
+  const setV = g => { bT.setAttribute('aria-pressed', String(!g)); bG.setAttribute('aria-pressed', String(g)); if (st.anim) { st.anim.setView(g); st.anim.cur = -3; } };
+  bT.addEventListener('click', () => setV(false));
+  bG.addEventListener('click', () => setV(true));
+  addStage(st);
+}
+
+function init() {
+  readPalette();
+  $$('.sp[data-spec]').forEach(el => { el.innerHTML = specHTML(el.dataset.spec); });
+  loopsStatic();
+  svgLayout(); svgDiag(); figLora();
+  buildGallery();
+  setupCube();
+  setupConv();
+  setupDissector();
+  requestAnimationFrame(t => { last = t; requestAnimationFrame(frame); });
+  window.EinsumViz = { parse, enumerate, lowerHTML, pathCosts, roleOf, EX };
+}
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { palDirty = true; });
+init();
+})();
+</script>
+<script src="../../assets/warmth.js" defer></script>
+</body>
+</html>

@@ -95,6 +95,7 @@ Some of my work knowledge is available at **[divine-benevolence.github.io](https
 
 ## Blogs
 
+- ⊗ **[Einsum, Visualized](https://divine-benevolence.github.io/blog/einsum-visualized/)** — one string for a dot product, a 1×1 convolution or a whole attention layer: einsum in 3D, from Einstein’s 1916 shorthand to the GEMM it becomes under the hood
 - ∑ **[Equations That Changed the World](https://divine-benevolence.github.io/blog/equations-that-changed-the-world/)** — seventeen lines of maths, from Pythagoras to chaos theory: what each one says, and what it set in motion
 
 ## Tools & Experiments
