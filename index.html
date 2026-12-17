@@ -1185,25 +1185,18 @@ html[data-theme="dark"] .card.has-art.is-open { box-shadow: none; }
 }
 .app-open::after { content: ''; position: absolute; inset: 0; border-radius: 16px; }
 .app-open:focus-visible { outline: none; }
-/* app cards: the open link is a round arrow in the top-right corner, and
+/* app cards: the open link is a bare arrow in the top-right corner, and
    the foot carries only the sketch, pushed to the right */
 .app-open-icon {
   float: right;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 38px;
-  height: 38px;
-  margin: -6px -8px 8px 14px;
+  margin: -4px -6px 8px 14px;
   padding: 0;
-  border: 1.5px solid var(--text);
-  border-radius: 50%;
   font-family: var(--font-sans, inherit);
-  font-size: 17px;
+  font-size: 24px;
   line-height: 1;
-  transition: background .22s var(--ease), color .22s var(--ease);
+  transition: transform .22s var(--ease), color .22s var(--ease);
 }
-.card-app.is-live:hover .app-open-icon { background: var(--text); color: var(--surface); }
+.card-app.is-live:hover .app-open-icon { color: var(--glyph, var(--text)); transform: translate(2px, -2px); }
 .card-app.is-live:not(.card-post) .app-foot { justify-content: flex-end; }
 .app-spark { width: 112px; height: 40px; flex-shrink: 0; }
 .app-spark .line { fill: none; stroke: var(--glyph, var(--text)); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
