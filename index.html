@@ -1288,22 +1288,235 @@ html.is-arriving main, html.is-arriving .topbar, html.is-arriving footer.wrap { 
 
 /* ══════════════════════════════════════ 5c. blog ═════════════════════ */
 
-/* A post is a live app card (solid edge, page-coloured paper, lifts on
-   hover) with a date line over the title and a reading link at the foot. */
-.post-meta {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: var(--text-2);
-  margin-bottom: 14px;
-}
-.card-post .app-spark .tick { stroke-width: 1.2; }
-/* posts are wider than apps: two columns wherever the grid has two */
-@media (min-width: 601px) { .card-post { grid-column: span 2; } }
+/* A record shelf. Each post has an album cover drawn by the page (see
+   COVERS in the script), shelved newest first. Two ways to narrow it down
+   beside the search box: the shelf (technical or leisure) and the archive
+   rail on the left, by year and then month, which is what keeps a weekly
+   habit browsable once there are a few hundred of them. Eight show at
+   first; "Show more" brings the rest. */
 #blogs { scroll-margin-top: 72px; }   /* clears the sticky top bar on a #blogs link */
 @media (max-width: 600px) { #blogs { scroll-margin-top: 124px; } }   /* the bar wraps to two rows */
+.blog-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px 24px;
+  margin-bottom: 26px;
+}
+.blog-head .section-title { margin-bottom: 0; }
+.blog-head .apps-stage { margin: 10px 0 0; }
+.blog-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(340px, 100%);
+  padding: 10px 14px 9px;
+  border: 1.5px solid var(--text);
+  border-radius: 999px;
+  color: var(--text-2);
+  background: var(--surface);
+}
+.blog-search:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
+.blog-search svg { width: 16px; height: 16px; flex-shrink: 0; }
+.blog-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+}
+.blog-search input::placeholder { color: var(--text-3); }
+.blog-search input::-webkit-search-cancel-button { display: none; }
+.blog-search kbd {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-3);
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  padding: 1px 6px;
+}
+.blog-search:focus-within kbd { visibility: hidden; }
+
+.blog-layout {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 40px;
+  align-items: start;
+}
+.blog-rail { position: sticky; top: 88px; }
+.rail-h {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--text-2);
+  padding-bottom: 10px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid var(--rule);
+}
+.rail-list, .rail-list ul { list-style: none; }
+.rail-list ul { margin: 2px 0 6px 12px; padding-left: 10px; border-left: 1px solid var(--rule); }
+.rail-btn {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 7px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--text-2);
+  font: inherit;
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+}
+.rail-btn.yr { font-weight: 600; color: var(--text); }
+.rail-btn span { font-family: var(--font-mono); font-size: 12px; color: var(--text-3); }
+.rail-btn:hover { background: color-mix(in srgb, var(--text) 6%, transparent); color: var(--text); }
+.rail-btn[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+.rail-btn[aria-pressed="true"] span { color: inherit; opacity: .75; }
+.rail-btn:disabled { opacity: .4; cursor: default; background: none; }
+
+.blog-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  margin-bottom: 22px;
+}
+.blog-shelves { display: inline-flex; padding: 3px; border: 1.5px solid var(--text); border-radius: 999px; }
+.shelf-btn {
+  padding: 7px 16px 6px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.shelf-btn span { font-family: var(--font-mono); font-size: 11.5px; margin-left: 6px; opacity: .6; }
+.shelf-btn[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+.shelf-btn:not([aria-pressed="true"]):hover { background: color-mix(in srgb, var(--text) 7%, transparent); }
+.blog-count { font-family: var(--font-mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--text-2); }
+
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(196px, 1fr));
+  gap: 34px 24px;
+  perspective: 1200px;
+}
+.album { position: relative; min-width: 0; }
+.album[hidden] { display: none; }
+.cover {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 1px 1px rgba(0,0,0,.12), 0 18px 32px -18px rgba(0,0,0,.55);
+  transform-origin: 50% 100%;
+  transition: transform .45s var(--ease), box-shadow .45s var(--ease);
+}
+.cover svg { display: block; width: 100%; height: 100%; }
+/* the sheen a glossy sleeve catches as it turns */
+.cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, rgba(255,255,255,0) 35%, rgba(255,255,255,.28) 48%, rgba(255,255,255,0) 62%);
+  background-size: 260% 100%;
+  background-position: 100% 0;
+  transition: background-position .7s var(--ease);
+  pointer-events: none;
+}
+.album:hover .cover, .album:focus-within .cover {
+  transform: rotateY(-9deg) rotateX(2deg) translateY(-6px);
+  box-shadow: 0 1px 1px rgba(0,0,0,.12), 16px 26px 36px -18px rgba(0,0,0,.6);
+}
+.album:hover .cover::after, .album:focus-within .cover::after { background-position: 0 0; }
+.album-link { text-decoration: none; color: inherit; outline: 0; }
+.album-link::after { content: ''; position: absolute; inset: -6px; border-radius: 10px; }
+.album-link:focus-visible::after { outline: 3px solid var(--focus); outline-offset: 2px; }
+.album-title {
+  margin-top: 14px;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -.015em;
+  line-height: 1.2;
+}
+.album-meta {
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+.album-desc {
+  margin-top: 8px;
+  font-size: 14px;
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--text-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.album-desc mark, .album-title mark { background: color-mix(in srgb, #E9C46A 55%, transparent); color: inherit; border-radius: 2px; }
+.blog-empty { padding: 40px 0; color: var(--text-2); font-size: 16px; }
+.blog-empty button, .blog-more {
+  margin-left: 8px;
+  padding: 8px 16px 7px;
+  border: 1.5px solid var(--text);
+  border-radius: 999px;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.blog-more { display: block; margin: 34px auto 0; }
+.blog-more[hidden], .blog-empty[hidden] { display: none; }
+.blog-empty button:hover, .blog-more:hover { background: var(--text); color: var(--bg); }
+
+@media (max-width: 900px) {
+  .blog-layout { grid-template-columns: 1fr; gap: 18px; }
+  /* the rail turns into one scrolling row of chips */
+  .blog-rail { position: static; }
+  .rail-h { display: none; }
+  .rail-list { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .rail-list::-webkit-scrollbar { display: none; }
+  .rail-list li { display: contents; }
+  .rail-list ul { display: contents; }
+  .rail-btn { width: auto; flex: none; border: 1px solid var(--rule); border-radius: 999px; padding: 6px 12px 5px; font-size: 14px; }
+  .rail-btn.yr { font-weight: 600; }
+}
+@media (max-width: 600px) {
+  .blog-search { width: 100%; }
+  .blog-search kbd { display: none; }
+  .shelf { grid-template-columns: 1fr 1fr; gap: 26px 14px; }
+  .album-title { font-size: 16px; }
+  .album-meta { font-size: 10.5px; letter-spacing: .06em; }
+  .album-desc { display: none; }
+  .shelf-btn { padding: 7px 12px 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cover, .cover::after { transition: none; }
+  .album:hover .cover, .album:focus-within .cover { transform: none; }
+}
 
 /* ══════════════════════════════════════ 6. about ════════════════════ */
 
@@ -1747,9 +1960,32 @@ html[data-theme="dark"] .swatches label { background: var(--acc-d); }
   <div class="section-gap"></div>
 
   <section class="section wrap" id="blogs" aria-labelledby="blogs-title">
-    <h2 class="section-title" id="blogs-title">Blogs</h2>
-    <p class="apps-stage" id="blog-stage">Short essays</p>
-    <div class="grid" id="grid-blog"></div>
+    <div class="blog-head">
+      <div>
+        <h2 class="section-title" id="blogs-title">Blogs</h2>
+        <p class="apps-stage" id="blog-stage">Essays</p>
+      </div>
+      <label class="blog-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+        <span class="sr-only">Search the blog</span>
+        <input type="search" id="blog-q" placeholder="Search posts" autocomplete="off" spellcheck="false">
+      </label>
+    </div>
+    <div class="blog-layout">
+      <nav class="blog-rail" aria-label="Blog archive">
+        <p class="rail-h">Archive</p>
+        <ul class="rail-list" id="blog-rail"></ul>
+      </nav>
+      <div>
+        <div class="blog-bar">
+          <div class="blog-shelves" id="blog-shelves" role="group" aria-label="Shelf"></div>
+          <p class="blog-count" id="blog-count" aria-live="polite"></p>
+        </div>
+        <div class="shelf" id="grid-blog"></div>
+        <p class="blog-empty" id="blog-empty" hidden><span id="blog-empty-t">No posts match.</span><button type="button" id="blog-clear">Clear filters</button></p>
+        <button type="button" class="blog-more" id="blog-more" hidden>Show more</button>
+      </div>
+    </div>
   </section>
 
   <div class="wrap">
@@ -3013,16 +3249,28 @@ const apps = [
     blurb:'A personal stock tracker that runs locally — your watchlist, your notes, your layout' },
 ];
 
-/* ── blog: short essays, newest first. Each post is one page under blog/;
-   `date` is 'YYYY-MM-DD', `mins` the reading time. ── */
+/* ── blog: one page per post under blog/. `date` is 'YYYY-MM-DD', `mins`
+   the reading time, `no` the catalogue number (KS-001 is the first post),
+   `shelf` technical or leisure, `cover` which album cover the page draws
+   (see COVERS), `keys` extra words for the search box. ── */
 const posts = [
-  { id:'einsum', title:'Einsum, Visualized', date:'2026-12-17', mins:25,
-    url:'blog/einsum-visualized/', sketch:'box',
+  { id:'doomsday', no:4, title:'The Road to Doomsday', date:'2026-12-17', mins:60, shelf:'leisure',
+    url:'blog/road-to-doomsday/', cover:'doom',
+    keys:'marvel mcu avengers films movies recap comic infinity saga multiverse stones thanos doctor doom x-men',
+    blurb:'Every Marvel film from Iron Man to Avengers: Doomsday, in order, retold as one long comic book — for anyone who stopped watching after Age of Ultron' },
+  { id:'harry-potter', no:3, title:'Harry Potter, Year by Year', date:'2026-12-17', mins:25, shelf:'leisure',
+    url:'blog/harry-potter-year-by-year/', cover:'prophet',
+    keys:'hogwarts films movies recap daily prophet horcrux horcruxes hallows snape voldemort hbo',
+    blurb:'All eight films as front pages of the Daily Prophet: who matters, the seven Horcruxes, the Hallows and Snape’s story in order, before HBO starts again on Christmas Day' },
+  { id:'einsum', no:2, title:'Einsum, Visualized', date:'2026-12-17', mins:25, shelf:'technical',
+    url:'blog/einsum-visualized/', cover:'einsum',
+    keys:'tensor tensors numpy pytorch matrix multiplication attention convolution gemm einstein notation',
     blurb:'One string for a dot product, a 1×1 convolution or a whole attention layer: einsum in 3D, from Einstein’s 1916 shorthand to the GEMM it becomes under the hood' },
-  { id:'equations', title:'Equations That Changed the World', date:'2026-12-08', mins:4,
-    url:'blog/equations-that-changed-the-world/', sketch:'eras',
+  { id:'equations', no:1, title:'Equations That Changed the World', date:'2026-12-08', mins:4, shelf:'technical',
+    url:'blog/equations-that-changed-the-world/', cover:'eras',
+    keys:'maths math physics history pythagoras newton maxwell einstein schrodinger shannon chaos',
     blurb:'Seventeen lines of maths, from Pythagoras to chaos theory: what each one says, and what it set in motion' },
-];
+].sort((a, b) => b.date.localeCompare(a.date) || b.no - a.no);
 
 /* ── site directory: the footer's columns, laid out the way Apple ends its
    home page. Each column stacks one or more sections. A section names guide
@@ -3543,68 +3791,202 @@ apps.forEach(a => {
     : nLive ? 'Live' : 'In development';
 }
 
-/* ── post cards ──
-   Each post's foot sketch (its `sketch` key) is the post in miniature.
-   eras: the equations' timeline, one stem far out at 530 BC, then the
-   other sixteen crowded into the last 400 years.
-   box: einsum's box of products, a 3×3×3 cube squashed along one letter
-   onto a 3×3 floor, where one cell is lit. */
-const gridBlog = document.getElementById('grid-blog');
-const ERAS = (() => {
-  const x = y => (4 + (y + 600) / 2630 * 102).toFixed(1);
-  const years = [1614, 1668, 1687, 1746, 1750, 1751, 1809, 1822, 1845, 1865, 1865, 1905, 1926, 1948, 1973, 1976];
-  const ticks = years.map((y, i) => 'M' + x(y) + ' 34 V' + (27 - (i % 3) * 7)).join(' ');
-  return '<svg class="app-spark" viewBox="0 0 112 40" aria-hidden="true">' +
-    '<path class="line" d="M2 34 H110"/>' +
-    '<path class="line" d="M' + x(-530) + ' 34 V22"/><circle class="dot" cx="' + x(-530) + '" cy="18" r="3"/>' +
-    '<path class="line tick" d="' + ticks + '"/></svg>';
+/* ── blog shelf ──
+   Every post is an album on a shelf, newest first, its cover drawn here
+   (COVERS, keyed by `cover`) so a new post needs no image. Three filters
+   combine: the shelf (technical, leisure), the archive rail (a year, or a
+   month of it) and the search box; the counts beside each choice follow
+   the other two, so a choice that would show nothing says so first. */
+const COVERS = (() => {
+  const SG = 'font-family="Space Grotesk, sans-serif"', MONO = 'font-family="JetBrains Mono, monospace"';
+  const corner = (p, ink) =>
+    `<text x="14" y="22" ${MONO} font-size="8.5" font-weight="500" letter-spacing="1.4" fill="${ink}" opacity=".8">KS–${String(p.no).padStart(3, '0')}</text>` +
+    `<text x="186" y="22" text-anchor="end" ${MONO} font-size="8.5" font-weight="500" letter-spacing="1.4" fill="${ink}" opacity=".8">${p.shelf.toUpperCase()}</text>`;
+  const title = (lines, ink, size = 17, extra = '') => lines.map((l, i) =>
+    `<text x="14" y="${186 - (lines.length - 1 - i) * size * 1.08}" ${SG} font-size="${size}" font-weight="600" letter-spacing="-.4" fill="${ink}" ${extra}>${l}</text>`).join('');
+  return {
+    /* the equations' timeline: one stem out at 530 BC, sixteen crowded into the last four centuries */
+    eras: p => {
+      const x = y => 18 + (y + 600) / 2630 * 166;
+      const years = [1614, 1668, 1687, 1746, 1750, 1751, 1809, 1822, 1845, 1865, 1865, 1905, 1926, 1948, 1973, 1976];
+      const stems = years.map((y, i) => `<path d="M${x(y).toFixed(1)} 128 V${(110 - (i % 4) * 14 - (i % 3) * 5).toFixed(0)}" stroke="#F4EBD9" stroke-width="1.6"/>`).join('');
+      return `<rect width="200" height="200" fill="#16213E"/>` +
+        `<circle cx="${x(-530).toFixed(1)}" cy="60" r="44" fill="none" stroke="#F2B33D" stroke-opacity=".18"/>` +
+        `<path d="M14 128 H186" stroke="#F4EBD9" stroke-width="1.6"/>` +
+        `<path d="M${x(-530).toFixed(1)} 128 V72" stroke="#F2B33D" stroke-width="1.8"/><circle cx="${x(-530).toFixed(1)}" cy="66" r="6" fill="#F2B33D"/>` + stems +
+        `<text x="14" y="142" ${MONO} font-size="7.5" fill="#F4EBD9" opacity=".6">530 BC</text><text x="186" y="142" text-anchor="end" ${MONO} font-size="7.5" fill="#F4EBD9" opacity=".6">1976</text>` +
+        corner(p, '#F4EBD9') + title(['Equations That', 'Changed the World'], '#F4EBD9', 16.5);
+    },
+    /* einsum's box of products, squashed along one letter onto a lit floor */
+    einsum: p => {
+      const ink = '#16120C', o = 20, s = 54, X = 22, Y = 50;
+      const g = [];
+      for (let k = 1; k < 3; k++) {
+        const d = s * k / 3, e = o * k / 3;
+        g.push(`M${X + d} ${Y} V${Y + s}`, `M${X} ${Y + d} H${X + s}`,                         // front
+          `M${X + d} ${Y} l${o} ${-o}`, `M${X + e} ${Y - e} H${X + s + e}`,                      // top
+          `M${X + s} ${Y + d} l${o} ${-o}`, `M${X + s + e} ${Y - e} V${Y + s - e}`);              // side
+      }
+      const fx = 118, fy = 112, fw = 54, fo = 20;
+      const fg = [];
+      for (let k = 1; k < 3; k++) { const d = fw * k / 3, e = fo * k / 3; fg.push(`M${fx + d} ${fy} l${fo} ${-fo}`, `M${fx + e} ${fy - e} H${fx + fw + e}`); }
+      const c = fw / 3, ce = fo / 3;
+      return `<rect width="200" height="200" fill="#F2C14E"/>` +
+        `<path d="M${X} ${Y} H${X + s} V${Y + s} H${X} Z M${X} ${Y} l${o} ${-o} H${X + s + o} V${Y + s - o} L${X + s} ${Y + s} M${X + s} ${Y} l${o} ${-o}" fill="none" stroke="${ink}" stroke-width="1.8" stroke-linejoin="round"/>` +
+        `<path d="${g.join(' ')}" stroke="${ink}" stroke-width=".9"/>` +
+        `<path d="M98 76 H112 M107 71 L112 76 L107 81" fill="none" stroke="${ink}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>` +
+        `<path d="M${fx + c + ce} ${fy - ce} h${c} l${ce} ${-ce} h${-c} Z" fill="#D64933"/>` +
+        `<path d="M${fx} ${fy} H${fx + fw} l${fo} ${-fo} H${fx + fo} Z" fill="none" stroke="${ink}" stroke-width="1.8" stroke-linejoin="round"/>` +
+        `<path d="${fg.join(' ')}" stroke="${ink}" stroke-width=".9"/>` +
+        `<text x="14" y="146" ${MONO} font-size="10.5" font-weight="500" fill="${ink}">ijk,jk→i</text>` +
+        corner(p, ink) + title(['Einsum,', 'Visualized'], ink, 19);
+    },
+    /* a front page of the Prophet, folded, with its moving photograph */
+    prophet: p => {
+      const ink = '#1D1913', bars = [];
+      for (let r = 0; r < 6; r++) bars.push(`M98 ${76 + r * 8} H${172 - (r % 3) * 9}`);
+      return `<rect width="200" height="200" fill="#5A1C17"/>` +
+        `<g transform="rotate(-4 100 86)"><rect x="20" y="32" width="160" height="104" fill="#EFE6CF"/>` +
+        `<text x="100" y="52" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-weight="700" font-size="15" fill="${ink}">The Daily Prophet</text>` +
+        `<path d="M28 58 H172 M28 61 H172" stroke="${ink}" stroke-width=".8"/>` +
+        `<rect x="28" y="66" width="60" height="62" fill="${ink}"/>` +
+        `<path d="M62 71 L48 98 H58 L51 122 L74 89 H63 L71 71 Z" fill="#E9C46A"/>` +
+        `<text x="98" y="71" font-family="Georgia, serif" font-weight="700" font-size="8.5" fill="${ink}">YEAR BY YEAR</text>` +
+        `<path d="${bars.join(' ')}" stroke="${ink}" stroke-width="2.6" stroke-opacity=".32"/>` +
+        `<path d="M20 84 H180" stroke="#000" stroke-opacity=".07" stroke-width="2"/></g>` +
+        corner(p, '#F2E4C4') + title(['Harry Potter,', 'Year by Year'], '#F2E4C4', 17.5);
+    },
+    /* a comic cover: speed lines, a starburst, an iron mask */
+    doom: p => {
+      let rays = '';
+      for (let k = 0; k < 36; k++) { const a = k / 36 * Math.PI * 2, b = a + .07; rays += `M100 92 L${(100 + 190 * Math.cos(a)).toFixed(1)} ${(92 + 190 * Math.sin(a)).toFixed(1)} L${(100 + 190 * Math.cos(b)).toFixed(1)} ${(92 + 190 * Math.sin(b)).toFixed(1)} Z `; }
+      const burst = Array.from({ length: 28 }, (_, k) => { const a = k / 28 * Math.PI * 2, r = k % 2 ? 46 : 62; return (100 + r * Math.cos(a)).toFixed(1) + ',' + (90 + r * Math.sin(a)).toFixed(1); }).join(' ');
+      return `<defs><pattern id="cv-dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.4" fill="#000" fill-opacity=".22"/></pattern></defs>` +
+        `<rect width="200" height="200" fill="#C8231B"/><path d="${rays}" fill="#FFD31A" fill-opacity=".16"/><rect width="200" height="200" fill="url(#cv-dots)"/>` +
+        `<polygon points="${burst}" fill="#FFD31A" stroke="#161311" stroke-width="2.5" stroke-linejoin="round"/>` +
+        `<path d="M72 128 V86 C72 58 128 58 128 86 V128 Z" fill="#1F6B37" stroke="#161311" stroke-width="2.5"/>` +
+        `<path d="M82 124 V90 C82 72 118 72 118 90 V124 Z" fill="#0E0E0E"/>` +
+        `<path d="M86 84 H114 V108 C114 116 106 120 100 120 C94 120 86 116 86 108 Z" fill="#8B9096" stroke="#161311" stroke-width="2"/>` +
+        `<rect x="89" y="92" width="9" height="4" rx="2" fill="#5CFF8A"/><rect x="102" y="92" width="9" height="4" rx="2" fill="#5CFF8A"/>` +
+        `<path d="M94 108 V114 M98 108 V114 M102 108 V114 M106 108 V114" stroke="#161311" stroke-width="1.6"/>` +
+        corner(p, '#FFF6D8') +
+        title(['The Road to', 'Doomsday!'], '#FFD31A', 21, 'stroke="#161311" stroke-width="4" paint-order="stroke" stroke-linejoin="round"');
+    }
+  };
 })();
-const BOX = (() => {
-  /* cube: front face 24 px, depth drawn as a (+10, -10) offset */
-  const t = 10 / 3, f = v => +v.toFixed(2);
-  const cube = 'M4 14 H28 V38 H4 Z M4 14 L14 4 H38 V28 L28 38 M28 14 L38 4';
-  const grid = [
-    'M12 14 V38 M20 14 V38 M4 22 H28 M4 30 H28',                         // front face
-    'M12 14 L22 4 M20 14 L30 4',                                            // top, across
-    'M' + f(4 + t) + ' ' + f(14 - t) + ' H' + f(28 + t) +
-      ' M' + f(4 + 2 * t) + ' ' + f(14 - 2 * t) + ' H' + f(28 + 2 * t),     // top, in depth
-    'M' + f(28 + t) + ' ' + f(14 - t) + ' V' + f(38 - t) +
-      ' M' + f(28 + 2 * t) + ' ' + f(14 - 2 * t) + ' V' + f(38 - 2 * t),    // side, in depth
-    'M28 22 L38 12 M28 30 L38 20'                                           // side, across
-  ].join(' ');
-  const floor = 'M70 34 H94 L104 24 H80 Z';
-  const floorGrid = 'M78 34 L88 24 M86 34 L96 24' +
-    ' M' + f(70 + t) + ' ' + f(34 - t) + ' H' + f(94 + t) +
-    ' M' + f(70 + 2 * t) + ' ' + f(34 - 2 * t) + ' H' + f(94 + 2 * t);
-  return '<svg class="app-spark" viewBox="0 0 112 40" aria-hidden="true">' +
-    '<path class="line" d="' + cube + '"/><path class="line tick" d="' + grid + '"/>' +
-    '<path class="line" d="M46 22 H62 M57 17 L62 22 L57 27"/>' +
-    '<path class="line" d="' + floor + '"/><path class="line tick" d="' + floorGrid + '"/>' +
-    '<circle class="dot beat" cx="87" cy="29" r="2.4"/></svg>';
-})();
-const SKETCHES = { eras: ERAS, box: BOX };
-const fmtDate = d => new Date(d + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 
-posts.forEach(p => {
-  const card = el('article', 'card-app is-live card-post');
-  card.id = 'post-' + p.id;
-  const body = el('div', 'card-body');
-  body.appendChild(el('p', 'post-meta', fmtDate(p.date) + ' · ' + p.mins + ' min read'));
-  body.appendChild(el('h3', 'card-title', p.title));
-  body.appendChild(el('p', 'card-desc', p.blurb));
-  card.appendChild(body);
-  const foot = el('div', 'app-foot');
-  /* the link stretches over the whole card (see .app-open::after) */
-  const open = el('a', 'app-open', 'Read →');
-  open.href = p.url;
-  open.setAttribute('aria-label', 'Read ' + p.title);
-  foot.appendChild(open);
-  foot.insertAdjacentHTML('beforeend', SKETCHES[p.sketch] || ERAS);
-  card.appendChild(foot);
-  gridBlog.appendChild(card);
+const blog = { shelf: 'all', period: 'all', q: '', limit: 8 };
+const BLOG_PAGE = 8;
+const SHELF_NAMES = { all: 'All', technical: 'Technical', leisure: 'Leisure' };
+const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const fmtDate = d => new Date(d + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+const fold = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’'‘]/g, '');
+posts.forEach(p => { p.hay = fold([p.title, p.blurb, p.keys, p.shelf, fmtDate(p.date), MONTH_NAMES[+p.date.slice(5, 7) - 1]].join(' ')); });
+
+const gridBlog = document.getElementById('grid-blog');
+const qInput = document.getElementById('blog-q');
+const albums = posts.map(p => {
+  const a = el('article', 'album');
+  a.id = 'post-' + p.id;
+  const link = el('a', 'album-link');
+  link.href = p.url;
+  const cover = el('div', 'cover');
+  cover.innerHTML = '<svg viewBox="0 0 200 200" aria-hidden="true">' + (COVERS[p.cover] || COVERS.eras)(p) + '</svg>';
+  link.appendChild(cover);
+  link.appendChild(el('h3', 'album-title', p.title));
+  a.appendChild(link);
+  a.appendChild(el('p', 'album-meta', fmtDate(p.date) + ' · ' + p.mins + ' min read'));
+  a.appendChild(el('p', 'album-desc', p.blurb));
+  gridBlog.appendChild(a);
+  return a;
 });
-document.getElementById('blog-stage').textContent =
-  'Short essays · ' + posts.length + (posts.length === 1 ? ' post' : ' posts');
+
+const terms = () => fold(blog.q).split(/\s+/).filter(Boolean);
+const matches = (p, f) => (f.shelf === 'all' || p.shelf === f.shelf) &&
+  (f.period === 'all' || p.date.startsWith(f.period)) && f.terms.every(t => p.hay.includes(t));
+const count = over => { const f = Object.assign({ shelf: blog.shelf, period: blog.period, terms: terms() }, over); return posts.filter(p => matches(p, f)).length; };
+
+/* shelves */
+const shelvesEl = document.getElementById('blog-shelves');
+Object.keys(SHELF_NAMES).forEach(k => {
+  const b = el('button', 'shelf-btn', SHELF_NAMES[k]);
+  b.type = 'button'; b.dataset.shelf = k;
+  b.appendChild(el('span'));
+  b.addEventListener('click', () => { blog.shelf = k; blog.limit = BLOG_PAGE; renderBlog(); });
+  shelvesEl.appendChild(b);
+});
+
+/* archive rail: years, and the months of the open year */
+const railEl = document.getElementById('blog-rail');
+const years = [...new Set(posts.map(p => p.date.slice(0, 4)))];
+function railButton(period, label, cls) {
+  const b = el('button', 'rail-btn' + (cls ? ' ' + cls : ''), label);
+  b.type = 'button'; b.dataset.period = period;
+  b.appendChild(el('span'));
+  b.addEventListener('click', () => { blog.period = blog.period === period && period !== 'all' ? 'all' : period; blog.limit = BLOG_PAGE; renderBlog(); });
+  return b;
+}
+function buildRail() {
+  railEl.textContent = '';
+  const all = el('li'); all.appendChild(railButton('all', 'All posts')); railEl.appendChild(all);
+  const open = blog.period === 'all' ? years[0] : blog.period.slice(0, 4);
+  years.forEach(y => {
+    const li = el('li');
+    li.appendChild(railButton(y, y, 'yr'));
+    if (y === open) {
+      const ul = el('ul');
+      [...new Set(posts.filter(p => p.date.startsWith(y)).map(p => p.date.slice(0, 7)))].forEach(m => {
+        const mi = el('li'); mi.appendChild(railButton(m, MONTH_NAMES[+m.slice(5) - 1])); ul.appendChild(mi);
+      });
+      li.appendChild(ul);
+    }
+    railEl.appendChild(li);
+  });
+}
+
+function renderBlog() {
+  buildRail();
+  railEl.querySelectorAll('.rail-btn').forEach(b => {
+    const n = count({ period: b.dataset.period });
+    b.lastChild.textContent = n;
+    b.setAttribute('aria-pressed', String(b.dataset.period === blog.period));
+    b.disabled = !n && b.dataset.period !== blog.period;
+  });
+  shelvesEl.querySelectorAll('.shelf-btn').forEach(b => {
+    b.lastChild.textContent = count({ shelf: b.dataset.shelf });
+    b.setAttribute('aria-pressed', String(b.dataset.shelf === blog.shelf));
+  });
+  const f = { shelf: blog.shelf, period: blog.period, terms: terms() };
+  let shown = 0, total = 0;
+  posts.forEach((p, i) => {
+    const ok = matches(p, f);
+    if (ok) total++;
+    const show = ok && shown < blog.limit;
+    if (show) shown++;
+    albums[i].hidden = !show;
+  });
+  const filtered = blog.shelf !== 'all' || blog.period !== 'all' || f.terms.length;
+  const where = blog.period === 'all' ? '' : ' · ' + (blog.period.length === 4 ? blog.period : MONTH_NAMES[+blog.period.slice(5) - 1] + ' ' + blog.period.slice(0, 4));
+  document.getElementById('blog-count').textContent = (filtered ? total + ' of ' + posts.length + ' posts' : total + (total === 1 ? ' post' : ' posts')) + where;
+  const empty = document.getElementById('blog-empty');
+  empty.hidden = total > 0;
+  if (!total) document.getElementById('blog-empty-t').textContent = blog.q.trim() ? 'No posts match “' + blog.q.trim() + '”.' : 'No posts here yet.';
+  const more = document.getElementById('blog-more');
+  more.hidden = total <= shown;
+  more.textContent = 'Show ' + Math.min(BLOG_PAGE, total - shown) + ' more';
+}
+qInput.addEventListener('input', () => { blog.q = qInput.value; blog.limit = BLOG_PAGE; renderBlog(); });
+qInput.addEventListener('keydown', e => { if (e.key === 'Escape' && qInput.value) { e.stopPropagation(); qInput.value = ''; blog.q = ''; renderBlog(); } });
+document.getElementById('blog-clear').addEventListener('click', () => {
+  Object.assign(blog, { shelf: 'all', period: 'all', q: '', limit: BLOG_PAGE }); qInput.value = ''; renderBlog(); qInput.focus();
+});
+document.getElementById('blog-more').addEventListener('click', () => { blog.limit += BLOG_PAGE; renderBlog(); });
+renderBlog();
+{
+  const nT = posts.filter(p => p.shelf === 'technical').length;
+  document.getElementById('blog-stage').textContent = posts.length + (posts.length === 1 ? ' post' : ' posts') +
+    ' · ' + nT + ' technical · ' + (posts.length - nT) + ' leisure';
+}
 
 /* ── site directory (footer): built from the same data as the cards, so it
    lists exactly what the page shows. Plain headed lists, never folded. ── */
@@ -3639,7 +4021,10 @@ document.getElementById('blog-stage').textContent =
       if (a.url) { const l = link(a.label, a.url, !a.local); if (a.local) l.dataset.launch = ''; out.push(l); }
       else { const sp = el('span', 'dir-off', a.label); sp.appendChild(el('span', 'dir-tag', 'soon')); out.push(sp); }
     });
-    if (sec.list === 'posts') posts.forEach(p => out.push(link(p.title, p.url)));
+    if (sec.list === 'posts') {   /* the latest few; the shelf has the rest */
+      posts.slice(0, 5).forEach(p => out.push(link(p.title, p.url)));
+      if (posts.length > 5) out.push(link('All ' + posts.length + ' posts', '#blogs'));
+    }
     (sec.links || []).forEach(l => out.push(link(l.t, l.u, l.ext)));
     return out;
   };
@@ -3951,7 +4336,7 @@ const arrival = (() => {
 (function () {
   const root = document.documentElement;
   const UI = '.topbar, .hero-title, .hero-sub, .section-head, .section > .section-title, ' +
-             '.apps-stage, .grid > *, .wip-banner, .about, .site-foot';
+             '.apps-stage, .grid > *, .blog-search, .blog-rail, .blog-bar, .shelf > *, .wip-banner, .about, .site-foot';
   const RIPPLE = 460, FADE = 550;                      /* ms: longest wait, and each fade */
 
   function launch(url, from) {

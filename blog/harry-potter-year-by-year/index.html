@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harry Potter, Year by Year — Karamjot Singh</title>
+<meta name="description" content="All eight Harry Potter films, year by year, as front pages of the Daily Prophet: what happened, who matters, the seven Horcruxes, the Deathly Hallows and Snape's story in order, before HBO starts again on Christmas Day.">
+<meta name="author" content="Karamjot Singh">
+<meta name="theme-color" content="#1c140b">
+<link rel="canonical" href="https://divine-benevolence.github.io/blog/harry-potter-year-by-year/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Karamjot Singh">
+<meta property="og:url" content="https://divine-benevolence.github.io/blog/harry-potter-year-by-year/">
+<meta property="og:image" content="https://divine-benevolence.github.io/blog/harry-potter-year-by-year/cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Harry Potter, Year by Year: a front page of the Daily Prophet with a sepia moving photograph.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Harry Potter, Year by Year">
+<meta property="og:description" content="Eight films, seven school years, one dark lord: the whole story as nine front pages of the Daily Prophet, before HBO tells it again.">
+<meta property="article:published_time" content="2026-12-17">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cstyle%3Epath%7Bstroke:%230E0E0E%7D@media(prefers-color-scheme:dark)%7Bpath%7Bstroke:%23F5F5F5%7D%7D%3C/style%3E%3Cpath d='M33 5Q30 31.5 15.7 54Q40.7 43.7 58.2 23Q32 17 6.3 25Q29.7 35.2 45.8 55' fill='none' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Holtwood+One+SC&display=swap">
+<style>
+/* ═══════════════════════════════════════════════════════════════════════
+   HARRY POTTER, YEAR BY YEAR — as the Daily Prophet printed it
+
+   One front page per film, laid on a desk, in the order they came out.
+   The films lose their colour as the story darkens, and so does the
+   newsprint: fresh cream in year one, grey and foxed by the last, with
+   the lamp on the desk going from candle-gold to ash behind it (see
+   DESK in the script). After the last edition come the supplements.
+   It scrolls like any page. The words live in films.js.
+   ═══════════════════════════════════════════════════════════════════════ */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+@property --s1 { syntax: '<color>'; inherits: false; initial-value: #4a2c10; }
+@property --s2 { syntax: '<color>'; inherits: false; initial-value: #140b04; }
+@property --s3 { syntax: '<color>'; inherits: false; initial-value: #ffd48a; }
+
+:root {
+  --ink: #1d1913;
+  --ink-2: #4a4234;
+  --red: #9a2117;
+  --paper: #F3EAD2;
+  --black: 'UnifrakturMaguntia', 'Old English Text MT', serif;
+  --serif: 'Old Standard TT', 'Times New Roman', Georgia, serif;
+  --fell: 'IM Fell English', Georgia, serif;
+  --sc: 'IM Fell English SC', Georgia, serif;
+  --wood: 'Holtwood One SC', 'Rockwell', serif;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .24 0 0 0 0 .12 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --blotch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='700'%3E%3Cfilter id='b' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .14 0 0 -1.6 0 .95'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E");
+}
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 76px; background: #140d07; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { font-family: var(--serif); color: var(--ink); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: inherit; }
+img, svg { display: block; }
+::selection { background: #1d1913; color: #F3EAD2; }
+:focus-visible { outline: 2px solid #E9C46A; outline-offset: 3px; }
+.wrap { width: min(1240px, 100% - 40px); margin-inline: auto; }
+
+/* ══════════════════════════════════════════════════ THE DESK, BEHIND ═ */
+.desk { position: fixed; inset: 0; z-index: -2; pointer-events: none;
+  background:
+    radial-gradient(70% 55% at 50% -8%, color-mix(in oklab, var(--s3) 55%, transparent) 0%, transparent 70%),
+    radial-gradient(130% 110% at 50% 20%, var(--s1) 0%, var(--s2) 78%);
+  transition: --s1 1.6s var(--ease), --s2 1.6s var(--ease), --s3 1.6s var(--ease); }
+.desk::before { content: ''; position: absolute; inset: 0; opacity: .5;
+  background: repeating-linear-gradient(91deg, rgba(0,0,0,.18) 0 1px, transparent 1px 7px, rgba(255,255,255,.025) 7px 8px, transparent 8px 19px),
+              repeating-linear-gradient(89.3deg, transparent 0 40px, rgba(0,0,0,.12) 40px 42px, transparent 42px 130px); }
+.desk::after { content: ''; position: absolute; inset: 0; background: radial-gradient(120% 90% at 50% 40%, transparent 50%, rgba(0,0,0,.55) 100%); }
+
+/* ══════════════════════════════════════════════════════════ TOP BAR ═ */
+.topbar { position: sticky; top: 0; z-index: 50; background: #EFE5CB; border-bottom: 1px solid var(--ink); box-shadow: 0 3px 0 -1px #EFE5CB, 0 4px 0 -1px var(--ink), 0 10px 24px -12px rgba(0,0,0,.7); }
+.topbar-inner { max-width: 1240px; margin: 0 auto; padding: 8px max(20px, env(safe-area-inset-right)) 7px max(20px, env(safe-area-inset-left)); display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; min-width: 0; }
+.brand-mark { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); display: grid; place-items: center; }
+.brand-mark svg { width: 19px; height: 19px; }
+.brand-mark path { stroke: #EFE5CB; }
+.topbar-name { font-family: var(--sc); font-size: 17px; letter-spacing: .04em; white-space: nowrap; }
+.hud { display: flex; align-items: center; gap: 14px; }
+.hud-year { font-family: var(--sc); font-size: 16px; letter-spacing: .1em; white-space: nowrap; }
+.hud-hx { display: flex; gap: 6px; }
+.hud-hx i { position: relative; width: 19px; height: 19px; color: var(--ink); opacity: .18; transition: opacity .6s var(--ease), color .6s var(--ease); }
+.hud-hx i svg { width: 19px; height: 19px; }
+.hud-hx i.known { opacity: 1; color: var(--red); }
+.hud-hx i.gone { opacity: .5; }
+.hud-hx i.gone::after { content: ''; position: absolute; left: -3px; right: -3px; top: 50%; height: 1.6px; background: var(--ink); transform: rotate(-35deg); }
+.topbar-links { display: flex; gap: 18px; font-family: var(--sc); font-size: 17px; }
+.topbar-links a { text-decoration: none; }
+.topbar-links a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.progress { position: absolute; left: 0; right: 0; bottom: -5px; height: 2px; }
+.progress i { display: block; height: 100%; width: 0; background: var(--red); }
+@media (max-width: 760px) { .topbar-name, .hud-year { display: none; } }
+@media (max-width: 400px) { .hud-hx i, .hud-hx i svg { width: 15px; height: 15px; } .hud-hx { gap: 4px; } .topbar-links { gap: 12px; font-size: 15px; } }
+
+/* ═════════════════════════════════════════════════════ THE NEWSPRINT ═ */
+.ed { position: relative; margin-top: 78px; scroll-margin-top: 70px; }
+.paper { position: relative; --pp: var(--paper); background-color: var(--pp); color: var(--ink); padding: 26px 36px 30px;
+  box-shadow: 0 1px 1px rgba(255,255,255,.35) inset, 0 2px 3px rgba(0,0,0,.35), 0 34px 60px -26px rgba(0,0,0,.85); }
+/* the sheet underneath, a little askew */
+.paper::before { content: ''; position: absolute; inset: 8px -7px -9px 7px; z-index: -1; background: color-mix(in oklab, var(--pp) 82%, #3a2a14); transform: rotate(.7deg); box-shadow: 0 20px 40px -20px rgba(0,0,0,.8); }
+/* grain, age blotches and the fold across the middle */
+.paper::after { content: ''; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: multiply;
+  background:
+    linear-gradient(to bottom, transparent calc(50% - 2px), rgba(60,40,15,.10) 50%, rgba(255,255,255,.35) calc(50% + 1px), transparent calc(50% + 4px)),
+    var(--blotch) center / 700px 700px, var(--grain);
+  opacity: var(--age, .4); }
+.paper > * { position: relative; z-index: 1; }
+
+/* masthead */
+.mast { display: grid; grid-template-columns: 178px minmax(0, 1fr) 178px; align-items: center; gap: 18px; }
+.ear { border: 1px solid var(--ink); padding: 7px 10px 8px; font-family: var(--fell); font-style: italic; font-size: 14px; line-height: 1.28; text-align: center; }
+.ear b { display: block; font-family: var(--sc); font-style: normal; font-weight: 400; font-size: 14px; letter-spacing: .14em; border-bottom: 1px solid; padding-bottom: 3px; margin-bottom: 5px; }
+.ear big { display: block; font-family: var(--serif); font-style: normal; font-weight: 700; font-size: 22px; line-height: 1.05; }
+.mast-c { text-align: center; min-width: 0; }
+.mast-tag { display: flex; align-items: center; justify-content: center; gap: 12px; font-family: var(--sc); font-size: 13.5px; letter-spacing: .2em; }
+.mast-tag::before, .mast-tag::after { content: '❦'; font-size: 14px; }
+.mast-name { display: block; font-family: var(--black); font-weight: 400; font-size: clamp(44px, 7.2vw, 98px); line-height: 1.02; letter-spacing: .005em; margin-top: 2px; filter: url(#ink); white-space: nowrap; }
+.dateline { position: relative; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 10px; padding: 6px 2px 4px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink);
+  font-family: var(--sc); font-size: 15px; letter-spacing: .1em; }
+.dateline::before { content: ''; position: absolute; left: 0; right: 0; top: -6px; border-top: 3px solid var(--ink); }
+.dateline span:nth-child(2) { text-align: center; }
+
+/* the film, and the headline */
+.flag { display: flex; justify-content: center; align-items: baseline; flex-wrap: wrap; column-gap: 16px; row-gap: 2px; margin-top: 14px; padding: 7px 16px 6px; background: var(--ink); color: var(--pp);
+  font-family: var(--sc); font-weight: 400; font-size: 15px; letter-spacing: .16em; text-align: center; }
+.flag i { font-family: var(--serif); font-size: 22px; letter-spacing: 0; }
+.hed { font-family: var(--serif); font-weight: 700; text-transform: uppercase; text-align: center; font-size: clamp(40px, 6.6vw, 98px); line-height: .93; letter-spacing: -.012em; margin: 20px auto 10px; max-width: 1100px; text-wrap: balance; filter: url(#ink); }
+.deck { font-family: var(--serif); font-style: italic; text-align: center; font-size: clamp(18px, 1.85vw, 24px); line-height: 1.3; max-width: 880px; margin: 0 auto 18px; text-wrap: balance; }
+
+/* three columns */
+.ed-body { display: grid; grid-template-columns: 282px minmax(0, 1fr) 262px; border-top: 1px solid var(--ink); padding-top: 16px; }
+.col { padding: 0 22px; min-width: 0; }
+.col:first-child { padding-left: 0; }
+.col:last-child { padding-right: 0; }
+.col + .col { border-left: 1px solid var(--ink); }
+.kick { font-family: var(--sc); font-weight: 400; font-size: 15px; letter-spacing: .16em; text-align: center; padding: 5px 0 3px; border-top: 3px double var(--ink); border-bottom: 1px solid var(--ink); margin-bottom: 10px; }
+
+/* the moving photograph */
+.photo { margin: 0; }
+.ph { position: relative; overflow: hidden; aspect-ratio: 4 / 5; border: 1px solid var(--ink); background: #2a2218; }
+.ph svg { width: 100%; height: 100%; filter: grayscale(1) sepia(.5) contrast(1.12) brightness(1.1); transform: scale(1.03); transform-origin: 50% 46%; will-change: transform; }
+.ph::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(120% 95% at 50% 45%, transparent 55%, rgba(20,14,8,.55) 100%), var(--grain); mix-blend-mode: multiply; }
+.ph::after { content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: #fff6dc; opacity: 0; }
+.live .ph svg { animation: breathe 11s ease-in-out infinite; }
+.live .ph::after { animation: loop 11s linear infinite; }
+@keyframes breathe { 0%, 100% { transform: scale(1.03) translate(0, 0); } 45% { transform: scale(1.09) translate(-1.4%, .9%); } 70% { transform: scale(1.07) translate(1%, -.6%) rotate(-.4deg); } }
+@keyframes loop { 0%, 97% { opacity: 0; } 98% { opacity: .22; } 99.4% { opacity: .06; } }
+.photo figcaption { font-family: var(--fell); font-style: italic; font-size: 15px; line-height: 1.35; margin-top: 7px; }
+.photo .credit { display: block; font-family: var(--sc); font-style: normal; font-size: 12px; letter-spacing: .12em; text-align: right; color: var(--ink-2); margin-top: 3px; }
+.facts { margin-top: 12px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 8px 0 7px; display: grid; gap: 6px; }
+.facts div { display: grid; grid-template-columns: 96px 1fr; gap: 8px; align-items: baseline; }
+.facts dt { font-family: var(--sc); font-size: 13px; letter-spacing: .12em; }
+.facts dd { font-family: var(--serif); font-size: 15px; line-height: 1.3; }
+.facts dd.big { font-weight: 700; font-size: 17px; }
+
+/* stop press: the year's twist, in red ink */
+.stop { margin-top: 16px; border: 2px solid var(--ink); padding: 12px 13px 13px; }
+.stop .lbl { display: inline-block; font-family: var(--sc); font-size: 15px; letter-spacing: .18em; color: var(--red); border: 2px solid var(--red); padding: 3px 9px 1px; transform: rotate(-2.5deg); margin-bottom: 9px; mix-blend-mode: multiply; }
+.stop p { font-family: var(--serif); font-weight: 700; font-size: 17px; line-height: 1.36; }
+
+/* the story */
+.byline { font-family: var(--sc); font-size: 14px; letter-spacing: .12em; text-align: center; padding-bottom: 7px; margin-bottom: 12px; border-bottom: 1px solid var(--ink); }
+.story { columns: 2 250px; column-gap: 26px; column-rule: 1px solid rgba(29,25,19,.55); }
+.story p { font-family: var(--serif); font-size: 17px; line-height: 1.52; text-indent: 1.4em; }
+.story p:first-child { text-indent: 0; }
+.story p:first-child::first-letter { float: left; font-family: var(--serif); font-weight: 700; font-size: 4.6em; line-height: .8; padding: 6px 8px 0 0; margin-left: -1px; }
+.jump { display: block; margin-top: 14px; padding-top: 7px; border-top: 1px solid var(--ink); font-family: var(--fell); font-style: italic; font-size: 15px; text-align: right; text-decoration: none; }
+.jump:hover { text-decoration: underline; }
+
+/* persons of interest */
+.poi ul { list-style: none; }
+.poi li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 11px; padding: 9px 0 10px; border-bottom: 1px dotted rgba(29,25,19,.55); }
+.poi li:last-child { border-bottom: 0; }
+.shield { width: 30px; height: 36px; margin-top: 2px; }
+.poi b { font-family: var(--serif); font-weight: 700; font-size: 16.5px; line-height: 1.2; }
+.poi .who { display: block; font-family: var(--fell); font-style: italic; font-size: 14px; color: var(--ink-2); line-height: 1.3; }
+.poi p { font-size: 14.5px; line-height: 1.4; margin-top: 2px; }
+.tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+.tag { font-family: var(--sc); font-size: 12px; letter-spacing: .08em; padding: 1px 6px 0; border: 1px solid var(--ink); line-height: 1.35; }
+.tag-d { background: var(--ink); color: var(--pp); }
+.tag-v { color: var(--red); border-color: var(--red); }
+.tag-t { border-style: dashed; }
+
+/* the bottom of the page */
+.ed-foot { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 20px; padding-top: 14px; border-top: 3px double var(--ink); }
+.ed-foot > div { padding: 0 18px; min-width: 0; }
+.ed-foot > div:first-child { padding-left: 0; }
+.ed-foot > div:last-child { padding-right: 0; }
+.ed-foot > div + div { border-left: 1px solid var(--ink); }
+.ed-foot h3 { font-family: var(--sc); font-weight: 400; font-size: 14.5px; letter-spacing: .15em; border-bottom: 1px solid var(--ink); padding-bottom: 4px; margin-bottom: 9px; }
+.ed-foot p { font-size: 15px; line-height: 1.45; }
+.ed-foot p + p { margin-top: 7px; }
+.ed-foot .hx { display: grid; grid-template-columns: 22px 1fr; gap: 8px; margin-top: 9px; }
+.ed-foot .hx svg { width: 22px; height: 22px; color: var(--red); margin-top: 1px; }
+.obits { list-style: none; }
+.obits li { font-size: 15px; line-height: 1.4; padding-left: 15px; text-indent: -15px; }
+.obits li + li { margin-top: 6px; }
+.obits b { font-family: var(--sc); font-weight: 400; font-size: 16px; letter-spacing: .04em; }
+.none { font-family: var(--fell); font-style: italic; }
+.ad { border: 3px double var(--ink); outline: 1px solid var(--ink); outline-offset: 3px; margin: 4px; padding: 12px 12px 13px; text-align: center; }
+.ad .t { display: block; font-family: var(--wood); font-size: 19px; line-height: 1.12; letter-spacing: .02em; }
+.ad .o { display: block; font-size: 16px; margin: 4px 0 3px; }
+.ad p { font-family: var(--fell); font-style: italic; font-size: 15px !important; line-height: 1.35 !important; }
+
+/* edition by edition */
+.ministry .mast-tag { color: var(--red); }
+.ministry .band { display: block; margin: -4px 0 8px; padding: 4px 10px 3px; background: var(--ink); color: var(--pp); font-family: var(--sc); font-size: 14px; letter-spacing: .24em; text-align: center; }
+.ministry .hed { font-family: var(--wood); font-weight: 400; letter-spacing: .01em; font-size: clamp(40px, 6vw, 88px); line-height: 1; }
+.ministry .flag { background: var(--red); }
+.scorched { box-shadow: inset 0 0 70px rgba(70,30,6,.45), inset 0 0 14px rgba(40,16,2,.5), 0 2px 3px rgba(0,0,0,.35), 0 34px 60px -26px rgba(0,0,0,.85); }
+.ed.flash .paper { animation: flash 1.6s var(--ease); }
+@keyframes flash { 0% { box-shadow: 0 0 0 6px #E9C46A, 0 34px 60px -26px rgba(0,0,0,.85); } 100% { box-shadow: 0 0 0 0 transparent, 0 34px 60px -26px rgba(0,0,0,.85); } }
+
+/* ════════════════════════════════════════════════════ THE HERO PAGE ═ */
+.hero { padding-top: 34px; }
+.hero .ed { margin-top: 0; }
+.hero .hed { font-size: clamp(48px, 8.6vw, 128px); line-height: .9; margin-top: 22px; }
+.hero .hed small { display: block; font-size: .4em; letter-spacing: .01em; margin-top: 10px; font-style: italic; text-transform: none; font-weight: 400; }
+.intro p { font-size: 17.5px; }
+.brief { margin-top: 18px; border: 1px solid var(--ink); padding: 12px 14px 12px; }
+.brief ol { list-style: none; display: grid; grid-template-columns: 1fr 1fr; column-gap: 22px; }
+.brief li { display: grid; grid-template-columns: 46px 1fr; gap: 8px; padding: 7px 0; border-bottom: 1px dotted rgba(29,25,19,.5); font-size: 15px; line-height: 1.42; }
+.brief li:nth-last-child(-n+2) { border-bottom: 0; }
+.brief li span:first-child { font-family: var(--serif); font-weight: 700; font-size: 15px; }
+.inside ol { list-style: none; }
+.inside a { display: flex; align-items: baseline; gap: 6px; padding: 6px 0 5px; text-decoration: none; font-size: 15.5px; border-bottom: 1px dotted rgba(29,25,19,.45); }
+.inside a i { flex: 1; border-bottom: 1.5px dotted var(--ink-2); transform: translateY(-4px); min-width: 10px; }
+.inside a span:last-child { font-family: var(--sc); font-size: 13.5px; letter-spacing: .06em; white-space: nowrap; }
+.inside a:hover span:first-child { text-decoration: underline; text-underline-offset: 3px; }
+.inside .sup { margin-top: 12px; }
+.stops { display: flex; flex-wrap: wrap; gap: 8px; }
+.stops a { display: block; border: 1px solid var(--ink); padding: 6px 11px 5px; text-decoration: none; font-size: 15px; line-height: 1.25; background: rgba(255,255,255,.18); }
+.stops a small { display: block; font-family: var(--sc); font-size: 12.5px; letter-spacing: .08em; color: var(--ink-2); }
+.stops a:hover { background: var(--ink); color: var(--pp); }
+.stops a:hover small { color: inherit; }
+.hero .ed-foot { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+.hbo .t { font-size: 26px; }
+.hbo .count { display: inline-block; margin-top: 8px; font-family: var(--serif); font-weight: 700; font-style: normal; font-size: 17px; border-top: 1px solid; border-bottom: 1px solid; padding: 3px 10px 2px; }
+
+/* ═════════════════════════════════════════════════════ SUPPLEMENTS ═ */
+.sup-h { margin: 110px auto 0; text-align: center; color: #F1E4C4; }
+.sup-h p { font-family: var(--sc); font-size: 16px; letter-spacing: .3em; opacity: .8; }
+.sup-h h2 { font-family: var(--wood); font-weight: 400; font-size: clamp(30px, 4.6vw, 60px); line-height: 1.08; margin-top: 8px; text-wrap: balance; text-shadow: 0 3px 0 rgba(0,0,0,.4); }
+.sup-h .sub { font-family: var(--fell); font-style: italic; font-size: 19px; letter-spacing: 0; opacity: .85; margin-top: 8px; }
+
+/* wanted: seven posters pinned to the wall */
+.wanted { display: flex; flex-wrap: wrap; justify-content: center; gap: 34px 26px; margin-top: 40px; }
+.wanted .poster { flex: 0 1 calc((100% - 78px) / 4); min-width: 0; }
+.poster { position: relative; --pp: #EADBB4; background-color: var(--pp); padding: 20px 16px 16px; text-align: center; box-shadow: 0 2px 3px rgba(0,0,0,.4), 0 22px 34px -18px rgba(0,0,0,.9); transform: rotate(var(--r, 0deg)); }
+.poster::after { content: ''; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: multiply; background: var(--blotch) center / 500px 500px, var(--grain); opacity: .55; }
+.poster > * { position: relative; z-index: 1; }
+.poster .pin { position: absolute; z-index: 3; top: -7px; left: 50%; width: 15px; height: 15px; margin-left: -7px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f3d27a, #9b6d1d 60%, #4d340a); box-shadow: 0 3px 4px rgba(0,0,0,.55); }
+.poster .w { display: block; font-family: var(--wood); font-size: 36px; line-height: 1; letter-spacing: .03em; }
+.poster .no { display: block; font-family: var(--sc); font-size: 14px; letter-spacing: .2em; border-top: 1px solid; border-bottom: 1px solid; margin: 7px 0 12px; padding: 3px 0 1px; }
+.poster .oval { width: 108px; height: 108px; margin: 0 auto; border-radius: 50%; border: 2px solid var(--ink); outline: 1px solid var(--ink); outline-offset: 3px; display: grid; place-items: center; background: radial-gradient(circle at 50% 40%, rgba(255,255,255,.4), transparent 70%); }
+.poster .oval svg { width: 56px; height: 56px; }
+.poster h3 { font-family: var(--serif); font-weight: 700; text-transform: uppercase; font-size: 19px; line-height: 1.1; margin-top: 14px; }
+.poster .what { font-family: var(--fell); font-style: italic; font-size: 15px; line-height: 1.3; margin-top: 4px; }
+.poster dl { margin-top: 10px; border-top: 1px solid var(--ink); padding-top: 7px; text-align: left; display: grid; gap: 4px; }
+.poster dt { font-family: var(--sc); font-size: 12.5px; letter-spacing: .12em; }
+.poster dd { font-size: 14.5px; line-height: 1.3; margin-bottom: 3px; }
+.poster .stamp { position: absolute; z-index: 2; right: -6px; top: 72px; font-family: var(--wood); font-size: 18px; letter-spacing: .06em; color: var(--red); border: 3px solid var(--red); padding: 4px 8px 2px; transform: rotate(-16deg); mix-blend-mode: multiply; opacity: .88; }
+.poster a { display: inline-block; margin-top: 8px; font-family: var(--sc); font-size: 14px; letter-spacing: .1em; }
+.poster.self { --pp: #E5D6C4; }
+.poster.self .w { color: var(--red); }
+
+/* the Quibbler */
+.quib { --pp: #F4DE6B; --qi: #34204F; color: var(--qi); margin-top: 60px; padding: 0; overflow: hidden; }
+.quib::after { opacity: .3; }
+.q-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 26px; background: var(--qi); color: #F4DE6B; font-family: var(--sc); font-size: 15px; letter-spacing: .14em; }
+.q-name { display: block; text-align: center; font-family: var(--wood); font-size: clamp(54px, 9vw, 120px); line-height: 1; padding: 20px 10px 4px; color: var(--qi); }
+.q-name span { display: inline-block; }
+.q-hed { text-align: center; font-family: var(--serif); font-weight: 700; font-style: italic; font-size: clamp(24px, 3vw, 38px); line-height: 1.15; padding: 0 26px 22px; text-wrap: balance; }
+.q-body { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 34px; padding: 26px 34px 30px; background: #FBF3D2; border-top: 3px solid var(--qi); border-bottom: 3px solid var(--qi); margin: 0 26px; }
+.q-sigil { color: var(--qi); align-self: start; }
+.q-sigil svg { width: 100%; height: auto; }
+.q-sigil p { font-family: var(--fell); font-style: italic; font-size: 15px; line-height: 1.35; text-align: center; margin-top: 10px; }
+.q-list { list-style: none; counter-reset: h; }
+.q-list li { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 14px; padding: 14px 0; border-bottom: 1px dashed rgba(52,32,79,.5); }
+.q-list li:first-child { padding-top: 0; }
+.q-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+.q-list i svg { width: 42px; height: 42px; }
+.q-list h3 { font-family: var(--wood); font-weight: 400; font-size: 21px; line-height: 1.1; }
+.q-list p { font-size: 16.5px; line-height: 1.5; margin-top: 5px; }
+.q-foot { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 14px 26px 16px; font-family: var(--fell); font-style: italic; font-size: 16px; }
+.q-foot .upside { transform: rotate(180deg); font-family: var(--sc); font-style: normal; letter-spacing: .1em; font-size: 14px; }
+
+/* the obituary */
+.obit { margin-top: 60px; border: 11px solid var(--ink); outline: 1px solid var(--ink); outline-offset: -17px; padding: 34px 44px 38px; }
+.obit .o-k { text-align: center; font-family: var(--sc); font-size: 16px; letter-spacing: .34em; }
+.obit h2 { text-align: center; font-family: var(--serif); font-weight: 700; text-transform: uppercase; font-size: clamp(42px, 6vw, 84px); line-height: 1; margin-top: 8px; filter: url(#ink); }
+.obit .yrs { text-align: center; font-family: var(--serif); font-style: italic; font-size: 22px; margin-top: 6px; }
+.obit .role { text-align: center; font-family: var(--sc); font-size: 15px; letter-spacing: .14em; margin: 10px auto 0; padding: 6px 0 4px; border-top: 1px solid; border-bottom: 1px solid; max-width: 640px; }
+.o-body { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 34px; margin-top: 26px; }
+.o-body .photo .ph { aspect-ratio: 4 / 5; }
+.o-life { list-style: none; columns: 2 280px; column-gap: 30px; column-rule: 1px solid rgba(29,25,19,.5); }
+.o-life li { break-inside: avoid; display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 12px; padding: 0 0 14px; }
+.o-life span { font-family: var(--serif); font-weight: 700; font-size: 16px; line-height: 1.5; }
+.o-life p { font-size: 16.5px; line-height: 1.5; }
+.always { text-align: center; font-family: var(--black); font-size: clamp(48px, 6vw, 76px); line-height: 1; margin-top: 18px; padding-top: 22px; border-top: 3px double var(--ink); }
+.always small { display: block; font-family: var(--fell); font-style: italic; font-size: 17px; margin-top: 10px; }
+
+/* nineteen years later: the announcements */
+.ann { margin-top: 60px; }
+.ann .mast-name { font-size: clamp(36px, 5.2vw, 64px); }
+.ann-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-top: 18px; }
+.ann-cols > div { padding: 0 24px; }
+.ann-cols > div:first-child { padding-left: 0; }
+.ann-cols > div + div { border-left: 1px solid var(--ink); padding-right: 0; }
+.ann-cols ul { list-style: none; }
+.ann-cols li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; padding: 11px 0 12px; border-bottom: 1px solid rgba(29,25,19,.3); }
+.ann-cols li:last-child { border-bottom: 0; }
+.ann-cols b { font-family: var(--sc); font-weight: 400; font-size: 17px; letter-spacing: .05em; }
+.ann-cols p { font-size: 15.5px; line-height: 1.42; }
+.mem li { position: relative; }
+.mem { border: 2px solid var(--ink); outline: 1px solid var(--ink); outline-offset: 3px; padding: 4px 16px !important; margin-left: 24px; }
+.mem li { opacity: .95; }
+
+/* back page */
+.back { margin-top: 60px; }
+.back-cols { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); margin-top: 16px; }
+.back-cols > div { padding: 0 24px; min-width: 0; }
+.back-cols > div:first-child { padding-left: 0; }
+.back-cols > div + div { border-left: 1px solid var(--ink); padding-right: 0; }
+.gloss { columns: 2 260px; column-gap: 26px; column-rule: 1px solid rgba(29,25,19,.5); }
+.gloss div { break-inside: avoid; padding-bottom: 11px; }
+.gloss dt { font-family: var(--sc); font-size: 17px; letter-spacing: .05em; }
+.gloss dd { font-size: 15.5px; line-height: 1.45; }
+.ads { display: grid; gap: 18px; }
+.ads .ad { margin: 4px; }
+.ads .ad.key { background: var(--ink); color: var(--pp); outline-color: var(--ink); border-color: var(--pp); }
+.ads .ad .y { font-family: var(--sc); font-style: normal; font-size: 13.5px; letter-spacing: .14em; margin-bottom: 6px; }
+
+/* sign-off */
+.outro { margin: 90px auto 10px; text-align: center; color: #F1E4C4; }
+.outro .mm { font-family: var(--black); font-size: clamp(40px, 5vw, 62px); line-height: 1.1; }
+.outro p { font-family: var(--fell); font-style: italic; font-size: 19px; margin-top: 6px; }
+.outro .fine { font-family: var(--fell); font-style: italic; font-size: 14.5px; opacity: .7; max-width: 640px; margin: 22px auto 0; line-height: 1.45; }
+footer { margin-top: 40px; padding-bottom: 34px; }
+.footer { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding-top: 18px; border-top: 1px solid rgba(241,228,196,.25); color: rgba(241,228,196,.75); font-family: var(--sc); font-size: 15px; letter-spacing: .04em; }
+.footer a { text-decoration: none; margin-left: 18px; }
+.footer a:hover { text-decoration: underline; }
+
+/* justified text, as newsprint is; a phone column is too narrow for it */
+.story p, .intro p, .ed-foot .why p, .q-list p, .o-life p, .gloss dd {
+  text-align: justify; -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 6 3 2; text-wrap: pretty; }
+.story p, .o-life p { hyphenate-limit-chars: 5 2 2; }
+
+/* ═══════════════════════════════════════════════════════ NARROWER ═ */
+@media (max-width: 1100px) {
+  .ed-body { grid-template-columns: 260px minmax(0, 1fr); }
+  .col.poi { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--ink); padding: 14px 0 0; margin-top: 18px; }
+  .poi ul { columns: 2; column-gap: 26px; column-rule: 1px solid rgba(29,25,19,.5); }
+  .poi li { break-inside: avoid; }
+  .ed-foot { grid-template-columns: 1fr 1fr; row-gap: 18px; }
+  .ed-foot > div:nth-child(3) { border-left: 0; padding-left: 0; }
+  .ed-foot > div:nth-child(2) { padding-right: 0; }
+  .hero .ed-foot > div:nth-child(2) { padding-right: 0; }
+  .wanted .poster { flex-basis: calc((100% - 52px) / 3); }
+  .mast { grid-template-columns: 150px minmax(0, 1fr) 150px; gap: 12px; }
+  .mast-name { font-size: 6vw; }
+  .mast-tag { font-size: 12px; letter-spacing: .14em; text-wrap: balance; }
+}
+@media (max-width: 860px) {
+  .mast { grid-template-columns: 1fr; }
+  .ear { display: none; }
+  .mast-name, .ann .mast-name { font-size: 8.6vw; }
+  .story { columns: 1; }
+  .brief ol { grid-template-columns: 1fr; }
+  .brief li:nth-last-child(2) { border-bottom: 1px dotted rgba(29,25,19,.5); }
+  .q-body, .o-body { grid-template-columns: 1fr; }
+  .q-sigil { max-width: 220px; margin: 0 auto; }
+  .o-body .photo { max-width: 260px; margin: 0 auto; }
+  .back-cols, .ann-cols { grid-template-columns: 1fr; }
+  .back-cols > div + div, .ann-cols > div + div { border-left: 0; padding: 18px 0 0; margin-top: 18px; border-top: 1px solid var(--ink); }
+  .ann-cols > div { padding: 0; }
+  .mem { margin-left: 0; }
+  .wanted .poster { flex-basis: calc((100% - 26px) / 2); }
+}
+@media (max-width: 720px) {
+  .wrap { width: min(1240px, 100% - 20px); }
+  .paper { padding: 16px 16px 20px; }
+  .mast { grid-template-columns: 1fr; }
+  .ear { display: none; }
+  .mast-tag { font-size: 10.5px; letter-spacing: .1em; gap: 6px; text-wrap: balance; }
+  .mast-tag::before, .mast-tag::after { display: none; }
+  .mast-name { font-size: 10.6vw; }
+  .mast-name, .hed, .obit h2 { filter: none; }
+  .ann .mast-name { font-size: 10.6vw; }
+  .dateline { font-size: 12.5px; letter-spacing: .05em; flex-wrap: wrap; justify-content: center; column-gap: 14px; row-gap: 2px; text-align: center; }
+  .flag { font-size: 13px; letter-spacing: .1em; padding: 6px 10px 5px; }
+  .flag i { font-size: 19px; }
+  .hed { font-size: 11.4vw; margin-top: 14px; }
+  .ministry .hed { font-size: 10.4vw; }
+  .hero .hed { font-size: 13vw; }
+  .deck { font-size: 17.5px; }
+  .ed-body { grid-template-columns: 1fr; }
+  .col { padding: 0 !important; border-left: 0 !important; }
+  .col + .col { border-top: 1px solid var(--ink); margin-top: 18px; padding-top: 16px !important; }
+  .ph { aspect-ratio: 4 / 3; }
+  .poi ul { columns: 1; }
+  .ed-foot, .hero .ed-foot { grid-template-columns: 1fr; }
+  .ed-foot > div { padding: 0 !important; border-left: 0 !important; }
+  .ed-foot > div + div { border-top: 1px solid var(--ink); padding-top: 14px !important; }
+  .ed { margin-top: 48px; }
+  .obit { border-width: 7px; outline-offset: -12px; padding: 24px 20px 26px; }
+  .q-top { padding: 8px 14px; font-size: 12px; }
+  .q-body { margin: 0 12px; padding: 18px 16px 20px; }
+  .q-foot { flex-direction: column; text-align: center; }
+  .wanted { gap: 30px 14px; }
+  .poster { padding: 18px 10px 12px; }
+  .poster .w { font-size: 26px; }
+  .poster .oval { width: 84px; height: 84px; }
+  .poster .oval svg { width: 44px; height: 44px; }
+  .poster h3 { font-size: 16px; }
+  .poster .stamp { top: 58px; right: -4px; font-size: 13px; }
+}
+@media (max-width: 480px) {
+  .story p, .intro p, .ed-foot .why p, .q-list p, .o-life p, .gloss dd { text-align: left; }
+  .wanted { gap: 26px 12px; }
+  .wanted .poster { flex-basis: calc((100% - 12px) / 2); padding: 16px 8px 10px; }
+  .poster .w { font-size: 21px; }
+  .poster .no { font-size: 11px; letter-spacing: .12em; margin: 5px 0 9px; }
+  .poster .oval { width: 66px; height: 66px; outline-offset: 2px; }
+  .poster .oval svg { width: 34px; height: 34px; }
+  .poster h3 { font-size: 14px; margin-top: 10px; }
+  .poster .what { font-size: 13px; }
+  .poster dd { font-size: 13px; }
+  .poster dt { font-size: 11px; }
+  .poster .stamp { top: 44px; right: -4px; font-size: 11px; border-width: 2px; padding: 3px 5px 1px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .live .ph svg, .live .ph::after, .ed.flash .paper { animation: none; }
+  .desk { transition: none; }
+}
+@media print {
+  .desk, .topbar { display: none; }
+  .paper { box-shadow: none; }
+  .paper::before, .paper::after { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="desk" id="desk" aria-hidden="true"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="5"/><feOffset dy="4" result="s"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".45"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <!-- letterpress: the edges of big type wobble a little, as ink on newsprint does -->
+    <filter id="ink" x="-2%" y="-5%" width="104%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.35" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+</svg>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../" aria-label="Back to the home page">
+      <span class="brand-mark">
+        <svg viewBox="0 0 64 64" fill="none" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M33 5Q30 31.5 15.7 54Q40.7 43.7 58.2 23Q32 17 6.3 25Q29.7 35.2 45.8 55"/>
+        </svg>
+      </span>
+      <span class="topbar-name">Karamjot Singh</span>
+    </a>
+    <div class="hud" aria-hidden="true">
+      <span class="hud-year" id="hud-year">Special edition</span>
+      <span class="hud-hx" id="hud-hx" title="The seven Horcruxes: inked once we know of them, struck out once destroyed"></span>
+    </div>
+    <nav class="topbar-links" aria-label="Site"><a href="../../#blogs">Blogs</a><a href="../../">Home</a></nav>
+  </div>
+  <div class="progress" aria-hidden="true"><i id="progress"></i></div>
+</header>
+
+<main>
+<article>
+
+  <header class="hero wrap">
+    <div class="ed" id="top" data-sky="#4a2c10,#140b04,#ffd48a" data-i="-1">
+      <div class="paper" style="--pp:#F5EDD7;--age:.38">
+        <div class="mast">
+          <p class="ear"><b>Weather</b>Snow likely over Hogsmeade. Owls running late with the Christmas post.</p>
+          <div class="mast-c"><p class="mast-tag">The wizarding world’s beguiling broadsheet of choice</p><p class="mast-name">The Daily Prophet</p></div>
+          <p class="ear"><b>Price</b><big>Five Knuts</big>Special Muggle edition</p>
+        </div>
+        <p class="dateline"><span><a href="../../#blogs">Blogs</a></span><span><time datetime="2026-12-17">Thursday, 17 December 2026</time></span><span><span id="mins">25</span> min read</span></p>
+        <p class="flag">A special edition<i>for Muggles, Squibs and the forgetful</i></p>
+        <h1 class="hed">Harry Potter, Year by Year<small>the whole story, one front page at a time</small></h1>
+        <p class="deck">Eight films, seven school years, one dark lord — every edition from the night it began to the morning after the battle, before HBO tells it again on Christmas Day</p>
+
+        <div class="ed-body">
+          <div class="col">
+            <figure class="photo"><div class="ph" id="hero-photo"></div>
+              <figcaption>Letters from no one, addressed in green ink to the cupboard under the stairs. They will not stop coming.<span class="credit">Daily Prophet photograph · it moves</span></figcaption>
+            </figure>
+          </div>
+          <div class="col">
+            <p class="byline">By Karamjot Singh, Muggle correspondent</p>
+            <div class="story intro">
+              <p>On Christmas Day HBO starts the story again from the cupboard under the stairs, one book a season, with a new cast. Before it does, here is all of it: the eight films retold as the wizarding world’s own newspaper might have printed them, one front page per film, in the order they came out. Each page has what happened that year, who matters, the twist you would otherwise learn the hard way, and what to carry into the next film.</p>
+              <p>The paper ages as you go, the way the films lose their colour as the story darkens. After the last edition come the supplements: wanted posters for the seven Horcruxes, the Quibbler on the three Deathly Hallows, Snape’s obituary with his story told in the order it really happened, and the announcements from nineteen years later.</p>
+            </div>
+            <div class="brief" aria-labelledby="brief-h">
+              <h2 class="kick" id="brief-h">The whole thing, in brief</h2>
+              <ol>
+                <li><span>1981</span><span>Voldemort kills Harry’s parents but <b>cannot kill the baby</b>. His curse rebounds and he vanishes.</span></li>
+                <li><span>1991</span><span>At eleven, Harry learns he is a wizard and goes to <b>Hogwarts</b> with Ron and Hermione.</span></li>
+                <li><span>1995</span><span>Voldemort gets a <b>new body</b>, made with Harry’s blood. The Ministry refuses to believe it.</span></li>
+                <li><span>1996</span><span>Voldemort split his soul into <b>Horcruxes</b>. Snape kills Dumbledore.</span></li>
+                <li><span>1997</span><span>The three leave school to <b>hunt the Horcruxes</b> while Voldemort takes the Ministry.</span></li>
+                <li><span>1998</span><span>The <b>Battle of Hogwarts</b>. Snape was on their side; Harry was a Horcrux; Voldemort dies by his own curse.</span></li>
+              </ol>
+            </div>
+          </div>
+          <nav class="col inside" aria-labelledby="inside-h">
+            <h2 class="kick" id="inside-h">Inside this edition</h2>
+            <ol id="inside"></ol>
+            <ol class="sup">
+              <li><a href="#horcruxes"><span>Wanted: the seven Horcruxes</span><i></i><span>Supp.</span></a></li>
+              <li><a href="#hallows"><span>The Quibbler: the Hallows</span><i></i><span>Supp.</span></a></li>
+              <li><a href="#snape"><span>Obituary: Severus Snape</span><i></i><span>Supp.</span></a></li>
+              <li><a href="#ends"><span>Nineteen years later</span><i></i><span>Supp.</span></a></li>
+              <li><a href="#words"><span>A Muggle’s glossary</span><i></i><span>Back</span></a></li>
+            </ol>
+          </nav>
+        </div>
+
+        <div class="ed-foot">
+          <div>
+            <h3>Where did you stop?</h3>
+            <p style="margin-bottom:10px">Pick the last film you saw; this takes you to the first one you missed.</p>
+            <nav class="stops" aria-label="Jump to the first film you missed">
+              <a href="#before">None at all <small>from 1981</small></a>
+              <a href="#chamber-of-secrets">Philosopher’s Stone <small>→ year two</small></a>
+              <a href="#goblet-of-fire">Prisoner of Azkaban <small>→ year four</small></a>
+              <a href="#half-blood-prince">Order of the Phoenix <small>→ year six</small></a>
+              <a href="#deathly-hallows-1">Half-Blood Prince <small>→ the hunt</small></a>
+            </nav>
+          </div>
+          <div>
+            <div class="ad hbo"><span class="t">Harry Potter</span><span class="o">❦ on HBO &amp; HBO Max ❦</span>
+              <p>The story told again from the start, one book a season. Season one, <i>The Philosopher’s Stone</i>, in eight episodes.</p>
+              <span class="count" id="countdown">Christmas Day</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap" id="timeline"></div>
+
+  <section class="wrap" id="horcruxes" aria-labelledby="hx-t">
+    <header class="sup-h"><p>Supplement · the hunt</p><h2 id="hx-t">Wanted: seven pieces of one soul</h2><p class="sub">In the order they were destroyed. A soul split seven ways can’t die while any piece survives.</p></header>
+    <div class="wanted" id="wanted"></div>
+  </section>
+
+  <section class="wrap" id="hallows" aria-labelledby="hl-t">
+    <div class="paper quib">
+      <p class="q-top"><span>Free Spectrespecs inside!</span><span>Edited by Xenophilius Lovegood</span><span>Nine Sickles</span></p>
+      <p class="q-name" id="q-name" aria-hidden="true">The Quibbler</p>
+      <h2 class="q-hed" id="hl-t">The Deathly Hallows: they’re real, and here are all three</h2>
+      <div class="q-body">
+        <div class="q-sigil">
+          <svg viewBox="0 0 200 180" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" aria-hidden="true">
+            <path d="M100 10 L190 170 H10 Z"/><circle cx="100" cy="117" r="51"/><path d="M100 10 V170"/>
+          </svg>
+          <p>From <i>The Tale of the Three Brothers</i>: three gifts from Death. Own all three and you are master of Death.</p>
+        </div>
+        <ol class="q-list" id="hallows-list"></ol>
+      </div>
+      <p class="q-foot"><span>Also inside: the Crumple-Horned Snorkack — the evidence mounts.</span><span class="upside" aria-hidden="true">Ancient runes revealed</span></p>
+    </div>
+  </section>
+
+  <section class="wrap" id="snape" aria-labelledby="sn-t">
+    <div class="paper obit" style="--pp:#EFE7D3;--age:.45">
+      <p class="o-k">Obituary</p>
+      <h2 id="sn-t">Severus Snape</h2>
+      <p class="yrs">1960 – 1998</p>
+      <p class="role">Potions master · Defence teacher · Headmaster of Hogwarts · double agent</p>
+      <div class="o-body">
+        <figure class="photo"><div class="ph" id="snape-photo"></div><figcaption>The Half-Blood Prince’s old Potions book. His story, told backwards across eight films, put in order.</figcaption></figure>
+        <ol class="o-life" id="snape-list"></ol>
+      </div>
+      <p class="always">Always.<small>What he says when Dumbledore asks, after all this time, why.</small></p>
+    </div>
+  </section>
+
+  <section class="wrap" id="ends" aria-labelledby="bd-t">
+    <div class="paper ann" style="--pp:#E7E1D1;--age:.5">
+      <div class="mast"><p class="ear"><b>Platform</b><big>9¾</big>King’s Cross, 11 o’clock</p>
+        <div class="mast-c"><p class="mast-tag">Births, marriages &amp; notices</p><p class="mast-name">The Daily Prophet</p></div>
+        <p class="ear"><b>Epilogue</b>Nineteen years after the battle</p></div>
+      <p class="dateline"><span>Announcements</span><span><time datetime="2017-09-01">Friday, 1 September 2017</time></span><span>Where they end up</span></p>
+      <h2 class="hed" id="bd-t" style="font-size:clamp(34px,4.6vw,64px)">Nineteen years later</h2>
+      <div class="ann-cols">
+        <div><h3 class="kick">Marriages, families &amp; notices</h3><ul id="board-alive"></ul></div>
+        <div class="mem"><h3 class="kick">In memoriam</h3><ul id="board-dead"></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="words" aria-labelledby="gl-t">
+    <div class="paper back" style="--pp:#E4DDCC;--age:.55">
+      <p class="dateline" style="margin-top:6px"><span>The back page</span><span>For Muggles</span><span>And after the eighth film</span></p>
+      <div class="back-cols">
+        <div><h2 class="kick" id="gl-t">A Muggle’s glossary: the words you’ll hear</h2><dl class="gloss" id="gloss"></dl></div>
+        <div id="after"><h2 class="kick">Coming attractions</h2><div class="ads" id="afters"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap outro">
+    <p class="mm">Mischief managed.</p>
+    <p>See you on Platform 9¾ on Christmas Day.</p>
+    <p class="fine">Release dates are the UK’s. The HBO details come from HBO’s own announcements. The headlines are this page’s invention in the Prophet’s manner; the photographs are drawn by the page, not taken from the films.</p>
+  </section>
+
+</article>
+</main>
+
+<footer class="wrap">
+  <div class="footer">
+    <span>&copy; Karamjot Singh &middot; 2026</span>
+    <span><a href="../../#blogs">&larr; All posts</a><a href="../../">Home</a></span>
+  </div>
+</footer>
+
+<script src="films.js"></script>
+<script>
+(() => {
+'use strict';
+const D = window.HP;
+const FILMS = D.films;
+const ALL = [D.prologue, ...FILMS];
+
+const r1 = n => Math.round(n * 10) / 10;
+const C = (cx, cy, r, a = '') => `<circle cx="${r1(cx)}" cy="${r1(cy)}" r="${r1(r)}" ${a}/>`;
+const E = (cx, cy, rx, ry, a = '') => `<ellipse cx="${r1(cx)}" cy="${r1(cy)}" rx="${r1(rx)}" ry="${r1(ry)}" ${a}/>`;
+const R = (x, y, w, h, a = '') => `<rect x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}" ${a}/>`;
+const P = (d, a = '') => `<path d="${d}" ${a}/>`;
+const PG = (pts, a = '') => `<polygon points="${pts.map(p => r1(p[0]) + ',' + r1(p[1])).join(' ')}" ${a}/>`;
+const S = (c, w, x = '') => `fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x}`;
+const F = (c, x = '') => `fill="${c}" ${x}`;
+const GL = 'filter="url(#glow)"';
+const around = (n, fn) => Array.from({ length: n }, (_, k) => fn(k, k / n * Math.PI * 2)).join('');
+const rng = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const sparks = (seed, n, c, y0 = 20, y1 = 210) => { const rand = rng(seed); let s = ''; for (let i = 0; i < n; i++) s += C(rand() * 200, y0 + rand() * (y1 - y0), .4 + rand() * 1.2, F(c, `opacity="${(.2 + rand() * .7).toFixed(2)}"`)); return s; };
+const BOLT = 'M112 52 L80 120 L104 118 L84 186 L132 104 L106 106 L126 52 Z';
+
+const MOTIFS = {
+  scar: k => `<g ${GL}>` + sparks(3, 40, k.W) + '</g>' + C(100, 118, 64, S(k.A, .8, 'opacity=".35"')) + C(100, 118, 54, S(k.A, .6, 'opacity=".25" stroke-dasharray="2 4"')) +
+    P(BOLT, F(k.A, GL)) + P(BOLT, S('#fff', 1, 'opacity=".6"')),
+
+  stone: k => {
+    const key = (x, y, rot) => `<g transform="rotate(${rot} ${x} ${y})" opacity=".9">` + C(x - 6, y, 3, S(k.B, 1.3)) + P(`M${x - 3} ${y} H${x + 7} M${x + 4} ${y} v3 M${x + 7} ${y} v3`, S(k.B, 1.3)) +
+      E(x, y - 4, 5, 2.2, F(k.W, `opacity=".7" transform="rotate(-30 ${x} ${y - 4})"`)) + E(x + 4, y - 4, 5, 2.2, F(k.W, `opacity=".7" transform="rotate(30 ${x + 4} ${y - 4})"`)) + '</g>';
+    const hex = [[100, 76], [134, 98], [134, 140], [100, 162], [66, 140], [66, 98]];
+    return key(44, 66, -14) + key(152, 60, 18) + key(160, 170, -8) + key(40, 176, 10) + key(150, 112, 30) +
+      C(100, 119, 58, F(k.G, 'opacity=".18"')) + PG(hex, F(k.A, GL)) +
+      PG([[100, 76], [134, 98], [100, 112]], F('#ff8a7a', 'opacity=".55"')) + PG([[100, 76], [66, 98], [100, 112]], F('#ffb3a8', 'opacity=".4"')) +
+      PG([[66, 140], [100, 162], [100, 126]], F('#5a0a08', 'opacity=".45"')) + PG([[134, 140], [100, 162], [100, 126]], F('#7a120e', 'opacity=".4"')) +
+      P('M100 112 V126 M66 98 L100 112 L134 98 M66 140 L100 126 L134 140', S('#fff', .7, 'opacity=".4"')) + C(88, 92, 3, F('#fff', 'opacity=".8"'));
+  },
+
+  diary: k => R(56, 64, 88, 112, `rx="3" ${F('#1b130c')}`) + R(56, 64, 10, 112, F('#0f0a06')) + R(60, 68, 80, 104, `rx="2" ${S(k.B, .8, 'opacity=".35"')}`) +
+    `<text x="104" y="128" text-anchor="middle" font-family="Cinzel, serif" font-weight="600" font-size="9" letter-spacing="1.5" fill="${k.B}" opacity=".75">T. M. RIDDLE</text>` +
+    P('M150 40 C140 80 120 112 100 126 L96 120 C116 104 134 76 150 40 Z', F('#ece6d2')) + P('M100 126 L94 132', S('#ece6d2', 2)) +
+    `<g ${GL}>` + P('M98 134 C96 150 104 158 98 172', S(k.A, 3)) + C(98, 180, 3, F(k.A)) + C(104, 192, 2.2, F(k.A)) + '</g>' +
+    P('M20 210 C50 190 70 214 100 200 S150 186 180 204', S(k.A, 1.4, 'opacity=".4"')),
+
+  timeturner: k => {
+    let s = '';
+    for (let i = 0; i < 26; i++) s += C(100, 118, 62 + (i % 2) * 2, S(k.B, .5, `opacity=".25" stroke-dasharray="${1 + i % 3} 6" transform="rotate(${i * 14} 100 118)"`));
+    return s + P('M100 20 V54', S(k.A, 1.4, 'stroke-dasharray="3 3"')) + C(100, 118, 54, S(k.A, 3)) + C(100, 118, 54, S('#fff', .6, 'opacity=".5"')) +
+      E(100, 118, 54, 16, S(k.A, 2.2, 'transform="rotate(-24 100 118)"')) + E(100, 118, 46, 46, S(k.A, 1.2, 'opacity=".7"')) +
+      P('M84 88 H116 L104 118 L116 148 H84 L96 118 Z', `fill="${k.W}" fill-opacity=".18" stroke="${k.A}" stroke-width="2"`) +
+      PG([[90, 136], [110, 136], [114, 146], [86, 146]], F(k.A, GL)) + P('M100 118 V134', S(k.A, 1, 'stroke-dasharray="1 2"')) + C(100, 56, 4, S(k.A, 1.6));
+  },
+
+  goblet: k => `<g ${GL}>` + P('M100 40 C84 58 92 70 84 82 C78 92 88 100 100 104 C112 100 122 92 116 82 C108 70 116 58 100 40 Z', F(k.B, 'opacity=".85"')) +
+    P('M100 58 C92 70 96 80 92 88 C90 94 96 98 100 100 C104 98 110 94 108 88 C104 80 108 70 100 58 Z', F(k.W)) + '</g>' +
+    P('M66 100 H134 C134 132 118 148 106 152 V176 H122 L126 186 H74 L78 176 H94 V152 C82 148 66 132 66 100 Z', F(k.A)) +
+    P('M70 106 H130', S('#fff', 1.2, 'opacity=".45"')) + P('M78 116 C80 130 88 140 96 144', S('#fff', 1.4, 'opacity=".35"')) +
+    [76, 92, 108, 124].map(x => C(x + 2, 104, 2, F(k.W, 'opacity=".7"'))).join(''),
+
+  prophecy: k => {
+    let s = '';
+    [[60, 6], [96, 7], [134, 6]].forEach(([y, n], row) => { for (let i = 0; i < n; i++) { const x = 22 + i * (156 / (n - 1)); s += R(x - 9, y + 9, 18, 3, F(k.B, 'opacity=".3"')) + C(x, y, 7, `fill="${k.W}" fill-opacity=".1" stroke="${k.W}" stroke-opacity=".35" stroke-width=".8"`); } });
+    return s + C(100, 120, 36, F(k.G, 'opacity=".2" ' + GL)) + C(100, 120, 30, `fill="${k.W}" fill-opacity=".14" stroke="${k.A}" stroke-width="1.6"`) +
+      `<g ${GL}>` + P('M86 124 C92 110 108 132 114 116 M90 132 C98 122 106 136 112 126', S(k.A, 2, 'opacity=".8"')) + '</g>' +
+      P('M82 106 Q90 96 104 94', S('#fff', 2, 'opacity=".6"')) + R(84, 150, 32, 5, `rx="2" ${F(k.B)}`) +
+      P('M24 196 C60 170 80 200 100 182 C120 200 140 170 176 196', S(k.B, 2.4, 'opacity=".75"')) + P('M100 182 V214', S(k.B, 2, 'opacity=".6"'));
+  },
+
+  prince: k => P('M36 96 Q68 84 100 96 V170 Q68 158 36 170 Z', F('#E9DFC6')) + P('M164 96 Q132 84 100 96 V170 Q132 158 164 170 Z', F('#DDD1B4')) +
+    P('M44 104 Q70 96 94 106 M44 114 Q70 106 94 116 M44 124 Q66 118 88 126 M106 106 Q130 96 156 104 M106 116 Q132 106 156 114', S('#5a4a30', .8, 'opacity=".5"')) +
+    `<text x="130" y="140" text-anchor="middle" font-family="Dancing Script, cursive" font-weight="700" font-size="10" fill="#3a2a1a" transform="rotate(-8 130 140)">Half-Blood</text>` +
+    `<text x="130" y="152" text-anchor="middle" font-family="Dancing Script, cursive" font-weight="700" font-size="10" fill="#3a2a1a" transform="rotate(-8 130 152)">Prince</text>` +
+    P('M36 170 Q68 158 100 170 Q132 158 164 170', S('#2a1d10', 1.4)) +
+    R(92, 40, 16, 10, `rx="2" ${F('#7a5a3a')}`) + P('M94 50 H106 V62 C122 68 126 84 118 94 H82 C74 84 78 68 94 62 Z', `fill="${k.W}" fill-opacity=".18" stroke="${k.W}" stroke-opacity=".7" stroke-width="1.2"`) +
+    `<g ${GL}>` + P('M80 80 C88 76 112 84 120 80 C122 86 118 92 116 94 H84 C80 90 78 86 80 80 Z', F(k.B)) + '</g>' +
+    `<g ${GL}>` + sparks(12, 14, k.B, 30, 70) + '</g>',
+
+  hallows: k => C(100, 118, 72, S(k.B, .6, 'opacity=".35"')) + `<g ${GL}>` + sparks(8, 30, k.W, 20, 210) + '</g>' +
+    `<g ${GL}>` + P('M100 48 L164 162 H36 Z', S(k.A, 3.2)) + C(100, 125, 36.6, S(k.A, 3.2)) + P('M100 48 V162', S(k.A, 3.2)) + '</g>' +
+    P('M100 48 L164 162 H36 Z M100 48 V162', S('#fff', .7, 'opacity=".6"')) +
+    P('M40 30 Q60 40 64 60', S(k.B, 1, 'opacity=".5"')) + C(64, 66, 5, S(k.B, 1.4, 'opacity=".7"')),
+
+  castle: k => {
+    const rand = rng(9);
+    let embers = ''; for (let i = 0; i < 40; i++) embers += C(rand() * 200, 40 + rand() * 150, .5 + rand() * 1.4, F(k.A, `opacity="${(.3 + rand() * .7).toFixed(2)}"`));
+    const tw = (x, w, h, roof) => R(x, 190 - h, w, h + 20, F('#0b0d10')) + PG([[x - 2, 190 - h], [x + w / 2, 190 - h - roof], [x + w + 2, 190 - h]], F('#0b0d10'));
+    return C(100, 150, 90, F(k.G, 'opacity=".22" ' + GL)) + `<g ${GL}>` + embers + '</g>' +
+      P('M30 60 C70 70 92 52 118 70 S170 72 182 56', S(k.W, 1.3, 'opacity=".7" ' + GL)) +
+      tw(22, 16, 50, 26) + tw(40, 26, 38, 0) + tw(64, 14, 76, 34) + tw(80, 34, 52, 0) + tw(112, 12, 92, 40) + tw(126, 28, 46, 0) + tw(152, 14, 66, 30) + tw(168, 16, 40, 18) +
+      [[70, 132], [118, 112], [96, 150], [132, 156], [158, 140]].map(([x, y]) => R(x, y, 3, 5, F(k.A, 'opacity=".9"'))).join('');
+  },
+
+  beasts: k => R(60, 92, 80, 54, `rx="6" ${F('#6b4a2a')}`) + R(60, 92, 80, 54, `rx="6" ${S('#2a1a0a', 2)}`) + P('M88 92 V82 H112 V92', S('#2a1a0a', 3)) + R(96, 112, 8, 10, F('#c9a24a')),
+  clock: k => C(100, 118, 40, S(k.A, 3)) + P('M100 118 V92 M100 118 L118 128', S(k.A, 3)),
+  hbo: k => R(56, 86, 88, 60, `rx="6" ${S(k.A, 3)}`) + P('M86 160 H114 M100 146 V160', S(k.A, 3))
+};
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const fmt = d => { const [y, m, dd] = d.split('-').map(Number); return dd + ' ' + MONTHS[m - 1] + ' ' + y; };
+const ORD = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
+const NUM = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight'];
+
+const HX_ICON = {
+  diary: '<path d="M5 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5z"/><path d="M8 3v18"/>',
+  ring: '<circle cx="12" cy="15" r="6"/><path d="M9 8l3-5 3 5z"/>',
+  locket: '<path d="M8 2c0 3 8 3 8 0"/><circle cx="12" cy="13" r="7"/><path d="M12 9v8M9 13h6"/>',
+  cup: '<path d="M6 3h12c0 6-2 9-6 9S6 9 6 3z"/><path d="M12 12v5M8 21h8M9 17h6"/><path d="M6 5H3c0 3 2 4 4 4M18 5h3c0 3-2 4-4 4"/>',
+  diadem: '<path d="M3 17l2-9 4 5 3-8 3 8 4-5 2 9z"/><path d="M3 20h18"/>',
+  harry: '<path d="M14 2L7 12h5l-3 10 8-12h-5z"/>',
+  nagini: '<path d="M18 4c-4-1-8 1-6 4s6 4 4 8-8 3-10 4"/><circle cx="18" cy="4.5" r=".6" fill="currentColor"/>',
+  wand: '<path d="M4 20L18 6"/><circle cx="19" cy="5" r="1.4"/><path d="M7 17l1.5 1.5M10 14l1.5 1.5"/>',
+  stone: '<path d="M12 3l6 4v10l-6 4-6-4V7z"/><path d="M12 3v18M6 7l12 10M18 7L6 17" opacity=".5"/>',
+  cloak: '<path d="M12 3c-3 0-4 2-4 4v1L4 21h16L16 8V7c0-2-1-4-4-4z"/><path d="M9 11l-2 10M15 11l2 10" opacity=".5"/>',
+  beasts: '<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5h6v3M3 13h18"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  hbo: '<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/>'
+};
+const icon = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${HX_ICON[k]}</svg>`;
+const HX = Object.fromEntries(D.horcruxes.map(h => [h[0], h]));
+
+/* a new photograph for the front page: the letters that will not stop coming */
+MOTIFS.letter = k => {
+  const ink = '#2f6b45', fell = 'font-family="IM Fell English, Georgia, serif" font-style="italic"';
+  const env = (x, y, rot, front) => {
+    let s = `<g transform="translate(${x} ${y}) rotate(${rot})">` + R(-56, -36, 112, 72, `rx="2" fill="#efe4c6" stroke="#8a7650" stroke-width="1"`);
+    if (front) s += `<text x="-46" y="-13" ${fell} font-size="9.5" fill="${ink}">Mr H. Potter</text>` +
+      `<text x="-46" y="-1" ${fell} font-size="6.6" fill="${ink}">The Cupboard under the Stairs</text>` +
+      `<text x="-46" y="9" ${fell} font-size="6.6" fill="${ink}">4 Privet Drive, Little Whinging</text>` +
+      `<text x="-46" y="19" ${fell} font-size="6.6" fill="${ink}">Surrey</text>`;
+    else s += P('M-56 -36 L0 4 L56 -36', S('#8a7650', 1)) + C(0, 4, 12, F('#8c1c13')) + C(0, 4, 9.5, S('#5a0d08', .9)) +
+      `<text x="0" y="9" text-anchor="middle" font-family="UnifrakturMaguntia, serif" font-size="14" fill="#4a0a06">H</text>`;
+    return s + '</g>';
+  };
+  return `<g ${GL}>` + sparks(21, 34, k.W, 14, 226) + '</g>' +
+    env(66, 64, -17, true) + env(146, 70, 13, true) + env(150, 196, 21, true) + env(52, 184, -24, true) + env(102, 128, -5, false);
+};
+
+/* ═══════════════════════════════════════════════════════════════════════
+   THE PROPHET'S OWN PAGES — the headline each film might have had, in
+   the paper's own voice, plus the bits round the edges: the weather ear,
+   the byline, a small advertisement. The story under each headline is
+   the plain recap, from films.js.
+   ═══════════════════════════════════════════════════════════════════════ */
+const PROPHET = {
+  before: { date: '1981-11-01', hed: 'You-Know-Who gone', deck: 'The Potters are dead at Godric’s Hollow. Their son, aged one, survived the Killing Curse — and the Dark Lord has vanished',
+    by: 'From our correspondent at Godric’s Hollow', wx: 'Shooting stars over Kent. Owls seen in daylight, all over the country.',
+    stop: 'Sirius Black arrested for betraying the Potters to You-Know-Who. Thirteen Muggles dead in the street.',
+    why: 'Lily’s protection and the scar. The protection burns Quirrell in year one; the scar ties Harry to Voldemort’s mind; and why the curse failed is the last secret of all.',
+    also: ['Also today', 'Wizards have been celebrating openly all over the country, in full view of Muggles. The Ministry asks for discretion.'],
+    ad: ['The Leaky Cauldron', 'Charing Cross Road, London. Raise a glass tonight to the Boy Who Lived.'] },
+  'philosophers-stone': { hed: 'Break-in at Gringotts', deck: 'Goblins say the vault had been emptied earlier the same day. They will not say what was in it',
+    by: 'From our Diagon Alley correspondent', wx: 'Storms at sea. Unusually many owls over Surrey.',
+    ad: ['Ollivanders', 'Makers of fine wands since 382 B.C. The wand chooses the wizard. Diagon Alley.'] },
+  'chamber-of-secrets': { hed: 'Flying car baffles Muggles', deck: 'A flying Ford Anglia was seen by seven Muggles on its way north. A Ministry man’s sons are blamed',
+    by: 'From our Muggle Liaison correspondent', wx: 'Clear and bright. One flying car, heading north.', credit: 'Photograph: Colin Creevey',
+    none: 'None this year. Everyone petrified has been revived with Mandrake juice.',
+    ad: ['Gilderoy Lockhart', 'signs his autobiography, Magical Me, at Flourish and Blotts. Five times winner of Witch Weekly’s Most-Charming-Smile Award.'] },
+  'prisoner-of-azkaban': { hed: 'Black escapes Azkaban', deck: 'The first breakout in the prison’s history. The Ministry warns that the escaped murderer is extremely dangerous',
+    by: 'From our Azkaban correspondent', wx: 'Fog on the lake. Dementors at every gate.',
+    none: 'None. Buckbeak the hippogriff was sentenced to death, and has gone missing.',
+    ad: ['Honeydukes', 'Sweetshop, Hogsmeade. Chocolate: recommended after any encounter with a Dementor.'] },
+  'goblet-of-fire': { hed: 'Triwizard tragedy', deck: 'The Hogwarts champion is dead at the final task. Potter’s story of a graveyard and a returned Dark Lord is dismissed by the Ministry',
+    by: 'By Rita Skeeter, special correspondent', wx: 'Dragons expected. Spectators should stand well back.',
+    ad: ['Quidditch World Cup', 'Ireland v Bulgaria. Portkeys leave from Stoatshead Hill before dawn.'] },
+  'order-of-the-phoenix': { hed: 'He Who Must Not Be Named returns', deck: 'The Minister for Magic confirms it, after a year of calling Potter a liar and Dumbledore a senile old man',
+    by: 'From our Ministry correspondent', wx: 'Overcast. The Ministry says: sunny.',
+    ad: ['Educational Decree', 'Number 24. All student organisations are hereby disbanded. By order of D. J. Umbridge, High Inquisitor.'] },
+  'half-blood-prince': { hed: 'Dumbledore dead', deck: 'The headmaster has been killed at Hogwarts. Severus Snape is sought; Death Eaters were seen inside the castle',
+    by: 'From our Hogwarts correspondent', wx: 'A chill mist in July. The Dementors are breeding.',
+    ad: ['Weasleys’ Wizard Wheezes', '93 Diagon Alley. Why are you worrying about You-Know-Who? You should be worrying about U-No-Poo!'] },
+  'deathly-hallows-1': { hed: 'Undesirable No. 1', deck: 'Harry Potter is wanted for questioning about the death of Albus Dumbledore. Any witch or wizard with information must report it at once',
+    by: 'Issued by the Ministry of Magic', wx: 'By order of the Ministry: fine.', ministry: true,
+    ad: ['Mudbloods', 'and the Dangers They Pose to a Peaceful Pure-Blood Society. A Ministry pamphlet. Free.'] },
+  'deathly-hallows-2': { hed: 'Voldemort defeated', deck: 'The Battle of Hogwarts ends at dawn. The Boy Who Lived has done it again',
+    by: 'From our correspondents at Hogwarts', wx: 'Dawn over Hogwarts. The smoke is clearing.', scorched: true,
+    ad: ['Gringotts', 'Wizarding Bank regrets any recent inconvenience. The dragon is no longer in our employ.'] }
+};
+const DADA_NOTE = ['', 'He does not last the year.', 'He does not last the year either.', 'Resigns when the school learns he is a werewolf.',
+  'It was not, it turns out, Moody.', 'Leaves carried off by centaurs.', 'Gone by the summer, like all the rest. Nobody lasts in this job.'];
+const SCHOOL = ['', '', '', '', '', '', '',
+  'No school for these three. Snape is made headmaster; Death Eaters teach.',
+  'The school becomes the battlefield. Teachers, students and the Order defend it.'];
+const BEFORE_CAST = [
+  ['Lord Voldemort', 'Ralph Fiennes', 'Born Tom Riddle. Feared so much that most people won’t say his name.', 's', 'v'],
+  ['James & Lily Potter', 'Adrian Rawlins · Geraldine Somerville', 'Harry’s parents. Lily’s sacrifice protects him.', 'g', 'd'],
+  ['Albus Dumbledore', 'Richard Harris', 'Headmaster of Hogwarts, the one wizard Voldemort feared.', 'g', ''],
+  ['The Dursleys', 'Richard Griffiths · Fiona Shaw · Harry Melling', 'Uncle Vernon, Aunt Petunia (Lily’s sister) and cousin Dudley.', 'o', ''],
+  ['Sirius Black', 'Gary Oldman', 'The Potters’ best friend, sent to Azkaban for betraying them.', 'g', '']
+];
+const SHORT = ['The night it began', 'Philosopher’s Stone', 'Chamber of Secrets', 'Prisoner of Azkaban', 'Goblet of Fire', 'Order of the Phoenix', 'Half-Blood Prince', 'Deathly Hallows, part one', 'Deathly Hallows, part two'];
+const HUD_LABEL = ['1981', 'Year one', 'Year two', 'Year three', 'Year four', 'Year five', 'Year six', 'Year seven', 'The battle'];
+
+/* ═══════════════════════════════════════════════════════════════════════ */
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const WEEK = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const MONTHS_L = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const NUMW = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'];
+const longDate = d => { const [y, m, dd] = d.split('-').map(Number); return WEEK[new Date(y, m - 1, dd).getDay()] + ', ' + dd + ' ' + MONTHS_L[m - 1] + ' ' + y; };
+const shortDate = d => { const [y, m] = d.split('-').map(Number); return MONTHS[m - 1] + ' ' + y; };
+const hexv = h => [1, 3, 5].map(k => parseInt(h.slice(k, k + 2), 16));
+const mix = (a, b, t) => '#' + hexv(a).map((v, k) => Math.round(v + (hexv(b)[k] - v) * t).toString(16).padStart(2, '0')).join('');
+
+const HOUSES = { g: ['Gryffindor', '#7f1d16', '#d4a62a'], s: ['Slytherin', '#1d4a2c', '#b9bcc0'], r: ['Ravenclaw', '#1b2a55', '#a77b3a'], h: ['Hufflepuff', '#e0ab2b', '#1e1b17'], o: ['', '#9a917c', '#ece4cd'] };
+let shN = 0;
+function shield(h) {
+  const [, a, b] = HOUSES[h] || HOUSES.o, id = 'sh' + (++shN), d = 'M2 2 H28 V15 C28 25 21 31 15 34 C9 31 2 25 2 15 Z';
+  return `<svg class="shield" viewBox="0 0 30 36" aria-hidden="true"><defs><clipPath id="${id}"><path d="${d}"/></clipPath></defs>` +
+    `<g clip-path="url(#${id})"><rect width="30" height="36" fill="${a}"/><path d="M-2 27 L15 13 L32 27 V34 L15 20 L-2 34 Z" fill="${b}"/></g>` +
+    `<path d="${d}" fill="none" stroke="#1d1913" stroke-width="1.6"/></svg>`;
+}
+
+function photo(f, key, m) {
+  const [c1, c2, G, A, B, W] = f.pal, id = 'ph' + key;
+  return `<svg viewBox="14 12 172 214" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">` +
+    `<defs><linearGradient id="bg${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient>` +
+    `<radialGradient id="gl${id}" cx="100" cy="118" r="120" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${G}" stop-opacity=".5"/><stop offset=".55" stop-color="${G}" stop-opacity=".12"/><stop offset="1" stop-color="${G}" stop-opacity="0"/></radialGradient></defs>` +
+    `<rect y="0" width="200" height="240" fill="url(#bg${id})"/><rect width="200" height="240" fill="url(#gl${id})"/>` +
+    `<g filter="url(#soft)">${MOTIFS[m || f.m]({ A, B, W, G, c1, c2, id })}</g></svg>`;
+}
+
+const TAG = { n: 'First appears', d: '† Dies', v: 'Dark side', t: 'Twist' };
+function castHTML(list, first) {
+  return list.map(([name, actor, note, house, tags]) => {
+    const t = (tags || '').split(/\s+/).filter(x => x && !(first && x === 'n')), hn = (HOUSES[house] || HOUSES.o)[0];
+    const who = [actor && actor !== '—' ? esc(actor) : '', hn].filter(Boolean).join(' · ');
+    return `<li>${shield(house)}<div><b>${esc(name)}</b>${who ? `<span class="who">${who}</span>` : ''}<p>${esc(note)}</p>` +
+      (t.length ? `<span class="tags">${t.map(x => `<span class="tag tag-${x}">${TAG[x]}</span>`).join('')}</span>` : '') + `</div></li>`;
+  }).join('');
+}
+
+function edition(f, i) {
+  const x = PROPHET[f.id], pre = i === 0;
+  const pp = mix('#F5EDD7', '#D2C9B3', i / 8), age = (.3 + i * .055).toFixed(2);
+  const yr = pre ? ['Five Knuts', 'Morning edition'] : f.year.split(' · ');
+  const cast = pre ? BEFORE_CAST : f.cast;
+  const next = i < 8 ? ALL[i + 1] : null;
+
+  let h = `<section class="ed${x.ministry ? ' ministry' : ''}" id="${f.id}" data-sky="${f.sky.join(',')}" data-i="${i}" aria-labelledby="t-${f.id}">` +
+    `<div class="paper${x.scorched ? ' scorched' : ''}" style="--pp:${pp};--age:${age}">`;
+  if (x.ministry) h += `<p class="band">Under new management · Magic is Might</p>`;
+  h += `<div class="mast"><p class="ear"><b>Weather</b>${esc(x.wx)}</p>` +
+    `<div class="mast-c"><p class="mast-tag">${x.ministry ? 'By order of the Ministry of Magic' : 'The wizarding world’s beguiling broadsheet of choice'}</p><p class="mast-name">The Daily Prophet</p></div>` +
+    `<p class="ear"><b>${pre ? 'Price' : i <= 6 ? 'School year' : 'The year'}</b><big>${esc(yr[0])}</big>${esc(yr[1] || '')}</p></div>` +
+    `<p class="dateline"><span>${pre ? 'Morning edition' : 'Film ' + ORD[i] + ' of VIII'}</span><span><time datetime="${x.date || f.date}">${longDate(x.date || f.date)}</time></span><span>Five Knuts</span></p>` +
+    `<h2 class="flag" id="t-${f.id}">${pre ? '<span>Before the first film</span><i>The night it began</i>' : `<span>Film ${NUMW[i]}</span><i>${esc(f.t)}</i>`}</h2>` +
+    `<p class="hed">${esc(x.hed)}</p><p class="deck">${esc(x.deck)}</p>`;
+
+  /* left: the photograph, the date, the twist */
+  h += `<div class="ed-body"><div class="col">` +
+    `<figure class="photo"><div class="ph">${photo(f, i)}</div><figcaption>${esc(pre ? 'Godric’s Hollow, the morning after. The house is left as it was found.' : f.line)}` +
+    `<span class="credit">${esc(x.credit || 'Daily Prophet photograph')}</span></figcaption></figure>` +
+    `<dl class="facts">` + (pre
+      ? `<div><dt>The night</dt><dd class="big">31 October 1981</dd></div><div><dt>Where</dt><dd>Godric’s Hollow, in the West Country</dd></div>`
+      : `<div><dt>In cinemas</dt><dd class="big"><time datetime="${f.date}">${fmt(f.date)}</time></dd></div><div><dt>Directed by</dt><dd>${esc(f.dir)}</dd></div>`) + `</dl>` +
+    `<div class="stop"><span class="lbl">Stop press</span><p>${esc(pre ? x.stop : f.secret)}</p></div></div>`;
+
+  /* middle: the story */
+  h += `<div class="col"><p class="byline">${esc(x.by)}</p><div class="story">${(f.story).map(p => `<p>${esc(p)}</p>`).join('')}</div>` +
+    (next ? `<a class="jump" href="#${next.id}">Continued in the next edition: <b>${esc(SHORT[i + 1])}</b> ↓</a>` : `<a class="jump" href="#horcruxes">Continued in the supplements: <b>the seven Horcruxes</b> ↓</a>`) + `</div>`;
+
+  /* right: who to know */
+  h += `<div class="col poi"><h3 class="kick">Persons of interest</h3><ul>${castHTML(cast, i <= 1)}</ul></div></div>`;
+
+  /* the bottom of the page */
+  const dead = cast.filter(c => /\bd\b/.test(c[4] || ''));
+  let staff = '';
+  if (pre) staff = `<h3>${esc(x.also[0])}</h3><p>${esc(x.also[1])}</p>`;
+  else if (f.dada && f.dada !== '—') staff = `<h3>Staff appointment</h3><p>Defence Against the Dark Arts: <b>${esc(f.dada)}</b>. ${DADA_NOTE[i]}</p>`;
+  else staff = `<h3>Hogwarts</h3><p>${SCHOOL[i]}</p>`;
+  if (f.hx) staff += `<h3 style="margin-top:14px">Horcrux notices</h3>` + f.hx.map(([k, what]) => `<p class="hx">${icon(k)}<span><b>${esc(HX[k][1])}.</b> ${esc(what)}.</span></p>`).join('');
+  h += `<div class="ed-foot">` +
+    `<div class="why"><h3>Remember this for later</h3><p>${esc(pre ? x.why : f.why)}</p></div>` +
+    `<div>${staff}</div>` +
+    `<div><h3>Obituaries</h3>${dead.length ? `<ul class="obits">${dead.map(c => `<li>† <b>${esc(c[0])}</b> — ${esc(c[2])}</li>`).join('')}</ul>` : `<p class="none">${esc(x.none || 'None this year.')}</p>`}</div>` +
+    `<div><div class="ad"><span class="t">${esc(x.ad[0])}</span><span class="o">❦</span><p>${esc(x.ad[1])}</p></div></div>` +
+    `</div></div></section>`;
+  return h;
+}
+
+document.getElementById('timeline').innerHTML = ALL.map(edition).join('');
+document.getElementById('hero-photo').innerHTML = photo({ pal: ['#3a2a14', '#0f0a05', '#ffd48a', '#efe3c2', '#8c1c13', '#fff4dc'], m: 'letter' }, 'hero');
+document.getElementById('snape-photo').innerHTML = photo(FILMS[5], 'sn');
+document.getElementById('inside').innerHTML = ALL.map((f, i) =>
+  `<li><a href="#${f.id}"><span>${i ? NUMW[i][0].toUpperCase() + NUMW[i].slice(1) + ': ' : ''}${esc(SHORT[i])}</span><i></i><span>${shortDate(i ? f.date : '1981-10-31')}</span></a></li>`).join('');
+
+/* the supplements */
+const ROT = [-1.6, 1.3, -.8, 1.8, -1.2, .9, -1.9];
+document.getElementById('wanted').innerHTML = D.horcruxes.map(([k, name, what, where, by, wth, seen, gone], n) =>
+  `<article class="poster${k === 'harry' ? ' self' : ''}" style="--r:${ROT[n]}deg"><span class="pin" aria-hidden="true"></span>` +
+  `<span class="w">Wanted</span><span class="no">Horcrux No. ${n + 1}</span><div class="oval" aria-hidden="true">${icon(k)}</div>` +
+  `<h3>${esc(name)}</h3><p class="what">${esc(what)}</p><dl><dt>Found</dt><dd>${esc(where)}</dd><dt>Destroyed by</dt><dd>${esc(by)}, with ${esc(wth)}</dd></dl>` +
+  `<span class="stamp" aria-hidden="true">Destroyed</span><a href="#${FILMS[gone - 1].id}">Film ${ORD[gone]} ↑</a></article>`).join('');
+document.getElementById('q-name').innerHTML = [...'The Quibbler'].map((c, n) => c === ' ' ? ' ' :
+  `<span style="transform:translateY(${((n * 37) % 9) - 4}px) rotate(${((n * 53) % 15) - 7}deg)">${c}</span>`).join('');
+document.getElementById('hallows-list').innerHTML = D.hallows.map(([t, d, k]) => `<li><i aria-hidden="true">${icon(k)}</i><div><h3>${esc(t)}</h3><p>${esc(d)}</p></div></li>`).join('');
+document.getElementById('snape-list').innerHTML = D.snape.map(([y, t]) => `<li><span>${esc(y)}</span><p>${esc(t)}</p></li>`).join('');
+const HOUSE = { 'Harry Potter': 'g', 'Ron & Hermione': 'g', 'Draco Malfoy': 's', 'Neville Longbottom': 'g', 'Ginny Weasley': 'g', 'Hagrid': 'g', 'Albus Dumbledore': 'g', 'Severus Snape': 's', 'Sirius Black': 'g', 'Remus Lupin & Tonks': 'g', 'Fred Weasley': 'g', 'Dobby': 'o', 'Cedric Diggory': 'h', 'Lord Voldemort': 's' };
+const boardLi = ([n, , note]) => `<li>${shield(HOUSE[n] || 'o')}<div><b>${esc(n)}</b><p>${esc(note)}</p></div></li>`;
+document.getElementById('board-alive').innerHTML = D.board.filter(b => b[1] === 'alive').map(boardLi).join('');
+document.getElementById('board-dead').innerHTML = D.board.filter(b => b[1] !== 'alive').map(boardLi).join('');
+document.getElementById('gloss').innerHTML = D.glossary.map(([t, d]) => `<div><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join('');
+document.getElementById('afters').innerHTML = D.after.map(a =>
+  `<div class="ad${a.key ? ' key' : ''}"><p class="y">${esc(a.years)}</p><span class="t">${esc(a.t)}</span><span class="o">❦</span><p>${esc(a.text)}</p></div>`).join('');
+
+document.getElementById('mins').textContent = Math.max(5, Math.round(document.querySelector('main').innerText.split(/\s+/).length / 230 / 5) * 5);
+
+/* ═══════════════════════════════════════════════════════════════════════
+   DESK — the lamp behind the paper follows the edition in the middle of
+   the screen: candle-gold in year one, ash by the last. The top bar keeps
+   count of the Horcruxes: inked once we know of one, struck out once it
+   is destroyed. Photographs only move while you can see them.
+   ═══════════════════════════════════════════════════════════════════════ */
+const desk = document.getElementById('desk');
+const hudY = document.getElementById('hud-year'), hudH = document.getElementById('hud-hx'), bar = document.getElementById('progress');
+hudH.innerHTML = D.horcruxes.map(h => `<i data-k="${h[0]}" title="${esc(h[1])}">${icon(h[0])}</i>`).join('');
+const SUPP = { horcruxes: '#2a2018,#0b0806,#d9a86a', hallows: '#2b2236,#0b0810,#e6cf6a', snape: '#171b1d,#060708,#9aa3ac', ends: '#3a2a18,#100b06,#ffd48a', words: '#33261a,#0e0a06,#f1c98a' };
+const SUPP_LABEL = { horcruxes: 'The hunt', hallows: 'The Quibbler', snape: 'Obituary', ends: '2017', words: 'The back page' };
+Object.entries(SUPP).forEach(([id, c]) => { const el = document.getElementById(id); el.dataset.sky = c; el.dataset.i = 9; el.dataset.label = SUPP_LABEL[id]; });
+
+function setDesk(node) {
+  const c = (node.dataset.sky || '').split(',');
+  if (c.length === 3) { desk.style.setProperty('--s1', c[0]); desk.style.setProperty('--s2', c[1]); desk.style.setProperty('--s3', c[2]); }
+  const i = +node.dataset.i;
+  hudY.textContent = node.dataset.label || (i < 0 ? 'Special edition' : HUD_LABEL[i]);
+  hudH.querySelectorAll('i').forEach(el => { const h = HX[el.dataset.k]; el.className = i < 0 ? '' : i >= h[7] ? 'gone' : i >= h[6] ? 'known' : ''; });
+}
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) setDesk(e.target); }), { rootMargin: '-48% 0px -48% 0px' });
+  document.querySelectorAll('[data-sky]').forEach(m => io.observe(m));
+  const live = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('live', e.isIntersecting)), { rootMargin: '60px 0px' });
+  document.querySelectorAll('.photo').forEach(p => live.observe(p));
+}
+let ticking = false;
+addEventListener('scroll', () => {
+  if (ticking) return; ticking = true;
+  requestAnimationFrame(() => { const h = document.documentElement.scrollHeight - innerHeight; bar.style.width = (h > 0 ? scrollY / h * 100 : 0).toFixed(2) + '%'; ticking = false; });
+}, { passive: true });
+
+function flash() {
+  const t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (t && t.classList.contains('ed')) { t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash'); }
+}
+addEventListener('hashchange', flash);
+if (location.hash) { const t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) { t.scrollIntoView(); flash(); } }
+
+{
+  const days = Math.ceil((new Date(2026, 11, 25) - new Date()) / 864e5);
+  document.getElementById('countdown').textContent = days > 1 ? 'Premieres in ' + days + ' days, on Christmas Day' : days === 1 ? 'Premieres tomorrow, Christmas Day' : 'Streaming now';
+}
+})();
+</script>
+</body>
+</html>

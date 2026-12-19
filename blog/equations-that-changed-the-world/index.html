@@ -226,6 +226,14 @@ main, footer.wrap { position: relative; z-index: 1; }
 .did { margin-top: 8px; font-size: 16px; line-height: 1.55; color: var(--text-2); padding-left: 22px; position: relative; }
 .did::before { content: '→'; position: absolute; left: 0; top: 0; font-family: var(--font-mono); color: var(--accent); }
 
+/* Body text is justified, with hyphenation so the spacing stays even. */
+.dek, .says, .did, .threads li {
+  text-align: justify; -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 6 3 2; text-wrap: pretty;
+}
+@media (max-width: 480px) {   /* a phone column is too narrow to justify without gaps */
+  .dek, .says, .did, .threads li { text-align: left; }
+}
+
 /* MATH: until KaTeX has typeset the formulas their TeX source is kept
    invisible (but still holds its line). If KaTeX can't load, the source
    is shown as plain monospace instead. */
