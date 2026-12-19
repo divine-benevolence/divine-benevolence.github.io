@@ -1406,7 +1406,14 @@ One GPU to ten thousand — the loop, every parallelism, LLM post-training, QAT,
 
 ## Blogs
 
-Short essays on ideas that interest me.
+Essays, on two shelves. On the site they sit as album covers drawn by the page, with search, the two shelves and an archive by year and month.
+
+**Technical**
 
 - **[Einsum, Visualized](https://divine-benevolence.github.io/blog/einsum-visualized/)** · One string for a dot product, a 1×1 convolution or a whole attention layer: einsum in 3D, from Einstein’s 1916 shorthand to the GEMM it becomes under the hood
 - **[Equations That Changed the World](https://divine-benevolence.github.io/blog/equations-that-changed-the-world/)** · Seventeen lines of maths, from Pythagoras to chaos theory: what each one says, and what it set in motion
+
+**Leisure**
+
+- **[The Road to Doomsday](https://divine-benevolence.github.io/blog/road-to-doomsday/)** · Every Marvel film from Iron Man to Avengers: Doomsday, in order, retold as one long comic book, for anyone who stopped watching after Age of Ultron
+- **[Harry Potter, Year by Year](https://divine-benevolence.github.io/blog/harry-potter-year-by-year/)** · All eight films as front pages of the Daily Prophet: who matters, the seven Horcruxes, the Hallows and Snape’s story in order, before HBO starts again on Christmas Day
