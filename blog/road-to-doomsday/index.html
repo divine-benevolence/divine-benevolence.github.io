@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Road to Doomsday — Karamjot Singh</title>
+<meta name="description" content="Every Marvel film from Iron Man to Avengers: Doomsday, in the order they came out, told as one long comic book: what happened, who matters, and what it means for the new film.">
+<meta name="author" content="Karamjot Singh">
+<meta name="theme-color" content="#C8231B">
+<link rel="canonical" href="https://divine-benevolence.github.io/blog/road-to-doomsday/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Karamjot Singh">
+<meta property="og:url" content="https://divine-benevolence.github.io/blog/road-to-doomsday/">
+<meta property="og:image" content="https://divine-benevolence.github.io/blog/road-to-doomsday/cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Road to Doomsday: a comic-book recap of every Marvel film from Iron Man to Avengers: Doomsday.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="The Road to Doomsday">
+<meta property="og:description" content="Thirty-eight Marvel films in eighteen years, retold as one long comic book: what happened in each, who matters, and why it matters for Avengers: Doomsday.">
+<meta property="article:published_time" content="2026-12-17">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cstyle%3Epath%7Bstroke:%230E0E0E%7D@media(prefers-color-scheme:dark)%7Bpath%7Bstroke:%23F5F5F5%7D%7D%3C/style%3E%3Cpath d='M33 5Q30 31.5 15.7 54Q40.7 43.7 58.2 23Q32 17 6.3 25Q29.7 35.2 45.8 55' fill='none' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Shantell+Sans:ital,wght,BNCE,INFM,SPAC@0,300..800,-100..100,0..100,0..100;1,300..800,-100..100,0..100,0..100&family=Space+Grotesk:wght@500&display=swap">
+<style>
+/* ═══════════════════════════════════════════════════════════════════════
+   THE ROAD TO DOOMSDAY
+
+   Marvel started as comic books, so this recap is one: every film is a
+   printed page, with the poster as the issue's cover, the story told in
+   caption boxes, a roll call of who to know, and whatever happened after
+   the credits. Phases open with splash pages. The table the pages lie on
+   takes each film's colours as it reaches the middle of the screen.
+   It scrolls like any page. The words live in films.js.
+   ═══════════════════════════════════════════════════════════════════════ */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+@property --t1 { syntax: '<color>'; inherits: false; initial-value: #C8231B; }
+@property --t2 { syntax: '<color>'; inherits: false; initial-value: #5E0B08; }
+
+:root {
+  --ink:     #161311;
+  --paper:   #F7F0DE;
+  --paper-2: #EDE3C8;
+  --white:   #FFFDF6;
+  --cap:     #FFE680;
+  --red:     #E1251B;
+  --blue:    #1D6FD8;
+  --yellow:  #FFD31A;
+  --cyan:    #00A3DF;
+  --magenta: #E5007E;
+  --green:   #1FA055;
+  --muted:   #5B5147;
+  --display: 'Bangers', 'Impact', 'Arial Narrow', sans-serif;
+  --hand:    'Shantell Sans', 'Comic Neue', 'Trebuchet MS', sans-serif;
+  --ease:    cubic-bezier(.4,0,.2,1);
+  /* a heavy ink outline for lettering, drawn with shadows so it works everywhere */
+  --stroke: 2px 2px 0 var(--ink), -2px 2px 0 var(--ink), 2px -2px 0 var(--ink), -2px -2px 0 var(--ink),
+            0 2.5px 0 var(--ink), 2.5px 0 0 var(--ink), 0 -2.5px 0 var(--ink), -2.5px 0 0 var(--ink);
+}
+
+html { background: #8E1712; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { color: var(--ink); font-family: var(--hand); font-size: 17.5px; line-height: 1.5; font-variation-settings: "INFM" 18, "BNCE" 0, "SPAC" 0; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+.wrap { max-width: 1220px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right)); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+a { color: inherit; }
+b, strong { font-weight: 700; }
+
+/* ══════════════════════════════════════ THE TABLE ═════════════════════
+   What the pages lie on: a flat printed colour, Ben-Day dots that grow
+   towards the edges, and a few speed lines. */
+.table { position: fixed; inset: 0; z-index: -2; pointer-events: none; background: radial-gradient(120% 95% at 50% 35%, var(--t1), var(--t2)); transition: --t1 1.4s var(--ease), --t2 1.4s var(--ease); }
+.table::before { content: ''; position: absolute; inset: -20%; background: repeating-conic-gradient(from 0deg at 50% 45%, rgba(255,255,255,.07) 0 1.2deg, transparent 1.2deg 9deg); }
+.table::after { content: ''; position: absolute; inset: 0;
+  background: radial-gradient(circle, rgba(0,0,0,.32) 30%, transparent 33%) 0 0 / 15px 15px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, transparent 35%, #000 100%); mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, transparent 35%, #000 100%); }
+
+/* ══════════════════════════════════════ TOP BAR ═══════════════════════ */
+.topbar { position: sticky; top: 0; z-index: 50; background: var(--paper); border-bottom: 3px solid var(--ink); }
+.topbar-inner { max-width: 1220px; margin: 0 auto; padding: 8px max(20px, env(safe-area-inset-right)) 8px max(20px, env(safe-area-inset-left)); display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; min-width: 0; }
+.brand-mark { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); display: grid; place-items: center; }
+.brand-mark svg { width: 19px; height: 19px; display: block; }
+.brand-mark path { stroke: var(--paper); }
+.topbar-name { font-family: 'Space Grotesk', -apple-system, sans-serif; font-size: 15px; font-weight: 500; white-space: nowrap; }
+.hud { display: flex; align-items: center; gap: 12px; font-family: var(--display); font-size: 19px; letter-spacing: .06em; line-height: 1; }
+.hud-year { min-width: 3.2ch; text-align: right; }
+.hud-phase { color: var(--red); white-space: nowrap; }
+.hud-stones { display: flex; gap: 5px; }
+.hud-stones i { width: 13px; height: 13px; transform: rotate(45deg); border: 2px solid var(--ink); background: var(--white); transition: background .5s var(--ease); }
+.hud-stones i.on { background: var(--c); }
+.hud-stones.spent i { background: var(--paper-2); opacity: .5; }
+.topbar-links { display: flex; gap: 16px; font-family: var(--display); font-size: 19px; letter-spacing: .06em; }
+.topbar-links a { text-decoration: none; }
+.topbar-links a:hover { color: var(--red); }
+.progress { height: 5px; background: var(--paper-2); border-top: 2px solid var(--ink); }
+.progress i { display: block; height: 100%; width: 0; background: var(--red); }
+@media (max-width: 760px) { .topbar-name, .hud-phase { display: none; } }
+@media (max-width: 420px) { .hud-year { display: none; } }
+
+/* ══════════════════════════════════════ LETTERING ═════════════════════ */
+.letter { font-family: var(--display); font-weight: 400; letter-spacing: .03em; line-height: .92; color: var(--yellow); text-shadow: var(--stroke), 5px 5px 0 var(--ink); }
+.cap { position: relative; background: var(--cap); border: 2.5px solid var(--ink); padding: 10px 14px 11px; box-shadow: 4px 4px 0 var(--ink); }
+.cap-white { background: var(--white); }
+.lbl { font-family: var(--display); font-weight: 400; font-size: 20px; letter-spacing: .05em; line-height: 1; }
+
+/* ══════════════════════════════════════ PAGES & PANELS ════════════════ */
+.page { position: relative; background: var(--paper); padding: 16px 16px 10px; box-shadow: 0 1px 0 rgba(0,0,0,.25), 0 34px 60px -26px rgba(0,0,0,.7), 0 10px 18px -10px rgba(0,0,0,.35); }
+.page::before { /* newsprint: a little grain and a yellowed edge */
+  content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .55; mix-blend-mode: multiply;
+  background:
+    radial-gradient(130% 110% at 50% 50%, transparent 62%, rgba(170,130,60,.22) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4  0 0 0 0 .33  0 0 0 0 .2  0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.pn { position: relative; border: 3px solid var(--ink); background: var(--white); min-width: 0; }
+.dots { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle, var(--dc, rgba(0,0,0,.2)) 26%, transparent 28%) 0 0 / var(--ds, 7px) var(--ds, 7px); }
+.folio { display: flex; justify-content: space-between; align-items: baseline; padding: 8px 4px 0; font-family: var(--display); font-size: 15px; letter-spacing: .08em; color: var(--muted); }
+.folio b { font-weight: 400; color: var(--ink); font-size: 17px; }
+
+/* ══════════════════════════════════════ THE COVER ═════════════════════ */
+.hero { padding-top: 34px; }
+.hero .page { padding: 16px; }
+.hcov { position: relative; overflow: hidden; border: 4px solid var(--ink); min-height: 660px; color: #fff;
+  background: radial-gradient(90% 80% at 76% 52%, #2BB35C 0%, #0F6A33 38%, #08361B 70%, #041A0D 100%); }
+.hcov::before { content: ''; position: absolute; inset: -30%; background: repeating-conic-gradient(from 3deg at 74% 52%, rgba(255,255,170,.13) 0 1.6deg, transparent 1.6deg 7.5deg); }
+.hcov .dots { --dc: rgba(0,0,0,.35); --ds: 9px; -webkit-mask-image: radial-gradient(70% 80% at 74% 52%, transparent 40%, #000 95%); mask-image: radial-gradient(70% 80% at 74% 52%, transparent 40%, #000 95%); }
+.trade { position: relative; z-index: 2; display: flex; align-items: stretch; justify-content: space-between; gap: 10px; background: var(--ink); border-bottom: 4px solid var(--ink); }
+.trade .no { background: var(--white); color: var(--ink); font-family: var(--display); font-size: 22px; letter-spacing: .04em; padding: 6px 12px 3px; line-height: 1; text-align: center; }
+.trade .no small { display: block; font-size: 13px; letter-spacing: .1em; }
+.trade .mid { align-self: center; font-family: var(--display); font-size: 22px; letter-spacing: .14em; color: var(--yellow); text-align: center; }
+.trade .rt { align-self: center; font-family: var(--display); font-size: 18px; letter-spacing: .08em; color: var(--white); padding-right: 14px; white-space: nowrap; }
+.trade .rt a { text-decoration: none; border-bottom: 2px solid var(--yellow); }
+.h-art { position: absolute; right: -70px; top: 92px; width: min(52%, 600px); aspect-ratio: 1; z-index: 1; }
+.h-art svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.h-title { position: relative; z-index: 2; padding: 34px 0 0 34px; }
+.h-title .pre { display: block; font-size: clamp(34px, 4.4vw, 58px); color: #fff; text-shadow: var(--stroke), 4px 4px 0 var(--ink); transform: rotate(-3deg); transform-origin: left; margin-left: 6px; }
+.h-title .big { display: block; font-size: clamp(92px, 15vw, 210px); line-height: .82; margin-top: 4px; color: var(--yellow);
+  text-shadow: var(--stroke), 3px 3px 0 var(--red), 6px 6px 0 var(--red), 9px 9px 0 var(--red), 11px 11px 0 var(--ink), 12px 12px 0 var(--ink); }
+.burst { position: absolute; z-index: 3; width: 220px; height: 220px; display: grid; place-items: center; text-align: center; }
+.burst svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.burst span { position: relative; font-family: var(--display); font-size: 27px; line-height: .95; letter-spacing: .03em; color: var(--ink); transform: rotate(-8deg); }
+.burst-1 { right: 34px; bottom: 26px; }
+.ribbon { position: absolute; z-index: 3; right: -70px; top: 118px; width: 300px; transform: rotate(35deg); background: var(--red); border-top: 3px solid var(--ink); border-bottom: 3px solid var(--ink); padding: 6px 0 3px; text-align: center; font-family: var(--display); font-size: 22px; letter-spacing: .08em; color: #fff; text-shadow: 2px 2px 0 var(--ink); }
+.h-dek { position: relative; z-index: 2; max-width: 560px; margin: 40px 0 34px 34px; color: var(--ink); font-size: 18.5px; line-height: 1.5; }
+.h-dek .lbl { display: block; margin-bottom: 6px; color: var(--red); }
+.h-stats { position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 34px 34px; }
+.h-stats span { background: var(--white); color: var(--ink); border: 2.5px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); padding: 4px 12px 1px; font-family: var(--display); font-size: 21px; letter-spacing: .05em; }
+.h-stats b { font-weight: 400; color: var(--red); font-size: 27px; margin-right: 4px; }
+@media (max-width: 900px) {
+  .hcov { min-height: 0; }
+  .h-art { position: relative; right: auto; top: auto; width: 82%; margin: -40px auto -10px; }
+  .burst-1 { right: 6px; bottom: auto; top: 150px; width: 150px; height: 150px; }
+  .burst span { font-size: 19px; }
+  .h-title { padding: 24px 0 0 20px; }
+  .h-dek { margin: 0 16px 24px; font-size: 17px; }
+  .h-stats { margin: 0 16px 24px; }
+  .trade .mid { display: none; }
+  .ribbon { display: none; }
+}
+@media (max-width: 640px) {
+  .h-title { padding: 20px 0 0 14px; }
+  .h-title .big { font-size: 17.5vw; text-shadow: var(--stroke), 2px 2px 0 var(--red), 4px 4px 0 var(--red), 6px 6px 0 var(--red), 8px 8px 0 var(--ink); }
+  .h-title .pre { font-size: 30px; }
+  .trade .rt { white-space: normal; font-size: 15px; text-align: right; line-height: 1.25; padding: 6px 10px 4px 0; }
+  .trade .no { font-size: 18px; }
+}
+
+/* ══════════════════════════════════════ START: EDITOR'S NOTES & STRIP ═ */
+.start { margin-top: 46px; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.4fr); gap: 12px; }
+.start .page { display: flex; flex-direction: column; }
+.notes { flex: 1; padding: 18px 18px 16px; background: var(--white); }
+.notes h2, .strip-h { font-family: var(--display); font-weight: 400; font-size: 38px; letter-spacing: .03em; line-height: 1; }
+.notes > p { margin: 8px 0 14px; font-size: 16px; color: var(--muted); }
+.notes ul { list-style: none; display: grid; gap: 9px; }
+.notes a { display: block; text-decoration: none; padding: 8px 12px 7px; border: 2.5px solid var(--ink); background: var(--white); box-shadow: 3px 3px 0 var(--ink); transition: transform .15s var(--ease), box-shadow .15s var(--ease), background .15s; }
+.notes a:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); background: var(--cap); }
+.notes a .q { display: block; font-size: 16px; }
+.notes a .go { display: block; font-family: var(--display); font-size: 19px; letter-spacing: .04em; color: var(--red); }
+.notes a.me { background: var(--cap); }
+.notes a.me .go::after { content: '  ← where I stopped'; color: var(--ink); }
+.strip { flex: 1; padding: 16px; background: var(--white); display: flex; flex-direction: column; }
+.strip ol { flex: 1; grid-auto-rows: 1fr; }
+.strip-h { margin-bottom: 12px; }
+.strip ol { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.strip li { position: relative; border: 3px solid var(--ink); min-height: 168px; padding: 40px 12px 12px; overflow: hidden; background: var(--sc); color: #fff; }
+.strip li .dots { --dc: rgba(0,0,0,.22); --ds: 8px; }
+.strip li .yr { position: absolute; left: -3px; top: -3px; background: var(--yellow); color: var(--ink); border: 3px solid var(--ink); padding: 3px 9px 0; font-family: var(--display); font-size: 21px; letter-spacing: .05em; }
+.strip li p { position: relative; font-size: 15.5px; line-height: 1.38; font-weight: 500; text-shadow: 0 1px 2px rgba(0,0,0,.55); }
+.strip li b { color: var(--yellow); font-weight: 700; }
+@media (max-width: 960px) { .start { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .strip ol { grid-template-columns: 1fr 1fr; } .strip li { min-height: 0; } }
+@media (max-width: 420px) { .strip ol { grid-template-columns: 1fr; } }
+
+/* ══════════════════════════════════════ THE COMPLETE RUN ══════════════ */
+.run-sec { margin-top: 46px; }
+.run-in { background: var(--white); border: 3px solid var(--ink); padding: 16px; }
+.run-in h2 { font-family: var(--display); font-weight: 400; font-size: 38px; letter-spacing: .03em; line-height: 1; }
+.run-in > p { font-size: 15.5px; color: var(--muted); margin: 4px 0 14px; }
+.run { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 12px 10px; }
+.run a { display: block; text-decoration: none; text-align: center; }
+.run svg { display: block; width: 100%; height: auto; border: 2.5px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); background: var(--ink); transition: transform .15s var(--ease), box-shadow .15s var(--ease); }
+.run a:hover svg { transform: translate(-2px, -3px) rotate(-1.5deg); box-shadow: 5px 6px 0 var(--ink); }
+.run span { display: block; margin-top: 6px; font-family: var(--display); font-size: 15px; letter-spacing: .06em; }
+.run a.is-coming span { color: var(--red); }
+
+/* ══════════════════════════════════════ SPLASH PAGES ══════════════════ */
+.splash { position: relative; margin-top: 110px; scroll-margin-top: 70px; }
+.splash .page { padding: 16px; }
+.spl { position: relative; overflow: hidden; border: 4px solid var(--ink); background: var(--pc); padding: 44px 40px 40px; min-height: 340px; color: #fff; }
+.spl::before { content: ''; position: absolute; inset: -40%; background: repeating-conic-gradient(from 0deg at 80% 30%, rgba(255,255,255,.12) 0 1.4deg, transparent 1.4deg 6deg); }
+.spl .dots { --dc: rgba(0,0,0,.25); --ds: 10px; -webkit-mask-image: linear-gradient(110deg, transparent 35%, #000 90%); mask-image: linear-gradient(110deg, transparent 35%, #000 90%); }
+.spl-num { position: absolute; right: 30px; top: -46px; font-family: var(--display); font-size: clamp(220px, 30vw, 400px); line-height: 1; color: rgba(255,255,255,.14); -webkit-text-stroke: 4px var(--ink); }
+.spl-k { position: relative; display: inline-block; background: var(--ink); color: var(--yellow); font-family: var(--display); font-size: 22px; letter-spacing: .12em; padding: 5px 12px 2px; }
+.spl h2 { position: relative; margin-top: 14px; font-size: clamp(62px, 9.5vw, 132px); color: #fff; text-shadow: var(--stroke), 4px 4px 0 var(--magenta), 7px 7px 0 var(--ink); }
+.spl .cap { position: relative; max-width: 600px; margin-top: 26px; color: var(--ink); }
+.splash.saga .spl { background: var(--ink); min-height: 300px; }
+.splash.saga .spl::before { background: repeating-conic-gradient(from 0deg at 50% 120%, rgba(255,211,26,.22) 0 1deg, transparent 1deg 5deg); }
+.splash.saga .spl h2 { color: var(--yellow); text-shadow: var(--stroke), 5px 5px 0 var(--red), 8px 8px 0 #000; }
+.splash.saga .spl-k { background: var(--yellow); color: var(--ink); }
+@media (max-width: 640px) { .spl { padding: 30px 20px 24px; min-height: 0; } .spl-num { right: 6px; top: -20px; } }
+
+/* ══════════════════════════════════════ A FILM: ONE PAGE ══════════════ */
+.film { margin-top: 56px; scroll-margin-top: 70px; }
+.film .page { padding-bottom: 8px; }
+.grid { display: grid; gap: 12px; grid-template-columns: 250px minmax(0, 1fr) 300px; grid-template-areas: "left head head" "left story cast"; }
+.g-left { grid-area: left; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.g-cover { grid-area: cover; border: 3px solid var(--ink); background: var(--ink); line-height: 0; }
+.g-cover svg { display: block; width: 100%; height: auto; }
+.g-head { grid-area: head; }
+.g-story { grid-area: story; }
+.g-cast { grid-area: cast; align-self: start; }
+.g-why { grid-area: why; }
+.g-post { grid-area: post; }
+/* the silent panel: whatever height the left column has left over */
+.g-fill { grid-area: fill; flex: 1; min-height: 120px; overflow: hidden; background: var(--fb); display: grid; place-items: center; }
+.g-fill::before { content: ''; position: absolute; inset: -60%; background: repeating-conic-gradient(from 0deg at 50% 50%, rgba(255,255,255,.14) 0 1.4deg, transparent 1.4deg 6deg); }
+.g-fill .dots { --dc: rgba(0,0,0,.3); --ds: 9px; -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent 25%, #000 75%); mask-image: radial-gradient(circle at 50% 50%, transparent 25%, #000 75%); }
+.g-fill .big-n { position: relative; font-family: var(--display); font-size: 110px; line-height: .9; color: var(--ft, var(--yellow)); text-shadow: var(--stroke), 6px 6px 0 var(--ink); transform: rotate(-6deg); text-align: center; }
+.g-fill .big-n small { display: block; font-size: 22px; letter-spacing: .1em; color: #fff; text-shadow: var(--stroke); margin-top: 6px; }
+
+.head { overflow: hidden; background: var(--fb); color: #fff; padding: 16px 20px 18px; min-height: 196px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+.head::before { content: ''; position: absolute; inset: -60%; background: repeating-conic-gradient(from 0deg at 86% 42%, rgba(255,255,255,.15) 0 1.4deg, transparent 1.4deg 6.5deg); }
+.head .dots { --dc: rgba(0,0,0,.26); --ds: 8px; -webkit-mask-image: linear-gradient(100deg, #000 0%, transparent 55%); mask-image: linear-gradient(100deg, #000 0%, transparent 55%); }
+.head-top { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.tab { display: inline-block; background: var(--white); color: var(--ink); border: 2.5px solid var(--ink); padding: 3px 9px 0; font-family: var(--display); font-size: 18px; letter-spacing: .06em; line-height: 1.15; }
+.tab-ink { background: var(--ink); color: var(--yellow); }
+.film-title { position: relative; font-size: clamp(44px, 5.4vw, 80px); color: var(--ft, var(--yellow)); text-wrap: balance; max-width: 82%; }
+.tagline { position: relative; align-self: flex-start; max-width: 76%; font-size: 17px; font-style: italic; font-weight: 500; color: var(--ink); transform: rotate(-.8deg); }
+.sfx { position: absolute; right: 18px; top: 50%; z-index: 1; font-family: var(--display); font-size: clamp(40px, 4.6vw, 66px); line-height: 1; letter-spacing: .02em; color: var(--sx, #fff); transform: translateY(-50%) rotate(-9deg); text-shadow: var(--stroke), 5px 5px 0 var(--ink); pointer-events: none; white-space: nowrap; }
+.stamp { position: absolute; right: 16px; bottom: 14px; z-index: 2; font-family: var(--display); font-size: 17px; letter-spacing: .1em; padding: 3px 10px 0; border: 3px solid currentColor; transform: rotate(-5deg); background: rgba(22,19,17,.25); }
+.stamp-3 { color: #fff; background: var(--red); border-color: var(--ink); box-shadow: 3px 3px 0 var(--ink); }
+.stamp-2 { color: #fff; }
+.stamp-1 { color: rgba(255,255,255,.75); }
+
+.story { padding: 16px 16px 18px; background: color-mix(in oklab, var(--fa) 16%, var(--white)); display: flex; flex-direction: column; gap: 16px; }
+.story .dots { --dc: color-mix(in oklab, var(--fa) 30%, transparent); --ds: 9px; }
+.story .cap { font-size: 17.5px; line-height: 1.55; }
+.story .cap + .cap { margin-left: 18px; }
+.has-sfx .film-title { max-width: calc(100% - 230px); }
+.story .when { position: relative; align-self: flex-start; background: var(--white); border: 2.5px solid var(--ink); padding: 3px 10px 1px; font-family: var(--display); font-size: 17px; letter-spacing: .06em; }
+.stones { position: relative; display: flex; flex-wrap: wrap; gap: 8px; }
+.stone { display: inline-flex; align-items: center; gap: 7px; background: var(--white); border: 2.5px solid var(--ink); padding: 3px 10px 1px 8px; font-family: var(--display); font-size: 16px; letter-spacing: .06em; }
+.stone::before { content: ''; width: 11px; height: 11px; transform: rotate(45deg); background: var(--c); border: 2px solid var(--ink); margin-top: -2px; }
+
+.cast { background: var(--white); }
+.pn-h { background: var(--ink); color: var(--yellow); font-family: var(--display); font-weight: 400; font-size: 23px; letter-spacing: .07em; padding: 6px 14px 3px; }
+.cast ul { list-style: none; padding: 14px 14px 16px; display: grid; gap: 14px; }
+.ch { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 11px; align-items: start; }
+.sw { position: relative; width: 44px; height: 44px; border: 2.5px solid var(--ink); display: grid; place-items: center; overflow: hidden; font-family: var(--display); font-size: 19px; letter-spacing: .02em; color: #fff; text-shadow: 1.5px 1.5px 0 var(--ink), -1px 1px 0 var(--ink), 1px -1px 0 var(--ink), -1px -1px 0 var(--ink); }
+.sw::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle, rgba(0,0,0,.22) 26%, transparent 28%) 0 0 / 5px 5px; }
+.sw span { position: relative; z-index: 1; }
+.ch b { display: block; font-family: var(--display); font-weight: 400; font-size: 21px; letter-spacing: .035em; line-height: 1.02; }
+.ch b i { font-family: var(--hand); font-style: italic; font-size: 14px; letter-spacing: 0; color: var(--muted); font-weight: 500; }
+.ch .actor { display: block; font-size: 13.5px; color: var(--muted); margin-top: 1px; }
+.ch .note { display: block; font-size: 15px; line-height: 1.38; margin-top: 3px; }
+.stk { display: inline-block; margin: 6px 5px 0 0; padding: 2px 7px 0; border: 2px solid var(--ink); font-family: var(--display); font-size: 14px; letter-spacing: .07em; line-height: 1.1; transform: rotate(-2deg); }
+.stk:nth-child(even) { transform: rotate(1.5deg); }
+.stk-n { background: var(--yellow); }
+.stk-d { background: var(--ink); color: #fff; }
+.stk-v { background: var(--red); color: #fff; }
+.stk-r { background: var(--cyan); color: #fff; }
+.stk-D { background: var(--green); color: #fff; }
+.ch.is-doom .sw { box-shadow: 0 0 0 2.5px var(--green); }
+
+.why { background: var(--cap); padding: 14px 16px 16px; }
+.why .lbl { display: block; margin-bottom: 6px; color: var(--red); }
+.why p { font-size: 16px; line-height: 1.45; }
+.post { background: var(--ink); color: #F3ECDA; padding: 14px 18px 16px; }
+.post .lbl { display: block; color: var(--yellow); margin-bottom: 5px; }
+.post p { font-size: 16px; line-height: 1.45; }
+
+.teams { grid-column: 1 / -1; background: var(--white); }
+.teams-in { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 14px; }
+.team { border: 2.5px solid var(--ink); padding: 10px 12px 12px; background: var(--tc); box-shadow: 3px 3px 0 var(--ink); }
+.team b { display: block; font-family: var(--display); font-weight: 400; font-size: 22px; letter-spacing: .05em; line-height: 1; margin-bottom: 6px; }
+.team a, .team span { font-size: 15px; }
+.team a { text-decoration: none; border-bottom: 2px solid rgba(22,19,17,.4); }
+.team a:hover { border-color: var(--ink); background: var(--white); }
+
+.film.flash .page { animation: flash 1.4s var(--ease); }
+@keyframes flash { 30% { box-shadow: 0 0 0 6px var(--yellow), 0 0 0 9px var(--ink), 0 34px 60px -26px rgba(0,0,0,.7); } }
+
+@media (max-width: 1100px) {
+  .grid { grid-template-columns: 220px minmax(0, 1fr); grid-template-areas: "left head" "left story" "cast cast"; }
+  .cast ul { grid-template-columns: 1fr 1fr; column-gap: 22px; }
+  .teams-in { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 700px) {
+  .film { margin-top: 40px; }
+  .page { padding: 10px 10px 6px; }
+  .g-left { display: contents; }
+  .grid { gap: 9px; grid-template-columns: 112px minmax(0, 1fr); grid-template-areas: "cover head" "fill head" "story story" "cast cast" "why why" "post post"; grid-template-rows: auto 1fr; }
+  .g-fill { min-height: 0; }
+  .g-fill .big-n { font-size: 56px; text-shadow: var(--stroke), 3px 3px 0 var(--ink); }
+  .g-fill .big-n small { font-size: 17px; }
+  .g-cover { align-self: start; }
+  .head { min-height: 0; padding: 10px 12px 12px; gap: 8px; }
+  .film-title { max-width: none; font-size: 40px; }
+  .tagline { max-width: none; font-size: 15px; }
+  .sfx { display: none; }
+  .stamp { position: relative; right: auto; bottom: auto; align-self: flex-start; font-size: 14px; }
+  .tab { font-size: 15px; }
+  .story { padding: 12px 10px 14px; gap: 12px; }
+  .story .cap { font-size: 16.5px; }
+  .story .cap + .cap { margin-left: 0; }
+  .has-sfx .film-title { max-width: none; }
+  .cast ul { grid-template-columns: 1fr; }
+  .teams-in { grid-template-columns: 1fr; }
+}
+
+/* ══════════════════════════════════════ MEANWHILE, ON TV ══════════════ */
+.tv { position: relative; max-width: 900px; margin: 44px auto 0; scroll-margin-top: 70px; }
+.tv .page { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 14px; padding: 12px; }
+.tv-set { border: 3px solid var(--ink); background: #2A2622; padding: 12px; display: grid; place-items: center; }
+.tv-set .screen { width: 100%; aspect-ratio: 4 / 3; border: 2.5px solid var(--ink); border-radius: 12px / 16px; background: radial-gradient(circle at 50% 45%, #9BE7FF, #2B7FA6 70%, #123B4E); display: grid; place-items: center; color: #fff; position: relative; overflow: hidden; }
+.tv-set .screen::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 1px, transparent 1px 3px); }
+.tv-set svg { width: 44%; height: auto; filter: drop-shadow(2px 2px 0 var(--ink)); }
+.tv .cap { align-self: center; }
+.tv .lbl { display: block; color: var(--blue); font-size: 18px; margin-bottom: 2px; }
+.tv h3 { font-family: var(--display); font-weight: 400; font-size: 32px; letter-spacing: .03em; line-height: 1; margin-bottom: 6px; }
+.tv p { font-size: 16px; line-height: 1.48; }
+.tv .stamp-tv { display: inline-block; margin-left: 8px; background: var(--red); color: #fff; border: 2px solid var(--ink); padding: 1px 7px 0; font-size: 14px; transform: rotate(-3deg); }
+@media (max-width: 640px) { .tv .page { grid-template-columns: 1fr; } .tv-set { padding: 8px; } .tv-set .screen { width: 120px; } }
+
+/* ══════════════════════════════════════ THE BACK PAGES ════════════════ */
+.back { margin-top: 120px; scroll-margin-top: 70px; }
+.back .page { padding: 16px; }
+.back-h { position: relative; overflow: hidden; border: 3px solid var(--ink); background: var(--bc); padding: 20px 22px 18px; color: #fff; margin-bottom: 12px; }
+.back-h::before { content: ''; position: absolute; inset: -60%; background: repeating-conic-gradient(from 0deg at 90% 50%, rgba(255,255,255,.13) 0 1.4deg, transparent 1.4deg 6deg); }
+.back-h h2 { position: relative; font-size: clamp(44px, 6vw, 76px); color: #fff; text-shadow: var(--stroke), 4px 4px 0 var(--ink); }
+.back-h p { position: relative; margin-top: 8px; font-size: 17px; font-weight: 500; max-width: 640px; text-shadow: 0 1px 2px rgba(0,0,0,.5); }
+
+.board { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(268px, 1fr)); gap: 12px; }
+.bd { position: relative; border: 3px solid var(--ink); background: var(--white); padding: 14px 14px 14px; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 11px; overflow: hidden; }
+.bd b { display: block; font-family: var(--display); font-weight: 400; font-size: 22px; letter-spacing: .035em; line-height: 1; padding-right: 76px; }
+.bd p { font-size: 15px; line-height: 1.42; margin-top: 6px; }
+.bd a { display: inline-block; margin-top: 8px; font-family: var(--display); font-size: 16px; letter-spacing: .05em; color: var(--red); text-decoration: none; }
+.bd a:hover { text-decoration: underline; }
+.rs { position: absolute; right: 8px; top: 10px; font-family: var(--display); font-size: 16px; letter-spacing: .1em; padding: 2px 8px 0; border: 3px solid currentColor; transform: rotate(8deg); opacity: .9; }
+.rs-alive { color: var(--green); } .rs-dead { color: var(--ink); } .rs-gone { color: #7A7067; } .rs-away { color: var(--blue); } .rs-elsewhere { color: #7B3FC4; } .rs-unknown { color: #E06A10; }
+
+.letters { columns: 2 320px; column-gap: 34px; column-rule: 2px solid var(--ink); background: var(--white); border: 3px solid var(--ink); padding: 20px 22px 8px; }
+.letters .intro { font-style: italic; color: var(--muted); margin-bottom: 14px; font-size: 16px; }
+.lt { break-inside: avoid; margin-bottom: 16px; }
+.lt dt { font-family: var(--display); font-weight: 400; font-size: 21px; letter-spacing: .03em; line-height: 1.05; }
+.lt dt::before { content: 'Q. '; color: var(--red); }
+.lt dd { font-size: 15.5px; line-height: 1.48; margin-top: 3px; }
+.lt dd::before { content: 'A. '; font-family: var(--display); font-size: 18px; letter-spacing: .04em; color: var(--blue); }
+
+.four { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.four a { display: grid; grid-template-rows: auto 1fr; height: 100%; border: 3px solid var(--ink); background: var(--white); text-decoration: none; box-shadow: 4px 4px 0 var(--ink); transition: transform .15s var(--ease), box-shadow .15s var(--ease); }
+.four a:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+.four .thumb { border-bottom: 3px solid var(--ink); background: var(--ink); line-height: 0; }
+.four .thumb svg { width: 100%; height: auto; display: block; }
+.four .tvthumb { display: grid; place-items: center; aspect-ratio: 2 / 3; color: #fff; background: #2A2622; }
+.four .tvthumb svg { width: 40%; }
+.four div { padding: 10px 12px 12px; }
+.four b { display: block; font-family: var(--display); font-weight: 400; font-size: 23px; letter-spacing: .03em; line-height: 1; }
+.four span { display: block; font-size: 15px; line-height: 1.4; margin-top: 5px; }
+@media (max-width: 900px) { .four { grid-template-columns: 1fr 1fr; } }
+
+.next { margin-top: 120px; }
+.next .page { padding: 16px; }
+.next-in { position: relative; overflow: hidden; border: 4px solid var(--ink); background: var(--ink); color: #fff; padding: 46px 30px 40px; text-align: center; }
+.next-in::before { content: ''; position: absolute; inset: -60%; background: repeating-conic-gradient(from 0deg at 50% 50%, rgba(92,255,138,.14) 0 1.2deg, transparent 1.2deg 6deg); }
+.next-in > * { position: relative; }
+.next-in .k { font-family: var(--display); font-size: 30px; letter-spacing: .16em; color: var(--yellow); }
+.next-in h2 { font-size: clamp(56px, 9vw, 120px); margin-top: 8px; color: #fff; text-shadow: var(--stroke), 4px 4px 0 var(--green), 7px 7px 0 #000; }
+.next-in .d { display: inline-block; margin-top: 18px; background: var(--white); color: var(--ink); border: 3px solid var(--ink); padding: 5px 14px 2px; font-family: var(--display); font-size: 24px; letter-spacing: .06em; }
+.next-in .cap { max-width: 560px; margin: 30px auto 0; color: var(--ink); text-align: left; }
+.fine { max-width: 760px; margin: 22px auto 0; font-size: 14px; line-height: 1.5; color: rgba(255,255,255,.85); text-align: center; text-shadow: 0 1px 2px rgba(0,0,0,.6); }
+
+footer.wrap { padding-top: 40px; padding-bottom: max(34px, env(safe-area-inset-bottom)); font-family: 'Space Grotesk', -apple-system, sans-serif; }
+.footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 12px 16px; background: var(--paper); border: 3px solid var(--ink); font-size: 14px; }
+.footer a { text-decoration: none; margin-left: 18px; }
+.footer a:hover { text-decoration: underline; }
+
+/* poster lettering inside the SVG covers */
+.pt-t { font-family: var(--display); letter-spacing: .02em; }
+.pt-s { font-family: var(--display); letter-spacing: .08em; }
+
+/* Body text is justified, with hyphenation so the spacing stays even. */
+.h-dek p, .story .cap, .tv p, .spl .cap, .lt dd, .next-in .cap, .notes > p {
+  text-align: justify; -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 6 3 2; text-wrap: pretty;
+}
+@media (max-width: 480px) {   /* a phone column is too narrow to justify without gaps */
+  .h-dek p, .story .cap, .tv p, .spl .cap, .lt dd, .next-in .cap, .notes > p { text-align: left; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .table { transition: none; }
+  .film.flash .page { animation: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="table" id="table" aria-hidden="true"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- the posters' "glow" becomes an ink line, and their soft shadow a hard printed one -->
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius=".9" result="d"/>
+      <feFlood flood-color="#161311"/><feComposite in2="d" operator="in" result="o"/>
+      <feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="1.4" result="d"/>
+      <feFlood flood-color="#161311"/><feComposite in2="d" operator="in" result="o"/>
+      <feOffset in="o" dx="3.2" dy="3.2" result="sh"/>
+      <feMerge><feMergeNode in="sh"/><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+</svg>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../" aria-label="Back to the home page">
+      <span class="brand-mark">
+        <svg viewBox="0 0 64 64" fill="none" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M33 5Q30 31.5 15.7 54Q40.7 43.7 58.2 23Q32 17 6.3 25Q29.7 35.2 45.8 55"/>
+        </svg>
+      </span>
+      <span class="topbar-name">Karamjot Singh</span>
+    </a>
+    <div class="hud" aria-hidden="true">
+      <span class="hud-phase" id="hud-phase">Special issue</span>
+      <span class="hud-year" id="hud-year">2026</span>
+      <span class="hud-stones" id="hud-stones" title="The Infinity Stones seen so far"></span>
+    </div>
+    <nav class="topbar-links" aria-label="Site"><a href="../../#blogs">Blogs</a><a href="../../">Home</a></nav>
+  </div>
+  <div class="progress" aria-hidden="true"><i id="progress"></i></div>
+</header>
+
+<main>
+<article>
+
+  <header class="hero wrap">
+    <div class="page">
+      <div class="hcov">
+        <div class="dots" aria-hidden="true"></div>
+        <div class="trade">
+          <p class="no">No. 39<small>Dec 2026</small></p>
+          <p class="mid">The complete recap · every film, in order</p>
+          <p class="rt"><a href="../../#blogs">Blogs</a> · <time datetime="2026-12-17">17 Dec 2026</time> · <span id="mins">60</span> min read</p>
+        </div>
+        <div class="h-art" id="h-art" aria-hidden="true"></div>
+        <h1 class="h-title letter"><span class="pre">The road to</span><span class="big">Doomsday!</span></h1>
+        <div class="burst burst-1" aria-hidden="true">
+          <svg viewBox="0 0 220 220"><polygon id="burst-poly" fill="#FFD31A" stroke="#161311" stroke-width="4" stroke-linejoin="round"/></svg>
+          <span>38 films!<br>6 shows!<br>1 recap!</span>
+        </div>
+        <p class="ribbon" id="ribbon" aria-hidden="true">Now in cinemas!</p>
+        <div class="h-dek cap">
+          <span class="lbl">Previously…</span>
+          <p>
+            I stopped watching Marvel films after <b>Age of Ultron</b>. Since then there has been a snap that
+            erased half of all life, five lost years, a time heist, a multiverse, a Spider-Man the whole world
+            forgot, and now <b>Robert Downey Jr. in an iron mask</b>. So here is every film that got us here,
+            retold as one long comic: one page per film, in the order they came out, with who matters and
+            what to carry into the cinema.
+          </p>
+        </div>
+        <div class="h-stats"><span><b>38</b>films</span><span><b>6</b>shows that matter</span><span><b>18</b>years</span><span><b>1</b>iron mask</span></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="wrap start" aria-label="Start here">
+    <div class="page"><nav class="pn notes" aria-labelledby="notes-h">
+      <h2 id="notes-h">Where did you stop?</h2>
+      <p>Find the last film you saw. The editor will tell you which page to turn to.</p>
+      <ul id="stops"></ul>
+    </nav></div>
+    <div class="page"><div class="pn strip">
+      <h2 class="strip-h">The story so far, in six panels</h2>
+      <ol>
+        <li style="--sc:#D7261E"><span class="dots"></span><span class="yr">2008</span><p>Iron Man, the Hulk, Thor and Captain America become <b>the Avengers</b> to stop Loki’s alien invasion. Someone called Thanos is watching.</p></li>
+        <li style="--sc:#1D6FD8"><span class="dots"></span><span class="yr">2013</span><p>Six <b>Infinity Stones</b> turn up one film at a time. The Avengers tear themselves apart over Bucky and government control just as Thanos arrives.</p></li>
+        <li style="--sc:#6B2BB5"><span class="dots"></span><span class="yr">2018</span><p><b>Thanos wins.</b> He snaps his fingers and half of all life turns to dust.</p></li>
+        <li style="--sc:#C78A00"><span class="dots"></span><span class="yr">2019</span><p>Five years later the survivors <b>travel through time</b> and undo it. Tony and Natasha die. Steve stays in the past with Peggy and gives Sam the shield.</p></li>
+        <li style="--sc:#0F8A57"><span class="dots"></span><span class="yr">2021</span><p>Loki’s escape <b>breaks time into a multiverse</b>. Spider-Man’s spell erases him from everyone’s memory. Universes start to collide.</p></li>
+        <li style="--sc:#D9560F"><span class="dots"></span><span class="yr">2024</span><p>The Fox <b>X-Men</b> and the <b>Fantastic Four</b> arrive from other worlds, a new team calls itself the Avengers, and <b>Doctor Doom</b> steps out of the dark.</p></li>
+      </ol>
+    </div></div>
+  </section>
+
+  <section class="wrap run-sec" aria-labelledby="run-h">
+    <div class="page"><div class="run-in">
+      <h2 id="run-h">The complete run</h2>
+      <p>Every issue, oldest first. Tap a cover to turn to its page.</p>
+      <nav class="run" id="run" aria-label="Every film"></nav>
+    </div></div>
+  </section>
+
+  <div class="wrap" id="timeline"></div>
+
+  <section class="wrap back" id="board-sec" aria-labelledby="board-h">
+    <div class="page">
+      <div class="back-h" style="--bc:#1D6FD8"><h2 class="letter" id="board-h">Where are they now?</h2><p>Everyone who matters, as of the night before Doomsday, and the page where you last saw them.</p></div>
+      <ul class="board" id="board"></ul>
+    </div>
+  </section>
+
+  <section class="wrap back" id="words" aria-labelledby="letters-h">
+    <div class="page">
+      <div class="back-h" style="--bc:#E5007E"><h2 class="letter" id="letters-h">The letters page</h2><p>The words everyone else seems to know already.</p></div>
+      <div class="letters"><p class="intro">Readers ask, the editor answers.</p><dl id="gloss"></dl></div>
+    </div>
+  </section>
+
+  <section class="wrap back" aria-labelledby="four-h">
+    <div class="page">
+      <div class="back-h" style="--bc:#1FA055"><h2 class="letter" id="four-h">One evening left?</h2><p>If you can only catch up on four, make it these.</p></div>
+      <ol class="four" id="four"></ol>
+    </div>
+  </section>
+
+  <section class="wrap next" aria-labelledby="next-h">
+    <div class="page"><div class="next-in">
+      <p class="k">Next issue!</p>
+      <h2 class="letter" id="next-h">Avengers: Secret Wars</h2>
+      <p class="d">17 December 2027</p>
+      <div class="cap"><p>Doomsday is only the first half. Enjoy the film, and stay until the very end of the credits: they always put something there.</p></div>
+    </div></div>
+    <p class="fine">
+      Dates are US theatrical releases. Everything about Doomsday comes from Marvel’s own synopsis, teasers
+      and trailers and the announced cast; nothing here is from the film itself. The covers on this page are
+      drawn by the page, not taken from the studio.
+    </p>
+  </section>
+
+</article>
+</main>
+
+<footer class="wrap">
+  <div class="footer">
+    <span>&copy; Karamjot Singh &middot; 2026</span>
+    <span><a href="../../#blogs">&larr; All posts</a><a href="../../">Home</a></span>
+  </div>
+</footer>
+
+<script src="films.js"></script>
+<script>
+(function () {
+'use strict';
+const D = window.MCU;
+const FILMS = D.films;
+const TOTAL = FILMS.filter(f => !f.coming).length;
+
+/* ═══════════════════════════════════════════════════════════════════════
+   COVERS — one small drawing per film on a 200×300 sheet, centred on
+   (100, 118). The drawings were made for glowing film posters; here the
+   page's #glow and #soft filters ink them instead (see the <defs> above).
+   k: A main · B second · W light · G glow · c1/c2 the sky.
+   ═══════════════════════════════════════════════════════════════════════ */
+const r1 = n => Math.round(n * 10) / 10;
+const C = (cx, cy, r, a = '') => `<circle cx="${r1(cx)}" cy="${r1(cy)}" r="${r1(r)}" ${a}/>`;
+const E = (cx, cy, rx, ry, a = '') => `<ellipse cx="${r1(cx)}" cy="${r1(cy)}" rx="${r1(rx)}" ry="${r1(ry)}" ${a}/>`;
+const R = (x, y, w, h, a = '') => `<rect x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}" ${a}/>`;
+const P = (d, a = '') => `<path d="${d}" ${a}/>`;
+const PG = (pts, a = '') => `<polygon points="${pts.map(p => r1(p[0]) + ',' + r1(p[1])).join(' ')}" ${a}/>`;
+const S = (c, w, x = '') => `fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x}`;
+const F = (c, x = '') => `fill="${c}" ${x}`;
+const GL = 'filter="url(#glow)"';
+const zig = pts => 'M' + pts.map(p => r1(p[0]) + ' ' + r1(p[1])).join(' L');
+const star = (cx, cy, Ro, Ri, n, rot = -90) => {
+  const out = [];
+  for (let k = 0; k < n * 2; k++) {
+    const a = (rot + k * 180 / n) * Math.PI / 180, r = k % 2 ? Ri : Ro;
+    out.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]);
+  }
+  return out;
+};
+const around = (n, fn) => Array.from({ length: n }, (_, k) => fn(k, k / n * Math.PI * 2)).join('');
+const spiral = (cx, cy, r0, rr, turns, rot = 0) => {
+  let d = '';
+  for (let k = 0; k <= 120; k++) {
+    const t = k / 120, a = rot + t * turns * Math.PI * 2, r = r0 + (rr - r0) * t;
+    d += (k ? ' L' : 'M') + r1(cx + r * Math.cos(a)) + ' ' + r1(cy + r * Math.sin(a));
+  }
+  return d;
+};
+const rng = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const spider = (cx, cy, s, c) => {
+  const knee = [[13, -12], [16, -4], [16, 5], [13, 13]], foot = [[19, -24], [25, -7], [25, 11], [18, 26]];
+  let legs = '';
+  [-1, 1].forEach(sd => knee.forEach((k, i) => {
+    legs += `M${r1(cx + sd * 3 * s)} ${r1(cy + (-3 + i * 2.5) * s)} L${r1(cx + sd * k[0] * s)} ${r1(cy + k[1] * s)} L${r1(cx + sd * foot[i][0] * s)} ${r1(cy + foot[i][1] * s)} `;
+  }));
+  return P(legs, S(c, 1.9 * s)) + E(cx, cy + 6 * s, 6 * s, 9.5 * s, F(c)) + C(cx, cy - 6 * s, 4.6 * s, F(c));
+};
+const skyline = (y0, c, seed, lit) => {
+  const rand = rng(seed); let x = 8, out = '';
+  while (x < 192) {
+    const w = 9 + rand() * 14, h = 16 + rand() * 46;
+    out += R(x, y0 - h, w, h + 40, F(c));
+    if (lit) for (let wy = y0 - h + 5; wy < y0 - 2; wy += 6) for (let wx = x + 2.5; wx < x + w - 2; wx += 4.5) if (rand() < .32) out += R(wx, wy, 1.6, 2.2, F(lit, 'opacity=".75"'));
+    x += w + 1.5;
+  }
+  return out;
+};
+const STONE = { space: '#3D7BFF', mind: '#FFD23F', reality: '#FF2B3A', power: '#A03CFF', time: '#2FDC6A', soul: '#FF8A1E' };
+const gem = (x, y, r, c) => C(x, y, r * 1.9, F(c, 'opacity=".35" filter="url(#glow)"')) + C(x, y, r, F(c)) + C(x - r * .35, y - r * .35, r * .32, F('#fff', 'opacity=".8"'));
+
+const MOTIFS = {
+  ironman: k => C(100, 118, 54, S(k.B, 2.5, 'opacity=".8"')) +
+    around(10, i => R(95, 70, 10, 17, `rx="2.2" ${F(k.A)} transform="rotate(${i * 36} 100 118)"`)) +
+    C(100, 118, 34, S(k.W, 1.4, 'opacity=".6"')) + C(100, 118, 26, F(k.G, 'opacity=".3"')) +
+    C(100, 118, 17, F(k.W, GL)) + C(100, 118, 7, F('#fff')),
+
+  hulk: k => {
+    let s = C(100, 178, 16, F(k.G, 'opacity=".55" ' + GL));
+    for (let i = 1; i <= 4; i++) s += E(100, 180, 20 * i, 5.5 * i, S(k.A, 1.5, `opacity="${(1 - i * .2).toFixed(2)}"`));
+    const cracks = [[[100, 176], [92, 158], [97, 141], [84, 120], [90, 100], [77, 74]], [[100, 176], [110, 156], [104, 137], [118, 117], [112, 95], [127, 66]],
+      [[100, 176], [76, 168], [60, 150], [47, 153], [32, 136]], [[100, 176], [126, 166], [142, 150], [157, 155], [171, 139]],
+      [[84, 120], [69, 113], [62, 98]], [[118, 117], [134, 110], [141, 93]], [[97, 141], [108, 128]], [[60, 150], [56, 128]]];
+    return s + `<g ${GL}>` + cracks.map(c => P(zig(c), S(k.A, 2.6))).join('') + '</g>' + cracks.map(c => P(zig(c), S(k.W, .7, 'opacity=".8"'))).join('');
+  },
+
+  ironman2: k => around(40, (i, a) => P(`M${r1(100 + 50 * Math.cos(a))} ${r1(118 + 50 * Math.sin(a))} L${r1(100 + 57 * Math.cos(a))} ${r1(118 + 57 * Math.sin(a))}`, S(k.B, i % 5 ? 1 : 2))) +
+    C(100, 118, 45, S(k.A, 3)) + C(100, 118, 37, S(k.A, 1, 'opacity=".5"')) + C(100, 118, 30, F(k.G, 'opacity=".22"')) +
+    PG([[100, 88], [126, 133], [74, 133]], S(k.W, 5.5, GL)) + C(100, 118, 7, F('#fff', GL)),
+
+  thor: k => {
+    const bolt = [[156, 34], [120, 90], [138, 94], [92, 160], [113, 163], [60, 236]];
+    return P(zig(bolt), S(k.G, 7, 'opacity=".25"')) + P(zig(bolt), S(k.W, 2.2, GL)) +
+      `<g transform="rotate(-14 100 130)">` +
+      R(94, 122, 12, 64, `rx="3" ${F(k.B)}`) +
+      [128, 136, 144, 152, 160, 168, 176].map(y => P(`M94 ${y} L106 ${y + 5}`, S('#2a160c', 1.3, 'opacity=".7"'))).join('') +
+      R(90, 183, 20, 8, `rx="2" ${F(k.A)}`) + P('M100 191 q-12 14 4 24', S(k.B, 2)) +
+      R(58, 78, 84, 46, `rx="5" ${F(k.A)}`) + R(64, 84, 72, 34, `rx="3" ${S(k.W, 1, 'opacity=".35"')}`) +
+      P('M58 101 H142', S('#1c2230', 1, 'opacity=".35"')) + P('M64 84 L78 92 M136 84 L122 92 M64 118 L78 110 M136 118 L122 110', S(k.W, .8, 'opacity=".3"')) +
+      `</g>`;
+  },
+
+  firstavenger: k => C(100, 118, 56, F(k.A)) + C(100, 118, 45, F(k.W)) + C(100, 118, 34, F(k.A)) + C(100, 118, 23, F(k.B)) +
+    PG(star(100, 118, 23, 9, 5), F(k.W)) + C(100, 118, 56, S('#fff', 1, 'opacity=".3"')) +
+    P('M60 96 q6 -4 10 -2 M128 150 q8 2 12 -3 M118 70 q5 0 8 3', S('#2a1a0a', 1.2, 'opacity=".35"')) +
+    P('M60 92 A56 56 0 0 1 96 63', S('#fff', 2, 'opacity=".25"')),
+
+  avengers: k => {
+    const rand = rng(6); let dots = '';
+    for (let i = 0; i < 26; i++) dots += C(60 + rand() * 80, 52 + rand() * 30, .8 + rand() * 1.3, F(k.W, `opacity="${(.3 + rand() * .6).toFixed(2)}"`));
+    return skyline(206, '#0a0d16', 4) + E(100, 44, 44, 12, F(k.G, 'opacity=".35" ' + GL)) + E(100, 44, 30, 7, F(k.W, GL)) + dots +
+      C(100, 130, 42, S(k.A, 6.5)) + P('M66 184 L100 86 L134 182', S(k.A, 9, 'stroke-linejoin="miter"')) +
+      P('M80 147 H150', S(k.A, 7.5)) + PG([[150, 136], [167, 147], [150, 158]], F(k.A));
+  },
+
+  ironman3: k => {
+    const burst = (cx, cy, r, c, n, w = 1.6) => around(n, (i, a) =>
+      P(`M${r1(cx + r * .3 * Math.cos(a))} ${r1(cy + r * .3 * Math.sin(a))} L${r1(cx + r * .88 * Math.cos(a))} ${r1(cy + r * .88 * Math.sin(a))}`, S(c, w)) +
+      C(cx + r * Math.cos(a), cy + r * Math.sin(a), w * 1.15, F(c)));
+    return `<g ${GL}>` + burst(70, 84, 36, k.A, 18) + burst(138, 112, 44, k.W, 22) + burst(92, 164, 26, k.B, 14, 1.3) +
+      burst(152, 176, 16, k.A, 10, 1.1) + burst(44, 140, 15, k.W, 10, 1.1) + '</g>';
+  },
+
+  darkworld: k => {
+    let s = `<g ${GL}>` + P(spiral(100, 118, 4, 62, 2.4), S(k.A, 3, 'opacity=".85"')) + P(spiral(100, 118, 4, 50, 2.4, Math.PI), S(k.A, 1.4, 'opacity=".55"')) + '</g>';
+    const rs = [5, 7, 9, 6, 12, 8, 6, 9, 5];
+    rs.forEach((r, i) => {
+      const t = i / 8, x = 32 + 136 * t, y = 54 + 128 * t;
+      s += C(x, y, r, F(i === 4 ? k.c2 : k.B)) + C(x - r * .3, y - r * .3, r * .55, F(k.W, 'opacity=".18"')) + (i === 4 ? C(x, y, r, S(k.A, 1.6, GL)) : '');
+    });
+    return s;
+  },
+
+  wintersoldier: k => P('M60 46 Q100 36 140 46 L148 200 Q100 212 52 200 Z', F(k.B)) +
+    [66, 89, 112, 135, 158, 181].map(y => P(`M56 ${y + 2} Q100 ${y - 7} 144 ${y + 2}`, S('#1a1f27', 2.4, 'opacity=".55"')) + P(`M56 ${y} Q100 ${y - 9} 144 ${y}`, S(k.W, 1.2, 'opacity=".6"'))).join('') +
+    P('M76 50 Q70 124 66 204', S('#fff', 5, 'opacity=".12"')) +
+    PG(star(100, 124, 31, 12.5, 5), F(k.A, GL)) + PG(star(100, 124, 31, 12.5, 5), S('#fff', .7, 'opacity=".35"')),
+
+  gotg: k => {
+    const rand = rng(9); let st = '';
+    for (let i = 0; i < 30; i++) st += C(rand() * 200, rand() * 200, .5 + rand(), F(k.W, `opacity="${(.2 + rand() * .7).toFixed(2)}"`));
+    const reel = x => C(x, 151, 9, F(k.W)) + C(x, 151, 3.4, F('#20140c')) + around(6, (i, a) => R(x - 1, 141.5, 2, 3.5, `${F('#20140c')} transform="rotate(${i * 60} ${x} 151)"`));
+    return st + R(32, 88, 136, 86, `rx="7" ${F(k.A)}`) + R(32, 88, 136, 86, `rx="7" ${S('#1b0f08', 2, 'opacity=".5"')}`) +
+      R(42, 96, 116, 40, `rx="3" ${F(k.W)}`) + R(42, 124, 116, 5, F(k.B)) +
+      `<text x="100" y="117" text-anchor="middle" font-family="Dancing Script, cursive" font-weight="700" font-size="15" fill="#2a1a10">Awesome Mix Vol. 1</text>` +
+      R(60, 140, 80, 22, `rx="11" ${F('#1b120c')}`) + R(84, 144, 32, 14, F('#4a2c1c')) + reel(78) + reel(122) +
+      P('M54 174 L60 164 H140 L146 174 Z', F('#000', 'opacity=".28"')) +
+      [[38, 94], [162, 94], [38, 168], [162, 168]].map(p => C(p[0], p[1], 1.8, F('#1b0f08', 'opacity=".6"'))).join('');
+  },
+
+  ultron: k => {
+    const rand = rng(11); let deb = '';
+    for (let i = 0; i < 16; i++) { const x = 70 + rand() * 60, y = 196 + rand() * 40, s = 1.5 + rand() * 4; deb += R(x, y, s, s * .7, `${F(k.B)} transform="rotate(${(rand() * 90) | 0} ${r1(x)} ${r1(y)})" opacity="${(.4 + rand() * .5).toFixed(2)}"`); }
+    let city = '';
+    const r2 = rng(3);
+    for (let x = 52; x < 146;) { const w = 6 + r2() * 9, h = 8 + r2() * 26; city += R(x, 130 - h, w, h, F(k.A)); for (let wy = 132 - h; wy < 126; wy += 5) if (r2() < .6) city += R(x + 1.6, wy, 1.4, 1.8, F('#ffd9a0', 'opacity=".8"')); x += w + 1; }
+    return R(68, 52, 20, 4.5, `rx="2.2" ${F(k.G, GL)}`) + R(112, 52, 20, 4.5, `rx="2.2" ${F(k.G, GL)}`) +
+      city + PG([[96, 130], [100, 82], [104, 130]], F(k.A)) +
+      PG([[44, 130], [156, 130], [148, 144], [132, 152], [126, 172], [110, 198], [101, 214], [92, 196], [80, 172], [68, 156], [54, 146]], F(k.B)) +
+      P('M54 140 L146 140 M66 152 L136 150 M80 168 L124 168 M90 186 L110 184', S('#120a06', 1.1, 'opacity=".5"')) + deb;
+  },
+
+  antman: k => {
+    let s = `<g ${GL}>` + P(spiral(100, 118, 2, 66, 3), S(k.B, .8, 'opacity=".45"')) + '</g>';
+    for (let i = 0; i < 10; i++) s += C(100, 118, 62 * Math.pow(.73, i), S(i % 2 ? k.B : k.A, i < 3 ? 2 : 1.4, `opacity="${(1 - i * .07).toFixed(2)}"`));
+    const ax = 148, ay = 182;
+    return s + C(100, 118, 2.4, F(k.W, GL)) +
+      `<g ${F(k.A)}>` + E(ax - 9, ay, 4.4, 3.4) + E(ax, ay, 3, 2.4) + E(ax + 8, ay - 1, 3.2, 2.8) + '</g>' +
+      P(`M${ax - 2} ${ay} l-5 6 M${ax} ${ay} l0 7 M${ax + 2} ${ay} l5 6 M${ax - 2} ${ay} l-6 -5 M${ax + 2} ${ay} l5 -6 M${ax + 10} ${ay - 3} l5 -6 M${ax + 9} ${ay - 3} l2 -7`, S(k.A, .9));
+  },
+
+  civilwar: k => `<clipPath id="cl${k.id}"><rect x="0" y="0" width="100" height="300"/></clipPath><clipPath id="cr${k.id}"><rect x="100" y="0" width="100" height="300"/></clipPath>` +
+    R(0, 0, 100, 300, F('#2b4f8f', 'opacity=".22"')) + R(100, 0, 100, 300, F('#c9302c', 'opacity=".22"')) +
+    `<g clip-path="url(#cl${k.id})">` + C(100, 118, 56, F(k.A)) + C(100, 118, 45, F(k.W)) + C(100, 118, 34, F(k.A)) + C(100, 118, 23, F(k.B)) + PG(star(100, 118, 23, 9, 5), F(k.W)) + '</g>' +
+    `<g clip-path="url(#cr${k.id})">` + C(100, 118, 56, F('#7a1d1a')) + C(100, 118, 50, F('#d9a441')) + C(100, 118, 40, F('#7a1d1a')) +
+    around(10, i => R(96, 81, 8, 11, `rx="2" ${F('#e8d9b0')} transform="rotate(${i * 36} 100 118)"`)) + C(100, 118, 20, F('#cff6ff', GL)) + C(100, 118, 8, F('#fff')) + '</g>' +
+    P(zig([[100, 52], [95, 74], [104, 92], [96, 110], [105, 128], [95, 146], [103, 164], [98, 186]]), S('#07070a', 3.4)) +
+    P(zig([[100, 52], [95, 74], [104, 92], [96, 110], [105, 128], [95, 146], [103, 164], [98, 186]]), S(k.G, 1, 'opacity=".9" ' + GL)),
+
+  strange: k => {
+    const rand = rng(21); let sp = '';
+    for (let i = 0; i < 40; i++) { const a = rand() * Math.PI * 2, r = 58 + rand() * 12; sp += C(100 + r * Math.cos(a), 118 + r * Math.sin(a), .5 + rand() * 1.2, F(k.A, `opacity="${(.4 + rand() * .6).toFixed(2)}"`)); }
+    return `<g ${GL}>` + sp + C(100, 118, 59, S(k.A, 1.6)) + C(100, 118, 52, S(k.A, 6, 'stroke-dasharray="1.4 3.6" opacity=".75"')) + C(100, 118, 44, S(k.A, 1.2)) +
+      R(69, 87, 62, 62, S(k.A, 1.3)) + R(69, 87, 62, 62, S(k.A, 1.3, 'transform="rotate(45 100 118)"')) + C(100, 118, 27, S(k.A, 1.3)) + '</g>' +
+      P('M74 118 Q100 96 126 118 Q100 140 74 118 Z', `${F('#0d0a08')} ${'stroke="' + k.A + '" stroke-width="1.6"'}`) + C(100, 118, 8.5, F(k.B, GL)) + C(100, 118, 3.2, F('#0d0a08'));
+  },
+
+  gotg2: k => {
+    const bark = '#A06B40', dk = '#2b1a10', leaf = '#86E05E';
+    return C(100, 236, 128, F(k.B, 'opacity=".12"')) + C(100, 236, 128, S(k.B, 1, 'opacity=".35"')) +
+      `<g ${'filter="url(#soft)"'}>` +
+      P('M94 140 Q80 130 74 108', S(bark, 5.5)) + P('M106 140 Q120 130 126 108', S(bark, 5.5)) +
+      E(73, 104, 4, 2.4, F(leaf, 'transform="rotate(-50 73 104)"')) + E(127, 104, 4, 2.4, F(leaf, 'transform="rotate(50 127 104)"')) +
+      P('M96 172 L91 192', S(bark, 5.5)) + P('M104 172 L109 192', S(bark, 5.5)) +
+      P('M91 176 Q89 150 95 130 L105 130 Q111 150 109 176 Z', F(bark)) +
+      E(100, 115, 21, 19, F(bark)) + P('M86 108 q4 -3 9 -1 M105 107 q5 -2 9 1', S('#7a4e2c', 1.1)) +
+      C(93, 117, 2.8, F(dk)) + C(107, 117, 2.8, F(dk)) + C(93.8, 116.2, .8, F('#fff')) + C(107.8, 116.2, .8, F('#fff')) + P('M95 125 Q100 129 105 125', S(dk, 1.3)) +
+      E(90, 96, 5, 2.6, F(leaf, 'transform="rotate(-35 90 96)"')) + E(101, 93, 5, 2.6, F(leaf, 'transform="rotate(-80 101 93)"')) + E(111, 97, 5, 2.6, F(leaf, 'transform="rotate(30 111 97)"')) +
+      '</g>' +
+      `<text x="58" y="82" font-size="16" fill="${k.W}" opacity=".85">♪</text><text x="136" y="74" font-size="13" fill="${k.A}" opacity=".9">♫</text><text x="146" y="104" font-size="10" fill="${k.W}" opacity=".7">♪</text>`;
+  },
+
+  homecoming: k => {
+    const N = 12, rings = [16, 30, 44, 58, 72, 86];
+    let w = around(N, (i, a) => P(`M100 118 L${r1(100 + 90 * Math.cos(a))} ${r1(118 + 90 * Math.sin(a))}`, S(k.W, .8, 'opacity=".45"')));
+    rings.forEach(r => {
+      let d = '';
+      for (let i = 0; i <= N; i++) {
+        const a = i / N * Math.PI * 2, am = (i - .5) / N * Math.PI * 2, x = 100 + r * Math.cos(a), y = 118 + r * Math.sin(a);
+        d += i ? ` Q${r1(100 + r * .86 * Math.cos(am))} ${r1(118 + r * .86 * Math.sin(am))} ${r1(x)} ${r1(y)}` : `M${r1(x)} ${r1(y)}`;
+      }
+      w += P(d, S(k.W, .7, 'opacity=".4"'));
+    });
+    return w + `<g ${GL}>` + spider(100, 116, 1.25, k.A) + '</g>';
+  },
+
+  ragnarok: k => {
+    const steel = '#B9C2CF';
+    const piece = (pts, tx, ty, rot) => `<g transform="translate(${tx} ${ty}) rotate(${rot} 100 112)">` + PG(pts, `${F(steel)} stroke="${k.W}" stroke-width=".5" stroke-opacity=".6"`) + '</g>';
+    return `<g ${GL}>` + PG([[100, 46], [166, 170], [34, 170]], S(k.A, 3)) + '</g>' + PG([[100, 62], [153, 162], [47, 162]], S(k.B, 1.4, 'opacity=".85"')) +
+      R(95, 138, 10, 54, `rx="2.5" ${F('#7a4a2a')}`) + [146, 154, 162, 170, 178].map(y => P(`M95 ${y} L105 ${y + 4}`, S('#2a160c', 1.1, 'opacity=".7"'))).join('') +
+      piece([[64, 92], [98, 90], [94, 112], [62, 114]], -7, -6, -9) + piece([[100, 90], [136, 92], [138, 108], [104, 112]], 7, -7, 7) +
+      piece([[62, 116], [93, 114], [96, 134], [66, 134]], -8, 6, 6) + piece([[97, 114], [138, 110], [136, 134], [101, 136]], 6, 7, -4) +
+      PG([[84, 84], [88, 78], [90, 86]], F(k.W)) + PG([[120, 140], [126, 136], [124, 146]], F(k.W)) + PG([[72, 140], [66, 146], [74, 148]], F(k.W));
+  },
+
+  blackpanther: k => {
+    let n = '';
+    for (let i = 0; i <= 10; i++) { const t = i / 10, x = 40 + 120 * t, y = 34 + 22 * Math.sin(Math.PI * t); n += PG([[x - 4.5, y], [x + 4.5, y], [x, y + 11]], F(k.B)); }
+    const claw = d => P(d, S(k.A, 8, GL)) + P(d, S(k.W, 1.6, 'opacity=".9"'));
+    return P('M40 34 Q100 78 160 34', S(k.B, .8, 'opacity=".6"')) + n +
+      claw('M64 72 Q88 132 76 198') + claw('M96 66 Q120 128 108 204') + claw('M128 72 Q152 132 140 198');
+  },
+
+  infinitywar: k => {
+    const top = [74, 64, 66, 76];
+    let f = '';
+    top.forEach((t, i) => { const x = 71 + i * 15; f += R(x, t, 13, 124 - t, `rx="6.5" ${F(k.A)}`) + P(`M${x + 2} ${t + 18} H${x + 11} M${x + 2} ${t + 32} H${x + 11}`, S('#4a3410', 1, 'opacity=".45"')); });
+    const cols = [STONE.space, STONE.reality, STONE.power, STONE.time];
+    return R(48, 118, 13, 46, `rx="6.5" ${F(k.A)} transform="rotate(-30 55 141)"`) + f +
+      R(68, 110, 64, 64, `rx="16" ${F(k.A)}`) + R(64, 168, 72, 28, `rx="6" ${F(k.A)}`) +
+      P('M64 176 H136 M64 186 H136', S('#4a3410', 1.2, 'opacity=".4"')) + R(68, 110, 64, 64, `rx="16" ${S('#fff', 1, 'opacity=".25"')}`) +
+      cols.map((c, i) => gem(77.5 + i * 15, 104, 4.6, c)).join('') + gem(50, 130, 4.6, STONE.soul) + gem(100, 142, 7.5, STONE.mind);
+  },
+
+  antwasp: k => {
+    let win = '';
+    const rand = rng(5);
+    for (let r = 0; r < 7; r++) for (let c = 0; c < 4; c++) win += R(79 + c * 11.5, 100 + r * 10, 6, 5.5, F(rand() < .3 ? k.A : '#2a1d08', 'opacity=".85"'));
+    return P('M88 90 V76 H112 V90', S('#2a1d08', 3.4)) + R(70, 88, 60, 6, F(k.B)) + R(72, 94, 56, 80, F(k.W)) + win + R(94, 162, 12, 12, F('#2a1d08')) +
+      C(80, 180, 4.5, F('#2a1d08')) + C(120, 180, 4.5, F('#2a1d08')) +
+      P('M60 62 C80 40 110 60 140 54', S(k.A, 1.1, 'stroke-dasharray="2 4" opacity=".8"')) +
+      E(141, 49, 7, 4, F('#fff', 'opacity=".6" transform="rotate(-30 141 49)"')) + E(151, 49, 7, 4, F('#fff', 'opacity=".6" transform="rotate(30 151 49)"')) +
+      E(146, 55, 6, 3, F(k.A)) + P('M144 52.5 V57.5 M148 52.5 V57.5', S('#2a1d08', 1.2));
+  },
+
+  captainmarvel: k => {
+    let g = '';
+    for (let i = -8; i <= 8; i++) g += P(`M100 168 L${100 + i * 26} 236`, S(k.B, .8, 'opacity=".45"'));
+    [172, 179, 189, 203, 222].forEach(y => g += P(`M0 ${y} H200`, S(k.B, .8, 'opacity=".45"')));
+    return g + around(16, (i, a) => P(`M${r1(100 + 34 * Math.cos(a))} ${r1(106 + 34 * Math.sin(a))} L${r1(100 + 74 * Math.cos(a))} ${r1(106 + 74 * Math.sin(a))}`, S(k.G, .7, 'opacity=".5"'))) +
+      PG(star(100, 106, 48, 19, 8), F(k.A, GL)) + PG(star(100, 106, 22, 10, 8), F(k.W));
+  },
+
+  endgame: k => {
+    const rand = rng(14); let dust = '';
+    for (let i = 0; i < 90; i++) { const t = rand(), x = 118 + t * 70 + rand() * 12, y = 74 + rand() * 92, s = 1 + rand() * 2.4; dust += R(x, y, s, s, F(k.A, `opacity="${(.9 - t * .8).toFixed(2)}" transform="rotate(${(rand() * 90) | 0} ${r1(x)} ${r1(y)})"`)); }
+    const cs = [STONE.space, STONE.reality, STONE.power, STONE.time, STONE.soul, STONE.mind];
+    return around(28, (i, a) => P(`M${r1(100 + 22 * Math.cos(a))} ${r1(114 + 22 * Math.sin(a))} L${r1(100 + 96 * Math.cos(a))} ${r1(114 + 96 * Math.sin(a))}`, S(k.W, .5, 'opacity=".3"'))) +
+      C(100, 114, 40, F(k.G, 'opacity=".25"')) + C(100, 114, 21, F(k.W, GL)) + dust +
+      cs.map((c, i) => { const a = -Math.PI / 2 + i * Math.PI / 3; return gem(100 + 47 * Math.cos(a), 114 + 47 * Math.sin(a), 5.2, c); }).join('');
+  },
+
+  farfromhome: k => around(6, i => R(52 - i * 6, 70 - i * 6, 96 + i * 12, 96 + i * 12, S(k.B, .8, `opacity="${(.4 - i * .05).toFixed(2)}" transform="rotate(${i * 13} 100 118)"`))) +
+    `<g ${GL}>` + P(spiral(100, 108, 2, 30, 2.2), S(k.A, 3.2, 'opacity=".75"')) + P(spiral(100, 108, 2, 24, 2.2, Math.PI), S(k.A, 1.5, 'opacity=".6"')) + '</g>' +
+    C(100, 108, 42, `fill="${k.W}" fill-opacity=".07" stroke="${k.W}" stroke-width="1.8" stroke-opacity=".8"`) +
+    P('M72 92 Q82 74 100 69', S('#fff', 2.6, 'opacity=".65"')) + R(64, 148, 72, 13, `rx="6.5" ${F('#c7a24a')}`) + C(100, 154.5, 4, F(k.A, GL)),
+
+  blackwidow: k => C(100, 118, 60, S(k.A, 1, 'opacity=".3"')) + C(100, 118, 44, S(k.A, .6, 'opacity=".2" stroke-dasharray="2 5"')) +
+    P('M100 46 V68 M100 168 V190 M28 118 H50 M150 118 H172', S(k.A, 1, 'opacity=".55"')) +
+    PG([[68, 76], [132, 76], [105, 118], [132, 160], [68, 160], [95, 118]], F(k.A, GL)),
+
+  shangchi: k => P('M26 196 C54 120 150 176 152 106 S116 40 86 58', S(k.W, 9, 'opacity=".12"')) + P('M26 196 C54 120 150 176 152 106 S116 40 86 58', S(k.W, 1.4, 'opacity=".45"')) +
+    `<g ${GL}>` + around(10, (i, a) => C(100 + 46 * Math.cos(a - Math.PI / 2), 118 + 46 * Math.sin(a - Math.PI / 2), 10.5, S(k.A, 3.2))) + '</g>' +
+    around(10, (i, a) => C(100 + 46 * Math.cos(a - Math.PI / 2), 118 + 46 * Math.sin(a - Math.PI / 2), 10.5, S('#fff', .8, 'opacity=".7"'))) + C(100, 118, 3, F(k.W, GL)),
+
+  eternals: k => PG(star(100, 112, 74, 74 * .5, 3), S(k.A, .9, 'opacity=".75"')) + PG(star(100, 112, 74, 74 * .5, 3, 90), S(k.A, .9, 'opacity=".75"')) +
+    C(100, 112, 74, S(k.A, .8, 'opacity=".55"')) + C(100, 112, 62, S(k.A, .6, 'opacity=".5" stroke-dasharray="1 3"')) +
+    around(48, (i, a) => P(`M${r1(100 + 45 * Math.cos(a))} ${r1(112 + 45 * Math.sin(a))} L${r1(100 + (50 + (i % 3) * 4) * Math.cos(a))} ${r1(112 + (50 + (i % 3) * 4) * Math.sin(a))}`, S(k.A, .9, 'opacity=".75"'))) +
+    C(100, 112, 43, S(k.A, 3.2, GL)) + C(100, 112, 41, F('#0b0906')) + P('M16 182 H184', S(k.A, .8, 'opacity=".6"')) + R(97, 184, 6, 26, F(k.A, 'opacity=".25"')),
+
+  nowayhome: k => {
+    const cr = [[[14, 44], [52, 64], [72, 50], [108, 76], [138, 60], [186, 86]], [[72, 50], [80, 30], [96, 22]], [[108, 76], [116, 96], [140, 104]], [[138, 60], [152, 40]]];
+    return `<g ${GL}>` + cr.map(c => P(zig(c), S(k.G, 2))).join('') + '</g>' + cr.map(c => P(zig(c), S('#fff', .6, 'opacity=".85"'))).join('') +
+      PG([[60, 66], [72, 58], [70, 72]], F(k.W, 'opacity=".25"')) + PG([[120, 82], [132, 76], [128, 90]], F(k.W, 'opacity=".2"')) +
+      spider(58, 140, .82, k.B) + spider(142, 140, .82, '#111') + `<g ${GL}>` + spider(100, 124, 1.2, k.A) + '</g>';
+  },
+
+  mom: k => around(7, i => C(100, 118, 22 + i * 9, S(k.A, 1.2, `opacity="${(1 - i * .12).toFixed(2)}"${i % 2 ? ' stroke-dasharray="3 5"' : ''}`))) +
+    `<g ${GL}>` + P(spiral(100, 118, 12, 74, 1.6), S(k.B, 1.6, 'opacity=".6"')) + '</g>' +
+    P('M100 64 Q131 118 100 172 Q69 118 100 64 Z', `${F(k.W)} stroke="${k.A}" stroke-width="2"`) + C(100, 118, 14.5, F(k.A, GL)) + E(100, 118, 3.4, 11, F('#14060a')) + C(104.5, 112, 2.4, F('#fff')),
+
+  lovethunder: k => {
+    const rb = ['#FF6B6B', '#FFB36B', '#FFE66B', '#7CF09A', '#6BC7FF', '#B18CFF'];
+    const steel = '#C3CAD6';
+    return rb.map((c, i) => P(`M${24 + i * 6} 196 A ${76 - i * 6} ${76 - i * 6} 0 0 1 ${176 - i * 6} 196`, S(c, 3.2, 'opacity=".5"'))).join('') +
+      `<g transform="rotate(30 100 124)">` + R(96, 58, 8, 132, `rx="3" ${F('#6b5a4a')}`) + P('M104 66 Q144 58 150 96 Q132 90 104 102 Z', F(steel)) + PG([[96, 68], [82, 60], [96, 86]], F(steel)) + PG([[97, 58], [100, 44], [103, 58]], F(steel)) + '</g>' +
+      `<g transform="rotate(-30 100 124)">` + R(95, 104, 10, 76, `rx="3" ${F('#7a4a2a')}`) + R(68, 70, 64, 36, `rx="4" ${F(steel)}`) + R(73, 75, 54, 26, `rx="3" ${S('#fff', .8, 'opacity=".4"')}`) + '</g>' +
+      `<g ${GL}>` + P(zig([[40, 62], [54, 80], [46, 82], [60, 102]]), S(k.W, 1.6)) + P(zig([[160, 58], [148, 78], [156, 80], [142, 100]]), S(k.W, 1.6)) + '</g>';
+  },
+
+  wakandaforever: k => {
+    const wave = (y, a, c, o) => P(`M-10 ${y} Q15 ${y - a} 40 ${y} T90 ${y} T140 ${y} T190 ${y} T240 ${y} V300 H-10 Z`, F(c, `opacity="${o}"`));
+    return C(100, 94, 52, F(k.G, 'opacity=".12"')) + C(100, 94, 40, F(k.W, GL)) + C(86, 84, 7, F('#c9c2e6', 'opacity=".45"')) + C(112, 106, 5, F('#c9c2e6', 'opacity=".4"')) + C(106, 76, 3.5, F('#c9c2e6', 'opacity=".35"')) +
+      P('M88 72 Q96 96 90 118 M100 70 Q108 96 102 120 M112 72 Q120 96 114 118', S('#7b6bb0', 1.4, 'opacity=".35"')) +
+      wave(150, 10, k.B, .55) + wave(164, 8, '#1a3f66', .85) + wave(180, 7, k.c2, .95) +
+      P('M-10 150 Q15 140 40 150 T90 150 T140 150 T190 150', S(k.W, .8, 'opacity=".55"'));
+  },
+
+  quantumania: k => {
+    const hex = (cx, cy, r) => PG(Array.from({ length: 6 }, (_, i) => [cx + r * Math.cos(i * Math.PI / 3), cy + r * Math.sin(i * Math.PI / 3)]), '');
+    let s = '';
+    const rand = rng(31);
+    for (let i = 0; i < 26; i++) { const x = 20 + rand() * 160, y = 40 + rand() * 150, r = 2 + rand() * 10, c = [k.A, k.B, k.W][i % 3]; s += C(x, y, r, S(c, 1, 'opacity=".55"')) + C(x, y, r * .3, F(c, 'opacity=".6"')); }
+    const cells = [[0, 0], [1, 0], [-1, 0], [.5, .866], [-.5, .866], [.5, -.866], [-.5, -.866]];
+    s += cells.map(([q, w], i) => hex(100 + q * 30, 118 + w * 30, 16).replace('/>', ` ${i ? S(i % 2 ? k.A : k.B, 1.6) : F(k.A, 'opacity=".25"')}/>`)).join('');
+    return s + `<g ${GL}>` + hex(100, 118, 16).replace('/>', ` ${S(k.A, 2.4)}/>`) + C(100, 118, 5, F(k.W)) + '</g>';
+  },
+
+  gotg3: k => R(70, 50, 60, 112, `rx="10" ${F(k.A)}`) + R(70, 50, 60, 112, `rx="10" ${S('#fff', .8, 'opacity=".25"')}`) +
+    R(77, 58, 46, 52, `rx="3" ${F('#0b0d10')}`) +
+    `<text x="81" y="68" font-family="JetBrains Mono, monospace" font-size="4.6" letter-spacing=".5" fill="${k.B}">NOW PLAYING</text>` +
+    P('M81 92 L85 84 L89 98 L93 78 L97 102 L101 80 L105 96 L109 86 L113 92 L117 88', S(k.B, 1.3, GL)) +
+    C(100, 134, 15, `${F('#2a1c10')} stroke="${k.W}" stroke-width=".6" stroke-opacity=".5"`) + C(100, 134, 5.5, F(k.A)) +
+    P('M100 162 C100 182 72 178 66 196 M100 162 C100 182 130 180 136 196', S(k.W, 1.1, 'opacity=".75"')) + C(66, 198, 4, F(k.W)) + C(136, 198, 4, F(k.W)),
+
+  themarvels: k => P('M100 70 L58 152 L142 152 Z', S(k.G, 5, 'opacity=".25" ' + GL)) + P('M100 70 L58 152 L142 152 Z', S(k.W, 1.1, 'opacity=".7"')) +
+    PG(star(100, 70, 19, 7.5, 8), F(k.A, GL)) + PG(star(58, 152, 17, 4.6, 4), F('#DDEBFF', GL)) + PG(star(142, 152, 17, 7, 5), F(k.B, GL)),
+
+  deadpoolwolverine: k => C(100, 120, 44, F(k.A)) + C(100, 120, 44, S('#000', 2, 'opacity=".35"')) + P('M100 77 V163', S('#1a0405', 2, 'opacity=".5"')) +
+    P('M62 104 Q80 90 97 106 Q90 136 62 130 Z', F('#14090a')) + P('M138 104 Q120 90 103 106 Q110 136 138 130 Z', F('#14090a')) +
+    P('M71 114 Q83 106 92 115 Q83 122 71 114 Z', F(k.W)) + P('M129 114 Q117 106 108 115 Q117 122 129 114 Z', F(k.W)) +
+    `<g ${GL}>` + [0, 15, 30].map(o => P(`M${142 + o} 40 L${84 + o} 200`, S('#DDE3EA', 3.6))).join('') + '</g>' +
+    [0, 15, 30].map(o => P(`M${142 + o} 40 L${84 + o} 200`, S('#fff', 1, 'opacity=".9"'))).join(''),
+
+  bravenewworld: k => {
+    const rand = rng(41); let pet = '';
+    for (let i = 0; i < 26; i++) { const x = rand() * 200, y = 20 + rand() * 190; pet += E(x, y, 2.6, 1.5, F('#FFC1D9', `opacity="${(.45 + rand() * .5).toFixed(2)}" transform="rotate(${(rand() * 180) | 0} ${r1(x)} ${r1(y)})"`)); }
+    let wings = '';
+    for (let i = 0; i < 6; i++) {
+      wings += P(`M70 ${110 + i * 6} L${26 + i * 6} ${78 + i * 15}`, S(i % 2 ? k.W : '#cfd6e6', 5.5 - i * .4));
+      wings += P(`M130 ${110 + i * 6} L${174 - i * 6} ${78 + i * 15}`, S(i % 2 ? k.W : '#cfd6e6', 5.5 - i * .4));
+    }
+    return pet + wings + C(100, 118, 38, F(k.A)) + C(100, 118, 30, F(k.W)) + C(100, 118, 22, F(k.A)) + C(100, 118, 14.5, F(k.B)) + PG(star(100, 118, 14.5, 5.8, 5), F(k.W)) + C(100, 118, 38, S('#fff', 1, 'opacity=".35"'));
+  },
+
+  thunderbolts: k => P('M58 152 Q40 176 26 172 M142 150 Q166 168 176 190 M70 78 Q52 56 30 60 M134 82 Q150 54 172 50', S('#000', 7, 'opacity=".8"')) +
+    C(100, 118, 50, F('#000')) + C(100, 118, 50, S(k.W, 1, 'opacity=".5"')) +
+    [0, 60, 120].map(a => P('M100 72 V164', S('#000', 14, `opacity=".5" transform="translate(3 4) rotate(${a} 100 118)"`))).join('') +
+    [0, 60, 120].map(a => P('M100 72 V164', S(k.A, 13, `transform="rotate(${a} 100 118)"`))).join(''),
+
+  fantasticfour: k => around(12, (i, a) => P(`M${r1(100 + 52 * Math.cos(a))} ${r1(112 + 52 * Math.sin(a))} L${r1(100 + 76 * Math.cos(a))} ${r1(112 + 76 * Math.sin(a))}`, S(k.B, 1.4)) + C(100 + 79 * Math.cos(a), 112 + 79 * Math.sin(a), 2.4, F(k.B))) +
+    C(100, 112, 44, F(k.W)) + C(100, 112, 44, S(k.A, 6.5)) +
+    `<text x="100" y="140" text-anchor="middle" font-family="Bebas Neue, Impact, sans-serif" font-size="80" fill="${k.A}">4</text>` +
+    P('M14 200 L168 154', S(k.B, 1.1, 'opacity=".7"')) + E(160, 157, 14, 3.4, F('#E6ECF3', 'transform="rotate(-16 160 157)" ' + GL)),
+
+  brandnewday: k => around(6, i => C(100, 104, 14 + i * 13, S(k.B, 1.2, `opacity="${(.85 - i * .12).toFixed(2)}"${i % 2 ? ' stroke-dasharray="2 4"' : ''}`))) +
+    skyline(196, '#070914', 8, '#ffd9a0') + `<g ${GL}>` + spider(100, 102, 1.65, k.A) + '</g>',
+
+  doomsday: k => {
+    const rand = rng(66); let sp = '';
+    for (let i = 0; i < 44; i++) { const x = rand() * 200, y = 20 + rand() * 200; sp += C(x, y, .5 + rand() * 1.3, F(k.G, `opacity="${(.2 + rand() * .7).toFixed(2)}"`)); }
+    return `<g ${GL}>` + sp + '</g>' +
+      P('M100 38 C154 38 172 96 166 162 L158 216 H42 L34 162 C28 96 46 38 100 38 Z', F(k.A)) +
+      P('M100 38 C154 38 172 96 166 162', S('#9be3ac', 1, 'opacity=".3"')) +
+      P('M100 54 C142 54 155 100 151 158 L145 202 H55 L49 158 C45 100 58 54 100 54 Z', F('#020403', 'opacity=".88"')) +
+      P('M71 86 Q100 73 129 86 L131 150 Q100 179 69 150 Z', F(k.B)) + P('M79 90 Q100 81 121 90', S('#fff', 1, 'opacity=".4"')) +
+      P('M73 104 Q100 95 127 104', S('#151a1c', 2.2, 'opacity=".7"')) +
+      R(78.5, 107, 17, 5, `rx="2.5" ${F(k.G, GL)}`) + R(104.5, 107, 17, 5, `rx="2.5" ${F(k.G, GL)}`) +
+      P('M100 104 V132', S('#151a1c', 1.6, 'opacity=".5"')) +
+      R(86, 138, 28, 12, `rx="2" ${F('#121617')}`) + P('M91 138 V150 M96 138 V150 M101 138 V150 M106 138 V150 M111 138 V150', S(k.B, 1.2)) +
+      [[76, 96], [124, 96], [74, 140], [126, 140]].map(p => C(p[0], p[1], 1.5, F('#fff', 'opacity=".55"'))).join('');
+  },
+
+  xmen: k => C(100, 118, 48, F('#11131a')) + C(100, 118, 48, S(k.A, 6, GL)) +
+    `<clipPath id="xc${k.id}"><circle cx="100" cy="118" r="45"/></clipPath>` +
+    `<g clip-path="url(#xc${k.id})">` + P('M60 78 L140 158 M140 78 L60 158', S(k.A, 17, 'stroke-linecap="butt"')) + '</g>' +
+    R(48, 176, 104, 8, `rx="4" ${F(k.B, 'opacity=".8"')}`)
+};
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const fmt = d => { const [y, m, dd] = d.split('-').map(Number); return dd + ' ' + MONTHS[m - 1] + ' ' + y; };
+const PH = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'];
+const INK = '#161311';
+const rgb = h => { const n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
+const lum = h => { const [r, g, b] = rgb(h); return (.2126 * r + .7152 * g + .0722 * b) / 255; };
+const mix = (a, b, t) => { const x = rgb(a), y = rgb(b); return '#' + x.map((v, k) => Math.round(v + (y[k] - v) * t).toString(16).padStart(2, '0')).join(''); };
+
+/* the cover: the drawing, inked, over a stepped Ben-Day burst, with a strip
+   of trade dress across the top and the title lettered at the foot */
+function poster(f, i, key, small) {
+  const [c1, c2, G, A, B, W] = f.pal, id = key + i;
+  const lines = f.lines, n = f.n || String(i + 1);
+  const longest = Math.max(...lines.map(l => l.length));
+  const fs = Math.min(lines.length === 1 ? 58 : lines.length === 2 ? 44 : 33, 180 / (longest * .46));
+  const lh = fs * .9, y0 = 280 - (lines.length - 1) * lh;
+  const [y, m] = f.date.split('-').map(Number);
+  const motif = MOTIFS[f.m]({ A, B, W, G, c1, c2, id });
+  const tf = lum(A) > .5 ? A : lum(W) > .5 ? W : '#FFD31A';
+  const pat = (p, r) => `<pattern id="${p}${id}" width="5.6" height="5.6" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="2.8" cy="2.8" r="${r}" fill="${G}" fill-opacity=".62"/></pattern>`;
+  const sw = r1(fs * .1);
+  return `<svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cover art for ${f.t.replace(/"/g, '')}">` +
+    `<defs><linearGradient id="bg${id}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="300"><stop offset="0" stop-color="${mix(B, c1, .25)}"/><stop offset=".62" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient>` +
+    pat('ha', .8) + pat('hb', 1.45) + pat('hc', 2.15) +
+    `<linearGradient id="ft${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c2}" stop-opacity="0"/><stop offset=".6" stop-color="${c2}" stop-opacity=".92"/></linearGradient></defs>` +
+    `<rect width="200" height="300" fill="url(#bg${id})"/>` +
+    `<circle cx="100" cy="118" r="128" fill="url(#ha${id})"/><circle cx="100" cy="118" r="88" fill="url(#bg${id})"/><circle cx="100" cy="118" r="88" fill="url(#hb${id})"/>` +
+    `<circle cx="100" cy="118" r="52" fill="url(#bg${id})"/><circle cx="100" cy="118" r="52" fill="url(#hc${id})"/>` +
+    `<g${small ? '' : ' filter="url(#soft)"'}>${motif}</g>` +
+    `<rect y="${r1(y0 - fs - 34)}" width="200" height="${r1(300 - y0 + fs + 34)}" fill="url(#ft${id})"/>` +
+    lines.map((l, k) => `<text x="${r1(100 + 2.6)}" y="${r1(y0 + k * lh + 2.6)}" text-anchor="middle" class="pt-t" font-size="${r1(fs)}" fill="${INK}" stroke="${INK}" stroke-width="${sw}" stroke-linejoin="round">${l}</text>` +
+      `<text x="100" y="${r1(y0 + k * lh)}" text-anchor="middle" class="pt-t" font-size="${r1(fs)}" fill="${tf}" stroke="${INK}" stroke-width="${sw}" stroke-linejoin="round" paint-order="stroke">${l}</text>`).join('') +
+    `<rect width="200" height="25" fill="${INK}"/><rect width="${f.coming ? 32 : 47}" height="25" fill="#FFFDF6"/>` +
+    `<text x="${f.coming ? 16 : 23.5}" y="19.5" text-anchor="middle" class="pt-s" font-size="16" fill="${INK}">${f.coming ? '★' : 'No.' + n}</text>` +
+    `<text x="${f.coming ? 40 : 55}" y="17.6" class="pt-s" font-size="11.5" fill="#FFFDF6">${f.kicker || 'PHASE ' + PH[f.ph].toUpperCase()}</text>` +
+    `<text x="193" y="17.6" text-anchor="end" class="pt-s" font-size="11.5" fill="#FFD31A">${MONTHS[m - 1].toUpperCase()} ${y}</text>` +
+    `<rect x="1.5" y="1.5" width="197" height="297" fill="none" stroke="${INK}" stroke-width="3"/></svg>`;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   THE PAGES — splash pages for sagas and phases, one page per film, and
+   strips for the series in between.
+   ═══════════════════════════════════════════════════════════════════════ */
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const slug = s => s.toLowerCase().normalize('NFKD').replace(/[^\w\s-]/g, '').trim().replace(/[\s_]+/g, '-').replace(/-+/g, '-');
+const hue = s => { let h = 0; for (const ch of s) h = (h * 31 + ch.charCodeAt(0)) % 360; return h; };
+const initials = s => s.replace(/[“”"()]/g, '').split(/[\s-]+/).filter(w => /^[A-Z0-9’']/i.test(w) && !/^(the|of|and|&)$/i.test(w)).slice(0, 2).map(w => w[0].toUpperCase()).join('');
+const TAG = { n: 'New!', d: 'Dies', v: 'Villain', r: 'Back!', D: 'In Doomsday' };
+const NEED = { 3: 'Must read', 2: 'Good to know', 1: 'Background' };
+const STONE_NAME = { space: 'Space', mind: 'Mind', reality: 'Reality', power: 'Power', time: 'Time', soul: 'Soul' };
+const TV_ICON = {
+  tv: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 3l4 4 4-4"/>',
+  shield: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5"/><path d="M12 9.3l.9 1.9 2 .2-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.2z"/>',
+  horns: '<path d="M7 21c0-5 1-9 5-11 4 2 5 6 5 11"/><path d="M8.5 11C6 9 4 6 4 2c3 2 5 4 6 7"/><path d="M15.5 11C18 9 20 6 20 2c-3 2-5 4-6 7"/>',
+  arrow: '<path d="M4 20L20 4"/><path d="M13 4h7v7"/><path d="M4 20l1-4M4 20l4-1M7 17l1-4M7 17l4-1"/>',
+  bolt: '<path d="M13 2L5 13h6l-1 9 8-12h-6z"/>',
+  tree: '<path d="M12 22V9"/><path d="M12 13l-5-4M12 11l5-4M12 16l-6 0M12 15l6-2"/><circle cx="12" cy="6" r="4"/><circle cx="6" cy="9" r="2.4"/><circle cx="18" cy="8" r="2.4"/>'
+};
+const icon = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TV_ICON[k]}</svg>`;
+
+/* Who's who: each face is a swatch of the costume, not a portrait. */
+const COSTUME = {
+  'Tony Stark': ['#B3121B', '#F2B53A'], 'Pepper Potts': ['#E8D5B5', '#7A3E9D'], 'James Rhodes': ['#5A6270', '#B3121B'], 'Obadiah Stane': ['#5D6B73', '#2B2B2B'],
+  'Nick Fury': ['#1A1A1A', '#6B4A2E'], 'Bruce Banner': ['#3E8E3A', '#6E3F9E'], 'Thaddeus Ross': ['#B3121B', '#2F3A4A'], 'Betty Ross': ['#8DAFC9', '#E6D6C0'],
+  'Emil Blonsky': ['#7C8B3A', '#3B3B3B'], 'Samuel Sterns': ['#6DBE45', '#2A2A2A'], 'Natasha Romanoff': ['#1A1A1A', '#C4302B'], 'Ivan Vanko': ['#3A3A3A', '#4FB3E6'],
+  'Howard Stark': ['#4A5568', '#C9A86A'], 'Thor': ['#B41E24', '#8E9BA6', '#2B4A8B'], 'Loki': ['#1F6B3A', '#C9A227'], 'Odin': ['#C9A227', '#6B6B6B'],
+  'Jane Foster': ['#B41E24', '#8E9BA6'], 'Clint Barton': ['#5B2A86', '#2B2B2B'], 'Steve Rogers': ['#1F4E9E', '#E8E8E8', '#C4302B'], 'Peggy Carter': ['#C4302B', '#2B3A55'],
+  'Bucky Barnes': ['#2B2B2B', '#9EA7B0'], 'Johann Schmidt': ['#C4302B', '#1A1A1A'], 'Phil Coulson': ['#2B2B2B', '#E8E8E8'], 'Thanos': ['#6E3F9E', '#D4A72C'],
+  'Aldrich Killian': ['#E8571E', '#2B2B2B'], 'Trevor Slattery': ['#2F5E3A', '#C9A227'], 'Frigga': ['#C9A227', '#E9E3D3'], 'Malekith': ['#E8E3DA', '#2B2B2B'],
+  'Sam Wilson': ['#1F4E9E', '#E8E8E8', '#C4302B'], 'Alexander Pierce': ['#2B2B2B', '#8E8E8E'], 'Peter Quill': ['#8B2A1E', '#C9A227'], 'Gamora': ['#3F8F4E', '#1A1A1A'],
+  'Rocket': ['#8B5A2B', '#E86F1E'], 'Groot': ['#5B4126', '#5E8C3A'], 'Nebula': ['#2F5F8A', '#1A1A1A'], 'Ultron': ['#9EA7B0', '#C4302B'],
+  'Wanda Maximoff': ['#B3122E', '#1A1A1A'], 'Pietro Maximoff': ['#4FA3E0', '#9EA7B0'], 'Vision': ['#B3122E', '#2F8F4E', '#C9A227'], 'Scott Lang': ['#B3121B', '#1A1A1A'],
+  'Hank Pym': ['#B3121B', '#5B6B7A'], 'Hope van Dyne': ['#C9A227', '#1A1A1A'], 'Cassie Lang': ['#6E3F9E', '#E86F9E'], 'T’Challa': ['#1A1A1A', '#7A5BC9'],
+  'Peter Parker': ['#C4302B', '#1F4E9E'], 'Helmut Zemo': ['#6E3F9E', '#2B2B2B'], 'Stephen Strange': ['#1F4E9E', '#B3121B'], 'Wong': ['#E8571E', '#C9A227'],
+  'The Ancient One': ['#C9A227', '#7A5B2A'], 'Karl Mordo': ['#2F5E3A', '#7A5B2A'], 'Ego': ['#4FA3E0', '#E8E8E8'], 'Yondu': ['#1F4E9E', '#B3121B'],
+  'Mantis': ['#3F8F4E', '#1A1A1A'], 'Adrian Toomes': ['#2F5E3A', '#7A5B2A'], 'Ned Leeds': ['#E8B84A', '#4A6FA5'], 'Michelle “MJ” Jones': ['#3F2A1E', '#C4302B'],
+  'MJ': ['#3F2A1E', '#C4302B'], 'May Parker': ['#C4302B', '#E8C9A0'], 'Hela': ['#1F6B3A', '#1A1A1A'], 'Valkyrie': ['#E8E8E8', '#2F4F8A'],
+  'Shuri': ['#1A1A1A', '#C9A227'], 'M’Baku': ['#E8E3DA', '#7A5B2A'], 'Erik Killmonger': ['#1A1A1A', '#C9A227'], 'Okoye': ['#B3121B', '#C9A227'],
+  'Ramonda': ['#E8E3DA', '#C9A227'], 'Janet van Dyne': ['#1F4E9E', '#C9A227'], 'Ava Starr': ['#9EA7B0', '#2B2B2B'], 'Carol Danvers': ['#B3121B', '#1F4E9E', '#E8C23A'],
+  'Monica Rambeau': ['#1F4E9E', '#E8E8E8'], 'Talos': ['#3F8F4E', '#6E3F9E'], 'Quentin Beck': ['#2F8F4E', '#C9A227'], 'J. Jonah Jameson': ['#E8E8E8', '#2B2B2B'],
+  'Yelena Belova': ['#1A1A1A', '#E8E8E8'], 'Alexei Shostakov': ['#B3121B', '#C9A227'], 'Alexei': ['#B3121B', '#C9A227'], 'Melina Vostokoff': ['#1A1A1A', '#6B6B6B'],
+  'Antonia Dreykov': ['#3A3A3A', '#9EA7B0'], 'Valentina Allegra de Fontaine': ['#1A1A1A', '#B3121B'], 'Shang-Chi': ['#B3121B', '#C9A227'], 'Xu Wenwu': ['#4FA3E0', '#1A1A1A'],
+  'Katy': ['#E86F9E', '#1A1A1A'], 'Xialing': ['#1A1A1A', '#B3121B'], 'Sersi': ['#2F8F4E', '#C9A227'], 'Ikaris': ['#1F4E9E', '#C9A227'],
+  'Ajak': ['#C9A227', '#E8E3DA'], 'Arishem': ['#B3121B', '#3A3A3A'], 'Norman Osborn': ['#3F8F4E', '#6E3F9E'], 'MJ & Ned': ['#C4302B', '#E8B84A'],
+  'America Chavez': ['#1F4E9E', '#E8E8E8'], 'Charles Xavier': ['#E8C23A', '#1F4E9E'], 'Clea': ['#6E3F9E', '#B3121B'], 'Gorr': ['#E8E3DA', '#1A1A1A'],
+  'Love': ['#E86F9E', '#C9A227'], 'Namor': ['#2F8F4E', '#C9A227'], 'Riri Williams': ['#B3121B', '#C9A227'], 'Kang the Conqueror': ['#2F8F4E', '#6E3F9E'],
+  'Kang': ['#2F8F4E', '#6E3F9E'], 'The High Evolutionary': ['#6E3F9E', '#E8E8E8'], 'Adam Warlock': ['#C9A227', '#B3121B'], 'Gamora (2014)': ['#3F8F4E', '#1A1A1A'],
+  'Kamala Khan': ['#B3121B', '#1F4E9E', '#E8C23A'], 'Hank McCoy': ['#2F4F8A', '#1A1A1A'], 'Kate Bishop': ['#6E3F9E', '#1A1A1A'], 'Wade Wilson': ['#B3121B', '#1A1A1A'],
+  'Logan': ['#E8C23A', '#1F4E9E'], 'Wolverine': ['#E8C23A', '#1F4E9E'], 'Cassandra Nova': ['#E8E8E8', '#2B2B2B'], 'Remy LeBeau': ['#E86F9E', '#3A2A1E'],
+  'Mr. Paradox': ['#2B2B2B', '#C9A227'], 'Joaquin Torres': ['#B3121B', '#E8E8E8'], 'Isaiah Bradley': ['#1F4E9E', '#C4302B'], 'Bob Reynolds': ['#E8C23A', '#1F4E9E'],
+  'John Walker': ['#1F4E9E', '#E8E8E8'], 'Reed Richards': ['#4FA3E0', '#E8E8E8'], 'Sue Storm': ['#4FA3E0', '#E8E8E8'], 'Johnny Storm': ['#E8571E', '#E8C23A'],
+  'Ben Grimm': ['#E8571E', '#4FA3E0'], 'Franklin Richards': ['#4FA3E0', '#E8C23A'], 'Galactus': ['#6E3F9E', '#2F5F8A'], 'Jean Grey': ['#2F8F4E', '#C9A227'],
+  'Frank Castle': ['#1A1A1A', '#E8E8E8'], 'Victor von Doom': ['#2F8F4E', '#8E9BA6'], 'Erik Lehnsherr': ['#B3121B', '#6E3F9E'], 'Scott Summers': ['#1F4E9E', '#E8C23A', '#B3121B'],
+  'Raven Darkhölme': ['#1F4E9E', '#C4302B'], 'Kurt Wagner': ['#2F3A8A', '#B3121B'], 'The Fantastic Four': ['#4FA3E0', '#E8E8E8'], 'The X-Men': ['#E8C23A', '#1F4E9E']
+};
+const SW_FALLBACK = [['#D7261E', '#FFD31A'], ['#1D6FD8', '#FFFDF6'], ['#1FA055', '#161311'], ['#7B3FC4', '#00A3DF'], ['#E5007E', '#161311'], ['#F0641E', '#1D6FD8']];
+function swatch(name) {
+  let bg;
+  if (name === 'The Infinity Stones') bg = `conic-gradient(${Object.values(STONE).map((c, k) => `${c} ${k * 60}deg ${(k + 1) * 60}deg`).join(', ')})`;
+  else {
+    const c = COSTUME[name] || SW_FALLBACK[hue(name) % SW_FALLBACK.length];
+    bg = c.length === 3 ? `linear-gradient(135deg, ${c[0]} 0 38%, ${c[1]} 38% 64%, ${c[2]} 64% 100%)` : `linear-gradient(135deg, ${c[0]} 0 52%, ${c[1]} 52% 100%)`;
+  }
+  return `<span class="sw" style="background:${bg}" aria-hidden="true"><span>${initials(name)}</span></span>`;
+}
+function castHTML(list) {
+  return list.map(([name, alias, actor, note, tags]) => {
+    const t = (tags || '').split(/\s+/).filter(Boolean);
+    return `<li class="ch${t.includes('D') ? ' is-doom' : ''}">${swatch(name)}<div>` +
+      `<b>${esc(name)}${alias ? ` <i>· ${esc(alias)}</i>` : ''}</b>` +
+      (actor && actor !== '—' ? `<span class="actor">${esc(actor)}</span>` : '') +
+      `<span class="note">${esc(note)}</span>` +
+      (t.length ? `<span>${t.map(x => `<span class="stk stk-${x}">${TAG[x]}</span>`).join('')}</span>` : '') + `</div></li>`;
+  }).join('');
+}
+
+/* the noises, for the films that earned one */
+const SFX = {
+  'iron-man': ['Kra-koom!', '#FFD31A'], 'incredible-hulk': ['Smash!', '#7CF05A'], 'thor': ['Kra-thoom!', '#9EDCFF'], 'avengers': ['Braka-boom!', '#FFD31A'],
+  'winter-soldier': ['Klang!', '#FFFDF6'], 'civil-war': ['Kraaang!', '#FFD31A'], 'ragnarok': ['Zzzakk!', '#FFE66B'], 'infinity-war': ['Snap.', '#FFFDF6'],
+  'endgame': ['Snap!', '#FFD31A'], 'no-way-home': ['Thwip!', '#FFFDF6'], 'deadpool-wolverine': ['Snikt!', '#FFD31A'], 'thunderbolts': ['Blam!', '#FFFDF6'],
+  'fantastic-four': ['Fwoosh!', '#FFB21A'], 'doomsday': ['Ka-doom!', '#7CFF9E']
+};
+
+const tableOf = f => [mix(f.pal[3], f.pal[4], .45), mix(f.pal[4], '#000000', .55)];
+const PHC = { 1: '#D7261E', 2: '#1D6FD8', 3: '#D99A00', 4: '#7B3FC4', 5: '#14A06B', 6: '#E8571E' };
+const SAGA_BOOK = { 1: 'Book one', 4: 'Book two' };
+
+/* one comic page: cover, title panel, story, who's who, why, after the credits */
+function pageHTML(o) {
+  const g = ['grid'];
+  if (o.sfx) g.push('has-sfx');
+  return `<section class="film" id="${o.id}" data-t1="${o.t[0]}" data-t2="${o.t[1]}" data-year="${o.year}"${o.ph ? ` data-ph="${o.ph}"` : ''}${o.i != null ? ` data-i="${o.i}"` : ''} aria-labelledby="t-${o.id}"><div class="page"><div class="${g.join(' ')}">` +
+    `<div class="g-left"><figure class="g-cover">${o.cover}</figure>` +
+    (o.why ? `<div class="pn g-why why"><span class="lbl">${o.whyLabel || 'Why it matters for Doomsday'}</span><p>${esc(o.why)}</p></div>` : '') +
+    (o.post ? `<div class="pn g-post post"><span class="lbl">After the credits…</span><p>${esc(o.post)}</p></div>` : '') +
+    `<div class="pn g-fill" style="--fb:${o.fb};--ft:${o.ft || '#FFD31A'}" aria-hidden="true"><span class="dots"></span><p class="big-n">#${o.page}<small>${o.folioR}</small></p></div></div>` +
+    `<div class="pn g-head head" style="--fb:${o.fb}"><span class="dots"></span><div class="head-top">${o.tabs.map((t, k) => `<span class="tab${k ? ' tab-ink' : ''}">${t}</span>`).join('')}</div>` +
+    `<h3 class="film-title letter" id="t-${o.id}" style="--ft:${o.ft || '#FFD31A'}">${esc(o.title)}</h3><p class="tagline cap">${esc(o.line)}</p>` +
+    (o.sfx ? `<span class="sfx" aria-hidden="true" style="--sx:${o.sfx[1]}">${o.sfx[0]}</span>` : '') +
+    (o.stamp ? `<span class="stamp stamp-${o.stamp}">${NEED[o.stamp]}</span>` : '') + `</div>` +
+    `<div class="pn g-story story" style="--fa:${o.fa}"><span class="dots"></span>${o.when ? `<p class="when">${esc(o.when)}</p>` : ''}` +
+    o.story.map(p => `<p class="cap">${esc(p)}</p>`).join('') +
+    (o.stones && o.stones.length ? `<div class="stones" aria-label="Infinity Stones in this film">${o.stones.map(s => `<span class="stone" style="--c:${STONE[s]}">${STONE_NAME[s]} Stone</span>`).join('')}</div>` : '') + `</div>` +
+    `<aside class="pn g-cast cast" aria-label="Who to know"><h4 class="pn-h">${o.castTitle}</h4><ul>${castHTML(o.cast)}</ul></aside>` +
+    (o.extra || '') +
+    `</div><p class="folio"><span>${o.folioL}</span><b>— ${o.page} —</b><span>${o.folioR}</span></p></div></section>`;
+}
+
+function filmHTML(f, i) {
+  const num = String(i + 1).padStart(2, '0');
+  const fb = lum(f.pal[4]) > .6 ? f.pal[0] : f.pal[4];
+  return pageHTML({
+    id: f.id, i, ph: f.ph, year: f.date.slice(0, 4), t: tableOf(f), page: i + 1,
+    cover: poster(f, i, 'p'), fb, fa: f.pal[3], ft: lum(fb) > .55 ? '#FFFDF6' : '#FFD31A',
+    tabs: [(f.coming ? 'In cinemas ' : 'Released ') + fmt(f.date), f.coming ? 'Issue #' + FILMS.length + ' · this is it' : 'Issue #' + num + ' of ' + FILMS.length],
+    title: f.t, line: f.line, sfx: SFX[f.id], stamp: f.coming ? 0 : f.need,
+    when: f.when, story: f.story, stones: f.stones,
+    castTitle: f.coming ? 'Faces to look for' : 'Who’s who', cast: f.cast,
+    why: f.coming ? '' : f.why, post: f.post,
+    extra: f.coming ? teamsHTML() : '',
+    folioL: 'Phase ' + PH[f.ph], folioR: f.date.slice(0, 4)
+  });
+}
+
+/* Doomsday's confirmed cast, grouped, each linked to where you last saw them. */
+const TEAMS = [
+  ['Avengers', '#9CC3FF', [['Steve Rogers', 'endgame'], ['Thor', 'love-and-thunder'], ['Sam Wilson', 'brave-new-world'], ['Scott Lang', 'quantumania'], ['Shang-Chi', 'shang-chi'], ['Joaquin Torres', 'brave-new-world'], ['Kate Bishop', 'hawkeye']]],
+  ['New Avengers', '#E4DCCB', [['Yelena Belova', 'thunderbolts'], ['Bucky Barnes', 'thunderbolts'], ['Bob, the Sentry', 'thunderbolts'], ['John Walker', 'thunderbolts'], ['Red Guardian', 'thunderbolts'], ['Ghost', 'thunderbolts']]],
+  ['Wakanda & Talokan', '#CDB2F5', [['Shuri', 'wakanda-forever'], ['M’Baku', 'wakanda-forever'], ['Namor', 'wakanda-forever']]],
+  ['Fantastic Four', '#A6E4FF', [['Reed Richards', 'fantastic-four'], ['Sue Storm', 'fantastic-four'], ['Johnny Storm', 'fantastic-four'], ['Ben Grimm', 'fantastic-four']]],
+  ['X-Men', '#FFE27A', [['Professor X', 'x-men'], ['Magneto', 'x-men'], ['Cyclops', 'x-men'], ['Mystique', 'x-men'], ['Nightcrawler', 'x-men'], ['Beast', 'the-marvels'], ['Gambit', 'deadpool-wolverine']]],
+  ['And', '#B5F2C8', [['Loki', 'loki-season-2'], ['Peggy Carter', 'first-avenger'], ['Doctor Doom', null]]]
+];
+function teamsHTML() {
+  return `<div class="pn teams"><h4 class="pn-h">The team-up · who’s confirmed, and where you last saw them</h4><div class="teams-in">` +
+    TEAMS.map(([name, c, list]) => `<p class="team" style="--tc:${c}"><b>${name}</b>${list.map(([nm, id]) => id ? `<a href="#${id}">${esc(nm)}</a>` : `<span>${esc(nm)}</span>`).join(', ')}</p>`).join('') + `</div></div>`;
+}
+
+function xmenHTML(x) {
+  const f = { id: 'x-men', t: 'The X-Men', lines: ['X-MEN'], date: '2000-07-14', m: 'xmen', kicker: 'FOX · 2000–2020', n: 'X',
+    pal: ['#13203d', '#05070d', '#ffcf3a', '#ffcf3a', '#2f6fd6', '#f2f5ff'] };
+  return pageHTML({
+    id: 'x-men', year: '2026', t: ['#2F6FD6', '#0C1D3F'], page: 'X',
+    cover: poster(f, 99, 'x'), fb: '#2F6FD6', fa: '#FFCF3A', ft: '#FFD31A',
+    tabs: ['First film 14 Jul 2000', 'Special crossover issue'],
+    title: x.title, line: x.sub, story: x.text,
+    castTitle: 'All in Doomsday', cast: x.cast,
+    why: 'Not a Marvel Studios film, but six of these faces are in Doomsday. This is everything you need from twenty years of them.', whyLabel: 'Why it’s here',
+    folioL: 'Crossover', folioR: '2000 – 2020'
+  });
+}
+
+function tvHTML(t) {
+  const id = slug(t.t);
+  return `<aside class="tv" id="${id}" data-t1="#2B7FA6" data-t2="#0B2533" data-year="${t.date.slice(0, 4)}" aria-labelledby="t-${id}"><div class="page">` +
+    `<div class="tv-set" aria-hidden="true"><div class="screen">${icon(t.icon)}</div></div>` +
+    `<div class="cap cap-white"><span class="lbl">Meanwhile, on Disney+ · ${fmt(t.date)}${t.key ? '<span class="stamp-tv">Essential</span>' : ''}</span>` +
+    `<h3 id="t-${id}">${esc(t.t)}</h3><p>${esc(t.text)}</p></div></div></aside>`;
+}
+
+let html = '', lastPh = 0;
+FILMS.forEach((f, i) => {
+  if (f.ph !== lastPh && D.sagas[f.ph]) {
+    const s = D.sagas[f.ph];
+    html += `<section class="splash saga" data-t1="#3A3221" data-t2="#0B0906" data-year="${f.date.slice(0, 4)}" aria-label="${esc(s.name)}"><div class="page"><div class="spl"><span class="dots"></span>` +
+      `<p class="spl-k">${SAGA_BOOK[f.ph]} · ${s.years}</p><h2 class="letter">${esc(s.name)}</h2><div class="cap"><p>${esc(s.text)}</p></div></div></div></section>`;
+  }
+  if (f.ph !== lastPh) {
+    const p = D.phases[f.ph], c = PHC[f.ph];
+    html += `<section class="splash" id="phase-${f.ph}" data-t1="${c}" data-t2="${mix(c, '#000000', .6)}" data-year="${f.date.slice(0, 4)}" data-ph="${f.ph}" aria-label="${esc(p.name)}"><div class="page"><div class="spl" style="--pc:${c}"><span class="dots"></span>` +
+      `<span class="spl-num" aria-hidden="true">${f.ph}</span><p class="spl-k">${esc(p.years)} · ${esc(p.sub)}</p><h2 class="letter">${esc(p.name)}</h2><div class="cap"><p>${esc(p.text)}</p></div></div></div></section>`;
+    lastPh = f.ph;
+  }
+  if (D.xmen.after === FILMS[i - 1]?.id) html += xmenHTML(D.xmen);
+  html += filmHTML(f, i);
+  D.tv.filter(t => t.after === f.id).forEach(t => { html += tvHTML(t); });
+});
+document.getElementById('timeline').innerHTML = html;
+
+/* the cover of the whole issue: Doom's mask, inked, bursting off the page */
+{
+  const f = FILMS.find(x => x.id === 'doomsday'), [c1, c2, G, A, B, W] = f.pal;
+  document.getElementById('h-art').innerHTML = `<svg viewBox="12 30 176 176" xmlns="http://www.w3.org/2000/svg"><g filter="url(#soft)">${MOTIFS.doomsday({ A, B, W, G, c1, c2, id: 'hero' })}</g></svg>`;
+  const pts = [], n = 22, rand = rng(5);
+  for (let k = 0; k < n * 2; k++) { const a = k / (n * 2) * Math.PI * 2, r = k % 2 ? 78 + rand() * 6 : 100 + rand() * 9; pts.push(r1(110 + r * Math.cos(a)) + ',' + r1(110 + r * Math.sin(a))); }
+  document.getElementById('burst-poly').setAttribute('points', pts.join(' '));
+}
+
+/* the editor's notes: where to turn if you stopped somewhere */
+const pageOf = id => FILMS.findIndex(f => f.id === id) + 1;
+const STOPS = [
+  ['<b>Haven’t seen any?</b>', 'iron-man', 'Start at page 1!'],
+  ['Last saw <b>The Avengers</b> (2012)?', 'iron-man-3'],
+  ['Last saw <b>Age of Ultron</b> (2015)?', 'ant-man', null, 'me'],
+  ['Last saw <b>Endgame</b> (2019)?', 'far-from-home'],
+  ['Last saw <b>No Way Home</b> (2021)?', 'multiverse-of-madness'],
+  ['Last saw <b>Thunderbolts*</b> (2025)?', 'fantastic-four']
+];
+document.getElementById('stops').innerHTML = STOPS.map(([q, id, go, cls]) =>
+  `<li><a href="#${id}"${cls ? ` class="${cls}"` : ''}><span class="q">${q}</span><span class="go">${go || 'Turn to page ' + pageOf(id) + '!'}</span></a></li>`).join('');
+
+/* the complete run */
+document.getElementById('run').innerHTML = FILMS.map((f, i) =>
+  `<a href="#${f.id}" class="${f.coming ? 'is-coming' : ''}" title="${esc(f.t)} (${f.date.slice(0, 4)})">${poster(f, i, 'r', true)}<span>${f.coming ? 'Now showing' : '#' + (i + 1) + ' · ' + f.date.slice(0, 4)}</span></a>`).join('');
+
+/* where are they now */
+const ST = { alive: 'Alive', dead: 'Dead', gone: 'Gone', away: 'Away', elsewhere: 'Elsewhere', unknown: '???' };
+const titleOf = id => (FILMS.find(f => f.id === id) || D.tv.find(t => slug(t.t) === id) || (id === 'x-men' ? { t: 'The X-Men' } : {})).t || '';
+document.getElementById('board').innerHTML = D.board.map(([n, s, note, at]) =>
+  `<li class="bd">${swatch(n)}<div><b>${esc(n)}</b><span class="rs rs-${s}">${ST[s]}</span><p>${esc(note)}</p>${at ? `<a href="#${at}">Last seen: ${esc(titleOf(at))} ↑</a>` : ''}</div></li>`).join('');
+
+/* the letters page */
+const ASK = {
+  'The Blip': 'What was the Blip?', 'Earth-616': 'Why do people keep saying “Earth-616”?', 'The TVA': 'Who are the TVA?', 'Variant': 'What’s a “variant”?',
+  'Incursion': 'What’s an incursion?', 'Anchor being': 'What’s an anchor being?', 'The Void': 'What is the Void?', 'Earth-828': 'And Earth-828?',
+  'Earth-838': 'And Earth-838?', 'Earth-10005': 'And Earth-10005?', 'Mutants': 'What exactly is a mutant?'
+};
+document.getElementById('gloss').innerHTML = D.glossary.map(([t, d]) => `<div class="lt"><dt>${esc(ASK[t] || 'What is ' + t + '?')}</dt><dd>${esc(d)}</dd></div>`).join('');
+
+/* one evening left */
+document.getElementById('four').innerHTML = D.shortlist.map(([id, why]) => {
+  const i = FILMS.findIndex(f => f.id === id), f = FILMS[i];
+  const tv = D.tv.find(t => slug(t.t) === id);
+  const thumb = f ? poster(f, i, 's', true) : `<span class="tvthumb">${icon(tv.icon)}</span>`;
+  return `<li><a href="#${id}"><span class="thumb">${thumb}</span><div><b>${esc(f ? f.t : tv.t)}</b><span>${esc(why)}</span></div></a></li>`;
+}).join('');
+
+/* reading time, from the words actually on the page */
+document.getElementById('mins').textContent = Math.max(5, Math.round(document.querySelector('main').innerText.split(/\s+/).length / 230 / 5) * 5);
+
+/* is it out yet? */
+{
+  const out = new Date() >= new Date(2026, 11, 18);
+  document.getElementById('ribbon').textContent = out ? 'Now in cinemas!' : 'In cinemas 18 Dec!';
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   THE TABLE — as each page reaches the middle of the screen, the table
+   takes its colours, the top bar shows its year and phase, and the
+   Infinity Stones seen so far light up (until Endgame spends them).
+   ═══════════════════════════════════════════════════════════════════════ */
+const table = document.getElementById('table');
+const bar = document.getElementById('progress');
+const hudY = document.getElementById('hud-year'), hudP = document.getElementById('hud-phase'), hudS = document.getElementById('hud-stones');
+hudS.innerHTML = Object.keys(STONE).map(s => `<i data-s="${s}" style="--c:${STONE[s]}" title="${STONE_NAME[s]} Stone"></i>`).join('');
+const seen = [], endIdx = FILMS.findIndex(f => f.id === 'endgame');
+{ const acc = new Set(); FILMS.forEach((f, i) => { (f.stones || []).forEach(s => acc.add(s)); seen[i] = new Set(acc); }); }
+const HOME = ['#C8231B', '#5E0B08'];
+function setTable(c) { table.style.setProperty('--t1', c[0]); table.style.setProperty('--t2', c[1]); }
+function onPage(node) {
+  setTable([node.dataset.t1, node.dataset.t2]);
+  if (node.dataset.year) hudY.textContent = node.dataset.year;
+  if (node.dataset.ph) hudP.textContent = 'Phase ' + PH[+node.dataset.ph];
+  if (node.dataset.i != null) {
+    const i = +node.dataset.i, on = seen[Math.min(i, endIdx)];
+    hudS.querySelectorAll('i').forEach(el => el.classList.toggle('on', on.has(el.dataset.s)));
+    hudS.classList.toggle('spent', i > endIdx);
+  }
+}
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) onPage(e.target); }), { rootMargin: '-48% 0px -48% 0px' });
+  document.querySelectorAll('[data-t1]').forEach(m => io.observe(m));
+}
+let ticking = false;
+addEventListener('scroll', () => {
+  if (ticking) return; ticking = true;
+  requestAnimationFrame(() => {
+    const h = document.documentElement.scrollHeight - innerHeight;
+    bar.style.width = (h > 0 ? scrollY / h * 100 : 0).toFixed(2) + '%';
+    if (scrollY < innerHeight * .6) { setTable(HOME); hudP.textContent = 'Special issue'; hudY.textContent = '2026'; }
+    ticking = false;
+  });
+}, { passive: true });
+setTable(HOME);
+
+/* jumping to a page: a brief yellow outline, so the eye finds it */
+function flash() {
+  const t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (t && t.classList.contains('film')) { t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash'); }
+}
+addEventListener('hashchange', flash);
+if (location.hash) { const t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) { t.scrollIntoView(); flash(); } }
+})();
+</script>
+</body>
+</html>

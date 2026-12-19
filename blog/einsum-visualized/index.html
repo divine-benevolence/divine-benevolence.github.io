@@ -178,13 +178,13 @@ html[data-theme="dark"] {
 
 /* ── type inside the sheet ── */
 /* only the article's own paragraphs and lists: cards, captions and panels keep their own sizes */
-.prose > p, .prose > ul > li, .prose > ol > li { font-size: 17px; line-height: 1.66; }
-.prose > p { margin: 14px 0; }
+.prose > p, .fold-body > p, .prose > ul > li, .prose > ol > li { font-size: 17px; line-height: 1.66; }
+.prose > p, .fold-body > p { margin: 14px 0; }
 .prose > ul, .prose > ol { margin: 12px 0 14px 22px; }
 .prose > ul > li, .prose > ol > li { margin: 6px 0; }
 .prose li::marker { color: var(--text-2); }
 .prose p { margin-top: 0; margin-bottom: 0; }
-.prose > p { margin: 14px 0; }
+.prose > p, .fold-body > p { margin: 14px 0; }
 .prose a, .src a { color: inherit; text-decoration-color: color-mix(in srgb, var(--text) 35%, transparent); text-underline-offset: 3px; }
 .prose a:hover, .src a:hover { text-decoration-color: currentColor; }
 .prose b, .prose strong { font-weight: 600; }
@@ -236,6 +236,24 @@ code .L { font-weight: 600; }
 .rules li:last-child { border-bottom: 0; }
 .rules li::before { content: counter(r, decimal-leading-zero); position: absolute; left: 0; top: 17px; font-family: var(--font-mono); font-size: 12px; color: var(--accent); letter-spacing: .1em; }
 .rules b { font-weight: 600; }
+
+/* Body text is justified, with hyphenation so the spacing stays even. Code,
+   headings, captions and the small gallery cards stay ragged-right. */
+.dek, .prose > p, .fold-body > p, .prose > ul > li, .prose > ol > li, .rules li, .note p, .threads li {
+  text-align: justify; -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 6 3 2; text-wrap: pretty;
+}
+@media (max-width: 480px) {   /* a phone column is too narrow to justify without gaps */
+  .dek, .prose > p, .fold-body > p, .prose > ul > li, .prose > ol > li, .rules li, .note p, .threads li { text-align: left; }
+}
+
+/* Part IV folds away: open by default, one button in its heading. */
+.fold-btn { margin-left: auto; align-self: center; display: inline-flex; align-items: center; gap: 7px; font: 500 12.5px var(--font-sans); letter-spacing: 0; color: var(--text-2); background: none; border: 1px solid var(--rule); border-radius: 99px; padding: 5px 12px 5px 10px; cursor: pointer; white-space: nowrap; transition: color .18s var(--ease), border-color .18s var(--ease); }
+.fold-btn:hover { color: var(--text); border-color: var(--text-2); }
+.fold-btn svg { width: 12px; height: 12px; transition: transform .25s var(--ease); }
+.fold-btn[aria-expanded="false"] svg { transform: rotate(-90deg); }
+.fold-body[hidden] { display: none; }
+.fold-shut { margin: 14px 0 0; font-size: 15px; color: var(--text-2); }
+.fold-shut[hidden] { display: none; }
 
 /* maths */
 .tex { margin: 18px 0; font-size: 1.22em; overflow-x: auto; overflow-y: hidden; padding: 4px 2px 6px; scrollbar-width: thin; text-align: center; }
@@ -434,7 +452,7 @@ table.t tr.hl td { background: color-mix(in srgb, var(--text) 4%, transparent); 
   .dek { font-size: 17px; }
   .gal { grid-template-columns: minmax(0, 1fr); }
   .toc ol { grid-template-columns: minmax(0, 1fr); }
-  .prose > p, .prose > ul > li, .prose > ol > li, .rules li { font-size: 16px; }
+  .prose > p, .fold-body > p, .prose > ul > li, .prose > ol > li, .rules li { font-size: 16px; }
   .stage canvas { height: 340px; }
   .dx canvas { height: 300px; }
   .hist li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
@@ -654,7 +672,9 @@ table.t tr.hl td { background: color-mix(in srgb, var(--text) 4%, transparent); 
     </ul>
 
     <!-- ═══════════════════════════════════════════════════════════ IV ══ -->
-    <h2 class="era" id="gallery"><span class="era-n">IV</span>Forty-two examples</h2>
+    <h2 class="era" id="gallery"><span class="era-n">IV</span>Forty-two examples<button class="fold-btn" id="gallery-toggle" type="button" aria-expanded="true" aria-controls="gallery-body"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg><span>Collapse</span></button></h2>
+    <p class="fold-shut" id="gallery-shut" hidden>Forty-two pictures, from a vector sum to mixture-of-experts, folded away. Open them with the button above.</p>
+    <div class="fold-body" id="gallery-body">
 
     <p>
       Each picture shows the inputs on the left and the result on the right, laid out in the order of the string
@@ -680,6 +700,7 @@ table.t tr.hl td { background: color-mix(in srgb, var(--text) 4%, transparent); 
     <h3 class="sub" id="g-odd-h"><span class="sub-n">IV·4</span>The unusual ones</h3>
     <p>Less common, but each one replaces a few lines of reshaping, or does something that is awkward to say any other way.</p>
     <div class="gal" id="g-odd"></div>
+    </div>
 
     <!-- ═══════════════════════════════════════════════════════════ V ═══ -->
     <h2 class="era" id="conv"><span class="era-n">V</span>Up close: <span class="sp" data-spec="nchw,oc->nohw">nchw,oc-&gt;nohw</span></h2>
@@ -2446,5 +2467,29 @@ init();
 })();
 </script>
 <script src="../../assets/warmth.js" defer></script>
+<script>
+/* Part IV: collapse / expand the forty-two examples. The 3D stages already
+   pause when hidden and refit when shown again, so nothing else is needed. */
+(() => {
+  const btn = document.getElementById('gallery-toggle'), body = document.getElementById('gallery-body'), shut = document.getElementById('gallery-shut');
+  if (!btn || !body) return;
+  const set = open => {
+    body.hidden = !open; shut.hidden = open;
+    btn.setAttribute('aria-expanded', String(open));
+    btn.querySelector('span').textContent = open ? 'Collapse' : 'Show all 42';
+  };
+  btn.addEventListener('click', () => {
+    const open = body.hidden;
+    set(open);
+    const h = document.getElementById('gallery');
+    if (!open && h.getBoundingClientRect().top < 0) h.scrollIntoView({ block: 'start' });
+  });
+  const reveal = () => {
+    const t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (t && body.contains(t)) { set(true); t.scrollIntoView(); }
+  };
+  addEventListener('hashchange', reveal); reveal();
+})();
+</script>
 </body>
 </html>
