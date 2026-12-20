@@ -42,9 +42,23 @@ function decodeEntities(s) {
     .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)));
 }
 
+/* Liquid, as Jekyll treats it on every page (code fences included): what {% raw %} protects is
+   kept as written; comments, tags such as {% include %} or {% for %}, and {{ variable }} outputs
+   are template code, never page text. */
+function stripLiquid(src) {
+  const raws = [];
+  return src
+    .replace(/\{%-?\s*raw\s*-?%\}([\s\S]*?)\{%-?\s*endraw\s*-?%\}/g, (_, x) => '\u0000' + (raws.push(x) - 1) + '\u0000')
+    .replace(/\{%-?\s*comment\s*-?%\}[\s\S]*?\{%-?\s*endcomment\s*-?%\}/g, '')
+    .replace(/\{%[\s\S]{0,500}?%\}/g, ' ')        /* bounded, so a stray {% in code cannot swallow a page */
+    .replace(/\{\{-?\s*[A-Za-z_][\w.\[\]'"-]*(\s*\|[^{}]*)?\s*-?\}\}/g, ' ')
+    .replace(/\u0000(\d+)\u0000/g, (_, i) => raws[+i]);
+}
+
 /* Markdown (with embedded HTML) → [{h: heading, x: plain text}] */
 function toSections(src, isHtml) {
   src = src.replace(/^﻿/, '').replace(/^---\n[\s\S]*?\n---\n/, '');
+  src = stripLiquid(src);
   src = src.replace(/<!--[\s\S]*?-->/g, '')
            .replace(/<(script|style|svg)\b[\s\S]*?<\/\1>/gi, ' ');
   if (isHtml) {
@@ -70,6 +84,7 @@ function toSections(src, isHtml) {
 function clean(s) {
   s = s.replace(/<br\s*\/?>/gi, ' ')
        .replace(/<\/(p|div|li|tr|td|th|h\d)>/gi, ' ')
+       .replace(/<\/span>(?=[A-Z“"(])/g, ' ')            // a label span run into its sentence
        .replace(/<[^>]+>/g, '')
        .replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1')          // images → alt
        .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')           // links → text
