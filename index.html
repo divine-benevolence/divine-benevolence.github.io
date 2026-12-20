@@ -2040,8 +2040,8 @@ html[data-theme="dark"] .swatches label { background: var(--acc-d); }
      color  — palette token. Hues are spread so no two neighbours in a
               desktop row sit close on the wheel; `ink` is used once, as the
               single near-black anchor, in the second row.
-              Order: the four newest guides lead the grid (Language Modelling
-              is 5th); the fifth NEW guide, Machine Learning, keeps its place.
+              Order: the five newest guides lead the grid (Language Modelling
+              is 6th); the fifth NEW guide, Machine Learning, keeps its place.
      status — 'live' | 'wip'
      newUntil — optional 'YYYY-MM-DD'. Until that date (local midnight) the card
               wears a NEW banner; after it the banner disappears by itself —
@@ -2053,6 +2053,91 @@ html[data-theme="dark"] .swatches label { background: var(--acc-d); }
    ═══════════════════════════════════════════════════════════════════════ */
 
 const repos = [
+  {
+    id:'reinforcement-learning', label:'Reinforcement Learning', color:'peach', status:'live', newUntil:'2027-01-20',
+    blurb:'RL from zero for people who train models — the loop, PPO, robots, RLHF, DPO, GRPO and RL for vision',
+    url:'https://divine-benevolence.github.io/reinforcement-learning/',
+    base:'https://divine-benevolence.github.io/reinforcement-learning/',
+    groups:[
+      {name:'Pathway · Start here',chs:[
+        {n:'S00',t:'The Big Picture',u:'big_picture',d:'twenty-five scroll-driven scenes, two of them live: the whole field before any of it'},
+        {n:'MAP',t:'The Pathway Map',u:'pathway',d:'twenty-one steps in six legs, and a concept map of all 171 ideas, filterable by world'},
+      ]},
+      {name:'Pathway A · The loop',chs:[
+        {n:'S01',t:'The Loop: Learning by Trial and Error',u:'p01_the_loop',d:'agent, environment, action, reward — and how a grade differs from a label'},
+        {n:'S02',t:'States, Steps & Episodes',u:'p02_states_and_episodes',d:'observations, transitions, episodes, the Markov property and the MDP'},
+        {n:'S03',t:'Return & Discount: What the Agent Wants',u:'p03_return',d:'the discounted sum of rewards, γ as a horizon, credit assignment'},
+        {n:'S04',t:'Policies & Value Functions',u:'p04_policies_and_values',d:'π, V(s), Q(s, a) and the advantage'},
+      ]},
+      {name:'Pathway B · Solving it with tables',chs:[
+        {n:'S05',t:'The Bellman Equation & Planning',u:'p05_bellman',d:'value flows backwards; policy and value iteration with a model'},
+        {n:'S06',t:'Exploration: Bandits',u:'p06_exploration',d:'ε-greedy, UCB and Thompson sampling on slot machines'},
+        {n:'S07',t:'Learning From Experience: Monte Carlo & TD',u:'p07_mc_and_td',d:'averaging returns versus bootstrapping from the next guess'},
+        {n:'S08',t:'Q-Learning & SARSA',u:'p08_q_learning',d:'TD on action values, on- and off-policy, a Q-table learned live'},
+      ]},
+      {name:'Pathway C · Going deep',chs:[
+        {n:'S09',t:'Function Approximation',u:'p09_function_approximation',d:'a network instead of a table, semi-gradient TD, the deadly triad'},
+        {n:'S10',t:'DQN: A CNN Learns Atari',u:'p10_dqn',d:'the Nature CNN, frame stacks, replay buffer and target network'},
+        {n:'S11',t:'Policy Gradients & REINFORCE',u:'p11_policy_gradients',d:'climb expected return directly; baselines cut the variance'},
+        {n:'S12',t:'Actor-Critic & GAE',u:'p12_actor_critic',d:'a critic as the baseline, advantages blended with λ'},
+        {n:'S13',t:'PPO: Small, Safe Policy Steps',u:'p13_ppo',d:'KL, trust regions, the clipped ratio — the workhorse of both worlds'},
+      ]},
+      {name:'Pathway D · Robots & control',chs:[
+        {n:'S14',t:'Continuous Control: DDPG, TD3, SAC',u:'p14_continuous_control',d:'Gaussian policies over joint torques, off-policy actor-critics'},
+        {n:'S15',t:'Sim-to-Real: Robots in the Real World',u:'p15_sim_to_real',d:'GPU simulation, domain randomisation, teacher–student policies'},
+        {n:'S16',t:'World Models, Demonstrations & Offline Data',u:'p16_models_and_demos',d:'planning in imagination, behaviour cloning, learning from logs'},
+      ]},
+      {name:'Pathway E · Training language models',chs:[
+        {n:'S17',t:'The LLM as a Policy',u:'p17_llms_as_policies',d:'pre-training, SFT, post-training, and the token-level MDP'},
+        {n:'S18',t:'Preferences: RLHF & DPO',u:'p18_preferences',d:'Bradley–Terry, reward models, PPO with a KL leash, DPO'},
+        {n:'S19',t:'GRPO, Verifiable Rewards & Reasoning',u:'p19_grpo_reasoning',d:'group-relative advantages, checkable rewards, how reasoning models emerged'},
+      ]},
+      {name:'Pathway F · Vision & the whole picture',chs:[
+        {n:'S20',t:'RL & Computer Vision',u:'p20_rl_and_vision',d:'RL that sees, RL that trains, shrinks and aligns vision models'},
+        {n:'S21',t:'Putting It to Work',u:'p21_putting_it_to_work',d:'wrappers, choosing an algorithm, honest seeds, and your two recipes'},
+      ]},
+      {name:'Foundations',chs:[
+        {n:'01',t:'What RL Is — and Isn’t',u:'01_what_rl_is',d:'sequential decisions from evaluative, delayed feedback'},
+        {n:'02',t:'MDPs, Returns & Value Functions',u:'02_mdps_and_values',d:'the formal language, reward design, Bellman equations'},
+        {n:'03',t:'Dynamic Programming: Planning With a Model',u:'03_dynamic_programming',d:'policy and value iteration, and why they converge'},
+        {n:'04',t:'Bandits & Exploration',u:'04_bandits_and_exploration',d:'ε-greedy, UCB from Hoeffding, Thompson sampling, regret'},
+        {n:'05',t:'Monte Carlo, TD & Eligibility Traces',u:'05_mc_and_td',d:'MC control, TD(0), n-step returns, TD(λ)'},
+        {n:'06',t:'Q-Learning, SARSA & Off-Policy Learning',u:'06_q_learning',d:'three targets for one update, cliff walking, double Q-learning'},
+      ]},
+      {name:'Deep RL',chs:[
+        {n:'07',t:'Deep Q-Networks',u:'07_dqn',d:'the deadly triad, DQN line by line, Double, Dueling, PER, Rainbow'},
+        {n:'08',t:'Policy Gradients in Depth',u:'08_policy_gradients',d:'the log-derivative trick, the theorem, baselines, natural gradients'},
+        {n:'09',t:'Actor-Critic, A2C & GAE',u:'09_actor_critic',d:'vectorised environments, the combined loss, termination vs truncation'},
+        {n:'10',t:'PPO in Depth',u:'10_ppo',d:'TRPO, the clip, the 37 implementation details that matter'},
+      ]},
+      {name:'Robots & Control',chs:[
+        {n:'11',t:'Continuous Control: DDPG, TD3 & SAC',u:'11_continuous_control',d:'tanh squashing, twin critics, maximum entropy'},
+        {n:'12',t:'World Models, Imitation & Offline RL',u:'12_models_imitation_offline',d:'Dyna, MPC, Dreamer; DAgger, diffusion policies; CQL and IQL'},
+        {n:'13',t:'Robot Learning & Sim-to-Real',u:'13_robot_learning',d:'the robot RL stack, locomotion rewards, GPU simulation, domain randomisation'},
+      ]},
+      {name:'Training Language Models',chs:[
+        {n:'14',t:'How LLMs Are Trained — and Where RL Fits',u:'14_llm_training',d:'pre-training to RLVR and distillation, and what each stage buys'},
+        {n:'15',t:'Reward Models & RLHF',u:'15_rlhf',d:'preference data, Bradley–Terry, PPO for LLMs, reward hacking'},
+        {n:'16',t:'DPO & Direct Alignment',u:'16_dpo',d:'the derivation, the implicit reward, IPO, KTO, SimPO, ORPO'},
+        {n:'17',t:'GRPO, RLVR & Reasoning Models',u:'17_grpo_reasoning',d:'the objective term by term, Dr. GRPO, DAPO, R1 and its failure modes'},
+        {n:'18',t:'Hands-On: Post-Train a Small Language Model',u:'18_post_train_small_lm',d:'eval harness, rewards, SFT, DPO and GRPO with TRL on one GPU'},
+      ]},
+      {name:'Computer Vision',chs:[
+        {n:'19',t:'RL From Pixels: CNNs Inside Agents',u:'19_rl_from_pixels',d:'frame pipelines, the Nature and IMPALA encoders, DrQ, pretrained eyes'},
+        {n:'20',t:'RL for Vision Models: Train, Compress, Align',u:'20_rl_for_vision_models',d:'metric rewards, SCST, AMC and HAQ, DDPO, GRPO for VLMs'},
+      ]},
+      {name:'The Whole Picture',chs:[
+        {n:'21',t:'The Algorithm Atlas',u:'21_algorithm_atlas',d:'every algorithm as a fix for the last one, and how to choose'},
+        {n:'22',t:'Debugging RL & Reporting It Honestly',u:'22_debugging_rl',d:'probe environments, silent bugs, seeds, IQM and zero-signal prompts'},
+        {n:'K',t:'Reinforcement Learning, Told to a Child',u:'told_to_a_child',d:'the whole subject in two paragraphs, then mapped to the real names'},
+      ]},
+      {name:'Instruments',chs:[
+        {n:'P',t:'The Phrasebook',u:'phrasebook',d:'171 terms, each with how it is said, what it means and its ML twin'},
+        {n:'L',t:'The Bench',u:'labs',d:'all fifteen interactive labs'},
+        {n:'R',t:'Sources & Further Reading',u:'sources',d:'every repository, book, paper and tool behind the guide'},
+      ]},
+    ]
+  },
   {
     id:'training', label:'Training', color:'periwinkle', status:'live', newUntil:'2027-01-08',
     blurb:'One GPU to ten thousand — the loop, every parallelism, LLM post-training, QAT, QAD and FP4',
@@ -2506,7 +2591,7 @@ const repos = [
     ]
   },
   {
-    id:'inference', label:'Inference', color:'peach', status:'live',
+    id:'inference', label:'Inference', color:'butter', status:'live',
     blurb:'Quantized model to production — engines, runtimes, compilers, serving',
     url:'https://divine-benevolence.github.io/inference/',
     base:'https://divine-benevolence.github.io/inference/',
@@ -3069,7 +3154,7 @@ const repos = [
     ]
   },
   {
-    id:'programming', label:'Programming', color:'sand', status:'live',
+    id:'programming', label:'Programming', color:'salmon', status:'live',
     blurb:'Bytecode to dynamic programming — Python internals, metaprogramming, algorithms',
     url:'https://divine-benevolence.github.io/programming/',
     base:'https://divine-benevolence.github.io/programming/',
@@ -3281,7 +3366,7 @@ const posts = [
 const directory = [
   [ { title:'Foundations', guides:['math','programming','machine-learning','pytorch-essentials','metrics'] },
     { title:'Engineering', guides:['software','design-patterns','code','vectorization'] } ],
-  [ { title:'Models', guides:['lm','models','training','vision','object-detection','evals','agents'] } ],
+  [ { title:'Models', guides:['lm','models','training','reinforcement-learning','vision','object-detection','evals','agents'] } ],
   [ { title:'Efficiency', guides:['quantization','model-optimization','inference'] },
     { title:'Hardware', guides:['chips','hardware','nvidia'] },
     { title:'In Progress', list:'wip' } ],
@@ -3378,6 +3463,13 @@ const stops = {
   'mo-ptq':      { repo:'model-optimization', groups:['Post-Training Quantization','Training-Aware Compression'], name:'PTQ & training-aware', can:'pick PTQ, QAT, distillation or QLoRA for a given budget' },
   'mo-sparse':   { repo:'model-optimization', groups:['Sparsity & Pruning','Architecture'], name:'Sparsity & architecture', can:'prune, factorize and re-parameterize a network' },
   'mo-comp':     { repo:'model-optimization', groups:['Compilers & Hardware','Practice','Instruments'], name:'Compilers & stacking', can:'stack techniques and lower a graph onto an NPU' },
+  /* reinforcement learning */
+  'rl-found':    { repo:'reinforcement-learning', groups:['Pathway · Start here','Pathway A · The loop','Pathway B · Solving it with tables','Foundations'], name:'RL from zero', can:'explain the agent–environment loop, returns, values and the Bellman equation, and run Q-learning on a gridworld' },
+  'rl-deep':     { repo:'reinforcement-learning', groups:['Pathway C · Going deep','Deep RL'], name:'Deep RL & PPO', can:'train a DQN on pixels and read policy gradients, actor-critic and PPO term by term' },
+  'rl-robot':    { repo:'reinforcement-learning', groups:['Pathway D · Robots & control','Robots & Control'], name:'Robots & sim-to-real', can:'choose between PPO, SAC and TD3 for continuous control and train in simulation for a real robot' },
+  'rl-llm':      { repo:'reinforcement-learning', groups:['Pathway E · Training language models','Training Language Models'], name:'RLHF, DPO & GRPO', can:'post-train a small language model with DPO or GRPO and say what every term of the objective does' },
+  'rl-vision':   { repo:'reinforcement-learning', groups:['Pathway F · Vision & the whole picture','Computer Vision'], name:'RL for computer vision', can:'use RL with CNNs: agents from pixels, metric rewards for detectors and captioners, RL-searched compression' },
+  'rl-practice': { repo:'reinforcement-learning', groups:['The Whole Picture','Instruments'], name:'Choosing & debugging RL', can:'pick an algorithm from the atlas, find silent bugs with probe environments and report seeds honestly' },
   /* hardware engineering */
   'hw-switch':   { repo:'hardware', groups:['Pathway · Start here','Pathway A · Switch to circuit','Pathway B · Describing hardware'], name:'Switch to RTL', can:'follow a bit from transistor to gate, adder, register and Verilog, and say what sets the clock speed' },
   'hw-chip':     { repo:'hardware', groups:['Pathway C · Making it real','Pathway D · Building an ML chip','Pathway E · Getting the numbers right','Pathway F · The whole picture'], name:'Pathway to a chip', can:'trace an ML accelerator from netlist and wafer through MAC arrays, SoC and fixed point to verification and co-design' },
@@ -3446,7 +3538,7 @@ const tracks = [
   { id:'cv',    name:'Computer Vision', goal:'Teach a machine to see', color:'#FF6FB3',
     stops:['cv-found','code-data','pt-found','cv-tasks','cv-arch','od-found','met-vision','cv-train','tr-gpu','od-land','od-ship','code-deploy','q-cnn','cv-opt','cv-front'] },
   { id:'train', name:'Model Training', goal:'Build and train language models', color:'#A08CFF',
-    stops:['math-la','math-ai','pt-found','tr-loop','pt-arch','tr-gpu','lm-found','lm-arch','models-fam','lm-train','tr-llm','evals-bench','pt-perf','lm-hw','pt-scale','tr-dist','lm-scale','lm-reason','tr-deploy','tr-practice','wip-hf','wip-jax'] },
+    stops:['math-la','math-ai','pt-found','tr-loop','pt-arch','tr-gpu','lm-found','lm-arch','models-fam','lm-train','tr-llm','rl-llm','evals-bench','pt-perf','lm-hw','pt-scale','tr-dist','lm-scale','lm-reason','tr-deploy','tr-practice','wip-hf','wip-jax'] },
   { id:'inf',   name:'Inference Engineering', goal:'Make models fast and cheap to run', color:'#FF8B3D',
     stops:['lm-found','lm-inf','lm-prec','chips-dt','q-found','met-tensor','hw-exact','mo-found','q-methods','q-llm','mo-ptq','tr-deploy','mo-sparse','inf-run','inf-serve','nv-stack','q-kern','mo-comp','hw-system','lm-eco'] },
   { id:'hw',    name:'Hardware & Systems', goal:'Know the machine under the model', color:'#7CE27B',
@@ -3455,6 +3547,8 @@ const tracks = [
     stops:['prog-exec','lm-found','ag-found','ag-core','evals-bench','lm-reason','dp-agentic','ag-scale','met-rank','ag-prod'] },
   { id:'job',   name:'Tech Interviews', goal:'Crack the coding, design and ML rounds', color:'#FF5466',
     stops:['prog-exec','code-patterns','dp-core','prog-algo','ml-found','code-ml','code-design','swe-sys','lm-found','lm-inf','code-loops','code-opt'] },
+  { id:'rl',    name:'Reinforcement Learning', goal:'Teach a model with rewards', color:'#C9EB55',
+    stops:['math-prob','pt-found','rl-found','rl-deep','rl-robot','tr-llm','rl-llm','rl-vision','rl-practice'] },
 ];
 
 /* ═══════════════════════════════════════════════════════════════════════

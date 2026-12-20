@@ -494,7 +494,10 @@
      fit-everything distance, with the map turned round until the Hardware
      track's green line runs behind the title in the top left. Every way into
      the flat view (opening, the Flat button, reset) settles here. */
-  const REST = { yaw: HOME.yaw + 3.05, zoom: Math.pow(.84, 5) };
+  /* 3.05 was set with eight tracks, Hardware the sixth (k = 5). A new track turns every track's
+     angle (theta = k / K), so the rest view turns by Hardware's share to keep its line behind the title. */
+  const hwTurn = trackById.hw ? (5 / 8 - trackById.hw.k / tracks.length) * TAU : 0;
+  const REST = { yaw: HOME.yaw + 3.05 + hwTurn, zoom: Math.pow(.84, 5) };
   let W = 0, H = 0, DPR = 1, F = 1, shiftX = 0, shiftTarget = 0, shiftY = 0, shiftYTarget = 0;
   let fly = null, raf = 0, last = 0, spin = 0, lastInput = 0, returnFocus = null, onCloseCb = null;
   let tiltTo = null, flatDist = 16, maxDist = 22, wasFlat = null, baseShiftX = 0, baseShiftY = 0;

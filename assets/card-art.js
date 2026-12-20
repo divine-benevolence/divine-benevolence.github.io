@@ -2,7 +2,7 @@
    CARD ART — generative artwork for the Knowledge Base cards.
 
    Every live card gets its own piece, drawn by one fragment shader that
-   knows twenty-two motifs. Each motif is a picture of its guide's subject:
+   knows twenty-three motifs. Each motif is a picture of its guide's subject:
    attention as warped silk, Vision as an iris, Chips as an iridescent
    wafer, Quantization as a smooth field crushed into steps, Hardware as a die
    floorplan on blueprint paper, Training as a sweep of loss curves, and so on.
@@ -39,7 +39,7 @@
 
   const MOTIFS = ['silk', 'lens', 'chrome', 'trails', 'orbits', 'wafer', 'contour', 'stained',
                   'lattice', 'slabs', 'code', 'roc', 'dial', 'boxes', 'lanes', 'spiral',
-                  'steps', 'halftone', 'terrain', 'stream', 'floorplan', 'runs'];
+                  'steps', 'halftone', 'terrain', 'stream', 'floorplan', 'runs', 'gridworld'];
 
   /* id → [motif, c0, c1, c2, c3, c4] */
   const GALLERY = {
@@ -65,6 +65,7 @@
     'machine-learning':   ['terrain',  '#F6E39A', '#E8C24A', '#A27A12', '#3D2A05', '#FFF9E3'],
     'math':               ['stream',   '#BFEDE6', '#0F6F72', '#1E9C9A', '#7FE0D3', '#F1FFFC'],
     'training':           ['runs',     '#ECE8FF', '#C4BAFF', '#7464E6', '#1B1450', '#F26B1D'],
+    'reinforcement-learning': ['gridworld', '#FCEBDC', '#F4CDAE', '#D9774A', '#4A1E10', '#FF6A1F'],
   };
 
   /* ───────────────────────────────────────────────────────── shaders ── */
@@ -728,6 +729,60 @@ vec3 m_runs(vec2 p, vec2 uv, float t){
   return mix(col, u_c3, stroke(length(q) - .012, 1.4));
 }
 
+/* ── 22 gridworld · Reinforcement Learning ── values spreading back from a goal, and an agent walking there
+   c0 paper · c1 paper deep · c2 value & cells · c3 the route & arrows · c4 the agent and the goal
+   Every cell is tinted by its value, γ^(steps to the goal), so the colour deepens towards the
+   goal at the foot of the card, between the chapter count and the arrow; the route fades in
+   the text corner. Each cell carries the greedy policy's
+   arrow; the route is what that policy does from a start up and to the left. While the piece
+   plays, the agent walks the route, solid behind it and faint ahead. */
+vec3 m_gridworld(vec2 p, vec2 uv, float t){
+  float a = u_res.x/u_res.y;
+  float k = mix(.3, 1., zone);
+  float cs = 1./7.;
+  vec3 col = mix(u_c0, u_c1, sat(uv.x*.4 + (1. - uv.y)*.4 - .15)*.6);
+  vec2 ij = floor(p/cs), r = p - (ij + .5)*cs;
+  vec2 G = floor(vec2(.5*a, -.5)/cs) + vec2(-3., 1.);   /* in the footer, between the count and the arrow */
+  vec2 dv = G - ij;
+  float steps = abs(dv.x) + abs(dv.y);
+  float V = pow(.82, steps);
+  float cell = sdBox(r, vec2(cs*.5 - .006), .012);
+  col = mix(col, mix(u_c1, u_c2, .15 + .75*V*k), fill(cell)*(.35 + .55*k));
+  col = mix(col, u_c2, stroke(cell, 1.)*.22*k);
+  /* the greedy policy's arrow in every cell (ties go sideways) */
+  vec2 dir = abs(dv.x) >= abs(dv.y) ? vec2(sign(dv.x), 0.) : vec2(0., sign(dv.y));
+  float onGoal = step(steps, .5);
+  float arr = sdSeg(r, -dir*cs*.16, dir*cs*.16);
+  col = mix(col, u_c3, stroke(arr, 1.1)*.30*k*(1. - onGoal));
+  col = mix(col, u_c3, fill(length(r - dir*cs*.16) - cs*.05)*.35*k*(1. - onGoal));
+  /* the route that policy takes from the start, and the agent walking it */
+  vec2 c = G + vec2(-3., 4.);   /* seven steps; the agent rests at the goal, then starts again */
+  float s = fract(t*.06 + .55)*10.;
+  vec2 agent = (c + .5)*cs;
+  for (int i = 0; i < 10; i++){
+    vec2 d2 = G - c;
+    vec2 mv = abs(d2.x) >= abs(d2.y) ? vec2(sign(d2.x), 0.) : vec2(0., sign(d2.y));
+    vec2 A = (c + .5)*cs, B = (c + mv + .5)*cs;
+    float fi = float(i);
+    float done = step(fi + 1., s);
+    col = mix(col, u_c3, stroke(sdSeg(p, A, B), 2.4)*mix(.35, .9, done)*mix(.25, 1., zone));
+    if (s >= fi && s < fi + 1.) agent = mix(A, B, smoothstep(0., 1., s - fi));
+    c += mv;
+  }
+  /* the goal: a four-point star with a glow */
+  vec2 g = p - (G + .5)*cs;
+  vec2 ga = abs(g);
+  float star = min(ga.x*.35 + ga.y, ga.x + ga.y*.35) - cs*.24;
+  col = screen(col, u_c4*exp(-dot(g, g)*260.)*.55);
+  col = mix(col, u_c4, fill(star));
+  col = mix(col, u_c3, stroke(star, 1.2)*.8);
+  /* the agent */
+  vec2 q = p - agent;
+  col = screen(col, u_c4*exp(-dot(q, q)*500.)*.7);
+  col = mix(col, u_c4, fill(length(q) - cs*.13));
+  return mix(col, u_c3, stroke(length(q) - cs*.13, 1.4));
+}
+
 void main(){
   vec2 uv = v_uv;
   float a = u_res.x/u_res.y;
@@ -756,7 +811,8 @@ void main(){
   else if (u_motif == 18) col = m_terrain(p, uv, t);
   else if (u_motif == 19) col = m_stream(p, uv, t);
   else if (u_motif == 20) col = m_floorplan(p, uv, t);
-  else                    col = m_runs(p, uv, t);
+  else if (u_motif == 21) col = m_runs(p, uv, t);
+  else                    col = m_gridworld(p, uv, t);
   /* a soft light that follows the pointer while the piece plays */
   vec2 md = vec2((uv.x - u_mouse.x)*a, uv.y - u_mouse.y);
   col = screen(col, u_c4*exp(-dot(md, md)*7.)*.18*u_hover);

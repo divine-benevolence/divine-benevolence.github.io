@@ -1384,6 +1384,107 @@ One GPU to ten thousand — the loop, every parallelism, LLM post-training, QAT,
 
 ---
 
+<details>
+<summary><kbd>REINFORCEMENT LEARNING</kbd> &nbsp;·&nbsp; 49 chapters &nbsp;<a href="https://divine-benevolence.github.io/reinforcement-learning/">↗</a></summary>
+<br>
+
+RL from zero for people who train models — the loop, PPO, robots, RLHF, DPO, GRPO and RL for vision
+
+**Pathway · Start here**
+
+`S00` [The Big Picture](https://divine-benevolence.github.io/reinforcement-learning/big_picture) · twenty-five scroll-driven scenes, two of them live: the whole field before any of it  
+`MAP` [The Pathway Map](https://divine-benevolence.github.io/reinforcement-learning/pathway) · twenty-one steps in six legs, and a concept map of all 171 ideas, filterable by world
+
+**Pathway A · The loop**
+
+`S01` [The Loop: Learning by Trial and Error](https://divine-benevolence.github.io/reinforcement-learning/p01_the_loop) · agent, environment, action, reward — and how a grade differs from a label  
+`S02` [States, Steps & Episodes](https://divine-benevolence.github.io/reinforcement-learning/p02_states_and_episodes) · observations, transitions, episodes, the Markov property and the MDP  
+`S03` [Return & Discount: What the Agent Wants](https://divine-benevolence.github.io/reinforcement-learning/p03_return) · the discounted sum of rewards, γ as a horizon, credit assignment  
+`S04` [Policies & Value Functions](https://divine-benevolence.github.io/reinforcement-learning/p04_policies_and_values) · π, V(s), Q(s, a) and the advantage
+
+**Pathway B · Solving it with tables**
+
+`S05` [The Bellman Equation & Planning](https://divine-benevolence.github.io/reinforcement-learning/p05_bellman) · value flows backwards; policy and value iteration with a model  
+`S06` [Exploration: Bandits](https://divine-benevolence.github.io/reinforcement-learning/p06_exploration) · ε-greedy, UCB and Thompson sampling on slot machines  
+`S07` [Learning From Experience: Monte Carlo & TD](https://divine-benevolence.github.io/reinforcement-learning/p07_mc_and_td) · averaging returns versus bootstrapping from the next guess  
+`S08` [Q-Learning & SARSA](https://divine-benevolence.github.io/reinforcement-learning/p08_q_learning) · TD on action values, on- and off-policy, a Q-table learned live
+
+**Pathway C · Going deep**
+
+`S09` [Function Approximation](https://divine-benevolence.github.io/reinforcement-learning/p09_function_approximation) · a network instead of a table, semi-gradient TD, the deadly triad  
+`S10` [DQN: A CNN Learns Atari](https://divine-benevolence.github.io/reinforcement-learning/p10_dqn) · the Nature CNN, frame stacks, replay buffer and target network  
+`S11` [Policy Gradients & REINFORCE](https://divine-benevolence.github.io/reinforcement-learning/p11_policy_gradients) · climb expected return directly; baselines cut the variance  
+`S12` [Actor-Critic & GAE](https://divine-benevolence.github.io/reinforcement-learning/p12_actor_critic) · a critic as the baseline, advantages blended with λ  
+`S13` [PPO: Small, Safe Policy Steps](https://divine-benevolence.github.io/reinforcement-learning/p13_ppo) · KL, trust regions, the clipped ratio — the workhorse of both worlds
+
+**Pathway D · Robots & control**
+
+`S14` [Continuous Control: DDPG, TD3, SAC](https://divine-benevolence.github.io/reinforcement-learning/p14_continuous_control) · Gaussian policies over joint torques, off-policy actor-critics  
+`S15` [Sim-to-Real: Robots in the Real World](https://divine-benevolence.github.io/reinforcement-learning/p15_sim_to_real) · GPU simulation, domain randomisation, teacher–student policies  
+`S16` [World Models, Demonstrations & Offline Data](https://divine-benevolence.github.io/reinforcement-learning/p16_models_and_demos) · planning in imagination, behaviour cloning, learning from logs
+
+**Pathway E · Training language models**
+
+`S17` [The LLM as a Policy](https://divine-benevolence.github.io/reinforcement-learning/p17_llms_as_policies) · pre-training, SFT, post-training, and the token-level MDP  
+`S18` [Preferences: RLHF & DPO](https://divine-benevolence.github.io/reinforcement-learning/p18_preferences) · Bradley–Terry, reward models, PPO with a KL leash, DPO  
+`S19` [GRPO, Verifiable Rewards & Reasoning](https://divine-benevolence.github.io/reinforcement-learning/p19_grpo_reasoning) · group-relative advantages, checkable rewards, how reasoning models emerged
+
+**Pathway F · Vision & the whole picture**
+
+`S20` [RL & Computer Vision](https://divine-benevolence.github.io/reinforcement-learning/p20_rl_and_vision) · RL that sees, RL that trains, shrinks and aligns vision models  
+`S21` [Putting It to Work](https://divine-benevolence.github.io/reinforcement-learning/p21_putting_it_to_work) · wrappers, choosing an algorithm, honest seeds, and your two recipes
+
+**Foundations**
+
+`01` [What RL Is — and Isn’t](https://divine-benevolence.github.io/reinforcement-learning/01_what_rl_is) · sequential decisions from evaluative, delayed feedback  
+`02` [MDPs, Returns & Value Functions](https://divine-benevolence.github.io/reinforcement-learning/02_mdps_and_values) · the formal language, reward design, Bellman equations  
+`03` [Dynamic Programming: Planning With a Model](https://divine-benevolence.github.io/reinforcement-learning/03_dynamic_programming) · policy and value iteration, and why they converge  
+`04` [Bandits & Exploration](https://divine-benevolence.github.io/reinforcement-learning/04_bandits_and_exploration) · ε-greedy, UCB from Hoeffding, Thompson sampling, regret  
+`05` [Monte Carlo, TD & Eligibility Traces](https://divine-benevolence.github.io/reinforcement-learning/05_mc_and_td) · MC control, TD(0), n-step returns, TD(λ)  
+`06` [Q-Learning, SARSA & Off-Policy Learning](https://divine-benevolence.github.io/reinforcement-learning/06_q_learning) · three targets for one update, cliff walking, double Q-learning
+
+**Deep RL**
+
+`07` [Deep Q-Networks](https://divine-benevolence.github.io/reinforcement-learning/07_dqn) · the deadly triad, DQN line by line, Double, Dueling, PER, Rainbow  
+`08` [Policy Gradients in Depth](https://divine-benevolence.github.io/reinforcement-learning/08_policy_gradients) · the log-derivative trick, the theorem, baselines, natural gradients  
+`09` [Actor-Critic, A2C & GAE](https://divine-benevolence.github.io/reinforcement-learning/09_actor_critic) · vectorised environments, the combined loss, termination vs truncation  
+`10` [PPO in Depth](https://divine-benevolence.github.io/reinforcement-learning/10_ppo) · TRPO, the clip, the 37 implementation details that matter
+
+**Robots & Control**
+
+`11` [Continuous Control: DDPG, TD3 & SAC](https://divine-benevolence.github.io/reinforcement-learning/11_continuous_control) · tanh squashing, twin critics, maximum entropy  
+`12` [World Models, Imitation & Offline RL](https://divine-benevolence.github.io/reinforcement-learning/12_models_imitation_offline) · Dyna, MPC, Dreamer; DAgger, diffusion policies; CQL and IQL  
+`13` [Robot Learning & Sim-to-Real](https://divine-benevolence.github.io/reinforcement-learning/13_robot_learning) · the robot RL stack, locomotion rewards, GPU simulation, domain randomisation
+
+**Training Language Models**
+
+`14` [How LLMs Are Trained — and Where RL Fits](https://divine-benevolence.github.io/reinforcement-learning/14_llm_training) · pre-training to RLVR and distillation, and what each stage buys  
+`15` [Reward Models & RLHF](https://divine-benevolence.github.io/reinforcement-learning/15_rlhf) · preference data, Bradley–Terry, PPO for LLMs, reward hacking  
+`16` [DPO & Direct Alignment](https://divine-benevolence.github.io/reinforcement-learning/16_dpo) · the derivation, the implicit reward, IPO, KTO, SimPO, ORPO  
+`17` [GRPO, RLVR & Reasoning Models](https://divine-benevolence.github.io/reinforcement-learning/17_grpo_reasoning) · the objective term by term, Dr. GRPO, DAPO, R1 and its failure modes  
+`18` [Hands-On: Post-Train a Small Language Model](https://divine-benevolence.github.io/reinforcement-learning/18_post_train_small_lm) · eval harness, rewards, SFT, DPO and GRPO with TRL on one GPU
+
+**Computer Vision**
+
+`19` [RL From Pixels: CNNs Inside Agents](https://divine-benevolence.github.io/reinforcement-learning/19_rl_from_pixels) · frame pipelines, the Nature and IMPALA encoders, DrQ, pretrained eyes  
+`20` [RL for Vision Models: Train, Compress, Align](https://divine-benevolence.github.io/reinforcement-learning/20_rl_for_vision_models) · metric rewards, SCST, AMC and HAQ, DDPO, GRPO for VLMs
+
+**The Whole Picture**
+
+`21` [The Algorithm Atlas](https://divine-benevolence.github.io/reinforcement-learning/21_algorithm_atlas) · every algorithm as a fix for the last one, and how to choose  
+`22` [Debugging RL & Reporting It Honestly](https://divine-benevolence.github.io/reinforcement-learning/22_debugging_rl) · probe environments, silent bugs, seeds, IQM and zero-signal prompts  
+`K` [Reinforcement Learning, Told to a Child](https://divine-benevolence.github.io/reinforcement-learning/told_to_a_child) · the whole subject in two paragraphs, then mapped to the real names
+
+**Instruments**
+
+`P` [The Phrasebook](https://divine-benevolence.github.io/reinforcement-learning/phrasebook) · 171 terms, each with how it is said, what it means and its ML twin  
+`L` [The Bench](https://divine-benevolence.github.io/reinforcement-learning/labs) · all fifteen interactive labs  
+`R` [Sources & Further Reading](https://divine-benevolence.github.io/reinforcement-learning/sources) · every repository, book, paper and tool behind the guide
+
+</details>
+
+---
+
 ## In Progress
 
 - **HuggingFace** · The Hub, Transformers, Datasets and the HF toolchain
