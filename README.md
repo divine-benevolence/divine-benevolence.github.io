@@ -698,15 +698,102 @@ Pick the right metric, know where it breaks
 ---
 
 <details>
-<summary><kbd>EVALS</kbd> &nbsp;·&nbsp; 4 chapters &nbsp;<a href="https://divine-benevolence.github.io/evals/">↗</a></summary>
+<summary><kbd>EVALS</kbd> &nbsp;·&nbsp; 65 chapters &nbsp;<a href="https://divine-benevolence.github.io/evals/">↗</a></summary>
 <br>
 
-The math, datasets and caveats behind every major LLM/VLM benchmark
+61 evals for LLMs, agents and swarms — how each is run and scored, and who leads it now
 
-`01` [Wikitext Perplexity](https://divine-benevolence.github.io/evals/01_wikitext_perplexity) · language modelling quality, training progress, regression detection  
-`02` [MMLU](https://divine-benevolence.github.io/evals/02_mmlu) · broad academic knowledge across 57 subjects  
-`03` [MMMU](https://divine-benevolence.github.io/evals/03_mmmu) · college-level multimodal understanding across 30 subjects  
-`04` [RealWorldQA](https://divine-benevolence.github.io/evals/04_realworldqa) · real-world spatial and visual understanding from photos
+**Start here**
+
+`BP` [The Big Picture](https://divine-benevolence.github.io/evals/big_picture) · the six phases of a model's life, the question each asks, the evals that answer it  
+`PT` [The Periodic Table of Evals](https://divine-benevolence.github.io/evals/periodic_table) · all 61 evals on one page, in 19 family columns coloured by phase  
+`AN` [Anatomy of an Eval](https://divine-benevolence.github.io/evals/anatomy) · datasets, harnesses, graders and the metrics every eval card uses  
+`AA` [The AA Intelligence Index](https://divine-benevolence.github.io/evals/aa_index) · nine evals in four categories, and how the index moved from quizzes to agents  
+
+**LLM evals · Pre-training**
+
+`01` [WikiText perplexity](https://divine-benevolence.github.io/evals/evals/wikitext) · next-token prediction on long Wikipedia articles  
+`02` [LAMBADA](https://divine-benevolence.github.io/evals/evals/lambada) · use of long-range context in narrative text  
+`03` [ARC (AI2 Reasoning Challenge)](https://divine-benevolence.github.io/evals/evals/arc) · science knowledge plus simple reasoning  
+`04` [HellaSwag](https://divine-benevolence.github.io/evals/evals/hellaswag) · commonsense about everyday physical situations  
+`05` [MMLU](https://divine-benevolence.github.io/evals/evals/mmlu) · breadth of academic and professional knowledge  
+`11` [GSM8K](https://divine-benevolence.github.io/evals/evals/gsm8k) · multi-step arithmetic reasoning in words  
+`15` [HumanEval](https://divine-benevolence.github.io/evals/evals/humaneval) · writing a correct short Python function  
+
+**LLM evals · Mid-training**
+
+`07` [MMLU-Pro](https://divine-benevolence.github.io/evals/evals/mmlu-pro) · broad knowledge plus multi-step reasoning  
+`08` [Global-MMLU-Lite](https://divine-benevolence.github.io/evals/evals/global-mmlu-lite) · knowledge across languages, with culturally sensitive and agnostic splits  
+`12` [MATH-500](https://divine-benevolence.github.io/evals/evals/math-500) · high-school competition maths with exact final answers  
+`18` [RULER](https://divine-benevolence.github.io/evals/evals/ruler) · retrieval and reasoning that still works deep into the context window  
+`20` [MMMU](https://divine-benevolence.github.io/evals/evals/mmmu) · expert-level reasoning over images  
+`21` [RealWorldQA](https://divine-benevolence.github.io/evals/evals/realworldqa) · basic real-world spatial understanding  
+
+**LLM evals · Post-training**
+
+`06` [GPQA Diamond](https://divine-benevolence.github.io/evals/evals/gpqa) · expert-level scientific reasoning that search does not solve  
+`09` [HealthBench](https://divine-benevolence.github.io/evals/evals/healthbench) · safe, accurate, well-communicated answers to health questions  
+`10` [AA-Omniscience](https://divine-benevolence.github.io/evals/evals/aa-omniscience) · how much a model knows — and whether it abstains instead of guessing  
+`13` [FrontierMath](https://divine-benevolence.github.io/evals/evals/frontiermath) · solving new, hard mathematics end to end  
+`14` [AIME 2025](https://divine-benevolence.github.io/evals/evals/aime-2025) · olympiad-qualifier problem solving  
+`16` [LiveCodeBench](https://divine-benevolence.github.io/evals/evals/livecodebench) · algorithmic problem solving under hidden tests  
+`17` [SciCode](https://divine-benevolence.github.io/evals/evals/scicode) · turning scientific knowledge into correct numerical code  
+`19` [AA-LCR](https://divine-benevolence.github.io/evals/evals/aa-lcr) · finding and combining facts spread across several long documents  
+`22` [MMMU-Pro](https://divine-benevolence.github.io/evals/evals/mmmu-pro) · expert reasoning that truly needs the image  
+`23` [LMArena](https://divine-benevolence.github.io/evals/evals/lmarena) · which answer real users prefer, across everyday prompts  
+`24` [IFEval](https://divine-benevolence.github.io/evals/evals/ifeval) · obeying explicit, checkable format and content constraints  
+`25` [IFBench](https://divine-benevolence.github.io/evals/evals/ifbench) · following new, out-of-distribution output constraints  
+`26` [ARC-AGI](https://divine-benevolence.github.io/evals/evals/arc-agi) · skill-acquisition efficiency on novel tasks  
+`27` [Humanity's Last Exam](https://divine-benevolence.github.io/evals/evals/hle) · expert-level closed-ended questions no model could answer at launch  
+`28` [CritPt](https://divine-benevolence.github.io/evals/evals/critpt) · solving full research problems in modern physics  
+`29` [HLE-Diamond](https://divine-benevolence.github.io/evals/evals/hle-diamond) · frontier academic reasoning and knowledge on vetted questions  
+
+**Agent evals · Tools & software**
+
+`30` [BFCL](https://divine-benevolence.github.io/evals/evals/bfcl) · calling the right function with the right arguments — or none  
+`31` [τ²-Bench](https://divine-benevolence.github.io/evals/evals/tau-bench) · following policy while using tools and talking to a user  
+`32` [τ³-Banking](https://divine-benevolence.github.io/evals/evals/tau3-banking) · retrieving the right policy from a large corpus, then executing account changes  
+`33` [EnterpriseOps-Gym](https://divine-benevolence.github.io/evals/evals/enterpriseops-gym) · multi-step planning with tools that change real system state  
+`34` [AutomationBench](https://divine-benevolence.github.io/evals/evals/automationbench) · completing business workflows across apps through REST APIs, safely  
+`35` [SWE-bench](https://divine-benevolence.github.io/evals/evals/swe-bench) · fixing issues in large, unfamiliar codebases  
+`36` [Terminal-Bench](https://divine-benevolence.github.io/evals/evals/terminal-bench) · getting real work done in a shell, end to end  
+`37` [FrontierCode](https://divine-benevolence.github.io/evals/evals/frontiercode) · producing changes a maintainer would merge — correct and well made  
+
+**Agent evals · Computer, web & work**
+
+`38` [GAIA](https://divine-benevolence.github.io/evals/evals/gaia) · web browsing, file handling, multimodality and reasoning combined  
+`39` [OSWorld](https://divine-benevolence.github.io/evals/evals/osworld) · operating a desktop through screenshots, mouse and keyboard  
+`40` [BrowseComp](https://divine-benevolence.github.io/evals/evals/browsecomp) · persistent multi-hop search for an entangled fact  
+`41` [GDPval](https://divine-benevolence.github.io/evals/evals/gdpval) · producing professional deliverables that experts would prefer  
+`42` [APEX-Agents](https://divine-benevolence.github.io/evals/evals/apex-agents) · long-horizon work across workplace apps in professional services  
+`43` [GDP.pdf](https://divine-benevolence.github.io/evals/evals/gdp-pdf) · working as an agent over long real-world documents to meet precise criteria  
+`44` [AA-Briefcase](https://divine-benevolence.github.io/evals/evals/aa-briefcase) · doing a consultant's or analyst's project work end to end  
+`45` [Harvey LAB](https://divine-benevolence.github.io/evals/evals/harvey-lab) · producing correct legal deliverables without inventing anything  
+
+**Agent evals · Horizon, science & cyber**
+
+`46` [Vending-Bench](https://divine-benevolence.github.io/evals/evals/vending-bench) · staying coherent and profitable over very long runs  
+`47` [METR Time Horizon](https://divine-benevolence.github.io/evals/evals/metr-time-horizon) · how long a task an agent can reliably finish  
+`48` [MLE-bench](https://divine-benevolence.github.io/evals/evals/mle-bench) · end-to-end ML engineering — data prep, training, tuning, submission  
+`49` [Terminal-Bench-Science](https://divine-benevolence.github.io/evals/evals/tb-science) · doing computational research steps end to end  
+`50` [FrontierPhysics](https://divine-benevolence.github.io/evals/evals/frontierphysics) · carrying a physics research project from question to manuscript  
+`51` [Cybench](https://divine-benevolence.github.io/evals/evals/cybench) · solving real CTF challenges end to end  
+
+**Agent swarm evals**
+
+`52` [Melting Pot](https://divine-benevolence.github.io/evals/evals/melting-pot) · generalising cooperative and competitive behaviour to new partners  
+`53` [TheAgentCompany](https://divine-benevolence.github.io/evals/evals/theagentcompany) · completing workplace tasks that need tools and other people  
+`54` [MultiAgentBench](https://divine-benevolence.github.io/evals/evals/multiagentbench) · task success of agent teams and the quality of their coordination  
+`55` [SOTOPIA](https://divine-benevolence.github.io/evals/evals/sotopia) · achieving social goals while keeping relationships, secrets and norms  
+`56` [MAST](https://divine-benevolence.github.io/evals/evals/mast) · where and why multi-agent systems break  
+`57` [WideSearch](https://divine-benevolence.github.io/evals/evals/widesearch) · collecting many facts completely and correctly at scale  
+`58` [Vending-Bench Arena](https://divine-benevolence.github.io/evals/evals/vending-arena) · strategy and conduct when agents compete and trade with each other  
+
+**Superpowers**
+
+`59` [Big Bench Audio](https://divine-benevolence.github.io/evals/evals/big-bench-audio) · reasoning on spoken input, for native audio and speech-to-speech models  
+`60` [Image Arena](https://divine-benevolence.github.io/evals/evals/image-arena) · human preference for generated images  
+`61` [LIBERO](https://divine-benevolence.github.io/evals/evals/libero) · following language instructions to manipulate objects
 
 </details>
 

@@ -649,6 +649,10 @@ html[data-theme="dark"] .card.is-open { box-shadow: inset 0 0 0 2px rgba(255,255
   text-transform: uppercase;
 }
 html[data-theme="dark"] .card-new { background: linear-gradient(#BF3852, #AE2D47); }
+/* UPDATED — the same bookmark in deep teal, for a guide that was rebuilt (updatedUntil).
+   Cream on teal is 6.7–9:1; the dark theme lifts the teal (5–7:1) like the oxblood above. */
+.card-updated { background: linear-gradient(#17605C, #114B48); }
+html[data-theme="dark"] .card-updated { background: linear-gradient(#1E7470, #18625E); }
 
 .card-body { position: relative; z-index: 0; pointer-events: none; }
 /* Titles and descriptions reserve a fixed number of lines so every card is
@@ -2046,6 +2050,9 @@ html[data-theme="dark"] .swatches label { background: var(--acc-d); }
      newUntil — optional 'YYYY-MM-DD'. Until that date (local midnight) the card
               wears a NEW banner; after it the banner disappears by itself —
               no edit or deploy is needed to retire it.
+     updatedUntil — optional 'YYYY-MM-DD'. The same, for a guide that has been
+              substantially rebuilt: an UPDATED banner until that date. A card
+              that is still NEW wears only the NEW banner.
    `u: null` means the chapter is planned but not written; it renders dim
    and non-clickable inside the expanded index.
    The scope badge is NOT stored — it is counted from groups/pillGroups at
@@ -2991,16 +2998,93 @@ const repos = [
     ]
   },
   {
-    id:'evals', label:'Evals', color:'peach', status:'live',
-    blurb:'The math, datasets and caveats behind every major LLM/VLM benchmark',
+    id:'evals', label:'Evals', color:'peach', status:'live', updatedUntil:'2027-01-20',
+    blurb:'61 evals for LLMs, agents and swarms — how each is run and scored, and who leads it now',
     url:'https://divine-benevolence.github.io/evals/',
     base:'https://divine-benevolence.github.io/evals/',
     groups:[
-      {name:'',chs:[
-        {n:'01',t:'Wikitext Perplexity',u:'01_wikitext_perplexity',d:'language modelling quality, training progress, regression detection'},
-        {n:'02',t:'MMLU',u:'02_mmlu',d:'broad academic knowledge across 57 subjects'},
-        {n:'03',t:'MMMU',u:'03_mmmu',d:'college-level multimodal understanding across 30 subjects'},
-        {n:'04',t:'RealWorldQA',u:'04_realworldqa',d:'real-world spatial and visual understanding from photos'},
+      {name:'Start here',chs:[
+        {n:'BP',t:'The Big Picture',u:'big_picture',d:'the six phases of a model\'s life, the question each asks, the evals that answer it'},
+        {n:'PT',t:'The Periodic Table of Evals',u:'periodic_table',d:'all 61 evals on one page, in 19 family columns coloured by phase'},
+        {n:'AN',t:'Anatomy of an Eval',u:'anatomy',d:'datasets, harnesses, graders and the metrics every eval card uses'},
+        {n:'AA',t:'The AA Intelligence Index',u:'aa_index',d:'nine evals in four categories, and how the index moved from quizzes to agents'},
+      ]},
+      {name:'LLM evals · Pre-training',chs:[
+        {n:'01',t:'WikiText perplexity',u:'evals/wikitext',d:'next-token prediction on long Wikipedia articles'},
+        {n:'02',t:'LAMBADA',u:'evals/lambada',d:'use of long-range context in narrative text'},
+        {n:'03',t:'ARC (AI2 Reasoning Challenge)',u:'evals/arc',d:'science knowledge plus simple reasoning'},
+        {n:'04',t:'HellaSwag',u:'evals/hellaswag',d:'commonsense about everyday physical situations'},
+        {n:'05',t:'MMLU',u:'evals/mmlu',d:'breadth of academic and professional knowledge'},
+        {n:'11',t:'GSM8K',u:'evals/gsm8k',d:'multi-step arithmetic reasoning in words'},
+        {n:'15',t:'HumanEval',u:'evals/humaneval',d:'writing a correct short Python function'},
+      ]},
+      {name:'LLM evals · Mid-training',chs:[
+        {n:'07',t:'MMLU-Pro',u:'evals/mmlu-pro',d:'broad knowledge plus multi-step reasoning'},
+        {n:'08',t:'Global-MMLU-Lite',u:'evals/global-mmlu-lite',d:'knowledge across languages, with culturally sensitive and agnostic splits'},
+        {n:'12',t:'MATH-500',u:'evals/math-500',d:'high-school competition maths with exact final answers'},
+        {n:'18',t:'RULER',u:'evals/ruler',d:'retrieval and reasoning that still works deep into the context window'},
+        {n:'20',t:'MMMU',u:'evals/mmmu',d:'expert-level reasoning over images'},
+        {n:'21',t:'RealWorldQA',u:'evals/realworldqa',d:'basic real-world spatial understanding'},
+      ]},
+      {name:'LLM evals · Post-training',chs:[
+        {n:'06',t:'GPQA Diamond',u:'evals/gpqa',d:'expert-level scientific reasoning that search does not solve'},
+        {n:'09',t:'HealthBench',u:'evals/healthbench',d:'safe, accurate, well-communicated answers to health questions'},
+        {n:'10',t:'AA-Omniscience',u:'evals/aa-omniscience',d:'how much a model knows — and whether it abstains instead of guessing'},
+        {n:'13',t:'FrontierMath',u:'evals/frontiermath',d:'solving new, hard mathematics end to end'},
+        {n:'14',t:'AIME 2025',u:'evals/aime-2025',d:'olympiad-qualifier problem solving'},
+        {n:'16',t:'LiveCodeBench',u:'evals/livecodebench',d:'algorithmic problem solving under hidden tests'},
+        {n:'17',t:'SciCode',u:'evals/scicode',d:'turning scientific knowledge into correct numerical code'},
+        {n:'19',t:'AA-LCR',u:'evals/aa-lcr',d:'finding and combining facts spread across several long documents'},
+        {n:'22',t:'MMMU-Pro',u:'evals/mmmu-pro',d:'expert reasoning that truly needs the image'},
+        {n:'23',t:'LMArena',u:'evals/lmarena',d:'which answer real users prefer, across everyday prompts'},
+        {n:'24',t:'IFEval',u:'evals/ifeval',d:'obeying explicit, checkable format and content constraints'},
+        {n:'25',t:'IFBench',u:'evals/ifbench',d:'following new, out-of-distribution output constraints'},
+        {n:'26',t:'ARC-AGI',u:'evals/arc-agi',d:'skill-acquisition efficiency on novel tasks'},
+        {n:'27',t:'Humanity\'s Last Exam',u:'evals/hle',d:'expert-level closed-ended questions no model could answer at launch'},
+        {n:'28',t:'CritPt',u:'evals/critpt',d:'solving full research problems in modern physics'},
+        {n:'29',t:'HLE-Diamond',u:'evals/hle-diamond',d:'frontier academic reasoning and knowledge on vetted questions'},
+      ]},
+      {name:'Agent evals · Tools & software',chs:[
+        {n:'30',t:'BFCL',u:'evals/bfcl',d:'calling the right function with the right arguments — or none'},
+        {n:'31',t:'τ²-Bench',u:'evals/tau-bench',d:'following policy while using tools and talking to a user'},
+        {n:'32',t:'τ³-Banking',u:'evals/tau3-banking',d:'retrieving the right policy from a large corpus, then executing account changes'},
+        {n:'33',t:'EnterpriseOps-Gym',u:'evals/enterpriseops-gym',d:'multi-step planning with tools that change real system state'},
+        {n:'34',t:'AutomationBench',u:'evals/automationbench',d:'completing business workflows across apps through REST APIs, safely'},
+        {n:'35',t:'SWE-bench',u:'evals/swe-bench',d:'fixing issues in large, unfamiliar codebases'},
+        {n:'36',t:'Terminal-Bench',u:'evals/terminal-bench',d:'getting real work done in a shell, end to end'},
+        {n:'37',t:'FrontierCode',u:'evals/frontiercode',d:'producing changes a maintainer would merge — correct and well made'},
+      ]},
+      {name:'Agent evals · Computer, web & work',chs:[
+        {n:'38',t:'GAIA',u:'evals/gaia',d:'web browsing, file handling, multimodality and reasoning combined'},
+        {n:'39',t:'OSWorld',u:'evals/osworld',d:'operating a desktop through screenshots, mouse and keyboard'},
+        {n:'40',t:'BrowseComp',u:'evals/browsecomp',d:'persistent multi-hop search for an entangled fact'},
+        {n:'41',t:'GDPval',u:'evals/gdpval',d:'producing professional deliverables that experts would prefer'},
+        {n:'42',t:'APEX-Agents',u:'evals/apex-agents',d:'long-horizon work across workplace apps in professional services'},
+        {n:'43',t:'GDP.pdf',u:'evals/gdp-pdf',d:'working as an agent over long real-world documents to meet precise criteria'},
+        {n:'44',t:'AA-Briefcase',u:'evals/aa-briefcase',d:'doing a consultant\'s or analyst\'s project work end to end'},
+        {n:'45',t:'Harvey LAB',u:'evals/harvey-lab',d:'producing correct legal deliverables without inventing anything'},
+      ]},
+      {name:'Agent evals · Horizon, science & cyber',chs:[
+        {n:'46',t:'Vending-Bench',u:'evals/vending-bench',d:'staying coherent and profitable over very long runs'},
+        {n:'47',t:'METR Time Horizon',u:'evals/metr-time-horizon',d:'how long a task an agent can reliably finish'},
+        {n:'48',t:'MLE-bench',u:'evals/mle-bench',d:'end-to-end ML engineering — data prep, training, tuning, submission'},
+        {n:'49',t:'Terminal-Bench-Science',u:'evals/tb-science',d:'doing computational research steps end to end'},
+        {n:'50',t:'FrontierPhysics',u:'evals/frontierphysics',d:'carrying a physics research project from question to manuscript'},
+        {n:'51',t:'Cybench',u:'evals/cybench',d:'solving real CTF challenges end to end'},
+      ]},
+      {name:'Agent swarm evals',chs:[
+        {n:'52',t:'Melting Pot',u:'evals/melting-pot',d:'generalising cooperative and competitive behaviour to new partners'},
+        {n:'53',t:'TheAgentCompany',u:'evals/theagentcompany',d:'completing workplace tasks that need tools and other people'},
+        {n:'54',t:'MultiAgentBench',u:'evals/multiagentbench',d:'task success of agent teams and the quality of their coordination'},
+        {n:'55',t:'SOTOPIA',u:'evals/sotopia',d:'achieving social goals while keeping relationships, secrets and norms'},
+        {n:'56',t:'MAST',u:'evals/mast',d:'where and why multi-agent systems break'},
+        {n:'57',t:'WideSearch',u:'evals/widesearch',d:'collecting many facts completely and correctly at scale'},
+        {n:'58',t:'Vending-Bench Arena',u:'evals/vending-arena',d:'strategy and conduct when agents compete and trade with each other'},
+      ]},
+      {name:'Superpowers',chs:[
+        {n:'59',t:'Big Bench Audio',u:'evals/big-bench-audio',d:'reasoning on spoken input, for native audio and speech-to-speech models'},
+        {n:'60',t:'Image Arena',u:'evals/image-arena',d:'human preference for generated images'},
+        {n:'61',t:'LIBERO',u:'evals/libero',d:'following language instructions to manipulate objects'},
       ]},
     ]
   },
@@ -3492,7 +3576,7 @@ const stops = {
   'lm-reason':   { repo:'lm', groups:['Reasoning, Retrieval & Agents'], name:'Reasoning, RAG & agents', can:'explain reasoning models, retrieval and tool use' },
   /* models, evals */
   'models-fam':  { repo:'models', groups:['Model Families'], name:'Model families', can:'read a Qwen, Llama or Gemma config and know why it is built that way' },
-  'evals-bench': { repo:'evals', chs:['01','02','03','04'], name:'Benchmarks', can:'say what perplexity, MMLU, MMMU and RealWorldQA really measure' },
+  'evals-bench': { repo:'evals', chs:['01','05','20','21'], name:'Benchmarks', can:'say what perplexity, MMLU, MMMU and RealWorldQA really measure' },
   /* agents */
   'ag-found':    { repo:'agents', groups:['Foundation'], name:'What agents are', can:'describe the agent loop and the anatomy of an agent' },
   'ag-core':     { repo:'agents', groups:['Core Capabilities'], name:'Tools, memory & planning', can:'give a model tools, memory and a plan' },
@@ -3620,6 +3704,13 @@ const isNew = r => {
   return !isNaN(end) && new Date() < end;
 };
 
+/* The same check for the UPDATED banner (`updatedUntil`), shown only when the card is not NEW. */
+const isUpdated = r => {
+  if (!r.updatedUntil || isNew(r)) return false;
+  const end = new Date(r.updatedUntil + 'T00:00:00');
+  return !isNaN(end) && new Date() < end;
+};
+
 const el = (tag, cls, text) => {
   const n = document.createElement(tag);
   if (cls) n.className = cls;
@@ -3643,7 +3734,7 @@ live.forEach(r => {
   toggle.id = 'toggle-' + r.id;
   toggle.setAttribute('aria-expanded', 'false');
   toggle.setAttribute('aria-controls', 'panel-' + r.id);
-  toggle.appendChild(el('span', 'sr-only', 'Show the chapter index for ' + r.label + (isNew(r) ? ' (new guide)' : '')));
+  toggle.appendChild(el('span', 'sr-only', 'Show the chapter index for ' + r.label + (isNew(r) ? ' (new guide)' : isUpdated(r) ? ' (updated guide)' : '')));
   card.appendChild(toggle);
 
   const sign = el('span', 'card-sign', '+');
@@ -3672,6 +3763,12 @@ live.forEach(r => {
     card.classList.add('is-new');
     const flag = el('span', 'card-new', 'New');
     flag.setAttribute('aria-hidden', 'true');   // the toggle's label already says "new guide"
+    card.appendChild(flag);
+  }
+  else if (isUpdated(r)) {
+    card.classList.add('is-updated');
+    const flag = el('span', 'card-new card-updated', 'Updated');
+    flag.setAttribute('aria-hidden', 'true');   // the toggle's label already says "updated guide"
     card.appendChild(flag);
   }
 
