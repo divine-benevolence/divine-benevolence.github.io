@@ -1603,6 +1603,7 @@ Essays, on two shelves. On the site they sit as album covers drawn by the page, 
 
 **Technical**
 
+- **[Superpowers: How To](https://divine-benevolence.github.io/blog/superpowers-how-to/)** · A safety card for nineteen things AI models have learned to do, from reading postcodes to Skydive: what goes in, what comes out, and the tensor shapes in between, in figures you can play with
 - **[Einsum, Visualized](https://divine-benevolence.github.io/blog/einsum-visualized/)** · One string for a dot product, a 1×1 convolution or a whole attention layer: einsum in 3D, from Einstein’s 1916 shorthand to the GEMM it becomes under the hood
 - **[Equations That Changed the World](https://divine-benevolence.github.io/blog/equations-that-changed-the-world/)** · Seventeen lines of maths, from Pythagoras to chaos theory: what each one says, and what it set in motion
 
