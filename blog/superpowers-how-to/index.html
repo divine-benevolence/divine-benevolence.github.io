@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Superpowers: How To — Karamjot Singh</title>
+<meta name="description" content="A safety card for nineteen things AI models have learned to do, from reading a postcode in 1989 to Skydive's live computer use in December 2026. Every panel is interactive: what goes in, what happens inside, what comes out, with the tensor shapes left on.">
+<meta name="author" content="Karamjot Singh">
+<link rel="canonical" href="https://divine-benevolence.github.io/blog/superpowers-how-to/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Karamjot Singh">
+<meta property="og:url" content="https://divine-benevolence.github.io/blog/superpowers-how-to/">
+<meta property="og:image" content="https://divine-benevolence.github.io/blog/superpowers-how-to/cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An airline safety card: a plane at the top right, and a diagonal line of parachutists, one for each superpower, in the order they jumped.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Superpowers: How To">
+<meta property="og:description" content="A safety card for nineteen things AI models have learned to do. What goes in, what happens inside, what comes out, with the tensor shapes left on.">
+<meta property="article:published_time" content="2026-12-22">
+<script>
+  try {
+    var t = localStorage.getItem('theme');   /* the site's own theme: here it sets the cabin lights */
+    if (t === 'dark' || t === 'sepia') document.documentElement.dataset.theme = t;
+    (function () { var w = JSON.parse(localStorage.getItem('warmth') || 'null'), D = document.documentElement; if (w && w.v && D.dataset.theme === 'sepia') for (var p in w.v) if (!/^--(sky|card|ink|haze)/.test(p)) D.style.setProperty(p, w.v[p]); })();
+  } catch (e) { /* localStorage unavailable: day */ }
+</script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cstyle%3Epath%7Bstroke:%230E0E0E%7D@media(prefers-color-scheme:dark)%7Bpath%7Bstroke:%23F5F5F5%7D%7D%3C/style%3E%3Cpath d='M33 5Q30 31.5 15.7 54Q40.7 43.7 58.2 23Q32 17 6.3 25Q29.7 35.2 45.8 55' fill='none' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- B612 was drawn for Airbus cockpit screens; Anybody stretches from 50% to 150% wide -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=B612:ital,wght@0,400;0,700;1,400&family=Red+Hat+Mono:wght@500&family=B612+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="card.css">
+</head>
+<body>
+<a class="sr" href="#see">Skip to the first power</a>
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="brand" href="../../"><i><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M33 5Q30 31.5 15.7 54Q40.7 43.7 58.2 23Q32 17 6.3 25Q29.7 35.2 45.8 55" fill="none" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Karamjot Singh</span></a>
+    <div class="now" aria-hidden="true"><b id="nowY">1998</b><span id="nowT"></span></div>
+    <nav aria-label="Site"><a href="../../#blogs">Blogs</a><a href="../../">Home</a></nav>
+    <button class="pal" id="pal" type="button" aria-label="Cabin lights" aria-expanded="false" aria-controls="lights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.7 0 2.2-1 1.8-2.2-.500-1.4.200-2.8 2-2.8H18a3 3 0 0 0 3-3c0-5.5-4-10-9-10Z"/><circle cx="7.5" cy="12" r="1.1" fill="currentColor"/><circle cx="10" cy="7.7" r="1.1" fill="currentColor"/><circle cx="15" cy="7.7" r="1.1" fill="currentColor"/></svg></button>
+  </div>
+  <div class="pop" id="lights" hidden>
+    <p>Cabin lights</p>
+    <div class="row">
+      <button type="button" data-l="light" style="--a:#BFE0EA;--b:#fff">Day</button>
+      <button type="button" data-l="sepia" style="--a:#F1DB9F;--b:#FFF9E8">Dusk</button>
+      <button type="button" data-l="dark" style="--a:#0B1728;--b:#14263E">Night</button>
+    </div>
+    <div class="pf-row" data-warmth="warmth" hidden><span class="pf-k">Warmth</span></div>
+  </div>
+</header>
+<nav class="tape" aria-label="Panels by year"><ol id="tape">
+  <li class="f-y"><a href="#see" title="See" aria-label="See, 1998">1998</a></li>
+  <li class="f-b"><a href="#translate" title="Translate" aria-label="Translate, 2016">2016</a></li>
+  <li class="f-y"><a href="#listen" title="Listen & speak" aria-label="Listen & speak, 2017">2017</a></li>
+  <li class="f-g"><a href="#write" title="Write" aria-label="Write, 2019">2019</a></li>
+  <li class="f-b"><a href="#catch" title="Catch on" aria-label="Catch on, 2020">2020</a></li>
+  <li class="f-g"><a href="#code" title="Code" aria-label="Code, 2021">2021</a></li>
+  <li class="f-b"><a href="#fold" title="Fold a protein" aria-label="Fold a protein, 2021">2021</a></li>
+  <li class="f-g"><a href="#imagine" title="Imagine" aria-label="Imagine, 2022">2022</a></li>
+  <li class="f-b"><a href="#remember" title="Remember" aria-label="Remember, 2023">2023</a></li>
+  <li class="f-r"><a href="#tools" title="Use tools" aria-label="Use tools, 2023">2023</a></li>
+  <li class="f-y"><a href="#look" title="Look & tell" aria-label="Look & tell, 2023">2023</a></li>
+  <li class="f-b"><a href="#reason" title="Reason" aria-label="Reason, 2024">2024</a></li>
+  <li class="f-r"><a href="#computer" title="Use a computer" aria-label="Use a computer, 2024">2024</a></li>
+  <li class="f-r"><a href="#move" title="Move things" aria-label="Move things, 2025">2025</a></li>
+  <li class="f-r"><a href="#keepgoing" title="Keep going" aria-label="Keep going, 2025">2025</a></li>
+  <li class="f-r"><a href="#team" title="Team up" aria-label="Team up, 2025">2025</a></li>
+  <li class="f-r"><a href="#flaws" title="Find flaws" aria-label="Find flaws, 2025">2025</a></li>
+  <li class="f-g"><a href="#worlds" title="Dream up worlds" aria-label="Dream up worlds, 2026">2026</a></li>
+  <li class="f-r"><a href="#skydive" title="Skydive" aria-label="Skydive, 14 Dec 2026">2026</a></li>
+</ol><div class="win" id="win" aria-hidden="true">1998</div></nav>
+
+<main>
+<div class="wrap front">
+  <h1><span class="a">SUPERPOWERS</span><span class="sr">: how to</span></h1>
+  <div class="front-row">
+    <div class="howto" aria-hidden="true">how to</div>
+    <div>
+      <p class="lede">A safety card for nineteen things AI models have learned to do, from reading a postcode to working your computer while you talk. Every panel shows what goes in, what happens inside and what comes out, with the tensor shapes left on.</p>
+      <p>By Karamjot Singh, 22 December 2026. About 16 minutes to read, longer if you play with everything.</p>
+    </div>
+  </div>
+</div>
+<div class="jump" id="jump"></div>
+<div class="wrap">
+  <div class="key" id="key">
+    <div><svg viewBox="0 0 230 74" id="k1" aria-hidden="true"></svg><h2>Follow the numbers</h2><p>1 goes in, 2 is inside the model, 3 comes out. If something looks as if it can be pressed or dragged, it can.</p></div>
+    <div><svg viewBox="0 0 150 74" id="k2" aria-hidden="true"></svg><h2>Read the boxes</h2><p>Models only handle blocks of numbers, called tensors. <span class="code">[1, 3, 224, 224]</span> is one picture, three colours, 224 by 224. Longer sides mean bigger sizes, each doubling adding the same length.</p></div>
+    <div><h2>Know what is real</h2><p><span class="badge live">Live</span> the actual maths, running on your device.</p><p style="margin-top:7px"><span class="badge rec">Recorded</span> a real model’s output, captured for this page.</p><p style="margin-top:7px"><span class="badge act">Stand-in</span> a simple program playing the model’s part.</p></div>
+    <div><h2>Four kinds of power</h2><div class="fams"><span class="f-y"><b>Yellow</b>takes in the world</span><span class="f-b"><b>Blue</b>thinks about it</span><span class="f-g"><b>Green</b>makes something</span><span class="f-r"><b>Red</b>acts on it</span></div></div>
+  </div>
+
+<section class="leg"><p class="yr">1998 to 2019</p><h2>The long climb</h2><p>For two decades every power was its own machine. The network that read cheques could not translate, and the one that translated could not talk.</p></section>
+<section class="leaf f-y " id="see" data-n="1" data-y="1998">
+  <div class="leaf-h">
+    <div class="pic"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M5 32C14 17 24 12 32 12s18 5 27 20C50 47 40 52 32 52S14 47 5 32Z" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="32" r="9" fill="currentColor"/></svg></div>
+    <div class="leaf-t"><h3><small>01 of 19</small>See</h3></div>
+    <div class="dates"><div>First shown<b>1989</b>ConvNet reads US postcodes</div><div>In your hands<b>1998</b>Reading bank cheques in the US</div></div>
+  </div>
+  <div class="leaf-b">
+    <div class="txt">
+      <p>Give a network the raw brightness of every pixel and it has no idea what an edge is. A convolution gives it one: a small filter slides over the picture and writes down how well each spot matches. The first layer of filters finds strokes and edges. The next layer looks at those maps instead of the pixels, and finds corners, hooks and loops. Nobody draws the filters. Training nudges them until the right answer scores highest.</p>
+      <p>Yann LeCun’s group had this <a href="#s1">reading US postcodes in 1989</a>, and by 1998 its descendant was <a href="#s2">reading millions of bank cheques a month</a>. The network in this panel is the same idea at toy size: 9,226 weights, trained on 60,000 handwritten digits for this page, and right on 98.9% of the test set. Draw a number and watch all of it run.</p>
+    </div>
+    <div class="plate">
+      <div class="fig-h"><span class="badge live">Live</span><span>A real network runs on whatever you draw.</span></div>
+      <div class="fig" data-fig="see"></div>
+      <div class="rail" data-rail="see"></div>
+    </div>
+  </div>
+</section>
+<section class="leaf f-b flip" id="translate" data-n="2" data-y="2016">
+  <div class="leaf-h">
+    <div class="pic"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 10h28v20H18l-8 7v-7H6Z" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M58 28H32v19h15l8 8v-8h3Z" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 24l6-10 6 10M16.5 21h7" stroke="currentColor" stroke-width="3" fill="none"/><path d="M38 35h14M45 32v3M40 43c6-1 9-4 10-8M41 36c2 4 5 6 10 7" stroke="currentColor" stroke-width="2.6" fill="none"/></svg></div>
+    <div class="leaf-t"><h3><small>02 of 19</small>Translate</h3></div>
+    <div class="dates"><div>First shown<b>2014</b>Attention, for translation</div><div>In your hands<b>2016</b>Google Translate goes neural</div></div>
+  </div>
+  <div class="leaf-b">
+    <div class="txt">
+      <p>The first neural translators <a href="#s3">squeezed a whole sentence into one vector</a> and then wrote it out in another language. Long sentences did not fit. The fix, also in 2014, was to keep a vector for every source word and <a href="#s4">let the writer look back at all of them</a>, choosing afresh for each word it writes. That look-back is attention, and it became the engine of almost everything further down this card.</p>
+      <p>Step through the German sentence. In English the verb “signed” sits in the middle; German wants it at the end, so the last word has to reach back for it. The weights are not tidy. The date at the end of the sentence soaks up attention that no other word wants, and real models do that a lot.</p>
+    </div>
+    <div class="plate">
+      <div class="fig-h"><span class="badge rec">Recorded</span><span>Real attention weights from Google’s T5-base, averaged over its upper six decoder layers.</span></div>
+      <div class="fig" data-fig="translate"></div>
+      <div class="rail" data-rail="translate"></div>
+    </div>
+  </div>
+</section>
+<section class="leaf f-y " id="listen" data-n="3" data-y="2017">
+  <div class="leaf-h">
+    <div class="pic"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 25v14h9l13 11V14L17 25Z" fill="currentColor"/><path d="M38 23c5 5 5 13 0 18M46 15c9 9 9 25 0 34" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="leaf-t"><h3><small>03 of 19</small>Listen & speak</h3></div>
+    <div class="dates"><div>First shown<b>2016</b>WaveNet makes raw audio</div><div>In your hands<b>2017</b>The voice of Google Assistant</div></div>
+  </div>
+  <div class="leaf-b">
+    <div class="txt">
+      <p>Sound arrives as one long row of numbers, 16,000 a second. To hear, a model first turns that row into a picture: time runs left to right, pitch runs upwards, brightness is loudness. After that it is the seeing problem again, with words coming out instead of digits. Speaking runs the other way. <a href="#s5">WaveNet</a> did it the hard way in 2016, predicting one sample at a time, 16,000 predictions for each second of voice. A year later a version a thousand times faster <a href="#s6">was the voice of Google Assistant</a>.</p>
+      <p>Play the clip, then pull the zoom right in to see the dots a voice is made of. <a href="#s7">Whisper</a> was told “three, two, one” and wrote it as digits. The newest voice models have dropped the turn-taking: <a href="#s8">GPT-Live-1.2</a>, released on 18 December 2026, listens, watches and talks at the same time.</p>
+    </div>
+    <div class="plate">
+      <div class="fig-h"><span class="badge rec">Recorded</span><span>Clip made with a speech synthesiser; words and times from OpenAI’s Whisper. The spectrogram is computed as you watch.</span></div>
+      <div class="fig" data-fig="listen"></div>
+      <div class="rail" data-rail="listen"></div>
+    </div>
+  </div>
+</section>
+<section class="leaf f-g flip" id="write" data-n="4" data-y="2019">
+  <div class="leaf-h">
+    <div class="pic"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 16h34M8 30h24M8 44h14" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 52l3-11 18-18 8 8-18 18Z" fill="currentColor"/></svg></div>
+    <div class="leaf-t"><h3><small>04 of 19</small>Write</h3></div>
+    <div class="dates"><div>First shown<b>2017</b>The transformer</div><div>In your hands<b>2019</b>GPT-2, weights and all</div></div>
+  </div>
+  <div class="leaf-b">
+    <div class="txt">
+      <p>A language model does one thing: given the text so far, it scores every token it knows as the possible next one. <a href="#s9">GPT-2</a> knows 50,257 of them. The scores become probabilities, one token is drawn, it is glued onto the end, and the whole thing runs again. Essays, emails and poems all come out of that loop, one draw at a time.</p>
+      <p>Temperature decides how adventurous the draw is. The scores are divided by it before they become probabilities, so a low temperature makes the favourite nearly certain and a high one gives the outsiders a chance. Pick the next token yourself, or roll for it.</p>
+    </div>
+    <div class="plate">
+      <div class="fig-h"><span class="badge rec">Recorded</span><span>Real scores from GPT-2 Large, for every path five tokens deep.</span></div>
+      <div class="fig" data-fig="write"></div>
+      <div class="rail" data-rail="write"></div>
+    </div>
+  </div>
+</section>
+<section class="leg"><p class="yr">2020 to 2023</p><h2>The door opens</h2><p>One design, the transformer, started doing everybody else’s job. People made it bigger, fed it more, and found it could do things nobody had put in.</p></section>
+<section class="leaf f-b " id="catch" data-n="5" data-y="2020">
+  <div class="leaf-h">
+    <div class="pic"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="11" cy="16" r="5.5" fill="currentColor"/><rect x="26" y="10.5" width="11" height="11" fill="currentColor"/><circle cx="11" cy="48" r="5.5" fill="currentColor"/><rect x="28" y="42.5" width="11" height="11" fill="none" stroke="currentColor" stroke-width="3.5" stroke-dasharray="4 3"/><path d="M40 16h8c10 0 10 32 0 32M53 43l-6 5 6 5" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="leaf-t"><h3><small>05 of 19</small>Catch on</h3></div>
+    <div class="dates"><div>First shown<b>2020</b>GPT-3 learns from examples</div><div>In your hands<b>2020</b>The OpenAI API</div></div>
+  </div>
+  <div class="leaf-b">
+    <div class="txt">
+      <p>In 2020 <a href="#s10">GPT-3</a> turned out to have a power that nobody had trained on purpose. Show it a few examples of a task inside the prompt and it carries on the pattern, even for a task it has never met. No weights change. It works out the rule while reading.</p>
+      <p>Part of the trick is a small circuit called an <a href="#s11">induction head</a>. It asks two questions: where have I seen this word before, and what came after it? Then it copies that. The panel is a hand-wired version. Change the made-up words to anything you like; it has never seen them either.</p>
+    </div>
+    <div class="plate">
+      <div class="fig-h"><span class="badge live">Live</span><span>A hand-wired induction head: two attention steps, no training.</span></div>
+      <div class="fig" data-fig="catch"></div>
+      <div class="rail" data-rail="catch"></div>
+    </div>
+  </div>
+</section>
+<section class="leaf f-g flip" id="code" data-n="6" data-y="2021">
+  <div class="leaf-h">
+    <div class="pic"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 12L6 32l14 20M44 12l14 20-14 20M37 9L27 55" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="leaf-t"><h3><small>06 of 19</small>Code</h3></div>
+    <div class="dates"><div>First shown<b>2021</b>Codex</div><div>In your hands<b>2021</b>GitHub Copilot</div></div>
+  </div>
+  <div class="leaf-b">
+    <div class="txt">
+      <p>Code is text, so a model trained on enough of GitHub can write it. What makes code special is that you can check it. Run the program, read the error, try again. That loop has a referee in it, and the referee is never tired and never fooled by a confident tone.</p>
+      <p>It is why extra attempts help so much. <a href="#s12">Codex</a> solved 28.8% of its test problems on the first try, and 70.2% when it was allowed a hundred tries and the tests picked the winners. Here are eight attempts at one small function. Run them all, then edit a broken one until it passes.</p>
+    </div>
+    <div class="plate">
+      <div class="fig-h"><span class="badge act">Stand-in</span><span class="badge live">Live tests</span><span>Eight attempts written by hand, the way models get it wrong. The tests really run.</span></div>
+      <div class="fig" data-fig="code"></div>
+      <div class="rail" data-rail="code"></div>
+    </div>
+  </div>
+</section>
+<section class="leaf f-b " id="fold" data-n="7" data-y="2021">
+  <div class="leaf-h">
+    <div class="pic"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 54L16 44 10 32 24 26 20 12 36 8 48 18 38 30 52 36 44 50 28 44 34 34" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="54" r="4.5" fill="currentColor"/><circle cx="34" cy="34" r="4.5" fill="currentColor"/></svg></div>
+    <div class="leaf-t"><h3><small>07 of 19</small>Fold a protein</h3></div>
+    <div class="dates"><div>First shown<b>2018</b>AlphaFold wins CASP13</div><div>In your hands<b>2021</b>AlphaFold 2, free for anyone</div></div>
+  </div>
+  <div class="leaf-b">
+    <div class="txt">
+      <p>A protein is a chain of amino acids that crumples into one particular shape, and the shape decides what it does. Working out the shape from the sequence was an open problem for fifty years. AlphaFold’s way in was to guess relationships first: for every pair of links in the chain, how far apart do they end up?</p>
+      <p>Get that square table right and the shape follows. The panel starts with a straight chain and the true table for a 70-link piece of HIV’s shell, then pulls the chain, a little at a time, until its own distances match. <a href="#s13">The first AlphaFold</a> finished the job this way in 2018. <a href="#s14">AlphaFold 2</a> swapped the pulling for a network that writes the coordinates directly, and in 2021 its code and predictions were released to everyone.</p>
+    </div>
+    <div class="plate">
+      <div class="fig-h"><span class="badge live">Live</span><span>Gradient descent on the distances of a real protein, HIV’s capsid (PDB 1A8O). Drag to turn it.</span></div>
+      <div class="fig" data-fig="fold"></div>
+      <div class="rail" data-rail="fold"></div>
+    </div>
+  </div>
+</section>
+<section class="leaf f-g wide" id="imagine" data-n="8" data-y="2022">
+  <div class="leaf-h">
+    <div class="pic"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="10" width="52" height="44" rx="5" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 50l16-22 11 14 7-8 12 16Z" fill="currentColor"/><circle cx="43" cy="22" r="5" fill="currentColor"/></svg></div>
+    <div class="leaf-t"><h3><small>08 of 19</small>Imagine</h3></div>
+    <div class="dates"><div>First shown<b>2015</b>Diffusion models</div><div>In your hands<b>2022</b>Stable Diffusion</div></div>
+  </div>
+  <div class="leaf-b">
+    <div class="txt">
+      <p>To learn to make pictures, first learn to ruin them. Add a little noise to a photo, then more, until only static is left, and train a network <a href="#s15">to undo one step of it</a>. Then hand it pure static and ask it to clean up. It finds a picture that was never there. Words steer it: the model cleans up twice, once knowing the prompt and once not, and exaggerates the difference. <a href="#s16">Stable Diffusion</a> put this on home computers in August 2022.</p>
+      <p>The training set here is small enough to do the maths exactly, and an exact model can only hand back pictures it was trained on. Now make it look through a small window, the way convolutions do. It starts joining pieces of different pictures into new ones. That is <a href="#s17">one of the better explanations</a> we have for why image models are creative: something stops them from remembering perfectly.</p>
+    </div>
+    <div class="plate">
+      <div class="fig-h"><span class="badge live">Live</span><span>An exact diffusion model. Its whole training set is 384 little pictures your browser has just drawn.</span></div>
+      <div class="fig" data-fig="imagine"></div>
+      <div class="rail" data-rail="imagine"></div>
+    </div>
+  </div>
+</section>
+<section class="leaf f-b " id="remember" data-n="9" data-y="2023">
+  <div class="leaf-h">
+    <div class="pic"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 14h18c3 0 4 2 4 4v34c0-2-2-4-5-4H10ZM54 14H36c-3 0-4 2-4 4v34c0-2 2-4 5-4h17Z" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M39 24h9M39 32h9" stroke="currentColor" stroke-width="3.5"/></svg></div>
+    <div class="leaf-t"><h3><small>09 of 19</small>Remember</h3></div>
+    <div class="dates"><div>First shown<b>2020</b>Retrieval, then longer context</div><div>In your hands<b>2023</b>Claude reads 100,000 tokens</div></div>
+  </div>
+  <div class="leaf-b">
+    <div class="txt">
+      <p>A model keeps nothing between words except what it stores on purpose. For each token it reads, every layer saves two vectors, a key and a value, and each new word looks through all of them. Keep the lot and nothing is lost, but the pile grows with every token. For Llama 3.1 8B it comes to 131 KB a token, or 131 GB for a million.</p>
+      <p>In May 2023 <a href="#s18">Claude went from 9,000 tokens to 100,000</a>, about a novel, and a million is now ordinary. The panel hides one sentence in a long text. Move it around and compare three ways of remembering: keep everything, keep only the recent part, or put it all on a shelf outside and <a href="#s19">fetch the pages that look relevant</a>.</p>
+    </div>
+    <div class="plate">
+      <div class="fig-h"><span class="badge live">Live</span><span>Exact memory sizes for Llama 3.1 8B, in 16-bit. Each square is a stretch of text; one of them hides the needle.</span></div>
+      <div class="fig" data-fig="remember"></div>
+      <div class="rail" data-rail="remember"></div>
+    </div>
+  </div>
+</section>
+<section class="leaf f-r flip" id="tools" data-n="10" data-y="2023">
+  <div class="leaf-h">
+    <div class="pic"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M40 8a14 14 0 0 0-13 19L8 46l10 10 19-19A14 14 0 0 0 56 24l-9 5-7-4-2-8Z" fill="currentColor"/></svg></div>
+    <div class="leaf-t"><h3><small>10 of 19</small>Use tools</h3></div>
+    <div class="dates"><div>First shown<b>2022</b>MRKL, then Toolformer</div><div>In your hands<b>2023</b>Function calling in the API</div></div>
+  </div>
+  <div class="leaf-b">
+    <div class="txt">
+      <p>Models are poor calculators and have no clock. The cure is to let them ask. The developer lists some functions and their arguments. When <a href="#s20">the model wants one</a>, it writes a small piece of JSON and stops. An ordinary program reads the JSON, runs the function and pastes the result into the conversation, and the model carries on writing with the answer in front of it.</p>
+      <p>So the model never runs anything itself. It writes a request, and the text that comes back is not its own. That matters twice. Training skips over those tokens, because the model did not write them. And a web page pasted in as a “result” can try to give the model orders, which is still the main way agents get tricked.</p>
+    </div>
+    <div class="plate">
+      <div class="fig-h"><span class="badge rec">Recorded</span><span class="badge live">Live tools</span><span>“No tools” answers are GPT-2 Large’s own. The tool calls really run, in your browser.</span></div>
+      <div class="fig" data-fig="tools"></div>
+      <div class="rail" data-rail="tools"></div>
+    </div>
+  </div>
+</section>
+<section class="leaf f-y " id="look" data-n="11" data-y="2023">
+  <div class="leaf-h">
+    <div class="pic"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="5" y="8" width="38" height="32" rx="4" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 36l10-13 7 8 5-5 8 10Z" fill="currentColor"/><path d="M34 34h25v16h-8l-7 8v-8H34Z" fill="var(--f)" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round"/></svg></div>
+    <div class="leaf-t"><h3><small>11 of 19</small>Look & tell</h3></div>
+    <div class="dates"><div>First shown<b>2022</b>Flamingo</div><div>In your hands<b>2023</b>ChatGPT can see</div></div>
+  </div>
+  <div class="leaf-b">
+    <div class="txt">
+      <p>A picture can join a conversation if you turn it into something shaped like words. The image is cut into square patches, each patch becomes a vector, and <a href="#s21">a small adapter</a> resizes those vectors to fit the language model. After that the model sees one row of tokens, 196 from the photo and a handful from your question, and attention runs across the lot. <a href="#s22">Flamingo</a> showed it in 2022; <a href="#s23">ChatGPT got it</a> the next year.</p>
+      <p>All the clicking further down depends on this one. A model that can answer “where is the spoon?” can answer “where is the Save button?”. The scorer here learned only from captioned pictures on the web; nobody ever pointed at a spoon for it. Ask for the dog too.</p>
+    </div>
+    <div class="plate">
+      <div class="fig-h"><span class="badge rec">Recorded</span><span>Heat maps from Google’s SigLIP, scoring 202 overlapping crops against each phrase.</span></div>
+      <div class="fig" data-fig="look"></div>
+      <div class="rail" data-rail="look"></div>
+    </div>
+  </div>
+</section>
+<section class="leg"><p class="yr">2024 to 2026</p><h2>Everybody out</h2><p>Until here the models answered. Now they start to act: they think first, pick up tools, click, move arms and work in teams.</p></section>
+<section class="leaf f-b flip" id="reason" data-n="12" data-y="2024">
+  <div class="leaf-h">
+    <div class="pic"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 56V42M32 42L14 28M32 42l18-14M14 28L6 14M14 28l9-14M50 28l-9-14M50 28l8-14" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="12" r="4.5" fill="currentColor"/><circle cx="23" cy="12" r="4.5" fill="currentColor"/><circle cx="41" cy="12" r="4.5" fill="currentColor"/><circle cx="58" cy="12" r="6.5" fill="currentColor"/></svg></div>
+    <div class="leaf-t"><h3><small>12 of 19</small>Reason</h3></div>
+    <div class="dates"><div>First shown<b>2022</b>Chain-of-thought prompting</div><div>In your hands<b>2024</b>OpenAI o1</div></div>
+  </div>
+  <div class="leaf-b">
+    <div class="txt">
+      <p>Ask for the answer straight away and a model gets one pass through its layers per token, however hard the question. Let it write first, and every line of working becomes something the next line can use. It can try an idea, see it fail, back up and try another. <a href="#s24">Chain-of-thought prompting</a> showed this in January 2022, and OpenAI’s <a href="#s25">o1</a>, in September 2024, was trained to do it.</p>
+      <p>The training is simple to describe. Let the model write many attempts at a problem whose answer can be checked. Reward the ones that end up right. Repeat, an enormous number of times. This panel plays the numbers game with a plain random searcher standing in for the model, to show the trade: thinking longer buys more right answers, and each extra point costs more thinking than the last.</p>
+    </div>
+    <div class="plate">
+      <div class="fig-h"><span class="badge act">Stand-in</span><span>A random searcher plays the model. The puzzles, the checking and the curve are real.</span></div>
+      <div class="fig" data-fig="reason"></div>
+      <div class="rail" data-rail="reason"></div>
+    </div>
+  </div>
+</section>
+<section class="leaf f-r wide" id="computer" data-n="13" data-y="2024">
+  <div class="leaf-h">
+    <div class="pic"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="5" y="9" width="54" height="36" rx="4" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 56h20" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 17l19 9-8 3-3 8Z" fill="currentColor"/></svg></div>
+    <div class="leaf-t"><h3><small>13 of 19</small>Use a computer</h3></div>
+    <div class="dates"><div>First shown<b>2017</b>World of Bits</div><div>In your hands<b>2024</b>Claude’s computer use</div></div>
+  </div>
+  <div class="leaf-b">
+    <div class="txt">
+      <p>Give a model a screenshot and ask for the next move. It answers with something like <span class="code">left_click (412, 288)</span>. A program performs the click, waits for the screen to settle, takes another screenshot and sends that back. <a href="#s26">Claude 3.5 Sonnet</a> was the first frontier model to offer this, in October 2024. The app needs no special connection. If a person can use it, the model can try.</p>
+      <p>The weakness is in the waiting. Between screenshots the model is blind, and a screen can change. Step through the loop below and keep an eye on the pop-up. People had been trying since <a href="#s27">World of Bits</a> in 2017, and for two years after Claude’s release the screenshot loop was how nearly everyone did it.</p>
+    </div>
+    <div class="plate">
+      <div class="fig-h"><span class="badge act">Stand-in</span><span>A scripted model on a toy desktop. The loop, the token count and the mistake are true to life.</span></div>
+      <div class="fig" data-fig="computer"></div>
+      <div class="rail" data-rail="computer"></div>
+    </div>
+  </div>
+</section>
+<section class="leaf f-r wide" id="move" data-n="14" data-y="2025">
+  <div class="leaf-h">
+    <div class="pic"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 56h20M18 54V40L30 20l18 6" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="40" r="5.5" fill="currentColor"/><circle cx="30" cy="20" r="5.5" fill="currentColor"/><path d="M48 26l8-5M48 26l5 8" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="46" y="44" width="12" height="12" fill="currentColor"/></svg></div>
+    <div class="leaf-t"><h3><small>14 of 19</small>Move things</h3></div>
+    <div class="dates"><div>First shown<b>2023</b>RT-2</div><div>In your hands<b>2025</b>π0, weights released</div></div>
+  </div>
+  <div class="leaf-b">
+    <div class="txt">
+      <p>A robot policy is a language model that speaks in motor positions. Camera images, an instruction and the current joint angles go in. Out comes a chunk: <a href="#s31">the next fifty moves</a>, all at once, so the arm keeps moving smoothly while the network works on the next chunk. π0 makes its chunks the way image models make pictures. It starts from random numbers and cleans them up, in ten steps.</p>
+      <p>Drag the cup, on the picture, while the arm is moving. If the robot carries out all fifty moves before it looks again, it reaches for where the cup used to be. If it replans every few moves it follows your hand, and has to think ten times as often. <a href="#s32">RT-2</a> showed in 2023 that knowledge from the web could steer a robot at all; in February 2025 <a href="#s33">π0’s weights were released</a> for anyone with an arm to try.</p>
+    </div>
+    <div class="plate">
+      <div class="fig-h"><span class="badge live">Live</span><span>A three-joint arm with exact geometry in place of the network. The chunk is cleaned up from noise as π0 does it.</span></div>
+      <div class="fig" data-fig="move"></div>
+      <div class="rail" data-rail="move"></div>
+    </div>
+  </div>
+</section>
+<section class="leaf f-r flip" id="keepgoing" data-n="15" data-y="2025">
+  <div class="leaf-h">
+    <div class="pic"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M52 20A24 24 0 1 0 56 34" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M56 8v14H42Z" fill="currentColor"/><path d="M32 20v13l9 6" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="leaf-t"><h3><small>15 of 19</small>Keep going</h3></div>
+    <div class="dates"><div>First shown<b>2023</b>AutoGPT loops, mostly in circles</div><div>In your hands<b>2025</b>Claude Code</div></div>
+  </div>
+  <div class="leaf-b">
+    <div class="txt">
+      <p>An agent is a model in a loop: look, act, read the result, repeat until done. Long jobs punish small mistakes. A model that gets 99% of its steps right finishes a hundred-step job only 37% of the time. So the useful question is how long a job can get before success drops to a coin toss. <a href="#s28">METR measured that</a> in March 2025 and found the length had been doubling about every seven months.</p>
+      <p>Two things stretch it: slipping less often, and noticing when you slip. Tests, compilers and a second look turn a fatal mistake into a short detour. The other limit is room. When the context fills up, an agent such as <a href="#s29">Claude Code</a> writes itself a summary and starts a fresh page with only that and <a href="#s30">its notes</a>.</p>
+    </div>
+    <div class="plate">
+      <div class="fig-h"><span class="badge live">Live</span><span>100 simulated agents, each a row. A red square is the step where it went wrong for good.</span></div>
+      <div class="fig" data-fig="keepgoing"></div>
+      <div class="rail" data-rail="keepgoing"></div>
+    </div>
+  </div>
+</section>
+<section class="leaf f-r " id="team" data-n="16" data-y="2025">
+  <div class="leaf-h">
+    <div class="pic"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="13" r="7" fill="currentColor"/><path d="M20 34c0-8 5-11 12-11s12 3 12 11Z" fill="currentColor"/><circle cx="13" cy="38" r="6" fill="currentColor"/><path d="M3 57c0-8 4-10 10-10s10 2 10 10Z" fill="currentColor"/><circle cx="51" cy="38" r="6" fill="currentColor"/><path d="M41 57c0-8 4-10 10-10s10 2 10 10Z" fill="currentColor"/></svg></div>
+    <div class="leaf-t"><h3><small>16 of 19</small>Team up</h3></div>
+    <div class="dates"><div>First shown<b>2023</b>AutoGen</div><div>In your hands<b>2025</b>Claude’s Research mode</div></div>
+  </div>
+  <div class="leaf-b">
+    <div class="txt">
+      <p>One context window only holds so much. So a lead agent splits the job, hands each piece to a helper with an empty window of its own, and merges what comes back. The helpers return a page or two, not the whole trail of their work. <a href="#s34">Anthropic’s research system</a>, built this way, beat a single agent by 90% on the company’s own tests in June 2025, and used about fifteen times the tokens of a chat.</p>
+      <p>It only helps when the job comes apart. Give the team a wide job, then a long one where every step needs the one before, and add helpers to both. Since <a href="#s35">February 2026</a> Claude Code’s helpers can also message each other and share a task list. That is useful, and it brings <a href="#s36">the problems teams have</a>.</p>
+    </div>
+    <div class="plate">
+      <div class="fig-h"><span class="badge live">Live</span><span>A real scheduler, handing out 24 pieces of work.</span></div>
+      <div class="fig" data-fig="team"></div>
+      <div class="rail" data-rail="team"></div>
+    </div>
+  </div>
+</section>
+<section class="leaf f-r flip" id="flaws" data-n="17" data-y="2025">
+  <div class="leaf-h">
+    <div class="pic"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6l22 8v16c0 14-9 23-22 28C19 53 10 44 10 30V14Z" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 14l-8 14 10 5-7 13" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="leaf-t"><h3><small>17 of 19</small>Find flaws</h3></div>
+    <div class="dates"><div>First shown<b>2024</b>Big Sleep</div><div>In your hands<b>2025</b>AI Cyber Challenge tools</div></div>
+  </div>
+  <div class="leaf-b">
+    <div class="txt">
+      <p>Finding a security hole is reading, guessing and testing, over and over. The agent reads the code, guesses which input the programmer forgot, tries it on a sealed copy with alarms fitted, and reads the crash report. In November 2024 Google’s <a href="#s37">Big Sleep</a> found a real memory bug in SQLite this way before it shipped. In August 2025 the finalists of DARPA’s <a href="#s38">AI Cyber Challenge</a> found 54 planted bugs in 54 million lines of code and patched 43 of them. Four of the seven systems were released as open source that day.</p>
+      <p>The panel has the oldest bug there is: copying a long name into a short space. Find it, then fix it. It is one skill with two uses, and by April 2026 the models were good enough at it that Anthropic gave its strongest one <a href="#s39">to defenders first</a>.</p>
+    </div>
+    <div class="plate">
+      <div class="fig-h"><span class="badge act">Stand-in</span><span>A toy program with sixteen bytes to spare. Nothing here touches a real system.</span></div>
+      <div class="fig" data-fig="flaws"></div>
+      <div class="rail" data-rail="flaws"></div>
+    </div>
+  </div>
+</section>
+<section class="leaf f-g " id="worlds" data-n="18" data-y="2026">
+  <div class="leaf-h">
+    <div class="pic"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 46h56M32 46L12 60M32 46l20 14M32 46v14" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 46V20a10 10 0 0 1 20 0v26" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="37" cy="33" r="2.5" fill="currentColor"/></svg></div>
+    <div class="leaf-t"><h3><small>18 of 19</small>Dream up worlds</h3></div>
+    <div class="dates"><div>First shown<b>2018</b>World Models</div><div>In your hands<b>2026</b>Project Genie</div></div>
+  </div>
+  <div class="leaf-b">
+    <div class="txt">
+      <p>A video model predicts the next frame from the ones before. Give it one more input, the key you just pressed, and the video becomes a place you can walk around in. There is no map and no physics engine, only a guess, 24 times a second, at what you should see next. <a href="#s40">World Models</a> did it for a toy racing game in 2018. <a href="#s41">Genie 3</a> did it for almost any place you can describe in August 2025, subscribers could <a href="#s42">try it from January 2026</a>, and <a href="#s43">Genie 4</a> added sound in October.</p>
+      <p>With no map, the world lasts only as long as the model remembers it. Walk about with the arrow keys or the buttons. Then turn the memory down, look away from something, and look back.</p>
+    </div>
+    <div class="plate">
+      <div class="fig-h"><span class="badge act">Stand-in</span><span>An ordinary 3-D renderer plays the model. The forgetting is what to watch.</span></div>
+      <div class="fig" data-fig="worlds"></div>
+      <div class="rail" data-rail="worlds"></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<section class="fall f-r" id="skydive" data-n="19" data-y="2026">
+  <canvas class="rush" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="fall-h">
+      <div><h3><small>19 of 19</small>Skydive</h3><div class="dates"><div>First shown<b>2026</b>Live video in, live actions out</div><div>In your hands<b>14 Dec 2026</b>ChatGPT on the Mac, then Windows</div></div></div>
+      <div class="alti" id="alti"></div>
+    </div>
+    <div class="txt">
+      <p>Everything above meets here. On 14 December 2026 OpenAI released <a href="#s44">Skydive</a>, which does away with the screenshot loop. The model gets live video of your whole desktop and your voice as a stream, and it keeps watching while it clicks, types and talks. It can start before you have finished the sentence, and change course in the middle of a job. OpenAI timed the gap between something new appearing on screen and the click that answers it. It reports 17 times faster than its earlier computer use with the same model, or 26 times in the fastest mode.</p>
+      <p>Only part of the how is public. OpenAI says it rebuilt the software that runs the model and the software that controls the computer, and that <a href="#s47">its safety checks run alongside</a>, able to stop an action before it lands. It has not published the frame rate, the tokens per frame or the training, so the shapes in this panel have letters where the others have numbers. MacStories called it <a href="#s45">“the single most impressive AI computer use demo I’ve ever seen”</a>; the team at Every found that <a href="#s46">it sometimes acts too soon</a>. It is meant to pause for you before it sends a message or deletes a file for good. Keep a hand near the reserve.</p>
+    </div>
+    <div class="plate">
+      <div class="fig-h"><span class="badge act">Stand-in</span><span>Two scripted agents with the same eyes and hands. One is set to react 17 times faster, the ratio OpenAI reports.</span></div>
+      <div class="fig" data-fig="skydive"></div>
+      <div class="rail" data-rail="skydive"></div>
+    </div>
+  </div>
+</section>
+<div class="wrap">
+  <section class="leg" id="next"><p class="yr">2027 and after</p><h2>Still in the plane</h2><p>Six powers that have not jumped yet, or have only just put a foot outside. Where each one sits is my reading of the evidence. Tap a passenger to see what it rests on.</p></section>
+  <div class="zonebar" aria-hidden="true"><span>At the door</span><span>Strapped in and ready</span><span>Reading the card</span></div>
+  <div class="cabin"><div class="seats" id="seats"></div></div>
+  <div class="next" id="nextcard" aria-live="polite"></div>
+
+  <section class="back">
+    <h2 id="manifest">The manifest</h2>
+    <p>All nineteen on one sheet. Read down the two shape columns and the story is short: the blocks of numbers going in got longer and livelier, and what comes out went from ten scores to a stream of actions.</p>
+    <div class="scroll"><table class="man"><thead><tr><th>No.</th><th>Power</th><th>Goes in</th><th>Comes out</th><th>First shown</th><th>In your hands</th></tr></thead><tbody>
+      <tr class="f-y"><td>01</td><td><a href="#see">See</a></td><td><code>[1, 1, 28, 28]</code><br>a drawing</td><td><code>[1, 10]</code><br>ten scores</td><td>1989</td><td>1998</td></tr>
+      <tr class="f-b"><td>02</td><td><a href="#translate">Translate</a></td><td><code>[1, S]</code><br>source tokens</td><td><code>[1, T, 32128]</code><br>a score for every token, at every step</td><td>2014</td><td>2016</td></tr>
+      <tr class="f-y"><td>03</td><td><a href="#listen">Listen & speak</a></td><td><code>[1, 480000]</code><br>30 s of sound</td><td><code>[1, n]</code><br>text tokens</td><td>2016</td><td>2017</td></tr>
+      <tr class="f-g"><td>04</td><td><a href="#write">Write</a></td><td><code>[1, T]</code><br>the text so far</td><td><code>[1, 50257]</code><br>a score for every possible next token</td><td>2017</td><td>2019</td></tr>
+      <tr class="f-b"><td>05</td><td><a href="#catch">Catch on</a></td><td><code>[1, T]</code><br>examples, then a question</td><td><code>[1, V]</code><br>a score for each word it could copy</td><td>2020</td><td>2020</td></tr>
+      <tr class="f-g"><td>06</td><td><a href="#code">Code</a></td><td><code>[8, T]</code><br>eight attempts</td><td><code>[8, 5]</code><br>pass or fail, for five tests</td><td>2021</td><td>2021</td></tr>
+      <tr class="f-b"><td>07</td><td><a href="#fold">Fold a protein</a></td><td><code>[70, 70, 128]</code><br>what it knows about each pair</td><td><code>[70, 3]</code><br>a position for each link</td><td>2018</td><td>2021</td></tr>
+      <tr class="f-g"><td>08</td><td><a href="#imagine">Imagine</a></td><td><code>[1, 4, 64, 64]</code><br>static, plus [1, 77, 768] of prompt</td><td><code>[1, 3, 512, 512]</code><br>a picture (Stable Diffusion’s sizes)</td><td>2015</td><td>2022</td></tr>
+      <tr class="f-b"><td>09</td><td><a href="#remember">Remember</a></td><td><code>[32, 1, 8, T, 128]</code><br>keys, and the same again of values</td><td><code>[1, 1, d]</code><br>what the new word needed</td><td>2020</td><td>2023</td></tr>
+      <tr class="f-r"><td>10</td><td><a href="#tools">Use tools</a></td><td><code>[1, T]</code><br>question and list of tools</td><td><code>[1, C]</code><br>a JSON call, then an answer</td><td>2022</td><td>2023</td></tr>
+      <tr class="f-y"><td>11</td><td><a href="#look">Look & tell</a></td><td><code>[1, 3, 224, 224]</code><br>a photo, plus a question</td><td><code>[1, 196 + n, 4096]</code><br>one row of tokens the model can read</td><td>2022</td><td>2023</td></tr>
+      <tr class="f-b"><td>12</td><td><a href="#reason">Reason</a></td><td><code>[1, P]</code><br>a problem</td><td><code>[16, T]</code><br>sixteen attempts, each earning 1 or 0</td><td>2022</td><td>2024</td></tr>
+      <tr class="f-r"><td>13</td><td><a href="#computer">Use a computer</a></td><td><code>[1, 3, 768, 1024]</code><br>a screenshot</td><td><code>left_click (x, y)</code><br>one action, then wait</td><td>2017</td><td>2024</td></tr>
+      <tr class="f-r"><td>14</td><td><a href="#move">Move things</a></td><td><code>3 × [1, 3, 224, 224]</code><br>three cameras, words, joint angles</td><td><code>[1, 50, 32]</code><br>fifty moves of up to 32 numbers</td><td>2023</td><td>2025</td></tr>
+      <tr class="f-r"><td>15</td><td><a href="#keepgoing">Keep going</a></td><td><code>[1, T]</code><br>everything so far</td><td><code>[1, A]</code><br>the next action, hundreds of times</td><td>2023</td><td>2025</td></tr>
+      <tr class="f-r"><td>16</td><td><a href="#team">Team up</a></td><td><code>[N, T]</code><br>N separate contexts</td><td><code>[1, N × 1500]</code><br>N short reports, merged</td><td>2023</td><td>2025</td></tr>
+      <tr class="f-r"><td>17</td><td><a href="#flaws">Find flaws</a></td><td><code>[1, T]</code><br>source code</td><td><code>n bytes</code><br>an input that breaks it, then a patch</td><td>2024</td><td>2025</td></tr>
+      <tr class="f-g"><td>18</td><td><a href="#worlds">Dream up worlds</a></td><td><code>[m, 3, 720, 1280]</code><br>recent frames, plus a key press</td><td><code>[1, 3, 720, 1280]</code><br>the next frame, 24 times a second</td><td>2018</td><td>2026</td></tr>
+      <tr class="f-r"><td>19</td><td><a href="#skydive">Skydive</a></td><td><code>[F, 3, H, W] + audio</code><br>live screen and voice, sizes unpublished</td><td><code>actions + speech</code><br>streams, while still watching</td><td>2026</td><td>14 Dec 2026</td></tr>
+    </tbody></table></div>
+    <p style="margin-top:14px;font-size:14.5px;color:var(--ink-2)">“First shown” is the paper or system that first made the power work as something learned. “In your hands” is the first widely available product or set of weights built on it, and the panels are in that order. Several dates are judgement calls, and an older ancestor can be found for almost all of them.</p>
+  </section>
+
+  <section class="back">
+    <h2 id="blackbox">Black box</h2>
+    <p>How the figures were made, so you can judge them.</p>
+    <ul class="bb">
+      <li><b>See.</b> A two-layer convolutional network with 9,226 weights, trained for nine passes over MNIST with small rotations and shifts, then rounded to 8 bits. 98.9% on the 10,000 test digits after rounding.</li>
+      <li><b>Translate.</b> T5-base, the original 2020 checkpoint, beam search of four. Attention is the mean over all twelve heads of the upper six decoder layers, with the prompt and end tokens left out and each row rescaled to sum to one.</li>
+      <li><b>Listen.</b> The clip is a synthetic voice (SVOX Pico). The transcript and word times are Whisper small.en’s. The spectrogram uses Whisper’s settings (80 mel bands, 25 ms windows, 10 ms steps) and is computed in your browser.</li>
+      <li><b>Write.</b> GPT-2 Large, 774 million weights. The five best tokens and their scores were saved at every point of two five-deep trees, 781 points each. The bars compare those five with each other, so they always add up to 100%.</li>
+      <li><b>Fold.</b> Alpha-carbon positions from PDB entry 1A8O, an X-ray structure. The descent sees only the distances. Distances cannot tell a shape from its mirror image, so the figure keeps whichever version has right-handed helices.</li>
+      <li><b>Imagine.</b> The noise prediction is the exact average over 384 training pictures, or, with the small window on, an exact average made separately around each pixel.</li>
+      <li><b>Look.</b> SigLIP B/16 at 224 pixels scored 202 overlapping crops of the photo against each phrase, and each patch shows the mean score of the crops that cover it. All six maps share one colour scale. Photo by Rachel Michetti, public domain (CC0), from scikit-image.</li>
+      <li><b>Use tools.</b> GPT-2 Large’s unaided answers are its most likely continuation of “Q: … A:”, cut at the end of the line.</li>
+      <li><b>Reason.</b> 240 random puzzles that are known to be solvable. The searcher combines numbers at random; the curve counts how many puzzles it has cracked at each budget.</li>
+      <li><b>Skydive.</b> Neither agent is OpenAI’s. Both follow the same script, one reacting in a quarter of a second and the other in 17 times that, on average. Treat it as a drawing of the difference.</li>
+    </ul>
+  </section>
+
+  <section class="back">
+    <h2 id="sources">Sources</h2>
+    <p>Superpowers, levels and many of the dates began life in my <a href="https://divine-benevolence.github.io/timeline/">AI Timeline</a>. For how each one is measured, see <a href="https://divine-benevolence.github.io/evals/superpowers.html">the evals to watch</a>; for how models are trained to do them, the <a href="https://divine-benevolence.github.io/training/">Training guide</a>.</p>
+    <ol class="src">
+      <li id="s1" data-n="1"><a href="https://doi.org/10.1162/neco.1989.1.4.541">LeCun et al., Backpropagation Applied to Handwritten Zip Code Recognition, 1989</a></li>
+      <li id="s2" data-n="2"><a href="https://doi.org/10.1109/5.726791">LeCun, Bottou, Bengio, Haffner, Gradient-Based Learning Applied to Document Recognition, 1998</a></li>
+      <li id="s3" data-n="3"><a href="https://arxiv.org/abs/1409.3215">Sutskever, Vinyals, Le, Sequence to Sequence Learning with Neural Networks, 2014</a></li>
+      <li id="s4" data-n="4"><a href="https://arxiv.org/abs/1409.0473">Bahdanau, Cho, Bengio, Neural Machine Translation by Jointly Learning to Align and Translate, 2014</a></li>
+      <li id="s5" data-n="5"><a href="https://arxiv.org/abs/1609.03499">van den Oord et al., WaveNet, 2016</a></li>
+      <li id="s6" data-n="6"><a href="https://deepmind.google/discover/blog/wavenet-launches-in-the-google-assistant/">DeepMind, WaveNet launches in the Google Assistant, October 2017</a></li>
+      <li id="s7" data-n="7"><a href="https://arxiv.org/abs/2212.04356">Radford et al., Robust Speech Recognition via Large-Scale Weak Supervision (Whisper), 2022</a></li>
+      <li id="s8" data-n="8"><a href="https://openai.com/index/introducing-gpt-live-1-2/">OpenAI, Introducing GPT-Live-1.2, December 2026</a></li>
+      <li id="s9" data-n="9"><a href="https://openai.com/index/better-language-models/">OpenAI, Better Language Models and Their Implications (GPT-2), 2019</a></li>
+      <li id="s10" data-n="10"><a href="https://arxiv.org/abs/2005.14165">Brown et al., Language Models are Few-Shot Learners (GPT-3), 2020</a></li>
+      <li id="s11" data-n="11"><a href="https://arxiv.org/abs/2209.11895">Olsson et al., In-context Learning and Induction Heads, 2022</a></li>
+      <li id="s12" data-n="12"><a href="https://arxiv.org/abs/2107.03374">Chen et al., Evaluating Large Language Models Trained on Code (Codex), 2021</a></li>
+      <li id="s13" data-n="13"><a href="https://www.nature.com/articles/s41586-019-1923-7">Senior et al., Improved protein structure prediction using potentials from deep learning (AlphaFold), 2020</a></li>
+      <li id="s14" data-n="14"><a href="https://www.nature.com/articles/s41586-021-03819-2">Jumper et al., Highly accurate protein structure prediction with AlphaFold, 2021</a></li>
+      <li id="s15" data-n="15"><a href="https://arxiv.org/abs/1503.03585">Sohl-Dickstein et al., Deep Unsupervised Learning using Nonequilibrium Thermodynamics, 2015</a></li>
+      <li id="s16" data-n="16"><a href="https://stability.ai/news/stable-diffusion-public-release">Stability AI, Stable Diffusion Public Release, August 2022</a></li>
+      <li id="s17" data-n="17"><a href="https://arxiv.org/abs/2412.20292">Kamb, Ganguli, An analytic theory of creativity in convolutional diffusion models, 2024</a></li>
+      <li id="s18" data-n="18"><a href="https://www.anthropic.com/news/100k-context-windows">Anthropic, Introducing 100K Context Windows, May 2023</a></li>
+      <li id="s19" data-n="19"><a href="https://arxiv.org/abs/2005.11401">Lewis et al., Retrieval-Augmented Generation, 2020</a></li>
+      <li id="s20" data-n="20"><a href="https://openai.com/index/function-calling-and-other-api-updates/">OpenAI, Function calling and other API updates, June 2023</a></li>
+      <li id="s21" data-n="21"><a href="https://arxiv.org/abs/2304.08485">Liu et al., Visual Instruction Tuning (LLaVA), 2023</a></li>
+      <li id="s22" data-n="22"><a href="https://arxiv.org/abs/2204.14198">Alayrac et al., Flamingo: a Visual Language Model for Few-Shot Learning, 2022</a></li>
+      <li id="s23" data-n="23"><a href="https://openai.com/index/chatgpt-can-now-see-hear-and-speak/">OpenAI, ChatGPT can now see, hear, and speak, September 2023</a></li>
+      <li id="s24" data-n="24"><a href="https://arxiv.org/abs/2201.11903">Wei et al., Chain-of-Thought Prompting Elicits Reasoning, 2022</a></li>
+      <li id="s25" data-n="25"><a href="https://openai.com/index/learning-to-reason-with-llms/">OpenAI, Learning to reason with LLMs (o1), September 2024</a></li>
+      <li id="s26" data-n="26"><a href="https://www.anthropic.com/news/3-5-models-and-computer-use">Anthropic, Introducing computer use, October 2024</a></li>
+      <li id="s27" data-n="27"><a href="https://proceedings.mlr.press/v70/shi17a.html">Shi et al., World of Bits: An Open-Domain Platform for Web-Based Agents, 2017</a></li>
+      <li id="s28" data-n="28"><a href="https://arxiv.org/abs/2503.14499">Kwa et al. (METR), Measuring AI Ability to Complete Long Software Tasks, 2025</a></li>
+      <li id="s29" data-n="29"><a href="https://www.anthropic.com/news/claude-3-7-sonnet">Anthropic, Claude 3.7 Sonnet and Claude Code, February 2025</a></li>
+      <li id="s30" data-n="30"><a href="https://www.anthropic.com/research/effective-harnesses-for-long-running-agents">Anthropic, Effective harnesses for long-running agents, November 2025</a></li>
+      <li id="s31" data-n="31"><a href="https://arxiv.org/abs/2410.24164">Black et al. (Physical Intelligence), π0: A Vision-Language-Action Flow Model, 2024</a></li>
+      <li id="s32" data-n="32"><a href="https://arxiv.org/abs/2307.15818">Brohan et al., RT-2: Vision-Language-Action Models, 2023</a></li>
+      <li id="s33" data-n="33"><a href="https://www.pi.website/blog/openpi">Physical Intelligence, Open Sourcing π0, February 2025</a></li>
+      <li id="s34" data-n="34"><a href="https://www.anthropic.com/engineering/multi-agent-research-system">Anthropic, How we built our multi-agent research system, June 2025</a></li>
+      <li id="s35" data-n="35"><a href="https://www.anthropic.com/news/claude-opus-4-6">Anthropic, Claude Opus 4.6 and agent teams, February 2026</a></li>
+      <li id="s36" data-n="36"><a href="https://www.anthropic.com/research/multiagent-systems">Anthropic, Patterns and problems in multi-agent systems, August 2026</a></li>
+      <li id="s37" data-n="37"><a href="https://googleprojectzero.blogspot.com/2024/10/from-naptime-to-big-sleep.html">Google Project Zero, From Naptime to Big Sleep, November 2024</a></li>
+      <li id="s38" data-n="38"><a href="https://www.darpa.mil/news/2025/aixcc-results">DARPA, AI Cyber Challenge results, August 2025</a></li>
+      <li id="s39" data-n="39"><a href="https://www.anthropic.com/research/mythos-preview">Anthropic, Claude Mythos Preview, April 2026</a></li>
+      <li id="s40" data-n="40"><a href="https://arxiv.org/abs/1803.10122">Ha, Schmidhuber, World Models, 2018</a></li>
+      <li id="s41" data-n="41"><a href="https://deepmind.google/discover/blog/genie-3-a-new-frontier-for-world-models/">Google DeepMind, Genie 3: A new frontier for world models, August 2025</a></li>
+      <li id="s42" data-n="42"><a href="https://en.wikipedia.org/wiki/Genie_(world_model)">Wikipedia, Genie (world model): Project Genie opens, January 2026</a></li>
+      <li id="s43" data-n="43"><a href="https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/">Google DeepMind, Genie 4: A new generation of world simulation, October 2026</a></li>
+      <li id="s44" data-n="44"><a href="https://openai.com/index/meet-skydive/">OpenAI, Meet Skydive, December 2026</a></li>
+      <li id="s45" data-n="45"><a href="https://www.macstories.net/stories/openais-skydive-redefines-computer-use-again/">MacStories, OpenAI’s Skydive Redefines Computer Use, Again, December 2026</a></li>
+      <li id="s46" data-n="46"><a href="https://agihunt.info/en/e/1a275f8b4c3aa3425a568f5078d">AGI Hunt, on Every’s early test of Skydive, December 2026</a></li>
+      <li id="s47" data-n="47"><a href="https://deploymentsafety.openai.com/gpt-6-1-terra/skydive">OpenAI, GPT-6.1 Terra system card addendum: Skydive, December 2026</a></li>
+      <li id="s48" data-n="48"><a href="https://www.testingcatalog.com/anthropic-takes-claude-duet-out-of-research-preview/">Testing Catalog, Anthropic takes Claude Duet out of research preview, December 2026</a></li>
+      <li id="s49" data-n="49"><a href="https://9to5google.com/2026/12/14/gemini-app-agent/">9to5Google, Gemini app agent, 14 December 2026</a></li>
+      <li id="s50" data-n="50"><a href="https://www.figure.ai/news/helix-2-5-zero-shot-30-home-generalization">Figure, Helix 2.5: Zero-Shot 30-Home Generalization, September 2026</a></li>
+      <li id="s51" data-n="51"><a href="https://openai.com/index/research-acceleration-view-inside-openai/">OpenAI, Research acceleration: The view inside OpenAI, September 2026</a></li>
+      <li id="s52" data-n="52"><a href="https://www.anthropic.com/research/claude-black-hole-physics">Anthropic, Claude Fable 5.2 solves two open problems about black holes, November 2026</a></li>
+      <li id="s53" data-n="53"><a href="https://arxiv.org/abs/2506.09985">Assran et al. (Meta), V-JEPA 2, 2025</a></li>
+      <li id="s54" data-n="54"><a href="https://arxiv.org/abs/2610.26828">Agent World Model in the Wild: Computer-Use Agent Environment Synthesis, October 2026</a></li>
+      <li id="s55" data-n="55"><a href="https://arxiv.org/abs/2512.23675">End-to-End Test-Time Training for Long Context, December 2025</a></li>
+    </ol>
+  </section>
+  <footer class="foot"><span>Please return this card to the seat pocket.</span><span><a href="../../#blogs">More posts</a></span></footer>
+</div>
+</main>
+<script id="next-data" type="application/json">[{"t":"Talk and listen at once","short":"Talk & listen at once","at":0,"when":"Four days after Skydive","p":["People interrupt, hum along and answer before the question is finished. Until recently most voice models waited for silence before they answered. \u003ca href=\"#s8\">GPT-Live-1.2\u003c/a>, released on 18 December 2026, takes in sound and live video while it is speaking, so it can be stopped, corrected or shown something halfway through a sentence.","The hard part is knowing when to speak. That is a decision many times a second, and most of the time the right answer is to stay quiet."],"io":[["In","your voice and camera, all the time","[t, audio + video]"],["Out","its own voice, or silence, all the time","[t, audio]"],["Open question","when to come in"]]},{"t":"Act before you ask","short":"Act before you ask","at":0,"when":"Shipping since this autumn, to some","p":["Every power on this card waits for a prompt. Proactive agents do not. They watch your mail, calendar and messages, and decide for themselves that something needs doing. \u003ca href=\"#s48\">Claude Duet\u003c/a> opened to subscribers in more than 150 countries on 10 December 2026, and \u003ca href=\"#s49\">Google’s Gemini agent\u003c/a> began rolling out free in four countries on the 14th.","They still ask before paying, signing or deleting. The new output, and the hard one to train, is “nothing worth bothering you with”."],"io":[["In","a stream of events from your day","[t, events]"],["Out","do it, ask first, or say nothing","[t, 3]"],["Open question","how often is too often"]]},{"t":"Do the housework","short":"Do the housework","at":1,"when":"Works about half the time","p":["In September 2026 Figure took its robot into \u003ca href=\"#s50\">30 homes it had never seen\u003c/a> and asked it to make beds, fold towels and tidy toys. It finished 237 of 420 attempts, or 56%, with no credit for half a bed. The same robot without broad pre-training managed 9%.","That jump is the reason to watch this one. The 44% is the reason it is still in its seat."],"io":[["In","cameras, touch, an instruction","[cams, 3, H, W]"],["Out","a chunk of joint positions","[1, H, joints]"],["Open question","the last 44%"]]},{"t":"Do research alone","short":"Do research alone","at":1,"when":"Declared an intern in September 2026","p":["OpenAI said in September 2026 that it had reached \u003ca href=\"#s51\">its goal of an automated research intern\u003c/a>: a system that can take a well-defined task, including one that would keep a skilled researcher busy for a few days, and work on it under human direction. It aims for a full automated researcher by March 2028.","That is the company’s own measurement of its own systems. In November a general model, \u003ca href=\"#s52\">Claude Fable 5.2\u003c/a>, also settled two open problems about black holes, so the ceiling is moving."],"io":[["In","a question, papers, a cluster","[1, T]"],["Out","code, results, a write-up","days of actions"],["Open question","choosing the question"]]},{"t":"Rehearse first","short":"Rehearse first","at":1,"when":"In the lab","p":["Put two powers together: a model that dreams up worlds and an agent that acts in them. The agent tries a move in its imagination, looks at what would happen, and only then does it for real. \u003ca href=\"#s53\">V-JEPA 2\u003c/a> planned robot moves this way in 2025, and new work \u003ca href=\"#s54\">builds practice computers\u003c/a> for desktop agents to train on.","It would fix the worst habit of today’s agents, which find out that a button was the wrong one by pressing it."],"io":[["In","the scene now, and a few possible moves","[k, moves]"],["Out","k imagined futures, each with a score","[k, frames]"],["Open question","trusting the dream"]]},{"t":"Learn on the job","short":"Learn on the job","at":2,"when":"Papers only, so far","p":["Today’s weights are frozen on the day a model ships. Whatever it picks up from you goes into notes, and the notes have to be read again every time. \u003ca href=\"#s55\">Test-time training\u003c/a> keeps training the model on what it is reading, so that the reading ends up in the weights and takes no more room however long it gets.","I found working papers and no product. A model that changes with each user is also harder to test, to trust and to undo."],"io":[["In","what it is reading right now","[1, T]"],["Out","slightly different weights","Δ[layers, d, d]"],["Open question","forgetting, and undoing"]]}]</script>
+<script src="data.js"></script>
+<script src="card.js"></script>
+<script src="figs.js"></script>
+<script src="../../assets/warmth.js" defer></script>
+</body>
+</html>

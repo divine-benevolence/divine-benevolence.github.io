@@ -3427,6 +3427,10 @@ const apps = [
    `shelf` technical or leisure, `cover` which album cover the page draws
    (see COVERS), `keys` extra words for the search box. ── */
 const posts = [
+  { id:'superpowers', no:5, title:'Superpowers: How To', date:'2026-12-22', mins:16, shelf:'technical',
+    url:'blog/superpowers-how-to/', cover:'jumprun',
+    keys:'skydive computer use agents tensor shapes attention diffusion tools reasoning vision voice robots world models convolution memory alphafold gpt whisper',
+    blurb:'A safety card for nineteen things AI models have learned to do, from reading postcodes to Skydive: what goes in, what comes out, and the tensor shapes in between, in figures you can play with' },
   { id:'doomsday', no:4, title:'The Road to Doomsday', date:'2026-12-17', mins:60, shelf:'leisure',
     url:'blog/road-to-doomsday/', cover:'doom',
     keys:'marvel mcu avengers films movies recap comic infinity saga multiverse stones thanos doctor doom x-men',
@@ -4000,6 +4004,21 @@ const COVERS = (() => {
   const title = (lines, ink, size = 17, extra = '') => lines.map((l, i) =>
     `<text x="14" y="${186 - (lines.length - 1 - i) * size * 1.08}" ${SG} font-size="${size}" font-weight="600" letter-spacing="-.4" fill="${ink}" ${extra}>${l}</text>`).join('');
   return {
+    /* a safety card's jump run: canopies in the order they left the plane, and one still falling */
+    jumprun: p => {
+      const ink = '#10243E', hues = ['#FFC700', '#1160BD', '#00805A', '#DE2F1B'];
+      const man = (x, y, k, fall) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="${fall ? 'M0 7V16M0 9L-12 4L-15 -4M0 9L12 4L15 -4M0 16L-9 21L-11 28M0 16L9 21L11 28' : 'M0 8V20M0 10L-7 1M0 10L7 1M0 20L-5 31M0 20L5 31'}" fill="none" stroke="${ink}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle r="5" fill="${ink}"/></g>`;
+      const chutes = [[25, 111], [51, 96], [77, 81], [103, 66]].map(([x, y], i) =>
+        `<g transform="translate(${x} ${y}) scale(.46)"><path d="M-27 0L-4 34M27 0L4 34M-9 2L-2 34M9 2L2 34" stroke="${ink}" stroke-width="2"/>` +
+        `<path d="M-29 2C-29 -36 29 -36 29 2C24 -3 15 -3 10 2C6 -3 -6 -3 -10 2C-15 -3 -24 -3 -29 2Z" fill="${hues[i]}" stroke="${ink}" stroke-width="3.4" stroke-linejoin="round"/>` +
+        `<path d="M-10 2C-12 -16 -6 -25 0 -26.5C6 -25 12 -16 10 2C6 -3 -6 -3 -10 2Z" fill="#fff" stroke="${ink}" stroke-width="2.6"/></g>` + man(x, y + 15, .38)).join('');
+      return `<rect width="200" height="200" fill="#BFE0EA"/>` +
+        `<path d="M14 62h34c5 0 5 -8 0 -8c-1 -7 -10 -8 -13 -3c-5 -5 -13 -2 -13 4c-6 -2 -11 2 -8 7Z M148 122h36c5 0 5 -8 0 -8c-1 -7 -10 -8 -13 -3c-5 -5 -13 -2 -13 4c-6 -2 -13 2 -10 7Z" fill="#fff"/>` +
+        `<path d="M136 42L128 27H138L152 38Z" fill="#DE2F1B" stroke="${ink}" stroke-width="1.8" stroke-linejoin="round"/>` +
+        `<path d="M133 42C142 36 152 37 210 37V62H164C150 62 138 53 133 42Z" fill="#fff" stroke="${ink}" stroke-width="1.8"/><path d="M137 47C146 54 156 57 166 57H210" fill="none" stroke="#DE2F1B" stroke-width="2.6"/>` +
+        `<rect x="150" y="40" width="10" height="19" rx="1.5" fill="${ink}"/>` + [170, 182, 194].map(x => `<rect x="${x - 4}" y="42" width="8" height="10" rx="3.4" fill="#DDF0F5" stroke="${ink}" stroke-width="1.4"/>`).join('') +
+        chutes + man(135, 73, .62, true) + corner(p, ink) + title(['Superpowers:', 'How To'], ink, 21);
+    },
     /* the equations' timeline: one stem out at 530 BC, sixteen crowded into the last four centuries */
     eras: p => {
       const x = y => 18 + (y + 600) / 2630 * 166;
