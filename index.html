@@ -1225,6 +1225,7 @@ html[data-theme="dark"] .card.has-art.is-open { box-shadow: none; }
 #app-ai-timeline { --edge-from: 90deg; }
 #app-library     { --edge-from: 180deg; }
 #app-nosleep     { --edge-from: 270deg; }
+#app-daybreak    { --edge-from: 45deg; }
 .app-spark .dot  { fill: var(--glyph, var(--text)); }
 .app-spark .dim  { fill: var(--glyph, var(--text)); opacity: .32; }
 
@@ -1243,6 +1244,10 @@ html[data-theme="dark"] .card.has-art.is-open { box-shadow: none; }
 @keyframes g-pull { 0%, 20%, 85%, 100% { transform: translateY(0); } 40%, 65% { transform: translateY(-7px); } }
 .g-shelf .lean { transform-box: view-box; transform-origin: 87px 37px; animation: g-lean 4s var(--ease) infinite; }
 @keyframes g-lean { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-5deg); } }
+.g-sunrise .rise { animation: g-rise 6s var(--ease) infinite; }
+@keyframes g-rise { 0%, 100% { transform: translateY(13px); } 35%, 75% { transform: translateY(0); } }
+.g-sunrise .rays { animation: g-rays 6s var(--ease) infinite; }
+@keyframes g-rays { 0%, 28%, 88%, 100% { opacity: 0; } 42%, 72% { opacity: 1; } }
 .g-dots .dim { animation: g-twinkle 4s ease-in-out infinite; }
 @keyframes g-twinkle { 0%, 100% { opacity: .32; } 50% { opacity: .1; } }
 .g-dots .drift { animation: g-drift 9s ease-in-out infinite; }
@@ -1254,7 +1259,7 @@ html[data-theme="dark"] .card.has-art.is-open { box-shadow: none; }
   80% { transform: translate(24px, -10px); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .app-spark .run, .app-spark .beat, .g-shelf .pull, .g-shelf .lean, .g-dots .dim, .g-dots .drift { animation: none; }
+  .app-spark .run, .app-spark .beat, .g-shelf .pull, .g-shelf .lean, .g-dots .dim, .g-dots .drift, .g-sunrise .rise, .g-sunrise .rays { animation: none; }
   .app-spark .run { stroke-dasharray: none; }
 }
 
@@ -1417,7 +1422,7 @@ html.is-arriving main, html.is-arriving .topbar, html.is-arriving footer.wrap { 
 .shelf {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(196px, 1fr));
-  gap: 34px 24px;
+  gap: 28px 24px;
   perspective: 1200px;
 }
 .album { position: relative; min-width: 0; }
@@ -1451,34 +1456,6 @@ html.is-arriving main, html.is-arriving .topbar, html.is-arriving footer.wrap { 
 .album-link { text-decoration: none; color: inherit; outline: 0; }
 .album-link::after { content: ''; position: absolute; inset: -6px; border-radius: 10px; }
 .album-link:focus-visible::after { outline: 3px solid var(--focus); outline-offset: 2px; }
-.album-title {
-  margin-top: 14px;
-  font-size: 18px;
-  font-weight: 600;
-  letter-spacing: -.015em;
-  line-height: 1.2;
-}
-.album-meta {
-  margin-top: 6px;
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  font-weight: 500;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: var(--text-2);
-}
-.album-desc {
-  margin-top: 8px;
-  font-size: 14px;
-  font-style: italic;
-  line-height: 1.45;
-  color: var(--text-2);
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-.album-desc mark, .album-title mark { background: color-mix(in srgb, #E9C46A 55%, transparent); color: inherit; border-radius: 2px; }
 .blog-empty { padding: 40px 0; color: var(--text-2); font-size: 16px; }
 .blog-empty button, .blog-more {
   margin-left: 8px;
@@ -1512,9 +1489,6 @@ html.is-arriving main, html.is-arriving .topbar, html.is-arriving footer.wrap { 
   .blog-search { width: 100%; }
   .blog-search kbd { display: none; }
   .shelf { grid-template-columns: 1fr 1fr; gap: 26px 14px; }
-  .album-title { font-size: 16px; }
-  .album-meta { font-size: 10.5px; letter-spacing: .06em; }
-  .album-desc { display: none; }
   .shelf-btn { padding: 7px 12px 6px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -3405,7 +3379,7 @@ const repos = [
 /* ── apps: things to use rather than read. `stage: 'dev'` renders an inert
    "in development" card; give an app a `url` once it ships and it becomes a
    solid card that opens the app. `glyph` picks the foot sketch
-   (spark|pulse|weave|dots|shelf); `color` tints its sketch and heading (hues lifted from a pastel
+   (spark|pulse|weave|dots|shelf|sunrise); `color` tints its sketch and heading (hues lifted from a pastel
    iridescent palette that also runs round every live card's edge). `local: true` marks an app that lives inside this
    site: it opens in the same tab, after the page's UI has dissolved and only
    the dotted background is left (see LAUNCH, below). ── */
@@ -3418,6 +3392,8 @@ const apps = [
     blurb:'The books I have read, shelved on a walnut wall — open one for its index, the author\'s own ideas and my take' },
   { id:'nosleep', color:'#3A9BE0', label:'No Sleep', url:'nosleep/', local:true, glyph:'dots',
     blurb:'Keeps a screen or laptop awake behind a slow field of drifting dots — nothing on screen, burn-in protection for OLED' },
+  { id:'daybreak', color:'#D9860B', label:'Daybreak', url:'https://github.com/divine-benevolence/daybreak', glyph:'sunrise',
+    blurb:'Your Claude usage in the Mac menu bar, and a ping the moment the limit resets — free and open source' },
   { id:'stock-notes', color:'#1FB39A', label:'Stock Notes', stage:'dev',
     blurb:'A personal stock tracker that runs locally — your watchlist, your notes, your layout' },
 ];
@@ -3947,7 +3923,15 @@ const SHELF = '<svg class="app-spark g-shelf" viewBox="0 0 112 40" aria-hidden="
   '<rect class="line" x="76" y="9" width="9" height="28" rx="1.2"/>' +
   '<g class="lean"><rect class="line" x="87" y="13" width="8" height="24" rx="1.2" transform="rotate(16 95 37)"/></g>' +
   '</svg>';
-const GLYPHS = { spark: SPARK, pulse: PULSE, weave: WEAVE, dots: DOTS, shelf: SHELF };
+/* Daybreak: the sun comes up over the horizon line and sinks again, its rays
+   lighting once it is up */
+const SUNRISE = '<svg class="app-spark g-sunrise" viewBox="0 0 112 40" aria-hidden="true">' +
+  '<clipPath id="g-horizon"><rect x="0" y="-10" width="112" height="42"/></clipPath>' +
+  '<g clip-path="url(#g-horizon)"><g class="rise">' +
+  '<circle class="area" cx="80" cy="32" r="12"/><circle class="line" cx="80" cy="32" r="12"/></g></g>' +
+  '<path class="line rays" d="M60.700 26.800 L56.800 25.800 M65.900 17.900 L63 15 M74.800 12.700 L73.800 8.800 M85.200 12.700 L86.200 8.800 M94.100 17.900 L97 15 M99.300 26.800 L103.200 25.800"/>' +
+  '<path class="line" d="M50 33 H110"/><path class="line track" d="M62 38.500 H98"/></svg>';
+const GLYPHS = { spark: SPARK, pulse: PULSE, weave: WEAVE, dots: DOTS, shelf: SHELF, sunrise: SUNRISE };
 
 apps.forEach(a => {
   const live = Boolean(a.url);
@@ -3992,7 +3976,8 @@ apps.forEach(a => {
 
 /* ── blog shelf ──
    Every post is an album on a shelf, newest first, its cover drawn here
-   (COVERS, keyed by `cover`) so a new post needs no image. Three filters
+   (COVERS, keyed by `cover`) so a new post needs no image. The cover is all
+   that shows: `blurb`, `mins` and `date` feed the search and the archive. Three filters
    combine: the shelf (technical, leisure), the archive rail (a year, or a
    month of it) and the search box; the counts beside each choice follow
    the other two, so a choice that would show nothing says so first. */
@@ -4107,10 +4092,9 @@ const albums = posts.map(p => {
   const cover = el('div', 'cover');
   cover.innerHTML = '<svg viewBox="0 0 200 200" aria-hidden="true">' + (COVERS[p.cover] || COVERS.eras)(p) + '</svg>';
   link.appendChild(cover);
-  link.appendChild(el('h3', 'album-title', p.title));
+  /* the cover carries the title; this one is for screen readers and the outline */
+  link.appendChild(el('h3', 'sr-only', p.title));
   a.appendChild(link);
-  a.appendChild(el('p', 'album-meta', fmtDate(p.date) + ' · ' + p.mins + ' min read'));
-  a.appendChild(el('p', 'album-desc', p.blurb));
   gridBlog.appendChild(a);
   return a;
 });
