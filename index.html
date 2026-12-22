@@ -1422,7 +1422,7 @@ html.is-arriving main, html.is-arriving .topbar, html.is-arriving footer.wrap { 
 .shelf {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(196px, 1fr));
-  gap: 34px 24px;
+  gap: 28px 24px;
   perspective: 1200px;
 }
 .album { position: relative; min-width: 0; }
@@ -1456,34 +1456,6 @@ html.is-arriving main, html.is-arriving .topbar, html.is-arriving footer.wrap { 
 .album-link { text-decoration: none; color: inherit; outline: 0; }
 .album-link::after { content: ''; position: absolute; inset: -6px; border-radius: 10px; }
 .album-link:focus-visible::after { outline: 3px solid var(--focus); outline-offset: 2px; }
-.album-title {
-  margin-top: 14px;
-  font-size: 18px;
-  font-weight: 600;
-  letter-spacing: -.015em;
-  line-height: 1.2;
-}
-.album-meta {
-  margin-top: 6px;
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  font-weight: 500;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: var(--text-2);
-}
-.album-desc {
-  margin-top: 8px;
-  font-size: 14px;
-  font-style: italic;
-  line-height: 1.45;
-  color: var(--text-2);
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-.album-desc mark, .album-title mark { background: color-mix(in srgb, #E9C46A 55%, transparent); color: inherit; border-radius: 2px; }
 .blog-empty { padding: 40px 0; color: var(--text-2); font-size: 16px; }
 .blog-empty button, .blog-more {
   margin-left: 8px;
@@ -1517,9 +1489,6 @@ html.is-arriving main, html.is-arriving .topbar, html.is-arriving footer.wrap { 
   .blog-search { width: 100%; }
   .blog-search kbd { display: none; }
   .shelf { grid-template-columns: 1fr 1fr; gap: 26px 14px; }
-  .album-title { font-size: 16px; }
-  .album-meta { font-size: 10.5px; letter-spacing: .06em; }
-  .album-desc { display: none; }
   .shelf-btn { padding: 7px 12px 6px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -4007,7 +3976,8 @@ apps.forEach(a => {
 
 /* ── blog shelf ──
    Every post is an album on a shelf, newest first, its cover drawn here
-   (COVERS, keyed by `cover`) so a new post needs no image. Three filters
+   (COVERS, keyed by `cover`) so a new post needs no image. The cover is all
+   that shows: `blurb`, `mins` and `date` feed the search and the archive. Three filters
    combine: the shelf (technical, leisure), the archive rail (a year, or a
    month of it) and the search box; the counts beside each choice follow
    the other two, so a choice that would show nothing says so first. */
@@ -4122,10 +4092,9 @@ const albums = posts.map(p => {
   const cover = el('div', 'cover');
   cover.innerHTML = '<svg viewBox="0 0 200 200" aria-hidden="true">' + (COVERS[p.cover] || COVERS.eras)(p) + '</svg>';
   link.appendChild(cover);
-  link.appendChild(el('h3', 'album-title', p.title));
+  /* the cover carries the title; this one is for screen readers and the outline */
+  link.appendChild(el('h3', 'sr-only', p.title));
   a.appendChild(link);
-  a.appendChild(el('p', 'album-meta', fmtDate(p.date) + ' · ' + p.mins + ' min read'));
-  a.appendChild(el('p', 'album-desc', p.blurb));
   gridBlog.appendChild(a);
   return a;
 });
