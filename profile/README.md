@@ -34,7 +34,7 @@ Some of my work knowledge is available at **[divine-benevolence.github.io](https
 ## Start Here
 
 - 🗺️ **[Pathways](https://divine-benevolence.github.io/#pathways)** — new: eight learning routes through every guide, seen from above as a star, tilted into 3D, or ridden as a metro map. Pick a goal, follow the line
-- 🏋️ **[Training](https://divine-benevolence.github.io/training/)** (40 chapters) — one GPU to ten thousand: the loop, every parallelism, LLM post-training, QAT, QAD and FP4
+- 🏋️ **[Training](https://divine-benevolence.github.io/training/)** (42 chapters) — one GPU to ten thousand: the loop, every parallelism, LLM post-training, QAT, QAD, FP4, VLMs and agents
 - 🧠 **[Language Modelling](https://divine-benevolence.github.io/language-modelling/)** (43) — transformers end to end: attention, training, quantization, serving
 - 🔢 **[Quantization](https://divine-benevolence.github.io/quantization/)** (56) — the affine map to the accelerator: PTQ, QAT, GPTQ, AWQ, FP4, GGUF and kernels
 - 🪶 **[Model Optimization](https://divine-benevolence.github.io/model-optimization/)** (26) — ninety-nine ways to make a network smaller, faster and cheaper
