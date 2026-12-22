@@ -1225,6 +1225,7 @@ html[data-theme="dark"] .card.has-art.is-open { box-shadow: none; }
 #app-ai-timeline { --edge-from: 90deg; }
 #app-library     { --edge-from: 180deg; }
 #app-nosleep     { --edge-from: 270deg; }
+#app-daybreak    { --edge-from: 45deg; }
 .app-spark .dot  { fill: var(--glyph, var(--text)); }
 .app-spark .dim  { fill: var(--glyph, var(--text)); opacity: .32; }
 
@@ -1243,6 +1244,10 @@ html[data-theme="dark"] .card.has-art.is-open { box-shadow: none; }
 @keyframes g-pull { 0%, 20%, 85%, 100% { transform: translateY(0); } 40%, 65% { transform: translateY(-7px); } }
 .g-shelf .lean { transform-box: view-box; transform-origin: 87px 37px; animation: g-lean 4s var(--ease) infinite; }
 @keyframes g-lean { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-5deg); } }
+.g-sunrise .rise { animation: g-rise 6s var(--ease) infinite; }
+@keyframes g-rise { 0%, 100% { transform: translateY(13px); } 35%, 75% { transform: translateY(0); } }
+.g-sunrise .rays { animation: g-rays 6s var(--ease) infinite; }
+@keyframes g-rays { 0%, 28%, 88%, 100% { opacity: 0; } 42%, 72% { opacity: 1; } }
 .g-dots .dim { animation: g-twinkle 4s ease-in-out infinite; }
 @keyframes g-twinkle { 0%, 100% { opacity: .32; } 50% { opacity: .1; } }
 .g-dots .drift { animation: g-drift 9s ease-in-out infinite; }
@@ -1254,7 +1259,7 @@ html[data-theme="dark"] .card.has-art.is-open { box-shadow: none; }
   80% { transform: translate(24px, -10px); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .app-spark .run, .app-spark .beat, .g-shelf .pull, .g-shelf .lean, .g-dots .dim, .g-dots .drift { animation: none; }
+  .app-spark .run, .app-spark .beat, .g-shelf .pull, .g-shelf .lean, .g-dots .dim, .g-dots .drift, .g-sunrise .rise, .g-sunrise .rays { animation: none; }
   .app-spark .run { stroke-dasharray: none; }
 }
 
@@ -3405,7 +3410,7 @@ const repos = [
 /* ── apps: things to use rather than read. `stage: 'dev'` renders an inert
    "in development" card; give an app a `url` once it ships and it becomes a
    solid card that opens the app. `glyph` picks the foot sketch
-   (spark|pulse|weave|dots|shelf); `color` tints its sketch and heading (hues lifted from a pastel
+   (spark|pulse|weave|dots|shelf|sunrise); `color` tints its sketch and heading (hues lifted from a pastel
    iridescent palette that also runs round every live card's edge). `local: true` marks an app that lives inside this
    site: it opens in the same tab, after the page's UI has dissolved and only
    the dotted background is left (see LAUNCH, below). ── */
@@ -3418,6 +3423,8 @@ const apps = [
     blurb:'The books I have read, shelved on a walnut wall — open one for its index, the author\'s own ideas and my take' },
   { id:'nosleep', color:'#3A9BE0', label:'No Sleep', url:'nosleep/', local:true, glyph:'dots',
     blurb:'Keeps a screen or laptop awake behind a slow field of drifting dots — nothing on screen, burn-in protection for OLED' },
+  { id:'daybreak', color:'#D9860B', label:'Daybreak', url:'https://github.com/divine-benevolence/daybreak', glyph:'sunrise',
+    blurb:'Your Claude usage in the Mac menu bar, and a ping the moment the limit resets — free and open source' },
   { id:'stock-notes', color:'#1FB39A', label:'Stock Notes', stage:'dev',
     blurb:'A personal stock tracker that runs locally — your watchlist, your notes, your layout' },
 ];
@@ -3947,7 +3954,15 @@ const SHELF = '<svg class="app-spark g-shelf" viewBox="0 0 112 40" aria-hidden="
   '<rect class="line" x="76" y="9" width="9" height="28" rx="1.2"/>' +
   '<g class="lean"><rect class="line" x="87" y="13" width="8" height="24" rx="1.2" transform="rotate(16 95 37)"/></g>' +
   '</svg>';
-const GLYPHS = { spark: SPARK, pulse: PULSE, weave: WEAVE, dots: DOTS, shelf: SHELF };
+/* Daybreak: the sun comes up over the horizon line and sinks again, its rays
+   lighting once it is up */
+const SUNRISE = '<svg class="app-spark g-sunrise" viewBox="0 0 112 40" aria-hidden="true">' +
+  '<clipPath id="g-horizon"><rect x="0" y="-10" width="112" height="42"/></clipPath>' +
+  '<g clip-path="url(#g-horizon)"><g class="rise">' +
+  '<circle class="area" cx="80" cy="32" r="12"/><circle class="line" cx="80" cy="32" r="12"/></g></g>' +
+  '<path class="line rays" d="M60.700 26.800 L56.800 25.800 M65.900 17.900 L63 15 M74.800 12.700 L73.800 8.800 M85.200 12.700 L86.200 8.800 M94.100 17.900 L97 15 M99.300 26.800 L103.200 25.800"/>' +
+  '<path class="line" d="M50 33 H110"/><path class="line track" d="M62 38.500 H98"/></svg>';
+const GLYPHS = { spark: SPARK, pulse: PULSE, weave: WEAVE, dots: DOTS, shelf: SHELF, sunrise: SUNRISE };
 
 apps.forEach(a => {
   const live = Boolean(a.url);

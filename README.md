@@ -1592,6 +1592,7 @@ RL from zero for people who train models — the loop, PPO, robots, RLHF, DPO, G
 - **[Mojo](https://divine-benevolence.github.io/fitness/)** · Follow-along 10 and 20 minute workouts led by a live 3D coach, plus vegetarian nutrition, breathing and sleep
 - **[AI Timeline](https://divine-benevolence.github.io/timeline/)** · Every thread that led here — 370 moments across nine dimensions, from Bayes to agent swarms, in five ways to read
 - **[No Sleep](https://divine-benevolence.github.io/nosleep/)** · Keeps a screen or laptop awake behind a slow field of drifting dots — nothing on screen, burn-in protection for OLED
+- **[Daybreak](https://github.com/divine-benevolence/daybreak)** · Your Claude usage in the Mac menu bar, and a ping the moment the limit resets — free and open source
 
 *In development*
 
