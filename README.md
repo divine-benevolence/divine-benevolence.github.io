@@ -1401,10 +1401,10 @@ Kreyszig in one-page chapters — and the math behind modern AI
 ---
 
 <details>
-<summary><kbd>TRAINING</kbd> &nbsp;·&nbsp; 40 chapters &nbsp;<a href="https://divine-benevolence.github.io/training/">↗</a></summary>
+<summary><kbd>TRAINING</kbd> &nbsp;·&nbsp; 42 chapters &nbsp;<a href="https://divine-benevolence.github.io/training/">↗</a></summary>
 <br>
 
-One GPU to ten thousand — the loop, every parallelism, LLM post-training, QAT, QAD and FP4
+One GPU to ten thousand — the loop, every parallelism, LLM post-training, QAT, QAD, FP4, VLMs and agents
 
 **Orientation**
 
@@ -1466,6 +1466,11 @@ One GPU to ten thousand — the loop, every parallelism, LLM post-training, QAT,
 `37` [Frameworks & the Training Stack](https://divine-benevolence.github.io/training/37_frameworks_and_the_stack) · NCCL to torchtitan, Megatron, DeepSpeed and verl  
 `38` [Beyond Supervised Learning](https://divine-benevolence.github.io/training/38_beyond_supervised) · self-supervised, diffusion and flow matching, federated  
 `39` [The Frontier & What Comes Next](https://divine-benevolence.github.io/training/39_frontier) · DiLoCo, fault-tolerant training, model merging
+
+**Multimodal & Agents**
+
+`40` [Training Multimodal Models](https://divine-benevolence.github.io/training/40_multimodal_training) · encoder + projector + LLM, staged training, visual tokens, blind baselines  
+`41` [Training & Evaluating Agents](https://divine-benevolence.github.io/training/41_agentic_training) · trajectory SFT, multi-turn RL, SWE-bench and τ-bench, pass^k and error bars
 
 </details>
 
