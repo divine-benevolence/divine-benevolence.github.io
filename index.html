@@ -1958,13 +1958,16 @@ html[data-theme="dark"] .swatches label { background: var(--acc-d); }
     </div>
     <!-- updates:start (written by scripts/build-feeds.js from assets/updates.json) -->
     <ol class="new-list">
+      <li><time datetime="2026-12-23">23 December</time><a href="/language-modelling/big_picture.html"><span class="new-dot" style="background:var(--c-mint)"></span><b>One word at every size</b><span class="new-text">Fall from a library into one switch inside a language model, and climb back out through attention, training and chips. New: a Big Picture, a summary for a ten-year-old in every chapter, and four more themes.</span></a></li>
+      <li><time datetime="2026-12-23">23 December</time><a href="/training/big_picture.html"><span class="new-dot" style="background:var(--c-periwinkle)"></span><b>A real training run, from the first guess on</b><span class="new-text">A small model reads this guide for 3,000 steps, crashes, resumes and is taught to answer. New: a Big Picture from recorded numbers, and a summary for a ten-year-old in every chapter.</span></a></li>
+      <li><time datetime="2026-12-23">23 December</time><a href="/code/big_picture.html"><span class="new-dot" style="background:var(--c-sand)"></span><b>Big Pictures for four more guides</b><span class="new-text">Agents, Machine Learning, Object Detection and Code now open with one drawing that explains the whole subject, and every chapter ends with a summary for a ten-year-old and something to try.</span></a></li>
       <li><time datetime="2026-12-23">23 December</time><a href="/model-optimization/"><span class="new-dot" style="background:var(--c-salmon)"></span><b>Model Optimization, with 14 new labs</b><span class="new-text">Hand out bits, fold three roads into one, pack ten buffers into one room. New: a lab in every chapter, summaries for a ten-year-old, and one page with all 291 sources.</span></a></li>
-      <li><time datetime="2026-12-23">23 December</time><a href="/pytorch-essentials/"><span class="new-dot" style="background:var(--c-periwinkle)"></span><b>PyTorch, on tape</b><span class="new-text">Draw a digit, record, play back, adjust: a real net learns on the front page. New: 19 written chapters, a Big Picture of one training, 64 operations on one wall, and 38 labs.</span></a></li>
-      <li><time datetime="2026-12-23">23 December</time><a href="/math/"><span class="new-dot" style="background:var(--c-teal)"></span><b>Mathematics, on one string</b><span class="new-text">Pull a string on the front page, let go, and hear what it is made of. New: a Big Picture that follows this one string to diffusion models, 64 formulas drawn in thread, and 37 labs.</span></a></li>
-      <li><time datetime="2026-12-23">23 December</time><a href="/vectorization/"><span class="new-dot" style="background:var(--c-sky)"></span><b>Vectorization, a regatta</b><span class="new-text">Four boats race with measured times, and the longest does not always win. New: a Big Picture down one river, 44 techniques painted on 44 oars, and 28 more labs.</span></a></li>
     </ol>
     <details class="new-more"><summary>Earlier</summary>
     <ol class="new-list">
+      <li><time datetime="2026-12-23">23 December</time><a href="/pytorch-essentials/"><span class="new-dot" style="background:var(--c-periwinkle)"></span><b>PyTorch, on tape</b><span class="new-text">Draw a digit, record, play back, adjust: a real net learns on the front page. New: 19 written chapters, a Big Picture of one training, 64 operations on one wall, and 38 labs.</span></a></li>
+      <li><time datetime="2026-12-23">23 December</time><a href="/math/"><span class="new-dot" style="background:var(--c-teal)"></span><b>Mathematics, on one string</b><span class="new-text">Pull a string on the front page, let go, and hear what it is made of. New: a Big Picture that follows this one string to diffusion models, 64 formulas drawn in thread, and 37 labs.</span></a></li>
+      <li><time datetime="2026-12-23">23 December</time><a href="/vectorization/"><span class="new-dot" style="background:var(--c-sky)"></span><b>Vectorization, a regatta</b><span class="new-text">Four boats race with measured times, and the longest does not always win. New: a Big Picture down one river, 44 techniques painted on 44 oars, and 28 more labs.</span></a></li>
       <li><time datetime="2026-12-23">23 December</time><a href="/programming/"><span class="new-dot" style="background:var(--c-mint)"></span><b>Programming, line by line</b><span class="new-text">Six lines of Python fill four metres of paper, and one more line empties it. New: a Big Picture on one long printout, 95 ideas on 95 keys, and 20 more labs.</span></a></li>
       <li><time datetime="2026-12-23">23 December</time><a href="/chips/"><span class="new-dot" style="background:var(--c-sand)"></span><b>Chips, drawn layer by layer</b><span class="new-text">Where red crosses green, there is a switch. New: a layout editor on the front page, a Big Picture in eighteen dies, a wafer that holds the whole guide, and 33 more labs.</span></a></li>
       <li><time datetime="2026-12-23">23 December</time><a href="/design-patterns/"><span class="new-dot" style="background:var(--c-pink)"></span><b>Design Patterns, cut from cloth</b><span class="new-text">One script becomes a jacket of twelve pieces, so that the next wish touches one of them. New: a book of 44 woven swatches and 42 live labs.</span></a></li>
@@ -2190,11 +2193,14 @@ const repos = [
     ]
   },
   {
-    id:'training', label:'Training', color:'periwinkle', status:'live', newUntil:'2027-01-08',
+    id:'training', label:'Training', color:'periwinkle', status:'live', updatedUntil:'2027-01-23', newUntil:'2027-01-08',
     blurb:'One GPU to ten thousand — the loop, every parallelism, LLM post-training, QAT, QAD, FP4, VLMs and agents',
     url:'https://divine-benevolence.github.io/training/',
     base:'https://divine-benevolence.github.io/training/',
     groups:[
+      {name:'Start here',chs:[
+        {n:'✦',t:'The Big Picture',u:'big_picture',d:'one real training run, from the first guess to the last bit'},
+      ]},
       {name:'Orientation',chs:[
         {n:'00',t:'The Whole Run on One Page',u:'00_the_whole_run',d:'the five-line loop, the knobs that matter, one GPU to thousands'},
       ]},
@@ -2252,6 +2258,7 @@ const repos = [
       {name:'Multimodal & Agents',chs:[
         {n:'40',t:'Training Multimodal Models',u:'40_multimodal_training',d:'encoder + projector + LLM, staged training, visual tokens, blind baselines'},
         {n:'41',t:'Training & Evaluating Agents',u:'41_agentic_training',d:'trajectory SFT, multi-turn RL, SWE-bench and τ-bench, pass^k and error bars'},
+        {n:'§',t:'Sources & Further Reading',u:'sources',d:'381 sources, with the chapters that use them'},
       ]},
     ],
   },
@@ -2479,11 +2486,14 @@ const repos = [
     ]
   },
   {
-    id:'lm', label:'Language Modelling', color:'mint', status:'live',
+    id:'lm', label:'Language Modelling', color:'mint', status:'live', updatedUntil:'2027-01-23',
     blurb:'Transformers end to end — attention, training, quantization, serving',
     url:'https://divine-benevolence.github.io/language-modelling/',
     base:'https://divine-benevolence.github.io/language-modelling/',
     groups:[
+      {name:'Start here',chs:[
+        {n:'✦',t:'The Big Picture',u:'big_picture',d:'one word at every size, from a library to a single bit and back'},
+      ]},
       {name:'Foundations',chs:[
         {n:'01',t:'Introduction',u:'01_introduction',d:'text → tokens → tensors → the next token'},
         {n:'02',t:'Embeddings & Positional Encodings',u:'02_embeddings',d:'embedding tables, RoPE and its long-context extensions'},
@@ -2548,6 +2558,7 @@ const repos = [
         {n:'A',t:'History of Language Modelling',u:'appendix_a_history',d:'from Shannon to 2026'},
         {n:'B',t:'Tokenization Deep Dive',u:'appendix_b_tokenization',d:'BPE, byte-level BPE, Unigram — with a trainer'},
         {n:'C',t:'Model Config Reference',u:'appendix_c_model_config',d:'every field of a modern config.json'},
+        {n:'§',t:'Sources & Further Reading',u:'sources',d:'350 sources, with the chapters that use them'},
       ]},
     ]
   },
@@ -2689,11 +2700,14 @@ const repos = [
     ]
   },
   {
-    id:'agents', label:'Agents', color:'salmon', status:'live',
+    id:'agents', label:'Agents', color:'salmon', status:'live', updatedUntil:'2027-01-23',
     blurb:'Zero to agent developer — tools, memory, planning, multi-agent systems',
     url:'https://divine-benevolence.github.io/agents/',
     base:'https://divine-benevolence.github.io/agents/',
     groups:[
+      {name:'Start here',chs:[
+        {n:'✦',t:'The Big Picture',u:'big_picture',d:'one small job from start to finish, in one long transcript'},
+      ]},
       {name:'Foundation',chs:[
         {n:'01',t:'What Are Agents?',u:'01_what_are_agents',d:'definition, paradigm shift, when to use agents vs plain LLMs'},
         {n:'02',t:'History & Evolution',u:'02_history_and_evolution',d:'ELIZA → expert systems → ReAct → autonomous agents'},
@@ -2715,6 +2729,7 @@ const repos = [
         {n:'12',t:'Deployment & Production',u:'12_deployment_and_production',d:'observability, cost management, safety guardrails'},
         {n:'13',t:'Open Source Landscape',u:'13_open_source_landscape',d:'30+ curated projects: frameworks, apps, benchmarks, infra'},
         {n:'14',t:'Career Guide',u:'14_career_guide',d:'skills roadmap, portfolio projects, interview topics'},
+        {n:'§',t:'Sources & Further Reading',u:'sources',d:'everything the guide relies on'},
       ]},
     ]
   },
@@ -2966,11 +2981,14 @@ const repos = [
     ]
   },
   {
-    id:'code', label:'Code', color:'butter', status:'live', newUntil:'2027-01-12',
+    id:'code', label:'Code', color:'butter', status:'live', updatedUntil:'2027-01-23', newUntil:'2027-01-12',
     blurb:'The interview guide — coding patterns, system design, ML coding and the big-tech loops, every pattern as a live trace',
     url:'https://divine-benevolence.github.io/code/',
     base:'https://divine-benevolence.github.io/code/',
     groups:[
+      {name:'Start here',chs:[
+        {n:'✦',t:'The Big Picture',u:'big_picture',d:'one question about eight prices, through a whole interview day'},
+      ]},
       {name:'Orientation',chs:[
         {n:'00',t:'The Interview Map',u:'00_the_interview_map',d:'the loop at big tech, what each round scores, how to use this guide'},
         {n:'01',t:'The Problem-Solving Loop',u:'01_the_problem_solving_loop',d:'clarify, examples, brute force, optimise, code, test — out loud'},
@@ -3182,11 +3200,14 @@ const repos = [
   },
 
   {
-    id:'object-detection', label:'Object Detection', color:'pink', status:'live',
+    id:'object-detection', label:'Object Detection', color:'pink', status:'live', updatedUntil:'2027-01-23',
     blurb:'IoU to YOLO26 — assignment, losses, DETRs, open-vocabulary, edge deployment',
     url:'https://divine-benevolence.github.io/object-detection/',
     base:'https://divine-benevolence.github.io/object-detection/',
     groups:[
+      {name:'Start here',chs:[
+        {n:'✦',t:'The Big Picture',u:'big_picture',d:'one street, and everything a detector does with it'},
+      ]},
       {name:'Orientation',chs:[
         {n:'00',t:'The Whole Field on One Page',u:'00_grand_overview',d:'six decisions inside every detector, the model map, what to read first'},
         {n:'01',t:'A Short History of Finding Things',u:'01_history',d:'Viola–Jones → DPM → R-CNN → YOLO/SSD → RetinaNet → DETR → RT-DETR'},
@@ -3268,6 +3289,7 @@ const repos = [
         {n:'E',t:'Hardware & Export Matrix',u:'appendix_e_hardware_export_matrix',d:'runtime × operator support × precision × NMS × known traps'},
         {n:'F',t:'Bibliography',u:'appendix_f_bibliography',d:'reading list by theme, with a suggested order'},
         {n:'G',t:'Question Bank',u:'appendix_g_question_bank',d:'120 self-test and interview questions with answers'},
+        {n:'§',t:'Sources & Further Reading',u:'sources',d:'298 sources, with the chapters that use them'},
       ]},
     ]
   },
@@ -3377,11 +3399,14 @@ const repos = [
   },
 
   {
-    id:'machine-learning', label:'Machine Learning', color:'butter', status:'live', newUntil:'2027-01-01',
+    id:'machine-learning', label:'Machine Learning', color:'butter', status:'live', updatedUntil:'2027-01-23', newUntil:'2027-01-01',
     blurb:'Statistical learning, ISLP-style — regression and resampling to trees, SVMs and deep nets',
     url:'https://divine-benevolence.github.io/machine-learning/',
     base:'https://divine-benevolence.github.io/machine-learning/',
     groups:[
+      {name:'Start here',chs:[
+        {n:'✦',t:'The Big Picture',u:'big_picture',d:'forty days at an ice-cream stall, looked at in sixteen ways'},
+      ]},
       {name:'Foundations',chs:[
         {n:'01',t:'Introduction',u:'01_introduction',d:'what statistical learning is and the data sets used throughout'},
         {n:'02',t:'Statistical Learning',u:'02_statistical_learning',d:'prediction vs inference, bias–variance, flexibility'},
@@ -3407,6 +3432,7 @@ const repos = [
         {n:'W',t:'Workflow Builder',u:'workflows',d:'order the concepts an analysis needs, plus fifteen canonical workflows'},
         {n:'L',t:'The Bench',u:'labs',d:'all twenty-one interactive labs'},
         {n:'I',t:'Index A–Z',u:'glossary',d:'300+ terms, each linked to its concept card or chapter'},
+        {n:'§',t:'Sources & Further Reading',u:'sources',d:'72 sources, with the chapters that use them'},
       ]},
     ]
   },

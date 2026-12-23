@@ -23,10 +23,14 @@ Karamjot Singh · GitHub: **divine-benevolence** (previously karam-nus)
 ## Knowledge Base
 
 <details>
-<summary><kbd>LANGUAGE MODELLING</kbd> &nbsp;·&nbsp; 43 chapters &nbsp;<a href="https://divine-benevolence.github.io/language-modelling/">↗</a></summary>
+<summary><kbd>LANGUAGE MODELLING</kbd> &nbsp;·&nbsp; 45 chapters &nbsp;<a href="https://divine-benevolence.github.io/language-modelling/">↗</a></summary>
 <br>
 
 Transformers end to end — attention, training, quantization, serving
+
+**Start here**
+
+`✦` [The Big Picture](https://divine-benevolence.github.io/language-modelling/big_picture) · one word at every size, from a library to a single bit and back
 
 **Foundations**
 
@@ -102,7 +106,8 @@ Transformers end to end — attention, training, quantization, serving
 
 `A` [History of Language Modelling](https://divine-benevolence.github.io/language-modelling/appendix_a_history) · from Shannon to 2026  
 `B` [Tokenization Deep Dive](https://divine-benevolence.github.io/language-modelling/appendix_b_tokenization) · BPE, byte-level BPE, Unigram — with a trainer  
-`C` [Model Config Reference](https://divine-benevolence.github.io/language-modelling/appendix_c_model_config) · every field of a modern config.json
+`C` [Model Config Reference](https://divine-benevolence.github.io/language-modelling/appendix_c_model_config) · every field of a modern config.json  
+`§` [Sources & Further Reading](https://divine-benevolence.github.io/language-modelling/sources) · 350 sources, with the chapters that use them
 
 </details>
 
@@ -269,10 +274,14 @@ How a model answers — KV cache, batching, engines, compilers, chips and servin
 ---
 
 <details>
-<summary><kbd>AGENTS</kbd> &nbsp;·&nbsp; 14 chapters &nbsp;<a href="https://divine-benevolence.github.io/agents/">↗</a></summary>
+<summary><kbd>AGENTS</kbd> &nbsp;·&nbsp; 16 chapters &nbsp;<a href="https://divine-benevolence.github.io/agents/">↗</a></summary>
 <br>
 
 Zero to agent developer — tools, memory, planning, multi-agent systems
+
+**Start here**
+
+`✦` [The Big Picture](https://divine-benevolence.github.io/agents/big_picture) · one small job from start to finish, in one long transcript
 
 **Foundation**
 
@@ -298,7 +307,8 @@ Zero to agent developer — tools, memory, planning, multi-agent systems
 `11` [Agentic Design Patterns](https://divine-benevolence.github.io/agents/11_agentic_design_patterns) · router, orchestrator-worker, evaluator-optimizer, HITL  
 `12` [Deployment & Production](https://divine-benevolence.github.io/agents/12_deployment_and_production) · observability, cost management, safety guardrails  
 `13` [Open Source Landscape](https://divine-benevolence.github.io/agents/13_open_source_landscape) · 30+ curated projects: frameworks, apps, benchmarks, infra  
-`14` [Career Guide](https://divine-benevolence.github.io/agents/14_career_guide) · skills roadmap, portfolio projects, interview topics
+`14` [Career Guide](https://divine-benevolence.github.io/agents/14_career_guide) · skills roadmap, portfolio projects, interview topics  
+`§` [Sources & Further Reading](https://divine-benevolence.github.io/agents/sources) · everything the guide relies on
 
 </details>
 
@@ -594,10 +604,14 @@ Fifty-eight open models taken apart and weighed — which parts they are made of
 ---
 
 <details>
-<summary><kbd>CODE</kbd> &nbsp;·&nbsp; 59 chapters &nbsp;<a href="https://divine-benevolence.github.io/code/">↗</a></summary>
+<summary><kbd>CODE</kbd> &nbsp;·&nbsp; 66 chapters &nbsp;<a href="https://divine-benevolence.github.io/code/">↗</a></summary>
 <br>
 
 The interview guide — coding patterns, system design, ML coding and the big-tech loops, every pattern as a live trace
+
+**Start here**
+
+`✦` [The Big Picture](https://divine-benevolence.github.io/code/big_picture) · one question about eight prices, through a whole interview day
 
 **Orientation**
 
@@ -839,10 +853,14 @@ Seventy-six measuring instruments on one bench — what each one asks, how it wo
 ---
 
 <details>
-<summary><kbd>OBJECT DETECTION</kbd> &nbsp;·&nbsp; 62 chapters &nbsp;<a href="https://divine-benevolence.github.io/object-detection/">↗</a></summary>
+<summary><kbd>OBJECT DETECTION</kbd> &nbsp;·&nbsp; 64 chapters &nbsp;<a href="https://divine-benevolence.github.io/object-detection/">↗</a></summary>
 <br>
 
 IoU to YOLO26 — assignment, losses, DETRs, open-vocabulary, edge deployment
+
+**Start here**
+
+`✦` [The Big Picture](https://divine-benevolence.github.io/object-detection/big_picture) · one street, and everything a detector does with it
 
 **Orientation**
 
@@ -934,7 +952,8 @@ IoU to YOLO26 — assignment, losses, DETRs, open-vocabulary, edge deployment
 `D` [Dataset Index](https://divine-benevolence.github.io/object-detection/appendix_d_datasets) · every dataset × size × classes × domain × license  
 `E` [Hardware & Export Matrix](https://divine-benevolence.github.io/object-detection/appendix_e_hardware_export_matrix) · runtime × operator support × precision × NMS × known traps  
 `F` [Bibliography](https://divine-benevolence.github.io/object-detection/appendix_f_bibliography) · reading list by theme, with a suggested order  
-`G` [Question Bank](https://divine-benevolence.github.io/object-detection/appendix_g_question_bank) · 120 self-test and interview questions with answers
+`G` [Question Bank](https://divine-benevolence.github.io/object-detection/appendix_g_question_bank) · 120 self-test and interview questions with answers  
+`§` [Sources & Further Reading](https://divine-benevolence.github.io/object-detection/sources) · 298 sources, with the chapters that use them
 
 </details>
 
@@ -1329,10 +1348,14 @@ Chip design for ML engineers, from one switch up — pathway, RTL, SRAM, bit-exa
 ---
 
 <details>
-<summary><kbd>MACHINE LEARNING</kbd> &nbsp;·&nbsp; 18 chapters &nbsp;<a href="https://divine-benevolence.github.io/machine-learning/">↗</a></summary>
+<summary><kbd>MACHINE LEARNING</kbd> &nbsp;·&nbsp; 20 chapters &nbsp;<a href="https://divine-benevolence.github.io/machine-learning/">↗</a></summary>
 <br>
 
 Statistical learning, ISLP-style — regression and resampling to trees, SVMs and deep nets
+
+**Start here**
+
+`✦` [The Big Picture](https://divine-benevolence.github.io/machine-learning/big_picture) · forty days at an ice-cream stall, looked at in sixteen ways
 
 **Foundations**
 
@@ -1362,7 +1385,8 @@ Statistical learning, ISLP-style — regression and resampling to trees, SVMs an
 `F` [Method Finder](https://divine-benevolence.github.io/machine-learning/finder) · five questions in, a workflow and a ranked shortlist of methods out  
 `W` [Workflow Builder](https://divine-benevolence.github.io/machine-learning/workflows) · order the concepts an analysis needs, plus fifteen canonical workflows  
 `L` [The Bench](https://divine-benevolence.github.io/machine-learning/labs) · all twenty-one interactive labs  
-`I` [Index A–Z](https://divine-benevolence.github.io/machine-learning/glossary) · 300+ terms, each linked to its concept card or chapter
+`I` [Index A–Z](https://divine-benevolence.github.io/machine-learning/glossary) · 300+ terms, each linked to its concept card or chapter  
+`§` [Sources & Further Reading](https://divine-benevolence.github.io/machine-learning/sources) · 72 sources, with the chapters that use them
 
 </details>
 
@@ -1443,10 +1467,14 @@ The mathematics of engineering and of AI on one plucked string: 36 chapters afte
 ---
 
 <details>
-<summary><kbd>TRAINING</kbd> &nbsp;·&nbsp; 42 chapters &nbsp;<a href="https://divine-benevolence.github.io/training/">↗</a></summary>
+<summary><kbd>TRAINING</kbd> &nbsp;·&nbsp; 44 chapters &nbsp;<a href="https://divine-benevolence.github.io/training/">↗</a></summary>
 <br>
 
 One GPU to ten thousand — the loop, every parallelism, LLM post-training, QAT, QAD, FP4, VLMs and agents
+
+**Start here**
+
+`✦` [The Big Picture](https://divine-benevolence.github.io/training/big_picture) · one real training run, from the first guess to the last bit
 
 **Orientation**
 
@@ -1512,7 +1540,8 @@ One GPU to ten thousand — the loop, every parallelism, LLM post-training, QAT,
 **Multimodal & Agents**
 
 `40` [Training Multimodal Models](https://divine-benevolence.github.io/training/40_multimodal_training) · encoder + projector + LLM, staged training, visual tokens, blind baselines  
-`41` [Training & Evaluating Agents](https://divine-benevolence.github.io/training/41_agentic_training) · trajectory SFT, multi-turn RL, SWE-bench and τ-bench, pass^k and error bars
+`41` [Training & Evaluating Agents](https://divine-benevolence.github.io/training/41_agentic_training) · trajectory SFT, multi-turn RL, SWE-bench and τ-bench, pass^k and error bars  
+`§` [Sources & Further Reading](https://divine-benevolence.github.io/training/sources) · 381 sources, with the chapters that use them
 
 </details>
 
