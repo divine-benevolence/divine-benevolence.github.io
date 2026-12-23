@@ -1957,13 +1957,14 @@ html[data-theme="dark"] .swatches label { background: var(--acc-d); }
     </div>
     <!-- updates:start (written by scripts/build-feeds.js from assets/updates.json) -->
     <ol class="new-list">
+      <li><time datetime="2026-12-23">23 December</time><a href="/metrics/"><span class="new-dot" style="background:var(--c-mint)"></span><b>Metrics, weighed and measured</b><span class="new-text">One crate of a hundred apples, scored fifteen ways. New: a cabinet of 76 instruments that says what each one cannot see, and 27 live labs.</span></a></li>
       <li><time datetime="2026-12-23">23 December</time><a href="/models/"><span class="new-dot" style="background:var(--c-mint)"></span><b>Models, in kit form</b><span class="new-text">Fifty-eight open models taken apart and weighed. New: a layer you rebuild by scrolling, a chart of every part in every kit, and 20 live labs.</span></a></li>
       <li><time datetime="2026-12-23">23 December</time><a href="/nvidia/"><span class="new-dot" style="background:var(--c-ink)"></span><b>NVIDIA, taken apart</b><span class="new-text">One drawing zooms from a single multiplication to a hall of racks. New: every die on one wall, at one scale or at life size, and 22 live labs.</span></a></li>
       <li><time datetime="2026-12-23">23 December</time><a href="/inference/"><span class="new-dot" style="background:var(--c-butter)"></span><b>Inference, rebuilt from the ground up</b><span class="new-text">Seventeen chapters follow one question through seven floors of software. New: a ride-through Big Picture, a map of 28 tools and 18 live labs.</span></a></li>
-      <li><time datetime="2026-12-22">22 December</time><a href="/evals/multimodal_evals.html"><span class="new-dot" style="background:var(--c-peach)"></span><b>Multimodal evals join the table</b><span class="new-text">The periodic table of evals now covers five dimensions and 70 cards, with images, video and documents in a dimension of their own.</span></a></li>
     </ol>
     <details class="new-more"><summary>Earlier</summary>
     <ol class="new-list">
+      <li><time datetime="2026-12-22">22 December</time><a href="/evals/multimodal_evals.html"><span class="new-dot" style="background:var(--c-peach)"></span><b>Multimodal evals join the table</b><span class="new-text">The periodic table of evals now covers five dimensions and 70 cards, with images, video and documents in a dimension of their own.</span></a></li>
       <li><time datetime="2026-12-22">22 December</time><a href="/quantization/big_picture.html"><span class="new-dot" style="background:var(--c-mint)"></span><b>The Big Picture, now narrated</b><span class="new-text">Scroll through quantization from one weight to a served model, or watch it as a video.</span></a></li>
       <li><time datetime="2026-12-22">22 December</time><a href="/blog/superpowers-how-to/"><span class="new-dot" style="background:var(--c-sky)"></span><b>Superpowers: How To</b><span class="new-text">A safety card for nineteen things AI models have learned to do, with the tensor shapes left on.</span></a></li>
       <li><time datetime="2026-12-22">22 December</time><a href="/training/"><span class="new-dot" style="background:var(--c-periwinkle)"></span><b>Training models that see and act</b><span class="new-text">Part VII covers training and evaluating multimodal models and agents.</span></a></li>
@@ -3045,19 +3046,34 @@ const repos = [
     ]
   },
   {
-    id:'metrics', label:'Metrics', color:'sky', status:'live',
-    blurb:'Pick the right metric, know where it breaks',
+    id:'metrics', label:'Metrics', color:'sky', status:'live', updatedUntil:'2027-01-22',
+    blurb:'Seventy-six measuring instruments on one bench — what each one asks, how it works, and what it cannot see',
     url:'https://divine-benevolence.github.io/metrics/',
     base:'https://divine-benevolence.github.io/metrics/',
-    pillGroups:[
-      {name:'Tensor Comparison & Numerical Debugging',pills:['Cosine Similarity','RMSE','RRMSE','MAE','torch.allclose','SNR','SQNR','KL Divergence','L1/L2 Norm Diff','Max Absolute Error','Pearson/Spearman']},
-      {name:'General Regression',pills:['MSE','RMSE','MAE','MAPE','R²','Huber Loss','SMAPE']},
-      {name:'Classification',pills:['Accuracy','Precision','Recall','F1','ROC-AUC','PR-AUC','MCC','Cohen’s Kappa','Specificity','Top-K Accuracy']},
-      {name:'Object Detection',pills:['mAP','Average Recall','IoU','GIoU','DIoU','CIoU']},
-      {name:'Segmentation',pills:['Dice','IoU (Jaccard)','Pixel Accuracy','Boundary F1']},
-      {name:'Generative & Distribution Quality',pills:['FID','Inception Score','LPIPS','SSIM','PSNR','BLEU','ROUGE','METEOR','CIDEr','BERTScore']},
-      {name:'Ranking & Retrieval',pills:['NDCG','MRR','Precision@K','Recall@K','MAP@K']},
-      {name:'Calibration & Uncertainty',pills:['ECE','MCE','Brier Score','NLL','Reliability Diagrams']},
+    groups:[
+      {name:'Before you measure',chs:[
+        {n:'01',t:'Choosing an instrument',u:'choosing',d:'two questions that narrow 76 instruments to three'},
+      ]},
+      {name:'Measuring predictions',chs:[
+        {n:'02',t:'Numbers',u:'numbers',d:'MAE, RMSE, percentages, R², and forecasts with a spread'},
+        {n:'03',t:'Yes or no',u:'classes',d:'precision, recall, F1, MCC, and why rare things spoil a good test'},
+        {n:'04',t:'Where to draw the line',u:'thresholds',d:'ROC, precision against recall, and letting costs draw the line'},
+        {n:'05',t:'How sure is it?',u:'calibration',d:'whether 70% comes true seven times in ten'},
+        {n:'06',t:'Ranked lists',u:'ranking',d:'NDCG, MRR, recall at k, and what readers look at'},
+      ]},
+      {name:'Measuring pictures and words',chs:[
+        {n:'07',t:'Boxes',u:'boxes',d:'IoU, average precision and its odd habits'},
+        {n:'08',t:'Shapes',u:'masks',d:'Dice against the outline, panoptic quality'},
+        {n:'09',t:'Pictures',u:'images',d:'PSNR, SSIM, FID and what should replace it'},
+        {n:'10',t:'Words',u:'text',d:'BLEU to learned judges, and the lost “not”'},
+      ]},
+      {name:'Measuring machinery',chs:[
+        {n:'11',t:'Two tensors',u:'tensors',d:'cosine, SQNR and allclose: finding the layer that broke'},
+      ]},
+      {name:'Measuring the measurement',chs:[
+        {n:'12',t:'Real or luck?',u:'doubt',d:'error bars, paired tests, how many questions you need'},
+        {n:'13',t:'How numbers mislead',u:'traps',d:'seven ways a correct number misleads'},
+      ]},
     ]
   },
   {
@@ -3585,10 +3601,10 @@ const stops = {
   'ml-beyond':   { repo:'machine-learning', groups:['Beyond Least Squares'], name:'Beyond least squares', can:'regularize, go non-linear, and use trees, SVMs and neural nets' },
   'ml-further':  { repo:'machine-learning', groups:['Further Topics','Interactive'], name:'Unsupervised & more', can:'cluster, reduce dimensions, and handle survival data and multiple tests' },
   /* metrics */
-  'met-core':    { repo:'metrics', groups:['General Regression','Classification','Calibration & Uncertainty'], name:'Core metrics', can:'choose regression, classification and calibration metrics — and know their blind spots' },
-  'met-vision':  { repo:'metrics', groups:['Object Detection','Segmentation','Generative & Distribution Quality'], name:'Vision metrics', can:'compute mAP, IoU, Dice and FID, and say where each one misleads' },
-  'met-rank':    { repo:'metrics', groups:['Ranking & Retrieval'], name:'Ranking metrics', can:'measure retrieval with NDCG, MRR and recall@K' },
-  'met-tensor':  { repo:'metrics', groups:['Tensor Comparison & Numerical Debugging'], name:'Numerical debugging', can:'compare tensors after quantization or a port — cosine, SQNR, allclose' },
+  'met-core':    { repo:'metrics', groups:['Before you measure','Measuring predictions','Measuring the measurement'], name:'Core metrics', can:'choose a metric for numbers, yes-or-no answers and stated chances, and tell a real gain from luck' },
+  'met-vision':  { repo:'metrics', groups:['Measuring pictures and words'], name:'Vision metrics', can:'compute mAP, IoU, Dice and FID, and say where each one misleads' },
+  'met-rank':    { repo:'metrics', groups:['Measuring predictions'], name:'Ranking metrics', can:'measure retrieval with NDCG, MRR and recall@K' },
+  'met-tensor':  { repo:'metrics', groups:['Measuring machinery'], name:'Numerical debugging', can:'compare tensors after quantization or a port — cosine, SQNR, allclose' },
   /* pytorch */
   'pt-found':    { repo:'pytorch-essentials', groups:['Foundations'], name:'PyTorch foundations', can:'write tensors, autograd, modules, data loading and a training loop by hand' },
   'pt-arch':     { repo:'pytorch-essentials', groups:['Architecture Patterns'], name:'Architectures in PyTorch', can:'build a CNN, an RNN and a Transformer from scratch' },

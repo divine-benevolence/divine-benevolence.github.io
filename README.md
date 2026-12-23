@@ -705,26 +705,38 @@ The interview guide — coding patterns, system design, ML coding and the big-te
 ---
 
 <details>
-<summary><kbd>METRICS</kbd> &nbsp;·&nbsp; 58 metrics &nbsp;<a href="https://divine-benevolence.github.io/metrics/">↗</a></summary>
+<summary><kbd>METRICS</kbd> &nbsp;·&nbsp; 13 chapters &nbsp;<a href="https://divine-benevolence.github.io/metrics/">↗</a></summary>
 <br>
 
-Pick the right metric, know where it breaks
+Seventy-six measuring instruments on one bench — what each one asks, how it works, and what it cannot see
 
-**Tensor Comparison & Numerical Debugging** · `Cosine Similarity` `RMSE` `RRMSE` `MAE` `torch.allclose` `SNR` `SQNR` `KL Divergence` `L1/L2 Norm Diff` `Max Absolute Error` `Pearson/Spearman`
+**Before you measure**
 
-**General Regression** · `MSE` `RMSE` `MAE` `MAPE` `R²` `Huber Loss` `SMAPE`
+`01` [Choosing an instrument](https://divine-benevolence.github.io/metrics/choosing) · two questions that narrow 76 instruments to three
 
-**Classification** · `Accuracy` `Precision` `Recall` `F1` `ROC-AUC` `PR-AUC` `MCC` `Cohen’s Kappa` `Specificity` `Top-K Accuracy`
+**Measuring predictions**
 
-**Object Detection** · `mAP` `Average Recall` `IoU` `GIoU` `DIoU` `CIoU`
+`02` [Numbers](https://divine-benevolence.github.io/metrics/numbers) · MAE, RMSE, percentages, R², and forecasts with a spread  
+`03` [Yes or no](https://divine-benevolence.github.io/metrics/classes) · precision, recall, F1, MCC, and why rare things spoil a good test  
+`04` [Where to draw the line](https://divine-benevolence.github.io/metrics/thresholds) · ROC, precision against recall, and letting costs draw the line  
+`05` [How sure is it?](https://divine-benevolence.github.io/metrics/calibration) · whether 70% comes true seven times in ten  
+`06` [Ranked lists](https://divine-benevolence.github.io/metrics/ranking) · NDCG, MRR, recall at k, and what readers look at
 
-**Segmentation** · `Dice` `IoU (Jaccard)` `Pixel Accuracy` `Boundary F1`
+**Measuring pictures and words**
 
-**Generative & Distribution Quality** · `FID` `Inception Score` `LPIPS` `SSIM` `PSNR` `BLEU` `ROUGE` `METEOR` `CIDEr` `BERTScore`
+`07` [Boxes](https://divine-benevolence.github.io/metrics/boxes) · IoU, average precision and its odd habits  
+`08` [Shapes](https://divine-benevolence.github.io/metrics/masks) · Dice against the outline, panoptic quality  
+`09` [Pictures](https://divine-benevolence.github.io/metrics/images) · PSNR, SSIM, FID and what should replace it  
+`10` [Words](https://divine-benevolence.github.io/metrics/text) · BLEU to learned judges, and the lost “not”
 
-**Ranking & Retrieval** · `NDCG` `MRR` `Precision@K` `Recall@K` `MAP@K`
+**Measuring machinery**
 
-**Calibration & Uncertainty** · `ECE` `MCE` `Brier Score` `NLL` `Reliability Diagrams`
+`11` [Two tensors](https://divine-benevolence.github.io/metrics/tensors) · cosine, SQNR and allclose: finding the layer that broke
+
+**Measuring the measurement**
+
+`12` [Real or luck?](https://divine-benevolence.github.io/metrics/doubt) · error bars, paired tests, how many questions you need  
+`13` [How numbers mislead](https://divine-benevolence.github.io/metrics/traps) · seven ways a correct number misleads
 
 </details>
 
