@@ -305,86 +305,79 @@ Zero to agent developer — tools, memory, planning, multi-agent systems
 ---
 
 <details>
-<summary><kbd>CHIPS</kbd> &nbsp;·&nbsp; 46 chapters &nbsp;<a href="https://divine-benevolence.github.io/chips/">↗</a></summary>
+<summary><kbd>CHIPS</kbd> &nbsp;·&nbsp; 42 chapters &nbsp;<a href="https://divine-benevolence.github.io/chips/">↗</a></summary>
 <br>
 
-From sand to supercomputers — the silicon behind every optimization decision
+From one switch to a hall full of chips: how silicon counts, remembers and waits, and why that decides how fast a model runs
 
-**Foundations — What Is a Chip?**
+**Foundations**
 
-`01` [What Is a Chip?](https://divine-benevolence.github.io/chips/01_what_is_a_chip) · sand → silicon → transistors, the MOSFET, Moore’s Law  
-`02` [Transistors to Logic](https://divine-benevolence.github.io/chips/02_transistors_to_logic) · Boolean algebra, gates, flip-flops, the ALU  
-`03` [Number Representation](https://divine-benevolence.github.io/chips/03_number_representation) · two’s complement, fixed vs floating point, IEEE-754  
-`04` [Anatomy of a Processor](https://divine-benevolence.github.io/chips/04_anatomy_of_a_processor) · von Neumann vs Harvard, datapath, the clock, pipelining  
-`05` [Instruction Sets](https://divine-benevolence.github.io/chips/05_instruction_sets) · ISA vs microarchitecture, RISC vs CISC, x86/ARM/RISC-V  
-`06` [Languages & Nomenclature](https://divine-benevolence.github.io/chips/06_languages_and_nomenclature) · firmware, microcode, Verilog/VHDL, HLS, CUDA, Triton  
-`07` [Types of Chips — Taxonomy](https://divine-benevolence.github.io/chips/07_types_of_chips_taxonomy) · CPU/GPU/TPU/NPU/DSP/ISP/FPGA/ASIC/SoC in one map
+`01` [What is a chip?](https://divine-benevolence.github.io/chips/01_what_is_a_chip) · billions of switches on a sliver of silicon  
+`02` [From switches to arithmetic](https://divine-benevolence.github.io/chips/02_transistors_to_logic) · gates, adders, and the multiply-add that every model runs on  
+`03` [Numbers as bits](https://divine-benevolence.github.io/chips/03_number_representation) · how a row of on and off becomes −3 or 0.1  
+`04` [Inside a processor](https://divine-benevolence.github.io/chips/04_anatomy_of_a_processor) · fetch, decode, do, write back, and overlap it all  
+`05` [Instruction sets](https://divine-benevolence.github.io/chips/05_instruction_sets) · the promise between software and silicon  
+`06` [Names for every layer](https://divine-benevolence.github.io/chips/06_languages_and_nomenclature) · from Python to CUDA to Verilog to photomask  
+`07` [A family tree of chips](https://divine-benevolence.github.io/chips/07_types_of_chips_taxonomy) · nine answers to one question about how to spend silicon
 
-**Parallelism, Memory & Movement**
+**Moving data**
 
-`08` [Parallel Processing](https://divine-benevolence.github.io/chips/08_parallel_processing) · ILP, SIMD/SIMT, multicore, Flynn, Amdahl vs Gustafson  
-`09` [Memory Types](https://divine-benevolence.github.io/chips/09_memory_types) · registers, SRAM, DRAM, DDR/GDDR/HBM — latency & bandwidth  
-`10` [Memory Management](https://divine-benevolence.github.io/chips/10_memory_management) · virtual memory, MMU/TLB, cache coherence, NUMA  
-`11` [Memory Wall & Bandwidth](https://divine-benevolence.github.io/chips/11_memory_wall_and_bandwidth) · roofline, arithmetic intensity — why bandwidth bounds ML  
-`12` [Buses & Interconnects](https://divine-benevolence.github.io/chips/12_buses_and_interconnects) · NoC, AXI, PCIe, CXL, NVLink, UALink — topologies  
-`13` [Reliability & Fault Tolerance](https://divine-benevolence.github.io/chips/13_reliability_and_fault_tolerance) · ECC, RAS, soft errors, silent data corruption
+`08` [Many hands](https://divine-benevolence.github.io/chips/08_parallel_processing) · doing more at once, because going faster stopped working  
+`09` [Kinds of memory](https://divine-benevolence.github.io/chips/09_memory_types) · small and fast, or large and slow  
+`10` [Finding your bytes](https://divine-benevolence.github.io/chips/10_memory_management) · addresses, caches, and keeping copies honest  
+`11` [The memory wall](https://divine-benevolence.github.io/chips/11_memory_wall_and_bandwidth) · the chip can calculate faster than it can be fed  
+`12` [Wires between things](https://divine-benevolence.github.io/chips/12_buses_and_interconnects) · from a millimetre of metal to a kilometre of glass  
+`13` [When bits flip](https://divine-benevolence.github.io/chips/13_reliability_and_fault_tolerance) · error codes, checkpoints, and the faults nobody notices
 
-**The Chips Themselves**
+**The chips themselves**
 
-`14` [CPUs](https://divine-benevolence.github.io/chips/14_cpus) · out-of-order superscalar cores, branch prediction, caches  
-`15` [GPUs](https://divine-benevolence.github.io/chips/15_gpus) · SIMT, SMs, warps, tensor cores — why GPUs won ML  
-`16` [TPUs & Systolic Arrays](https://divine-benevolence.github.io/chips/16_tpus_and_systolic_arrays) · systolic arrays, matrix units, TPU v1 → Trillium  
-`17` [NPUs & Edge AI](https://divine-benevolence.github.io/chips/17_npus_and_edge_ai) · Apple Neural Engine, Qualcomm Hexagon, Renesas DRP-AI  
-`18` [DSPs](https://divine-benevolence.github.io/chips/18_dsps) · MAC units, VLIW, signal-processing pipelines  
-`19` [ISPs](https://divine-benevolence.github.io/chips/19_isps) · image signal processors and the camera pipeline  
-`20` [FPGAs](https://divine-benevolence.github.io/chips/20_fpgas) · LUTs, reconfigurable fabric, AI on FPGA  
-`21` [ASICs](https://divine-benevolence.github.io/chips/21_asics) · the FPGA→ASIC spectrum, NRE, the AI-ASIC boom  
-`22` [SoCs](https://divine-benevolence.github.io/chips/22_socs) · integration, chiplets, heterogeneous compute, Apple M-series
+`14` [CPUs](https://divine-benevolence.github.io/chips/14_cpus) · one job after the other, as fast as physics allows  
+`15` [GPUs](https://divine-benevolence.github.io/chips/15_gpus) · thousands of simple workers who never wait  
+`16` [TPUs and systolic arrays](https://divine-benevolence.github.io/chips/16_tpus_and_systolic_arrays) · numbers that march through a grid  
+`17` [NPUs](https://divine-benevolence.github.io/chips/17_npus_and_edge_ai) · AI on a battery  
+`18` [DSPs](https://divine-benevolence.github.io/chips/18_dsps) · sound and signals, exactly on time  
+`19` [ISPs](https://divine-benevolence.github.io/chips/19_isps) · how a camera chip turns dots into a photograph  
+`20` [FPGAs](https://divine-benevolence.github.io/chips/20_fpgas) · a chip you can rewire after you bought it  
+`21` [ASICs](https://divine-benevolence.github.io/chips/21_asics) · one job, no compromise, and a very large bill first  
+`22` [Systems on a chip](https://divine-benevolence.github.io/chips/22_socs) · a whole computer in one piece
 
-**Datatypes**
+**Number formats**
 
-`23` [Number Formats Deep Dive](https://divine-benevolence.github.io/chips/23_number_formats_deep_dive) · FP32→FP4, INT8→INT1, microscaling (MXFP, NVFP4)  
-`24` [Datatypes & Silicon](https://divine-benevolence.github.io/chips/24_datatypes_and_silicon) · how a format reshapes the multiplier and tensor core
+`23` [Every number format](https://divine-benevolence.github.io/chips/23_number_formats_deep_dive) · FP32 to FP4, and what each bit buys  
+`24` [What a bit costs in silicon](https://divine-benevolence.github.io/chips/24_datatypes_and_silicon) · half the digits, a quarter of the multiplier
 
-**Optimization — Hardware View**
+**Doing less work**
 
-`25` [Quantization — Hardware View](https://divine-benevolence.github.io/chips/25_quantization_hardware_view) · how low precision saves area, power and bandwidth  
-`26` [Sparsity — Hardware View](https://divine-benevolence.github.io/chips/26_sparsity_hardware_view) · structured 2:4 sparsity, sparse tensor cores, real limits
+`25` [Quantization](https://divine-benevolence.github.io/chips/25_quantization_hardware_view) · fewer bits always save space, and only sometimes time  
+`26` [Sparsity](https://divine-benevolence.github.io/chips/26_sparsity_hardware_view) · skipping zeros is harder than it sounds
 
-**From Hardware to Usage**
+**From chip to model**
 
-`27` [Why GPUs Won AI](https://divine-benevolence.github.io/chips/27_why_gpus_won_ai) · GPU parallelism mapped onto neural-net math  
-`28` [Multi-GPU & Distributed Training](https://divine-benevolence.github.io/chips/28_multi_gpu_and_distributed_training) · DP/TP/PP/EP, FSDP, ZeRO — why 70B won’t fit on one GPU  
-`29` [Memory Hierarchy in Action](https://divine-benevolence.github.io/chips/29_memory_hierarchy_in_action) · how memory limits drive KV-cache, batching, offloading  
-`30` [Datatypes Drive Optimization](https://divine-benevolence.github.io/chips/30_datatypes_drive_optimization_choices) · when INT8, when FP8, when 2:4 sparsity
+`27` [Why GPUs won](https://divine-benevolence.github.io/chips/27_why_gpus_won_ai) · games, matrices, and a bet on software  
+`28` [Many chips, one model](https://divine-benevolence.github.io/chips/28_multi_gpu_and_distributed_training) · where to cut, and what then has to travel  
+`29` [Serving a language model](https://divine-benevolence.github.io/chips/29_memory_hierarchy_in_action) · weights, notes and batches fight for the same gigabytes  
+`30` [Choosing a format](https://divine-benevolence.github.io/chips/30_datatypes_drive_optimization_choices) · which of three things are you short of?
 
-**Design, Verification & Test**
+**Designing one**
 
-`31` [Chip Design Flow](https://divine-benevolence.github.io/chips/31_chip_design_flow) · spec → RTL → synthesis → place & route → tapeout  
-`32` [Verification & Validation](https://divine-benevolence.github.io/chips/32_chip_verification_and_validation) · simulation, UVM, formal, coverage, DFT, post-silicon
+`31` [From idea to mask](https://divine-benevolence.github.io/chips/31_chip_design_flow) · specification, code, gates, polygons  
+`32` [Finding the bug first](https://divine-benevolence.github.io/chips/32_chip_verification_and_validation) · more people check a chip than design it
 
-**The Industry**
+**The industry**
 
-`33` [Design-Paradigm Wars](https://divine-benevolence.github.io/chips/33_design_paradigm_wars) · NVIDIA vs AMD vs Intel vs ARM — how the lead changed hands  
-`34` [Generational Improvements](https://divine-benevolence.github.io/chips/34_generational_improvements) · process nodes, bandwidth growth, tabulated family histories  
-`35` [Where the Industry Is Headed](https://divine-benevolence.github.io/chips/35_where_the_industry_is_headed) · chiplets, 3D stacking, CXL, co-packaged optics, post-Moore
+`33` [NVIDIA, AMD, Intel, Arm](https://divine-benevolence.github.io/chips/33_design_paradigm_wars) · four companies, four bets  
+`34` [Reading a new generation](https://divine-benevolence.github.io/chips/34_generational_improvements) · which part of “four times faster” is for you?  
+`35` [What comes next](https://divine-benevolence.github.io/chips/35_where_the_industry_is_headed) · stacking, light, and memory that calculates
 
 **Appendices**
 
-`A` [How Chips Are Made](https://divine-benevolence.github.io/chips/appendix_a_how_chips_are_made) · wafer → fab → EUV → etch → packaging → test, yield & binning  
-`B` [Foundry Ecosystem](https://divine-benevolence.github.io/chips/appendix_b_foundry_ecosystem) · TSMC/Samsung/Intel, the fabless model, EDA tools, IP cores  
-`C` [Photonics](https://divine-benevolence.github.io/chips/appendix_c_photonics) · silicon photonics, co-packaged optics, optical compute  
-`D` [Power & Thermals](https://divine-benevolence.github.io/chips/appendix_d_power_and_thermals) · power delivery, DVFS, cooling, performance-per-watt  
-`E` [Packaging & Integration](https://divine-benevolence.github.io/chips/appendix_e_packaging) · 2.5D/3D, CoWoS, interposers, HBM stacking, chiplets/UCIe  
-`F` [Glossary](https://divine-benevolence.github.io/chips/appendix_f_glossary) · every acronym and term in one place  
-`G` [Resources](https://divine-benevolence.github.io/chips/appendix_g_resources) · books, courses, channels, blogs, papers, podcasts  
-`H` [The Life of a Running Computer](https://divine-benevolence.github.io/chips/appendix_h_how_a_computer_runs) · power-on, interrupts, the scheduler, what “idle” really is  
-`I` [Caches & the Memory Zoo](https://divine-benevolence.github.io/chips/appendix_i_memory_and_caches) · L1–L3, SRAM, DRAM, HBM, NAND, MRAM — where every bit lives and why
-
-**Interactive**
-
-`MAP` [Accelerator Atlas](https://divine-benevolence.github.io/chips/atlas) · 26 accelerators on one roofline chart: bandwidth against throughput  
-`LAB` [Interactive Labs](https://divine-benevolence.github.io/chips/labs) · nine instruments: roofline, bit explorer, will-it-fit, systolic array
+`A` [How chips are made](https://divine-benevolence.github.io/chips/appendix_a_how_chips_are_made) · sand, light, and a few hundred steps in clean air  
+`B` [Who makes what](https://divine-benevolence.github.io/chips/appendix_b_foundry_ecosystem) · the few firms that everybody depends on  
+`C` [Light instead of wires](https://divine-benevolence.github.io/chips/appendix_c_photonics) · why optics is moving into the package  
+`D` [Power and heat](https://divine-benevolence.github.io/chips/appendix_d_power_and_thermals) · a thousand amperes in, a thousand watts out  
+`E` [Packaging](https://divine-benevolence.github.io/chips/appendix_e_packaging) · many small dies pretending to be one large one  
+`H` [What a computer does all day](https://divine-benevolence.github.io/chips/appendix_h_how_a_computer_runs) · mostly, it sleeps  
+`I` [Caches and the memory zoo](https://divine-benevolence.github.io/chips/appendix_i_memory_and_caches) · how a small memory pretends to be a large one
 
 </details>
 

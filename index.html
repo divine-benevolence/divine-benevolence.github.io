@@ -1957,13 +1957,14 @@ html[data-theme="dark"] .swatches label { background: var(--acc-d); }
     </div>
     <!-- updates:start (written by scripts/build-feeds.js from assets/updates.json) -->
     <ol class="new-list">
+      <li><time datetime="2026-12-23">23 December</time><a href="/chips/"><span class="new-dot" style="background:var(--c-sand)"></span><b>Chips, drawn layer by layer</b><span class="new-text">Where red crosses green, there is a switch. New: a layout editor on the front page, a Big Picture in eighteen dies, a wafer that holds the whole guide, and 33 more labs.</span></a></li>
       <li><time datetime="2026-12-23">23 December</time><a href="/design-patterns/"><span class="new-dot" style="background:var(--c-pink)"></span><b>Design Patterns, cut from cloth</b><span class="new-text">One script becomes a jacket of twelve pieces, so that the next wish touches one of them. New: a book of 44 woven swatches and 42 live labs.</span></a></li>
       <li><time datetime="2026-12-23">23 December</time><a href="/software/"><span class="new-dot" style="background:var(--c-ink)"></span><b>Software, the workshop manual</b><span class="new-text">Nine lines that work, carried from your laptop to next year at 3 a.m. New: a wall of 72 tools sorted by job, an exploded Big Picture, and 41 live labs.</span></a></li>
       <li><time datetime="2026-12-23">23 December</time><a href="/metrics/"><span class="new-dot" style="background:var(--c-mint)"></span><b>Metrics, weighed and measured</b><span class="new-text">One crate of a hundred apples, scored fifteen ways. New: a cabinet of 76 instruments that says what each one cannot see, and 27 live labs.</span></a></li>
-      <li><time datetime="2026-12-23">23 December</time><a href="/models/"><span class="new-dot" style="background:var(--c-mint)"></span><b>Models, in kit form</b><span class="new-text">Fifty-eight open models taken apart and weighed. New: a layer you rebuild by scrolling, a chart of every part in every kit, and 20 live labs.</span></a></li>
     </ol>
     <details class="new-more"><summary>Earlier</summary>
     <ol class="new-list">
+      <li><time datetime="2026-12-23">23 December</time><a href="/models/"><span class="new-dot" style="background:var(--c-mint)"></span><b>Models, in kit form</b><span class="new-text">Fifty-eight open models taken apart and weighed. New: a layer you rebuild by scrolling, a chart of every part in every kit, and 20 live labs.</span></a></li>
       <li><time datetime="2026-12-23">23 December</time><a href="/nvidia/"><span class="new-dot" style="background:var(--c-ink)"></span><b>NVIDIA, taken apart</b><span class="new-text">One drawing zooms from a single multiplication to a hall of racks. New: every die on one wall, at one scale or at life size, and 22 live labs.</span></a></li>
       <li><time datetime="2026-12-23">23 December</time><a href="/inference/"><span class="new-dot" style="background:var(--c-butter)"></span><b>Inference, rebuilt from the ground up</b><span class="new-text">Seventeen chapters follow one question through seven floors of software. New: a ride-through Big Picture, a map of 28 tools and 18 live labs.</span></a></li>
       <li><time datetime="2026-12-22">22 December</time><a href="/evals/multimodal_evals.html"><span class="new-dot" style="background:var(--c-peach)"></span><b>Multimodal evals join the table</b><span class="new-text">The periodic table of evals now covers five dimensions and 70 cards, with images, video and documents in a dimension of their own.</span></a></li>
@@ -2703,76 +2704,70 @@ const repos = [
     ]
   },
   {
-    id:'chips', label:'Chips', color:'sand', status:'live',
-    blurb:'From sand to supercomputers — the silicon behind every optimization decision',
+    id:'chips', label:'Chips', color:'sand', status:'live', updatedUntil:'2027-01-22',
+    blurb:'From one switch to a hall full of chips: how silicon counts, remembers and waits, and why that decides how fast a model runs',
     url:'https://divine-benevolence.github.io/chips/',
     base:'https://divine-benevolence.github.io/chips/',
     groups:[
-      {name:'Foundations — What Is a Chip?',chs:[
-        {n:'01',t:'What Is a Chip?',u:'01_what_is_a_chip',d:'sand → silicon → transistors, the MOSFET, Moore’s Law'},
-        {n:'02',t:'Transistors to Logic',u:'02_transistors_to_logic',d:'Boolean algebra, gates, flip-flops, the ALU'},
-        {n:'03',t:'Number Representation',u:'03_number_representation',d:'two’s complement, fixed vs floating point, IEEE-754'},
-        {n:'04',t:'Anatomy of a Processor',u:'04_anatomy_of_a_processor',d:'von Neumann vs Harvard, datapath, the clock, pipelining'},
-        {n:'05',t:'Instruction Sets',u:'05_instruction_sets',d:'ISA vs microarchitecture, RISC vs CISC, x86/ARM/RISC-V'},
-        {n:'06',t:'Languages & Nomenclature',u:'06_languages_and_nomenclature',d:'firmware, microcode, Verilog/VHDL, HLS, CUDA, Triton'},
-        {n:'07',t:'Types of Chips — Taxonomy',u:'07_types_of_chips_taxonomy',d:'CPU/GPU/TPU/NPU/DSP/ISP/FPGA/ASIC/SoC in one map'},
+      {name:'Foundations',chs:[
+        {n:'01',t:'What is a chip?',u:'01_what_is_a_chip',d:'billions of switches on a sliver of silicon'},
+        {n:'02',t:'From switches to arithmetic',u:'02_transistors_to_logic',d:'gates, adders, and the multiply-add that every model runs on'},
+        {n:'03',t:'Numbers as bits',u:'03_number_representation',d:'how a row of on and off becomes −3 or 0.1'},
+        {n:'04',t:'Inside a processor',u:'04_anatomy_of_a_processor',d:'fetch, decode, do, write back, and overlap it all'},
+        {n:'05',t:'Instruction sets',u:'05_instruction_sets',d:'the promise between software and silicon'},
+        {n:'06',t:'Names for every layer',u:'06_languages_and_nomenclature',d:'from Python to CUDA to Verilog to photomask'},
+        {n:'07',t:'A family tree of chips',u:'07_types_of_chips_taxonomy',d:'nine answers to one question about how to spend silicon'},
       ]},
-      {name:'Parallelism, Memory & Movement',chs:[
-        {n:'08',t:'Parallel Processing',u:'08_parallel_processing',d:'ILP, SIMD/SIMT, multicore, Flynn, Amdahl vs Gustafson'},
-        {n:'09',t:'Memory Types',u:'09_memory_types',d:'registers, SRAM, DRAM, DDR/GDDR/HBM — latency & bandwidth'},
-        {n:'10',t:'Memory Management',u:'10_memory_management',d:'virtual memory, MMU/TLB, cache coherence, NUMA'},
-        {n:'11',t:'Memory Wall & Bandwidth',u:'11_memory_wall_and_bandwidth',d:'roofline, arithmetic intensity — why bandwidth bounds ML'},
-        {n:'12',t:'Buses & Interconnects',u:'12_buses_and_interconnects',d:'NoC, AXI, PCIe, CXL, NVLink, UALink — topologies'},
-        {n:'13',t:'Reliability & Fault Tolerance',u:'13_reliability_and_fault_tolerance',d:'ECC, RAS, soft errors, silent data corruption'},
+      {name:'Moving data',chs:[
+        {n:'08',t:'Many hands',u:'08_parallel_processing',d:'doing more at once, because going faster stopped working'},
+        {n:'09',t:'Kinds of memory',u:'09_memory_types',d:'small and fast, or large and slow'},
+        {n:'10',t:'Finding your bytes',u:'10_memory_management',d:'addresses, caches, and keeping copies honest'},
+        {n:'11',t:'The memory wall',u:'11_memory_wall_and_bandwidth',d:'the chip can calculate faster than it can be fed'},
+        {n:'12',t:'Wires between things',u:'12_buses_and_interconnects',d:'from a millimetre of metal to a kilometre of glass'},
+        {n:'13',t:'When bits flip',u:'13_reliability_and_fault_tolerance',d:'error codes, checkpoints, and the faults nobody notices'},
       ]},
-      {name:'The Chips Themselves',chs:[
-        {n:'14',t:'CPUs',u:'14_cpus',d:'out-of-order superscalar cores, branch prediction, caches'},
-        {n:'15',t:'GPUs',u:'15_gpus',d:'SIMT, SMs, warps, tensor cores — why GPUs won ML'},
-        {n:'16',t:'TPUs & Systolic Arrays',u:'16_tpus_and_systolic_arrays',d:'systolic arrays, matrix units, TPU v1 → Trillium'},
-        {n:'17',t:'NPUs & Edge AI',u:'17_npus_and_edge_ai',d:'Apple Neural Engine, Qualcomm Hexagon, Renesas DRP-AI'},
-        {n:'18',t:'DSPs',u:'18_dsps',d:'MAC units, VLIW, signal-processing pipelines'},
-        {n:'19',t:'ISPs',u:'19_isps',d:'image signal processors and the camera pipeline'},
-        {n:'20',t:'FPGAs',u:'20_fpgas',d:'LUTs, reconfigurable fabric, AI on FPGA'},
-        {n:'21',t:'ASICs',u:'21_asics',d:'the FPGA→ASIC spectrum, NRE, the AI-ASIC boom'},
-        {n:'22',t:'SoCs',u:'22_socs',d:'integration, chiplets, heterogeneous compute, Apple M-series'},
+      {name:'The chips themselves',chs:[
+        {n:'14',t:'CPUs',u:'14_cpus',d:'one job after the other, as fast as physics allows'},
+        {n:'15',t:'GPUs',u:'15_gpus',d:'thousands of simple workers who never wait'},
+        {n:'16',t:'TPUs and systolic arrays',u:'16_tpus_and_systolic_arrays',d:'numbers that march through a grid'},
+        {n:'17',t:'NPUs',u:'17_npus_and_edge_ai',d:'AI on a battery'},
+        {n:'18',t:'DSPs',u:'18_dsps',d:'sound and signals, exactly on time'},
+        {n:'19',t:'ISPs',u:'19_isps',d:'how a camera chip turns dots into a photograph'},
+        {n:'20',t:'FPGAs',u:'20_fpgas',d:'a chip you can rewire after you bought it'},
+        {n:'21',t:'ASICs',u:'21_asics',d:'one job, no compromise, and a very large bill first'},
+        {n:'22',t:'Systems on a chip',u:'22_socs',d:'a whole computer in one piece'},
       ]},
-      {name:'Datatypes',chs:[
-        {n:'23',t:'Number Formats Deep Dive',u:'23_number_formats_deep_dive',d:'FP32→FP4, INT8→INT1, microscaling (MXFP, NVFP4)'},
-        {n:'24',t:'Datatypes & Silicon',u:'24_datatypes_and_silicon',d:'how a format reshapes the multiplier and tensor core'},
+      {name:'Number formats',chs:[
+        {n:'23',t:'Every number format',u:'23_number_formats_deep_dive',d:'FP32 to FP4, and what each bit buys'},
+        {n:'24',t:'What a bit costs in silicon',u:'24_datatypes_and_silicon',d:'half the digits, a quarter of the multiplier'},
       ]},
-      {name:'Optimization — Hardware View',chs:[
-        {n:'25',t:'Quantization — Hardware View',u:'25_quantization_hardware_view',d:'how low precision saves area, power and bandwidth'},
-        {n:'26',t:'Sparsity — Hardware View',u:'26_sparsity_hardware_view',d:'structured 2:4 sparsity, sparse tensor cores, real limits'},
+      {name:'Doing less work',chs:[
+        {n:'25',t:'Quantization',u:'25_quantization_hardware_view',d:'fewer bits always save space, and only sometimes time'},
+        {n:'26',t:'Sparsity',u:'26_sparsity_hardware_view',d:'skipping zeros is harder than it sounds'},
       ]},
-      {name:'From Hardware to Usage',chs:[
-        {n:'27',t:'Why GPUs Won AI',u:'27_why_gpus_won_ai',d:'GPU parallelism mapped onto neural-net math'},
-        {n:'28',t:'Multi-GPU & Distributed Training',u:'28_multi_gpu_and_distributed_training',d:'DP/TP/PP/EP, FSDP, ZeRO — why 70B won’t fit on one GPU'},
-        {n:'29',t:'Memory Hierarchy in Action',u:'29_memory_hierarchy_in_action',d:'how memory limits drive KV-cache, batching, offloading'},
-        {n:'30',t:'Datatypes Drive Optimization',u:'30_datatypes_drive_optimization_choices',d:'when INT8, when FP8, when 2:4 sparsity'},
+      {name:'From chip to model',chs:[
+        {n:'27',t:'Why GPUs won',u:'27_why_gpus_won_ai',d:'games, matrices, and a bet on software'},
+        {n:'28',t:'Many chips, one model',u:'28_multi_gpu_and_distributed_training',d:'where to cut, and what then has to travel'},
+        {n:'29',t:'Serving a language model',u:'29_memory_hierarchy_in_action',d:'weights, notes and batches fight for the same gigabytes'},
+        {n:'30',t:'Choosing a format',u:'30_datatypes_drive_optimization_choices',d:'which of three things are you short of?'},
       ]},
-      {name:'Design, Verification & Test',chs:[
-        {n:'31',t:'Chip Design Flow',u:'31_chip_design_flow',d:'spec → RTL → synthesis → place & route → tapeout'},
-        {n:'32',t:'Verification & Validation',u:'32_chip_verification_and_validation',d:'simulation, UVM, formal, coverage, DFT, post-silicon'},
+      {name:'Designing one',chs:[
+        {n:'31',t:'From idea to mask',u:'31_chip_design_flow',d:'specification, code, gates, polygons'},
+        {n:'32',t:'Finding the bug first',u:'32_chip_verification_and_validation',d:'more people check a chip than design it'},
       ]},
-      {name:'The Industry',chs:[
-        {n:'33',t:'Design-Paradigm Wars',u:'33_design_paradigm_wars',d:'NVIDIA vs AMD vs Intel vs ARM — how the lead changed hands'},
-        {n:'34',t:'Generational Improvements',u:'34_generational_improvements',d:'process nodes, bandwidth growth, tabulated family histories'},
-        {n:'35',t:'Where the Industry Is Headed',u:'35_where_the_industry_is_headed',d:'chiplets, 3D stacking, CXL, co-packaged optics, post-Moore'},
+      {name:'The industry',chs:[
+        {n:'33',t:'NVIDIA, AMD, Intel, Arm',u:'33_design_paradigm_wars',d:'four companies, four bets'},
+        {n:'34',t:'Reading a new generation',u:'34_generational_improvements',d:'which part of “four times faster” is for you?'},
+        {n:'35',t:'What comes next',u:'35_where_the_industry_is_headed',d:'stacking, light, and memory that calculates'},
       ]},
       {name:'Appendices',chs:[
-        {n:'A',t:'How Chips Are Made',u:'appendix_a_how_chips_are_made',d:'wafer → fab → EUV → etch → packaging → test, yield & binning'},
-        {n:'B',t:'Foundry Ecosystem',u:'appendix_b_foundry_ecosystem',d:'TSMC/Samsung/Intel, the fabless model, EDA tools, IP cores'},
-        {n:'C',t:'Photonics',u:'appendix_c_photonics',d:'silicon photonics, co-packaged optics, optical compute'},
-        {n:'D',t:'Power & Thermals',u:'appendix_d_power_and_thermals',d:'power delivery, DVFS, cooling, performance-per-watt'},
-        {n:'E',t:'Packaging & Integration',u:'appendix_e_packaging',d:'2.5D/3D, CoWoS, interposers, HBM stacking, chiplets/UCIe'},
-        {n:'F',t:'Glossary',u:'appendix_f_glossary',d:'every acronym and term in one place'},
-        {n:'G',t:'Resources',u:'appendix_g_resources',d:'books, courses, channels, blogs, papers, podcasts'},
-        {n:'H',t:'The Life of a Running Computer',u:'appendix_h_how_a_computer_runs',d:'power-on, interrupts, the scheduler, what “idle” really is'},
-        {n:'I',t:'Caches & the Memory Zoo',u:'appendix_i_memory_and_caches',d:'L1–L3, SRAM, DRAM, HBM, NAND, MRAM — where every bit lives and why'},
-      ]},
-      {name:'Interactive',chs:[
-        {n:'MAP',t:'Accelerator Atlas',u:'atlas',d:'26 accelerators on one roofline chart: bandwidth against throughput'},
-        {n:'LAB',t:'Interactive Labs',u:'labs',d:'nine instruments: roofline, bit explorer, will-it-fit, systolic array'},
+        {n:'A',t:'How chips are made',u:'appendix_a_how_chips_are_made',d:'sand, light, and a few hundred steps in clean air'},
+        {n:'B',t:'Who makes what',u:'appendix_b_foundry_ecosystem',d:'the few firms that everybody depends on'},
+        {n:'C',t:'Light instead of wires',u:'appendix_c_photonics',d:'why optics is moving into the package'},
+        {n:'D',t:'Power and heat',u:'appendix_d_power_and_thermals',d:'a thousand amperes in, a thousand watts out'},
+        {n:'E',t:'Packaging',u:'appendix_e_packaging',d:'many small dies pretending to be one large one'},
+        {n:'H',t:'What a computer does all day',u:'appendix_h_how_a_computer_runs',d:'mostly, it sleeps'},
+        {n:'I',t:'Caches and the memory zoo',u:'appendix_i_memory_and_caches',d:'how a small memory pretends to be a large one'},
       ]},
     ]
   },
@@ -3675,12 +3670,12 @@ const stops = {
   'inf-run':     { repo:'inference', chs:['01','02','03','04','05','06','07','08'], name:'How an answer is made', can:'follow a request through prefill, the KV cache, batching and the engine down to the kernel' },
   'inf-serve':   { repo:'inference', chs:['09','10','11','12','13','14','15','16','17'], name:'Formats, chips & serving', can:'package, serve and deploy a quantized model — to a cluster or a microcontroller' },
   /* chips */
-  'chips-found': { repo:'chips', groups:['Foundations — What Is a Chip?'], name:'What a chip is', can:'go from transistors and logic to an instruction set and a processor' },
-  'chips-mem':   { repo:'chips', groups:['Parallelism, Memory & Movement'], name:'Parallelism & memory', can:'explain the memory wall, bandwidth and interconnects' },
-  'chips-zoo':   { repo:'chips', groups:['The Chips Themselves'], name:'CPUs, GPUs, TPUs, NPUs', can:'compare every class of chip and what each is good at' },
-  'chips-dt':    { repo:'chips', groups:['Datatypes','Optimization — Hardware View'], name:'Datatypes in silicon', can:'see why number formats and sparsity are hardware decisions' },
-  'chips-usage': { repo:'chips', groups:['From Hardware to Usage'], name:'Hardware meets workload', can:'connect the memory hierarchy and datatypes to training and inference speed' },
-  'chips-ind':   { repo:'chips', groups:['Design, Verification & Test','The Industry'], name:'Design & the industry', can:'follow a chip from design and verification to the market' },
+  'chips-found': { repo:'chips', groups:['Foundations'], name:'What a chip is', can:'go from transistors and logic to an instruction set and a processor' },
+  'chips-mem':   { repo:'chips', groups:['Moving data'], name:'Parallelism & memory', can:'explain the memory wall, bandwidth and interconnects' },
+  'chips-zoo':   { repo:'chips', groups:['The chips themselves'], name:'CPUs, GPUs, TPUs, NPUs', can:'compare every class of chip and what each is good at' },
+  'chips-dt':    { repo:'chips', groups:['Number formats','Doing less work'], name:'Datatypes in silicon', can:'see why number formats and sparsity are hardware decisions' },
+  'chips-usage': { repo:'chips', groups:['From chip to model'], name:'Hardware meets workload', can:'connect the memory hierarchy and datatypes to training and inference speed' },
+  'chips-ind':   { repo:'chips', groups:['Designing one','The industry'], name:'Design & the industry', can:'follow a chip from design and verification to the market' },
   /* nvidia */
   'nv-found':    { repo:'nvidia', chs:['01','02','03','04'], name:'GPUs & CUDA', can:'explain SMs, warps and the roofline, and write a CUDA kernel' },
   'nv-stack':    { repo:'nvidia', chs:['05','06','07','12'], name:'NVIDIA software stack', can:'pick the right library, and speed a model up in the right order' },
