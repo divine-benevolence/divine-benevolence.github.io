@@ -1,4 +1,5 @@
 [
+  { "date": "2026-12-23", "guide": "NVIDIA", "color": "ink", "title": "NVIDIA, taken apart", "text": "One drawing zooms from a single multiplication to a hall of racks. New: every die on one wall, at one scale or at life size, and 22 live labs.", "url": "/nvidia/" },
   { "date": "2026-12-23", "guide": "Inference", "color": "butter", "title": "Inference, rebuilt from the ground up", "text": "Seventeen chapters follow one question through seven floors of software. New: a ride-through Big Picture, a map of 28 tools and 18 live labs.", "url": "/inference/" },
   { "date": "2026-12-22", "guide": "Evals", "color": "peach", "title": "Multimodal evals join the table", "text": "The periodic table of evals now covers five dimensions and 70 cards, with images, video and documents in a dimension of their own.", "url": "/evals/multimodal_evals.html" },
   { "date": "2026-12-22", "guide": "Quantization", "color": "mint", "title": "The Big Picture, now narrated", "text": "Scroll through quantization from one weight to a served model, or watch it as a video.", "url": "/quantization/big_picture.html" },

@@ -189,40 +189,41 @@ Pixels to predictions — CV tasks, architectures, optimization, deployment
 ---
 
 <details>
-<summary><kbd>NVIDIA</kbd> &nbsp;·&nbsp; 15 chapters &nbsp;<a href="https://divine-benevolence.github.io/nvidia/">↗</a></summary>
+<summary><kbd>NVIDIA</kbd> &nbsp;·&nbsp; 16 chapters &nbsp;<a href="https://divine-benevolence.github.io/nvidia/">↗</a></summary>
 <br>
 
-Silicon to supercomputers — GPUs, CUDA, interconnects, data centers
+One chip, taken apart — from a single multiplier to a cabinet of 72 GPUs and its electricity bill
 
-**Foundations**
+**The chip**
 
-`01` [GPU Fundamentals](https://divine-benevolence.github.io/nvidia/01_gpu_fundamentals) · CPU vs GPU, data types, memory hierarchy, roofline model  
-`02` [GPU Microarchitecture](https://divine-benevolence.github.io/nvidia/02_gpu_microarchitecture) · Streaming Multiprocessors, Tensor Cores, warp execution  
-`03` [CUDA Programming](https://divine-benevolence.github.io/nvidia/03_cuda_programming) · kernels, memory management, streams, Python bindings
+`01` [Why a GPU](https://divine-benevolence.github.io/nvidia/01_gpu_fundamentals) · many slow workers against one fast one, and the roofline  
+`02` [Inside one SM](https://divine-benevolence.github.io/nvidia/02_gpu_microarchitecture) · warps, tensor cores, occupancy, five kinds of memory  
+`03` [Ten years of chips](https://divine-benevolence.github.io/nvidia/08_gpu_generations) · Pascal to Rubin, one yardstick at a time
 
-**Software Stack**
+**The software**
 
-`04` [NVIDIA Libraries](https://divine-benevolence.github.io/nvidia/04_nvidia_libraries) · cuBLAS, cuDNN, NCCL, CUTLASS, cuSPARSE  
-`05` [Optimization Stack](https://divine-benevolence.github.io/nvidia/05_optimization_stack) · TensorRT, TensorRT-LLM, ModelOpt, Triton Inference Server  
-`06` [NVIDIA Models](https://divine-benevolence.github.io/nvidia/06_nvidia_models) · Nemotron, Alpamayo, NeMo, ASR/TTS, NIM microservices
+`04` [Writing CUDA](https://divine-benevolence.github.io/nvidia/03_cuda_programming) · four listings that compile: kernels, tiles, streams, Python  
+`05` [The library shelf](https://divine-benevolence.github.io/nvidia/04_nvidia_libraries) · cuBLAS, cuDNN, CCCL, NCCL, CUTLASS, and when to reach for each  
+`06` [Making a model fast](https://divine-benevolence.github.io/nvidia/05_optimization_stack) · eight steps, cheapest first, from the profiler to a kernel  
+`07` [Small numbers](https://divine-benevolence.github.io/nvidia/14_quantization) · FP32 to NVFP4, scales, outliers, ModelOpt
 
-**Scaling**
+**Many chips as one**
 
-`07` [Parallelism on GPUs](https://divine-benevolence.github.io/nvidia/07_parallelism) · data, tensor, pipeline, expert parallelism, ZeRO  
-`08` [GPU Generations](https://divine-benevolence.github.io/nvidia/08_gpu_generations) · GeForce 30→50, H100, H200, B200 — features & VRAM  
-`09` [NVIDIA CPUs](https://divine-benevolence.github.io/nvidia/09_nvidia_cpus) · Grace CPU, Grace Hopper Superchip, ARM in data center
+`08` [Splitting the work](https://divine-benevolence.github.io/nvidia/07_parallelism) · data, tensor, pipeline and expert parallelism, ZeRO, ring all-reduce  
+`09` [The wires between](https://divine-benevolence.github.io/nvidia/10_multi_gpu_interconnects) · NVLink, NVSwitch, PCIe, InfiniBand, Ethernet  
+`10` [Grace and Vera](https://divine-benevolence.github.io/nvidia/09_nvidia_cpus) · the CPUs beside the GPU, and the coherent link that explains them  
+`11` [The rack is the computer](https://divine-benevolence.github.io/nvidia/11_data_center_architectures) · NVL72, power, water, and what a hall needs
 
-**Infrastructure & Economics**
+**The business**
 
-`10` [Multi-GPU Interconnects](https://divine-benevolence.github.io/nvidia/10_multi_gpu_interconnects) · NVLink, NVSwitch, PCIe, InfiniBand  
-`11` [Data Center Architectures](https://divine-benevolence.github.io/nvidia/11_data_center_architectures) · DGX, HGX, SuperPOD, DGX Cloud, full rack design  
-`12` [GPU Economics & Tokenomics](https://divine-benevolence.github.io/nvidia/12_gpu_economics) · cost per token, TCO analysis, cloud vs on-prem  
-`13` [ASICs & GPU Competitors](https://divine-benevolence.github.io/nvidia/13_asics_and_competitors) · Cerebras, Groq, Google TPU, Intel Gaudi
+`12` [NVIDIA’s own models](https://divine-benevolence.github.io/nvidia/06_nvidia_models) · Nemotron, NeMo, NIM, and why a chip maker gives models away  
+`13` [What it costs](https://divine-benevolence.github.io/nvidia/12_gpu_economics) · rent or buy, utilisation, cost per million tokens  
+`14` [The rivals](https://divine-benevolence.github.io/nvidia/13_asics_and_competitors) · TPU, Trainium, AMD, Groq, Cerebras, and the cost of leaving
 
 **Appendices**
 
-`A` Company History & Timeline *(planned)* · from a Denny’s booth (1993) to $3T market cap  
-`B` Future Roadmap *(planned)* · Rubin, Vera, photonic interconnects, quantum
+`A` [From a diner to data centres](https://divine-benevolence.github.io/nvidia/appendix_a_company_history) · thirty-three years in twelve moments  
+`B` [What comes next](https://divine-benevolence.github.io/nvidia/appendix_b_future_roadmap) · Rubin Ultra, Feynman, and what has already slipped
 
 </details>
 

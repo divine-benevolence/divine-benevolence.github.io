@@ -1957,13 +1957,14 @@ html[data-theme="dark"] .swatches label { background: var(--acc-d); }
     </div>
     <!-- updates:start (written by scripts/build-feeds.js from assets/updates.json) -->
     <ol class="new-list">
+      <li><time datetime="2026-12-23">23 December</time><a href="/nvidia/"><span class="new-dot" style="background:var(--c-ink)"></span><b>NVIDIA, taken apart</b><span class="new-text">One drawing zooms from a single multiplication to a hall of racks. New: every die on one wall, at one scale or at life size, and 22 live labs.</span></a></li>
       <li><time datetime="2026-12-23">23 December</time><a href="/inference/"><span class="new-dot" style="background:var(--c-butter)"></span><b>Inference, rebuilt from the ground up</b><span class="new-text">Seventeen chapters follow one question through seven floors of software. New: a ride-through Big Picture, a map of 28 tools and 18 live labs.</span></a></li>
       <li><time datetime="2026-12-22">22 December</time><a href="/evals/multimodal_evals.html"><span class="new-dot" style="background:var(--c-peach)"></span><b>Multimodal evals join the table</b><span class="new-text">The periodic table of evals now covers five dimensions and 70 cards, with images, video and documents in a dimension of their own.</span></a></li>
       <li><time datetime="2026-12-22">22 December</time><a href="/quantization/big_picture.html"><span class="new-dot" style="background:var(--c-mint)"></span><b>The Big Picture, now narrated</b><span class="new-text">Scroll through quantization from one weight to a served model, or watch it as a video.</span></a></li>
-      <li><time datetime="2026-12-22">22 December</time><a href="/blog/superpowers-how-to/"><span class="new-dot" style="background:var(--c-sky)"></span><b>Superpowers: How To</b><span class="new-text">A safety card for nineteen things AI models have learned to do, with the tensor shapes left on.</span></a></li>
     </ol>
     <details class="new-more"><summary>Earlier</summary>
     <ol class="new-list">
+      <li><time datetime="2026-12-22">22 December</time><a href="/blog/superpowers-how-to/"><span class="new-dot" style="background:var(--c-sky)"></span><b>Superpowers: How To</b><span class="new-text">A safety card for nineteen things AI models have learned to do, with the tensor shapes left on.</span></a></li>
       <li><time datetime="2026-12-22">22 December</time><a href="/training/"><span class="new-dot" style="background:var(--c-periwinkle)"></span><b>Training models that see and act</b><span class="new-text">Part VII covers training and evaluating multimodal models and agents.</span></a></li>
       <li><time datetime="2026-12-20">20 December</time><a href="/reinforcement-learning/"><span class="new-dot" style="background:var(--c-peach)"></span><b>Reinforcement Learning opens</b><span class="new-text">A pathway of 21 steps from zero, then 22 field-guide chapters, for people who train models.</span></a></li>
       <li><time datetime="2026-12-17">17 December</time><a href="/books/"><span class="new-dot" style="background:var(--c-sand)"></span><b>The reading room</b><span class="new-text">Books I have read, on a walnut wall: chapters, highlights and my own take.</span></a></li>
@@ -2601,35 +2602,36 @@ const repos = [
     ]
   },
   {
-    id:'nvidia', label:'NVIDIA', color:'ink', status:'live',
-    blurb:'Silicon to supercomputers — GPUs, CUDA, interconnects, data centers',
+    id:'nvidia', label:'NVIDIA', color:'ink', status:'live', updatedUntil:'2027-01-22',
+    blurb:'One chip, taken apart — from a single multiplier to a cabinet of 72 GPUs and its electricity bill',
     url:'https://divine-benevolence.github.io/nvidia/',
     base:'https://divine-benevolence.github.io/nvidia/',
     groups:[
-      {name:'Foundations',chs:[
-        {n:'01',t:'GPU Fundamentals',u:'01_gpu_fundamentals',d:'CPU vs GPU, data types, memory hierarchy, roofline model'},
-        {n:'02',t:'GPU Microarchitecture',u:'02_gpu_microarchitecture',d:'Streaming Multiprocessors, Tensor Cores, warp execution'},
-        {n:'03',t:'CUDA Programming',u:'03_cuda_programming',d:'kernels, memory management, streams, Python bindings'},
+      {name:'The chip',chs:[
+        {n:'01',t:'Why a GPU',u:'01_gpu_fundamentals',d:'many slow workers against one fast one, and the roofline'},
+        {n:'02',t:'Inside one SM',u:'02_gpu_microarchitecture',d:'warps, tensor cores, occupancy, five kinds of memory'},
+        {n:'03',t:'Ten years of chips',u:'08_gpu_generations',d:'Pascal to Rubin, one yardstick at a time'},
       ]},
-      {name:'Software Stack',chs:[
-        {n:'04',t:'NVIDIA Libraries',u:'04_nvidia_libraries',d:'cuBLAS, cuDNN, NCCL, CUTLASS, cuSPARSE'},
-        {n:'05',t:'Optimization Stack',u:'05_optimization_stack',d:'TensorRT, TensorRT-LLM, ModelOpt, Triton Inference Server'},
-        {n:'06',t:'NVIDIA Models',u:'06_nvidia_models',d:'Nemotron, Alpamayo, NeMo, ASR/TTS, NIM microservices'},
+      {name:'The software',chs:[
+        {n:'04',t:'Writing CUDA',u:'03_cuda_programming',d:'four listings that compile: kernels, tiles, streams, Python'},
+        {n:'05',t:'The library shelf',u:'04_nvidia_libraries',d:'cuBLAS, cuDNN, CCCL, NCCL, CUTLASS, and when to reach for each'},
+        {n:'06',t:'Making a model fast',u:'05_optimization_stack',d:'eight steps, cheapest first, from the profiler to a kernel'},
+        {n:'07',t:'Small numbers',u:'14_quantization',d:'FP32 to NVFP4, scales, outliers, ModelOpt'},
       ]},
-      {name:'Scaling',chs:[
-        {n:'07',t:'Parallelism on GPUs',u:'07_parallelism',d:'data, tensor, pipeline, expert parallelism, ZeRO'},
-        {n:'08',t:'GPU Generations',u:'08_gpu_generations',d:'GeForce 30→50, H100, H200, B200 — features & VRAM'},
-        {n:'09',t:'NVIDIA CPUs',u:'09_nvidia_cpus',d:'Grace CPU, Grace Hopper Superchip, ARM in data center'},
+      {name:'Many chips as one',chs:[
+        {n:'08',t:'Splitting the work',u:'07_parallelism',d:'data, tensor, pipeline and expert parallelism, ZeRO, ring all-reduce'},
+        {n:'09',t:'The wires between',u:'10_multi_gpu_interconnects',d:'NVLink, NVSwitch, PCIe, InfiniBand, Ethernet'},
+        {n:'10',t:'Grace and Vera',u:'09_nvidia_cpus',d:'the CPUs beside the GPU, and the coherent link that explains them'},
+        {n:'11',t:'The rack is the computer',u:'11_data_center_architectures',d:'NVL72, power, water, and what a hall needs'},
       ]},
-      {name:'Infrastructure & Economics',chs:[
-        {n:'10',t:'Multi-GPU Interconnects',u:'10_multi_gpu_interconnects',d:'NVLink, NVSwitch, PCIe, InfiniBand'},
-        {n:'11',t:'Data Center Architectures',u:'11_data_center_architectures',d:'DGX, HGX, SuperPOD, DGX Cloud, full rack design'},
-        {n:'12',t:'GPU Economics & Tokenomics',u:'12_gpu_economics',d:'cost per token, TCO analysis, cloud vs on-prem'},
-        {n:'13',t:'ASICs & GPU Competitors',u:'13_asics_and_competitors',d:'Cerebras, Groq, Google TPU, Intel Gaudi'},
+      {name:'The business',chs:[
+        {n:'12',t:'NVIDIA’s own models',u:'06_nvidia_models',d:'Nemotron, NeMo, NIM, and why a chip maker gives models away'},
+        {n:'13',t:'What it costs',u:'12_gpu_economics',d:'rent or buy, utilisation, cost per million tokens'},
+        {n:'14',t:'The rivals',u:'13_asics_and_competitors',d:'TPU, Trainium, AMD, Groq, Cerebras, and the cost of leaving'},
       ]},
       {name:'Appendices',chs:[
-        {n:'A',t:'Company History & Timeline',u:null,d:"from a Denny’s booth (1993) to $3T market cap"},
-        {n:'B',t:'Future Roadmap',u:null,d:'Rubin, Vera, photonic interconnects, quantum'},
+        {n:'A',t:'From a diner to data centres',u:'appendix_a_company_history',d:'thirty-three years in twelve moments'},
+        {n:'B',t:'What comes next',u:'appendix_b_future_roadmap',d:'Rubin Ultra, Feynman, and what has already slipped'},
       ]},
     ]
   },
@@ -3646,9 +3648,9 @@ const stops = {
   'chips-usage': { repo:'chips', groups:['From Hardware to Usage'], name:'Hardware meets workload', can:'connect the memory hierarchy and datatypes to training and inference speed' },
   'chips-ind':   { repo:'chips', groups:['Design, Verification & Test','The Industry'], name:'Design & the industry', can:'follow a chip from design and verification to the market' },
   /* nvidia */
-  'nv-found':    { repo:'nvidia', groups:['Foundations'], name:'GPUs & CUDA', can:'explain SMs, warps and the roofline, and write a CUDA kernel' },
-  'nv-stack':    { repo:'nvidia', groups:['Software Stack'], name:'NVIDIA software stack', can:'use cuBLAS, cuDNN, NCCL, TensorRT-LLM and NIM' },
-  'nv-scale':    { repo:'nvidia', groups:['Scaling','Infrastructure & Economics'], name:'Scale-out & economics', can:'design a multi-GPU system and put a price on a token' },
+  'nv-found':    { repo:'nvidia', chs:['01','02','03','04'], name:'GPUs & CUDA', can:'explain SMs, warps and the roofline, and write a CUDA kernel' },
+  'nv-stack':    { repo:'nvidia', chs:['05','06','07','12'], name:'NVIDIA software stack', can:'pick the right library, and speed a model up in the right order' },
+  'nv-scale':    { repo:'nvidia', chs:['08','09','10','11','13','14'], name:'Scale-out & economics', can:'design a multi-GPU system and put a price on a token' },
   /* vectorization */
   'vec-mental':  { repo:'vectorization', groups:['Orientation','The Mental Model'], name:'Thinking in lanes', can:'think in SIMD lanes and registers and read a vector diagram' },
   'vec-legal':   { repo:'vectorization', groups:['Legality & Profitability'], name:'When vectorizing pays', can:'judge dependences, memory traffic and roofline ceilings' },
