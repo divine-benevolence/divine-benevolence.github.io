@@ -1957,13 +1957,14 @@ html[data-theme="dark"] .swatches label { background: var(--acc-d); }
     </div>
     <!-- updates:start (written by scripts/build-feeds.js from assets/updates.json) -->
     <ol class="new-list">
+      <li><time datetime="2026-12-23">23 December</time><a href="/programming/"><span class="new-dot" style="background:var(--c-mint)"></span><b>Programming, line by line</b><span class="new-text">Six lines of Python fill four metres of paper, and one more line empties it. New: a Big Picture on one long printout, 95 ideas on 95 keys, and 20 more labs.</span></a></li>
       <li><time datetime="2026-12-23">23 December</time><a href="/chips/"><span class="new-dot" style="background:var(--c-sand)"></span><b>Chips, drawn layer by layer</b><span class="new-text">Where red crosses green, there is a switch. New: a layout editor on the front page, a Big Picture in eighteen dies, a wafer that holds the whole guide, and 33 more labs.</span></a></li>
       <li><time datetime="2026-12-23">23 December</time><a href="/design-patterns/"><span class="new-dot" style="background:var(--c-pink)"></span><b>Design Patterns, cut from cloth</b><span class="new-text">One script becomes a jacket of twelve pieces, so that the next wish touches one of them. New: a book of 44 woven swatches and 42 live labs.</span></a></li>
       <li><time datetime="2026-12-23">23 December</time><a href="/software/"><span class="new-dot" style="background:var(--c-ink)"></span><b>Software, the workshop manual</b><span class="new-text">Nine lines that work, carried from your laptop to next year at 3 a.m. New: a wall of 72 tools sorted by job, an exploded Big Picture, and 41 live labs.</span></a></li>
-      <li><time datetime="2026-12-23">23 December</time><a href="/metrics/"><span class="new-dot" style="background:var(--c-mint)"></span><b>Metrics, weighed and measured</b><span class="new-text">One crate of a hundred apples, scored fifteen ways. New: a cabinet of 76 instruments that says what each one cannot see, and 27 live labs.</span></a></li>
     </ol>
     <details class="new-more"><summary>Earlier</summary>
     <ol class="new-list">
+      <li><time datetime="2026-12-23">23 December</time><a href="/metrics/"><span class="new-dot" style="background:var(--c-mint)"></span><b>Metrics, weighed and measured</b><span class="new-text">One crate of a hundred apples, scored fifteen ways. New: a cabinet of 76 instruments that says what each one cannot see, and 27 live labs.</span></a></li>
       <li><time datetime="2026-12-23">23 December</time><a href="/models/"><span class="new-dot" style="background:var(--c-mint)"></span><b>Models, in kit form</b><span class="new-text">Fifty-eight open models taken apart and weighed. New: a layer you rebuild by scrolling, a chart of every part in every kit, and 20 live labs.</span></a></li>
       <li><time datetime="2026-12-23">23 December</time><a href="/nvidia/"><span class="new-dot" style="background:var(--c-ink)"></span><b>NVIDIA, taken apart</b><span class="new-text">One drawing zooms from a single multiplication to a hall of racks. New: every die on one wall, at one scale or at life size, and 22 live labs.</span></a></li>
       <li><time datetime="2026-12-23">23 December</time><a href="/inference/"><span class="new-dot" style="background:var(--c-butter)"></span><b>Inference, rebuilt from the ground up</b><span class="new-text">Seventeen chapters follow one question through seven floors of software. New: a ride-through Big Picture, a map of 28 tools and 18 live labs.</span></a></li>
@@ -3316,55 +3317,54 @@ const repos = [
     ]
   },
   {
-    id:'programming', label:'Programming', color:'salmon', status:'live',
-    blurb:'Bytecode to dynamic programming — Python internals, metaprogramming, algorithms',
+    id:'programming', label:'Programming', color:'salmon', status:'live', updatedUntil:'2027-01-22',
+    blurb:'What Python really does with your code, how programs can write programs, and the few ideas that turn hours into milliseconds',
     url:'https://divine-benevolence.github.io/programming/',
     base:'https://divine-benevolence.github.io/programming/',
     groups:[
-      {name:'Orientation',chs:[
-        {n:'00',t:'The Whole Subject on One Page',u:'00_grand_overview',d:'execution, expression, technique — programs and solutions are data'},
+      {name:'Start here',chs:[
+        {n:'00',t:'The whole subject on one page',u:'00_grand_overview',d:'three floors, two staircases'},
       ]},
-      {name:'How Python Executes',chs:[
-        {n:'01',t:'From Source to Bytecode',u:'01_from_source_to_bytecode',d:'tokens → PEG parser → AST → symtable → bytecode → the evaluation loop'},
-        {n:'02',t:'Objects, Names & Memory',u:'02_objects_names_and_memory',d:'names are bindings, aliasing, is vs ==, refcounting'},
-        {n:'03',t:'Scope, Closures & Binding',u:'03_scope_closures_and_binding',d:'LEGB decided at compile time, UnboundLocalError, cells, nonlocal'},
-        {n:'04',t:'The Data Model & Attribute Lookup',u:'04_the_data_model_and_attribute_lookup',d:'the exact obj.attr algorithm, C3 linearization, super(), hashing'},
-        {n:'05',t:'Iterators, Generators & Coroutines',u:'05_iterators_generators_and_coroutines',d:'for desugared, generators as suspended frames, send/yield from'},
+      {name:'How Python runs',chs:[
+        {n:'01',t:'From source to bytecode',u:'01_from_source_to_bytecode',d:'what happens between your file and the first result'},
+        {n:'02',t:'Names and things',u:'02_objects_names_and_memory',d:'a name is a label, not a box'},
+        {n:'03',t:'Where a name is looked up',u:'03_scope_closures_and_binding',d:'inside, around, module, built in'},
+        {n:'04',t:'What the dot does',u:'04_the_data_model_and_attribute_lookup',d:'one search, always in the same order'},
+        {n:'05',t:'Functions that can pause',u:'05_iterators_generators_and_coroutines',d:'one at a time, please'},
       ]},
-      {name:'Paradigms',chs:[
-        {n:'06',t:'Functional Programming',u:'06_functional_programming',d:'purity, higher-order functions, functools, immutability'},
-        {n:'07',t:'Types & Static Typing',u:'07_types_and_static_typing',d:'gradual, nominal vs structural, PEP 695 generics, variance derived'},
-        {n:'08',t:'Concurrency & Parallelism',u:'08_concurrency_and_parallelism',d:'what the GIL protects, threads vs processes, asyncio, free-threading'},
+      {name:'Ways of saying it',chs:[
+        {n:'06',t:'Functions that leave no traces',u:'06_functional_programming',d:'same question, same answer'},
+        {n:'07',t:'Saying what fits',u:'07_types_and_static_typing',d:'finding the mistake before it runs'},
+        {n:'08',t:'Many things at once',u:'08_concurrency_and_parallelism',d:'waiting is not working'},
       ]},
-      {name:'Metaprogramming',chs:[
-        {n:'09',t:'Decorators',u:'09_decorators',d:'the metaprogramming ladder, wraps, factories, ParamSpec typing'},
-        {n:'10',t:'Descriptors',u:'10_descriptors',d:'how methods bind, property/classmethod rebuilt, __set_name__'},
-        {n:'11',t:'Metaclasses & Class Creation',u:'11_metaclasses_and_class_creation',d:'class statement desugared, __prepare__, __init_subclass__ first'},
-        {n:'12',t:'Introspection, AST & Code Generation',u:'12_introspection_ast_and_codegen',d:'inspect, AST transforms, exec scoping, import hooks'},
+      {name:'Programs that write programs',chs:[
+        {n:'09',t:'One line on top',u:'09_decorators',d:'wrap a function without touching it'},
+        {n:'10',t:'Things that answer for a name',u:'10_descriptors',d:'what property really is'},
+        {n:'11',t:'How a class is made',u:'11_metaclasses_and_class_creation',d:'six hooks, and the one you want'},
+        {n:'12',t:'Programs that read programs',u:'12_introspection_ast_and_codegen',d:'code is a tree you can climb'},
       ]},
-      {name:'Algorithmic Techniques',chs:[
-        {n:'13',t:'Complexity & Cost Models',u:'13_complexity_and_cost_models',d:'asymptotics done right, amortized analysis, a measured cost model'},
-        {n:'14',t:'Recursion & Divide and Conquer',u:'14_recursion_and_divide_and_conquer',d:'recursion as induction, the master theorem, merge sort'},
-        {n:'15',t:'Dynamic Programming I — Foundations',u:'15_dynamic_programming_foundations',d:'seven-field DP recipe, memoization vs tabulation, coin change'},
-        {n:'16',t:'Dynamic Programming II — Patterns',u:'16_dynamic_programming_patterns',d:'interval, LIS in O(n log n), edit distance, bitmask; Viterbi, CTC, DTW'},
-        {n:'17',t:'Greedy Algorithms',u:'17_greedy_algorithms',d:'greedy-choice property, exchange arguments, interval scheduling'},
-        {n:'18',t:'Graph Algorithms',u:'18_graph_algorithms',d:'BFS/DFS, topological sort, Dijkstra, Bellman–Ford, union-find, MST'},
-        {n:'19',t:'Data Structure Internals',u:'19_data_structure_internals',d:'CPython\'s list, dict, set, deque, heapq from the source'},
-        {n:'20',t:'Bit Manipulation',u:'20_bit_manipulation',d:'two’s complement, lowbit tricks, subset enumeration, IEEE-754'},
+      {name:'Ways to solve it',chs:[
+        {n:'13',t:'What will it cost?',u:'13_complexity_and_cost_models',d:'when twice the data takes four times as long'},
+        {n:'14',t:'Solve it with a smaller one',u:'14_recursion_and_divide_and_conquer',d:'halve it, halve it again'},
+        {n:'15',t:'Never solve it twice',u:'15_dynamic_programming_foundations',d:'write the answer down'},
+        {n:'16',t:'Eight shapes of a table',u:'16_dynamic_programming_patterns',d:'a row, a grid, a triangle, a tree'},
+        {n:'17',t:'Take the best one now',u:'17_greedy_algorithms',d:'sometimes right, and then unbeatable'},
+        {n:'18',t:'Dots and lines',u:'18_graph_algorithms',d:'who comes before whom'},
+        {n:'19',t:'Inside lists, dicts and heaps',u:'19_data_structure_internals',d:'where your data really sits'},
+        {n:'20',t:'One number, many switches',u:'20_bit_manipulation',d:'sixty-four answers in one step'},
       ]},
-      {name:'Performance',chs:[
-        {n:'21',t:'Profiling & Optimization',u:'21_profiling_and_optimization',d:'timeit, cProfile, sampling profilers, tracemalloc'},
-        {n:'22',t:'Beyond Python',u:'22_beyond_python',d:'ctypes, Cython, Numba, mypyc, pybind11/nanobind, PyO3'},
+      {name:'Making it fast',chs:[
+        {n:'21',t:'Measure, then change',u:'21_profiling_and_optimization',d:'your guess is probably wrong'},
+        {n:'22',t:'When Python is not enough',u:'22_beyond_python',d:'crossing the border once, not a million times'},
       ]},
-      {name:'Synthesis',chs:[
-        {n:'23',t:'The Problem-Solving Playbook',u:'23_problem_solving_playbook',d:'from constraints to technique, brute → memo → table → optimize'},
+      {name:'Putting it together',chs:[
+        {n:'23',t:'A problem you have never seen',u:'23_problem_solving_playbook',d:'read, brute force, remember, tidy up'},
       ]},
       {name:'Appendices',chs:[
-        {n:'A',t:'Glossary',u:'appendix_a_glossary',d:'every term, one canonical definition'},
-        {n:'B',t:'Complexity Reference',u:'appendix_b_complexity_reference',d:'cost of every built-in operation used in the book'},
-        {n:'C',t:'DP Catalogue',u:'appendix_c_dp_catalogue',d:'every DP problem: state, transition, complexity, chapter'},
-        {n:'D',t:'Python Version Matrix',u:'appendix_d_python_versions',d:'every version-gated feature, 3.8 → 3.15'},
-        {n:'E',t:'Bibliography',u:'appendix_e_bibliography',d:'books, PEPs, source files, and a reading order'},
+        {n:'B',t:'What each operation costs',u:'appendix_b_complexity_reference',d:'append is cheap, insert is not'},
+        {n:'C',t:'Twenty-three problems, one recipe',u:'appendix_c_dp_catalogue',d:'state, step, start, order, answer'},
+        {n:'D',t:'Which Python has what',u:'appendix_d_python_versions',d:'3.8 to 3.15'},
+        {n:'E',t:'Books and a reading order',u:'appendix_e_bibliography',d:'what to read next'},
       ]},
     ]
   },
@@ -3569,9 +3569,9 @@ const directory = [
 
 const stops = {
   /* programming */
-  'prog-exec':   { repo:'programming', groups:['Orientation','How Python Executes'], name:'How Python runs', can:'explain bytecode, names, closures and the data model — why Python behaves as it does' },
-  'prog-para':   { repo:'programming', groups:['Paradigms','Metaprogramming'], name:'Paradigms & metaprogramming', can:'use typing, functional style, concurrency, decorators and descriptors on purpose' },
-  'prog-algo':   { repo:'programming', groups:['Algorithmic Techniques','Performance','Synthesis'], name:'Algorithms & performance', can:'pick a DP, greedy or graph technique and reason about its cost' },
+  'prog-exec':   { repo:'programming', groups:['Start here','How Python runs'], name:'How Python runs', can:'explain bytecode, names, closures and the data model — why Python behaves as it does' },
+  'prog-para':   { repo:'programming', groups:['Ways of saying it','Programs that write programs'], name:'Paradigms & metaprogramming', can:'use typing, functional style, concurrency, decorators and descriptors on purpose' },
+  'prog-algo':   { repo:'programming', groups:['Ways to solve it','Making it fast','Putting it together'], name:'Algorithms & performance', can:'pick a DP, greedy or graph technique and reason about its cost' },
   /* software engineering */
   'swe-found':   { repo:'software', groups:['Keep it','Trust it'], name:'Engineering foundations', can:'work in git, write tests, and keep a codebase clean and reviewable' },
   'swe-arch':    { repo:'software', groups:['Shape it'], name:'Architecture & design', can:'design APIs, packages and builds that other people can depend on' },

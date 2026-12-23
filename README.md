@@ -1012,63 +1012,62 @@ One lane to ten thousand — SIMD, batching, vmap, GPUs and matrix engines
 ---
 
 <details>
-<summary><kbd>PROGRAMMING</kbd> &nbsp;·&nbsp; 29 chapters &nbsp;<a href="https://divine-benevolence.github.io/programming/">↗</a></summary>
+<summary><kbd>PROGRAMMING</kbd> &nbsp;·&nbsp; 28 chapters &nbsp;<a href="https://divine-benevolence.github.io/programming/">↗</a></summary>
 <br>
 
-Bytecode to dynamic programming — Python internals, metaprogramming, algorithms
+What Python really does with your code, how programs can write programs, and the few ideas that turn hours into milliseconds
 
-**Orientation**
+**Start here**
 
-`00` [The Whole Subject on One Page](https://divine-benevolence.github.io/programming/00_grand_overview) · execution, expression, technique — programs and solutions are data
+`00` [The whole subject on one page](https://divine-benevolence.github.io/programming/00_grand_overview) · three floors, two staircases
 
-**How Python Executes**
+**How Python runs**
 
-`01` [From Source to Bytecode](https://divine-benevolence.github.io/programming/01_from_source_to_bytecode) · tokens → PEG parser → AST → symtable → bytecode → the evaluation loop  
-`02` [Objects, Names & Memory](https://divine-benevolence.github.io/programming/02_objects_names_and_memory) · names are bindings, aliasing, is vs ==, refcounting  
-`03` [Scope, Closures & Binding](https://divine-benevolence.github.io/programming/03_scope_closures_and_binding) · LEGB decided at compile time, UnboundLocalError, cells, nonlocal  
-`04` [The Data Model & Attribute Lookup](https://divine-benevolence.github.io/programming/04_the_data_model_and_attribute_lookup) · the exact obj.attr algorithm, C3 linearization, super(), hashing  
-`05` [Iterators, Generators & Coroutines](https://divine-benevolence.github.io/programming/05_iterators_generators_and_coroutines) · for desugared, generators as suspended frames, send/yield from
+`01` [From source to bytecode](https://divine-benevolence.github.io/programming/01_from_source_to_bytecode) · what happens between your file and the first result  
+`02` [Names and things](https://divine-benevolence.github.io/programming/02_objects_names_and_memory) · a name is a label, not a box  
+`03` [Where a name is looked up](https://divine-benevolence.github.io/programming/03_scope_closures_and_binding) · inside, around, module, built in  
+`04` [What the dot does](https://divine-benevolence.github.io/programming/04_the_data_model_and_attribute_lookup) · one search, always in the same order  
+`05` [Functions that can pause](https://divine-benevolence.github.io/programming/05_iterators_generators_and_coroutines) · one at a time, please
 
-**Paradigms**
+**Ways of saying it**
 
-`06` [Functional Programming](https://divine-benevolence.github.io/programming/06_functional_programming) · purity, higher-order functions, functools, immutability  
-`07` [Types & Static Typing](https://divine-benevolence.github.io/programming/07_types_and_static_typing) · gradual, nominal vs structural, PEP 695 generics, variance derived  
-`08` [Concurrency & Parallelism](https://divine-benevolence.github.io/programming/08_concurrency_and_parallelism) · what the GIL protects, threads vs processes, asyncio, free-threading
+`06` [Functions that leave no traces](https://divine-benevolence.github.io/programming/06_functional_programming) · same question, same answer  
+`07` [Saying what fits](https://divine-benevolence.github.io/programming/07_types_and_static_typing) · finding the mistake before it runs  
+`08` [Many things at once](https://divine-benevolence.github.io/programming/08_concurrency_and_parallelism) · waiting is not working
 
-**Metaprogramming**
+**Programs that write programs**
 
-`09` [Decorators](https://divine-benevolence.github.io/programming/09_decorators) · the metaprogramming ladder, wraps, factories, ParamSpec typing  
-`10` [Descriptors](https://divine-benevolence.github.io/programming/10_descriptors) · how methods bind, property/classmethod rebuilt, __set_name__  
-`11` [Metaclasses & Class Creation](https://divine-benevolence.github.io/programming/11_metaclasses_and_class_creation) · class statement desugared, __prepare__, __init_subclass__ first  
-`12` [Introspection, AST & Code Generation](https://divine-benevolence.github.io/programming/12_introspection_ast_and_codegen) · inspect, AST transforms, exec scoping, import hooks
+`09` [One line on top](https://divine-benevolence.github.io/programming/09_decorators) · wrap a function without touching it  
+`10` [Things that answer for a name](https://divine-benevolence.github.io/programming/10_descriptors) · what property really is  
+`11` [How a class is made](https://divine-benevolence.github.io/programming/11_metaclasses_and_class_creation) · six hooks, and the one you want  
+`12` [Programs that read programs](https://divine-benevolence.github.io/programming/12_introspection_ast_and_codegen) · code is a tree you can climb
 
-**Algorithmic Techniques**
+**Ways to solve it**
 
-`13` [Complexity & Cost Models](https://divine-benevolence.github.io/programming/13_complexity_and_cost_models) · asymptotics done right, amortized analysis, a measured cost model  
-`14` [Recursion & Divide and Conquer](https://divine-benevolence.github.io/programming/14_recursion_and_divide_and_conquer) · recursion as induction, the master theorem, merge sort  
-`15` [Dynamic Programming I — Foundations](https://divine-benevolence.github.io/programming/15_dynamic_programming_foundations) · seven-field DP recipe, memoization vs tabulation, coin change  
-`16` [Dynamic Programming II — Patterns](https://divine-benevolence.github.io/programming/16_dynamic_programming_patterns) · interval, LIS in O(n log n), edit distance, bitmask; Viterbi, CTC, DTW  
-`17` [Greedy Algorithms](https://divine-benevolence.github.io/programming/17_greedy_algorithms) · greedy-choice property, exchange arguments, interval scheduling  
-`18` [Graph Algorithms](https://divine-benevolence.github.io/programming/18_graph_algorithms) · BFS/DFS, topological sort, Dijkstra, Bellman–Ford, union-find, MST  
-`19` [Data Structure Internals](https://divine-benevolence.github.io/programming/19_data_structure_internals) · CPython's list, dict, set, deque, heapq from the source  
-`20` [Bit Manipulation](https://divine-benevolence.github.io/programming/20_bit_manipulation) · two’s complement, lowbit tricks, subset enumeration, IEEE-754
+`13` [What will it cost?](https://divine-benevolence.github.io/programming/13_complexity_and_cost_models) · when twice the data takes four times as long  
+`14` [Solve it with a smaller one](https://divine-benevolence.github.io/programming/14_recursion_and_divide_and_conquer) · halve it, halve it again  
+`15` [Never solve it twice](https://divine-benevolence.github.io/programming/15_dynamic_programming_foundations) · write the answer down  
+`16` [Eight shapes of a table](https://divine-benevolence.github.io/programming/16_dynamic_programming_patterns) · a row, a grid, a triangle, a tree  
+`17` [Take the best one now](https://divine-benevolence.github.io/programming/17_greedy_algorithms) · sometimes right, and then unbeatable  
+`18` [Dots and lines](https://divine-benevolence.github.io/programming/18_graph_algorithms) · who comes before whom  
+`19` [Inside lists, dicts and heaps](https://divine-benevolence.github.io/programming/19_data_structure_internals) · where your data really sits  
+`20` [One number, many switches](https://divine-benevolence.github.io/programming/20_bit_manipulation) · sixty-four answers in one step
 
-**Performance**
+**Making it fast**
 
-`21` [Profiling & Optimization](https://divine-benevolence.github.io/programming/21_profiling_and_optimization) · timeit, cProfile, sampling profilers, tracemalloc  
-`22` [Beyond Python](https://divine-benevolence.github.io/programming/22_beyond_python) · ctypes, Cython, Numba, mypyc, pybind11/nanobind, PyO3
+`21` [Measure, then change](https://divine-benevolence.github.io/programming/21_profiling_and_optimization) · your guess is probably wrong  
+`22` [When Python is not enough](https://divine-benevolence.github.io/programming/22_beyond_python) · crossing the border once, not a million times
 
-**Synthesis**
+**Putting it together**
 
-`23` [The Problem-Solving Playbook](https://divine-benevolence.github.io/programming/23_problem_solving_playbook) · from constraints to technique, brute → memo → table → optimize
+`23` [A problem you have never seen](https://divine-benevolence.github.io/programming/23_problem_solving_playbook) · read, brute force, remember, tidy up
 
 **Appendices**
 
-`A` [Glossary](https://divine-benevolence.github.io/programming/appendix_a_glossary) · every term, one canonical definition  
-`B` [Complexity Reference](https://divine-benevolence.github.io/programming/appendix_b_complexity_reference) · cost of every built-in operation used in the book  
-`C` [DP Catalogue](https://divine-benevolence.github.io/programming/appendix_c_dp_catalogue) · every DP problem: state, transition, complexity, chapter  
-`D` [Python Version Matrix](https://divine-benevolence.github.io/programming/appendix_d_python_versions) · every version-gated feature, 3.8 → 3.15  
-`E` [Bibliography](https://divine-benevolence.github.io/programming/appendix_e_bibliography) · books, PEPs, source files, and a reading order
+`B` [What each operation costs](https://divine-benevolence.github.io/programming/appendix_b_complexity_reference) · append is cheap, insert is not  
+`C` [Twenty-three problems, one recipe](https://divine-benevolence.github.io/programming/appendix_c_dp_catalogue) · state, step, start, order, answer  
+`D` [Which Python has what](https://divine-benevolence.github.io/programming/appendix_d_python_versions) · 3.8 to 3.15  
+`E` [Books and a reading order](https://divine-benevolence.github.io/programming/appendix_e_bibliography) · what to read next
 
 </details>
 
