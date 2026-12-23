@@ -56,7 +56,7 @@ out['sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?>
 ${pages.map(([u, d]) => `<url><loc>${SITE}${u}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`).join('\n')}
 </urlset>
 `;
-const NONE = ['model-optimization', 'vision']; /* guides that do not publish a sitemap yet */
+const NONE = ['vision']; /* guides that do not publish a sitemap yet */
 const guides = list('repos').filter(r => r.status === 'live' && r.url.startsWith(SITE)).map(r => r.url.slice(SITE.length).replace(/\//g, '')).filter(g => g && !NONE.includes(g));
 out['robots.txt'] = `# Everything here is free to read, search and index.\nUser-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n${guides.map(g => `Sitemap: ${SITE}/${g}/sitemap.xml`).join('\n')}\n`;
 

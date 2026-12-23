@@ -1957,13 +1957,14 @@ html[data-theme="dark"] .swatches label { background: var(--acc-d); }
     </div>
     <!-- updates:start (written by scripts/build-feeds.js from assets/updates.json) -->
     <ol class="new-list">
+      <li><time datetime="2026-12-23">23 December</time><a href="/model-optimization/"><span class="new-dot" style="background:var(--c-salmon)"></span><b>Model Optimization, with 14 new labs</b><span class="new-text">Hand out bits, fold three roads into one, pack ten buffers into one room. New: a lab in every chapter, summaries for a ten-year-old, and one page with all 291 sources.</span></a></li>
       <li><time datetime="2026-12-23">23 December</time><a href="/pytorch-essentials/"><span class="new-dot" style="background:var(--c-periwinkle)"></span><b>PyTorch, on tape</b><span class="new-text">Draw a digit, record, play back, adjust: a real net learns on the front page. New: 19 written chapters, a Big Picture of one training, 64 operations on one wall, and 38 labs.</span></a></li>
       <li><time datetime="2026-12-23">23 December</time><a href="/math/"><span class="new-dot" style="background:var(--c-teal)"></span><b>Mathematics, on one string</b><span class="new-text">Pull a string on the front page, let go, and hear what it is made of. New: a Big Picture that follows this one string to diffusion models, 64 formulas drawn in thread, and 37 labs.</span></a></li>
       <li><time datetime="2026-12-23">23 December</time><a href="/vectorization/"><span class="new-dot" style="background:var(--c-sky)"></span><b>Vectorization, a regatta</b><span class="new-text">Four boats race with measured times, and the longest does not always win. New: a Big Picture down one river, 44 techniques painted on 44 oars, and 28 more labs.</span></a></li>
-      <li><time datetime="2026-12-23">23 December</time><a href="/programming/"><span class="new-dot" style="background:var(--c-mint)"></span><b>Programming, line by line</b><span class="new-text">Six lines of Python fill four metres of paper, and one more line empties it. New: a Big Picture on one long printout, 95 ideas on 95 keys, and 20 more labs.</span></a></li>
     </ol>
     <details class="new-more"><summary>Earlier</summary>
     <ol class="new-list">
+      <li><time datetime="2026-12-23">23 December</time><a href="/programming/"><span class="new-dot" style="background:var(--c-mint)"></span><b>Programming, line by line</b><span class="new-text">Six lines of Python fill four metres of paper, and one more line empties it. New: a Big Picture on one long printout, 95 ideas on 95 keys, and 20 more labs.</span></a></li>
       <li><time datetime="2026-12-23">23 December</time><a href="/chips/"><span class="new-dot" style="background:var(--c-sand)"></span><b>Chips, drawn layer by layer</b><span class="new-text">Where red crosses green, there is a switch. New: a layout editor on the front page, a Big Picture in eighteen dies, a wafer that holds the whole guide, and 33 more labs.</span></a></li>
       <li><time datetime="2026-12-23">23 December</time><a href="/design-patterns/"><span class="new-dot" style="background:var(--c-pink)"></span><b>Design Patterns, cut from cloth</b><span class="new-text">One script becomes a jacket of twelve pieces, so that the next wish touches one of them. New: a book of 44 woven swatches and 42 live labs.</span></a></li>
       <li><time datetime="2026-12-23">23 December</time><a href="/software/"><span class="new-dot" style="background:var(--c-ink)"></span><b>Software, the workshop manual</b><span class="new-text">Nine lines that work, carried from your laptop to next year at 3 a.m. New: a wall of 72 tools sorted by job, an exploded Big Picture, and 41 live labs.</span></a></li>
@@ -2338,11 +2339,14 @@ const repos = [
     ]
   },
   {
-    id:'model-optimization', label:'Model Optimization', color:'salmon', status:'live', newUntil:'2027-01-01',
-    blurb:'Ninety-nine ways to make a network smaller, faster and cheaper — formats to silicon',
+    id:'model-optimization', label:'Model Optimization', color:'salmon', status:'live', updatedUntil:'2027-01-23', newUntil:'2027-01-01',
+    blurb:'120 ways to make a network smaller, faster and cheaper, from number formats to silicon',
     url:'https://divine-benevolence.github.io/model-optimization/',
     base:'https://divine-benevolence.github.io/model-optimization/',
     groups:[
+      {name:'Start here',chs:[
+        {n:'✦',t:'The Big Picture',u:'big_picture',d:'the whole field in 25 moving scenes'},
+      ]},
       {name:'Foundations',chs:[
         {n:'01',t:'The Optimization Landscape',u:'01_landscape',d:'which of memory, latency, throughput or energy binds'},
         {n:'02',t:'Number Formats',u:'02_number_formats',d:'FP32 to FP4, block floating point, OCP MX, NVFP4'},
@@ -2375,15 +2379,21 @@ const repos = [
         {n:'19',t:'Dataflow vs NPU Processing',u:'19_dataflow_vs_npu',d:'systolic overlays vs spatial dataflow, FPGAs, wafer-scale'},
       ]},
       {name:'Practice',chs:[
-        {n:'20',t:'Stacking Techniques',u:'20_stacking',d:'ordering rules, compatibility matrix, 14 recipes'},
+        {n:'20',t:'Stacking Techniques',u:'20_stacking',d:'ordering rules, compatibility matrix, 16 recipes'},
         {n:'21',t:'Toolkits & Workflows',u:'21_toolkits',d:'ModelOpt, llm-compressor, torchao, NNCF, AIMET'},
         {n:'22',t:'Evaluating & Debugging',u:'22_evaluation_debugging',d:'KL and flip rates, honest comparisons, SQNR sweeps'},
       ]},
+      {name:'Crossing Over',chs:[
+        {n:'23',t:'LLM Methods on CNNs and Back',u:'23_cross_over',d:'GPTQ, AWQ and SparseGPT measured on convolutions'},
+        {n:'24',t:'The CNN Playbook',u:'24_cnn_playbook',d:'read the network, choose the datatype, get INT8 right'},
+      ]},
       {name:'Instruments',chs:[
-        {n:'T',t:'The Table of 99 Techniques',u:'atlas',d:'filter every technique by data, model, hardware, risk'},
+        {n:'T',t:'The Table of 120 Techniques',u:'atlas',d:'filter every technique by data, model, hardware, risk'},
         {n:'F',t:'Technique Finder',u:'finder',d:'five questions in, an ordered recipe out'},
-        {n:'L',t:'The Bench',u:'labs',d:'all eleven interactive labs'},
+        {n:'D',t:'The Datatype Map',u:'datatypes',d:'which datatype each technique was made for'},
+        {n:'L',t:'The Bench',u:'labs',d:'all 25 interactive labs'},
         {n:'G',t:'Glossary',u:'glossary',d:'every term, linked to the chapter that develops it'},
+        {n:'S',t:'Sources & Further Reading',u:'sources',d:'291 papers, tools and documents'},
       ]},
     ]
   },
@@ -3623,10 +3633,10 @@ const stops = {
   'q-llm':       { repo:'quantization', groups:['LLM Quantization','Formats'], name:'Quantizing LLMs', can:'apply GPTQ, AWQ, SmoothQuant and rotations — and read GGUF' },
   'q-kern':      { repo:'quantization', groups:['Frameworks & Kernels','Practice'], name:'Kernels & hands-on', can:'run a quantized matmul end to end and debug it' },
   /* model optimization */
-  'mo-found':    { repo:'model-optimization', groups:['Foundations'], name:'The optimization landscape', can:'place formats, quantization and calibration on one map' },
+  'mo-found':    { repo:'model-optimization', groups:['Start here','Foundations'], name:'The optimization landscape', can:'place formats, quantization and calibration on one map' },
   'mo-ptq':      { repo:'model-optimization', groups:['Post-Training Quantization','Training-Aware Compression'], name:'PTQ & training-aware', can:'pick PTQ, QAT, distillation or QLoRA for a given budget' },
   'mo-sparse':   { repo:'model-optimization', groups:['Sparsity & Pruning','Architecture'], name:'Sparsity & architecture', can:'prune, factorize and re-parameterize a network' },
-  'mo-comp':     { repo:'model-optimization', groups:['Compilers & Hardware','Practice','Instruments'], name:'Compilers & stacking', can:'stack techniques and lower a graph onto an NPU' },
+  'mo-comp':     { repo:'model-optimization', groups:['Compilers & Hardware','Practice','Crossing Over','Instruments'], name:'Compilers & stacking', can:'stack techniques and lower a graph onto an NPU' },
   /* reinforcement learning */
   'rl-found':    { repo:'reinforcement-learning', groups:['Pathway · Start here','Pathway A · The loop','Pathway B · Solving it with tables','Foundations'], name:'RL from zero', can:'explain the agent–environment loop, returns, values and the Bellman equation, and run Q-learning on a gridworld' },
   'rl-deep':     { repo:'reinforcement-learning', groups:['Pathway C · Going deep','Deep RL'], name:'Deep RL & PPO', can:'train a DQN on pixels and read policy gradients, actor-critic and PPO term by term' },

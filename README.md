@@ -1161,10 +1161,14 @@ The affine map to the accelerator — PTQ, QAT, GPTQ, AWQ, FP4, GGUF and kernels
 ---
 
 <details>
-<summary><kbd>MODEL OPTIMIZATION</kbd> &nbsp;·&nbsp; 26 chapters &nbsp;<a href="https://divine-benevolence.github.io/model-optimization/">↗</a></summary>
+<summary><kbd>MODEL OPTIMIZATION</kbd> &nbsp;·&nbsp; 31 chapters &nbsp;<a href="https://divine-benevolence.github.io/model-optimization/">↗</a></summary>
 <br>
 
-Ninety-nine ways to make a network smaller, faster and cheaper — formats to silicon
+120 ways to make a network smaller, faster and cheaper, from number formats to silicon
+
+**Start here**
+
+`✦` [The Big Picture](https://divine-benevolence.github.io/model-optimization/big_picture) · the whole field in 25 moving scenes
 
 **Foundations**
 
@@ -1205,16 +1209,23 @@ Ninety-nine ways to make a network smaller, faster and cheaper — formats to si
 
 **Practice**
 
-`20` [Stacking Techniques](https://divine-benevolence.github.io/model-optimization/20_stacking) · ordering rules, compatibility matrix, 14 recipes  
+`20` [Stacking Techniques](https://divine-benevolence.github.io/model-optimization/20_stacking) · ordering rules, compatibility matrix, 16 recipes  
 `21` [Toolkits & Workflows](https://divine-benevolence.github.io/model-optimization/21_toolkits) · ModelOpt, llm-compressor, torchao, NNCF, AIMET  
 `22` [Evaluating & Debugging](https://divine-benevolence.github.io/model-optimization/22_evaluation_debugging) · KL and flip rates, honest comparisons, SQNR sweeps
 
+**Crossing Over**
+
+`23` [LLM Methods on CNNs and Back](https://divine-benevolence.github.io/model-optimization/23_cross_over) · GPTQ, AWQ and SparseGPT measured on convolutions  
+`24` [The CNN Playbook](https://divine-benevolence.github.io/model-optimization/24_cnn_playbook) · read the network, choose the datatype, get INT8 right
+
 **Instruments**
 
-`T` [The Table of 99 Techniques](https://divine-benevolence.github.io/model-optimization/atlas) · filter every technique by data, model, hardware, risk  
+`T` [The Table of 120 Techniques](https://divine-benevolence.github.io/model-optimization/atlas) · filter every technique by data, model, hardware, risk  
 `F` [Technique Finder](https://divine-benevolence.github.io/model-optimization/finder) · five questions in, an ordered recipe out  
-`L` [The Bench](https://divine-benevolence.github.io/model-optimization/labs) · all eleven interactive labs  
-`G` [Glossary](https://divine-benevolence.github.io/model-optimization/glossary) · every term, linked to the chapter that develops it
+`D` [The Datatype Map](https://divine-benevolence.github.io/model-optimization/datatypes) · which datatype each technique was made for  
+`L` [The Bench](https://divine-benevolence.github.io/model-optimization/labs) · all 25 interactive labs  
+`G` [Glossary](https://divine-benevolence.github.io/model-optimization/glossary) · every term, linked to the chapter that develops it  
+`S` [Sources & Further Reading](https://divine-benevolence.github.io/model-optimization/sources) · 291 papers, tools and documents
 
 </details>
 

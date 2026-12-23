@@ -6,6 +6,7 @@ Sitemap: https://divine-benevolence.github.io/sitemap.xml
 Sitemap: https://divine-benevolence.github.io/reinforcement-learning/sitemap.xml
 Sitemap: https://divine-benevolence.github.io/training/sitemap.xml
 Sitemap: https://divine-benevolence.github.io/quantization/sitemap.xml
+Sitemap: https://divine-benevolence.github.io/model-optimization/sitemap.xml
 Sitemap: https://divine-benevolence.github.io/hardware/sitemap.xml
 Sitemap: https://divine-benevolence.github.io/language-modelling/sitemap.xml
 Sitemap: https://divine-benevolence.github.io/nvidia/sitemap.xml
