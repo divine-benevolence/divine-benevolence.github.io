@@ -1957,13 +1957,14 @@ html[data-theme="dark"] .swatches label { background: var(--acc-d); }
     </div>
     <!-- updates:start (written by scripts/build-feeds.js from assets/updates.json) -->
     <ol class="new-list">
+      <li><time datetime="2026-12-23">23 December</time><a href="/math/"><span class="new-dot" style="background:var(--c-teal)"></span><b>Mathematics, on one string</b><span class="new-text">Pull a string on the front page, let go, and hear what it is made of. New: a Big Picture that follows this one string to diffusion models, 64 formulas drawn in thread, and 37 labs.</span></a></li>
       <li><time datetime="2026-12-23">23 December</time><a href="/vectorization/"><span class="new-dot" style="background:var(--c-sky)"></span><b>Vectorization, a regatta</b><span class="new-text">Four boats race with measured times, and the longest does not always win. New: a Big Picture down one river, 44 techniques painted on 44 oars, and 28 more labs.</span></a></li>
       <li><time datetime="2026-12-23">23 December</time><a href="/programming/"><span class="new-dot" style="background:var(--c-mint)"></span><b>Programming, line by line</b><span class="new-text">Six lines of Python fill four metres of paper, and one more line empties it. New: a Big Picture on one long printout, 95 ideas on 95 keys, and 20 more labs.</span></a></li>
       <li><time datetime="2026-12-23">23 December</time><a href="/chips/"><span class="new-dot" style="background:var(--c-sand)"></span><b>Chips, drawn layer by layer</b><span class="new-text">Where red crosses green, there is a switch. New: a layout editor on the front page, a Big Picture in eighteen dies, a wafer that holds the whole guide, and 33 more labs.</span></a></li>
-      <li><time datetime="2026-12-23">23 December</time><a href="/design-patterns/"><span class="new-dot" style="background:var(--c-pink)"></span><b>Design Patterns, cut from cloth</b><span class="new-text">One script becomes a jacket of twelve pieces, so that the next wish touches one of them. New: a book of 44 woven swatches and 42 live labs.</span></a></li>
     </ol>
     <details class="new-more"><summary>Earlier</summary>
     <ol class="new-list">
+      <li><time datetime="2026-12-23">23 December</time><a href="/design-patterns/"><span class="new-dot" style="background:var(--c-pink)"></span><b>Design Patterns, cut from cloth</b><span class="new-text">One script becomes a jacket of twelve pieces, so that the next wish touches one of them. New: a book of 44 woven swatches and 42 live labs.</span></a></li>
       <li><time datetime="2026-12-23">23 December</time><a href="/software/"><span class="new-dot" style="background:var(--c-ink)"></span><b>Software, the workshop manual</b><span class="new-text">Nine lines that work, carried from your laptop to next year at 3 a.m. New: a wall of 72 tools sorted by job, an exploded Big Picture, and 41 live labs.</span></a></li>
       <li><time datetime="2026-12-23">23 December</time><a href="/metrics/"><span class="new-dot" style="background:var(--c-mint)"></span><b>Metrics, weighed and measured</b><span class="new-text">One crate of a hundred apples, scored fifteen ways. New: a cabinet of 76 instruments that says what each one cannot see, and 27 live labs.</span></a></li>
       <li><time datetime="2026-12-23">23 December</time><a href="/models/"><span class="new-dot" style="background:var(--c-mint)"></span><b>Models, in kit form</b><span class="new-text">Fifty-eight open models taken apart and weighed. New: a layer you rebuild by scrolling, a chart of every part in every kit, and 20 live labs.</span></a></li>
@@ -3399,65 +3400,65 @@ const repos = [
     ]
   },
   {
-    id:'math', label:'Mathematics', color:'teal', status:'live',
-    blurb:'Kreyszig in one-page chapters — and the math behind modern AI',
+    id:'math', label:'Mathematics', color:'teal', status:'live', updatedUntil:'2027-01-22',
+    blurb:'The mathematics of engineering and of AI on one plucked string: 36 chapters after Kreyszig and beyond, 37 labs, and 64 formulas drawn in thread',
     url:'https://divine-benevolence.github.io/math/',
     base:'https://divine-benevolence.github.io/math/chapters/',
     groups:[
-      {name:'A · Ordinary Differential Equations',chs:[
-        {n:'01',t:'First-Order ODEs',u:'part-a-odes/01-first-order-odes',d:'slope fields; the logistic curve is the sigmoid'},
-        {n:'02',t:'Second-Order Linear ODEs',u:'part-a-odes/02-second-order-linear-odes',d:'springs, RLC circuits; momentum as a damped spring'},
-        {n:'03',t:'Higher-Order Linear ODEs',u:'part-a-odes/03-higher-order-linear-odes',d:'characteristic roots decide grow, decay or oscillate'},
-        {n:'04',t:'Systems of ODEs · Phase Plane',u:'part-a-odes/04-systems-phase-plane',d:'trace and determinant classify a system’s fate'},
-        {n:'05',t:'Series Solutions · Special Functions',u:'part-a-odes/05-series-solutions-special-functions',d:'Legendre and Bessel: drums, antennas'},
-        {n:'06',t:'Laplace Transforms',u:'part-a-odes/06-laplace-transforms',d:'calculus into algebra; steps, impulses, convolution'},
+      {name:'How things change',chs:[
+        {n:'1',t:'First-Order ODEs',u:'part-a-odes/01-first-order-odes',d:'a rule for the slope at every point'},
+        {n:'2',t:'Second-Order Linear ODEs',u:'part-a-odes/02-second-order-linear-odes',d:'springs, swings and circuits'},
+        {n:'3',t:'Higher-Order Linear ODEs',u:'part-a-odes/03-higher-order-linear-odes',d:'roots tell you what grows, fades or rings'},
+        {n:'4',t:'Systems and the Phase Plane',u:'part-a-odes/04-systems-phase-plane',d:'two numbers decide the fate of a system'},
+        {n:'5',t:'Series Solutions and Special Functions',u:'part-a-odes/05-series-solutions-special-functions',d:'drums, spheres and Bessel functions'},
+        {n:'6',t:'Laplace Transforms',u:'part-a-odes/06-laplace-transforms',d:'calculus turned into algebra'},
       ]},
-      {name:'B · Linear Algebra · Vector Calculus',chs:[
-        {n:'07',t:'Matrices, Vectors & Linear Systems',u:'part-b-linear-algebra-vector-calculus/07-linear-algebra-matrices-systems',d:'rank decides the fate of Ax = b'},
-        {n:'08',t:'Matrix Eigenvalue Problems',u:'part-b-linear-algebra-vector-calculus/08-eigenvalue-problems',d:'PageRank, PCA, Hessians'},
-        {n:'09',t:'Grad, Div, Curl',u:'part-b-linear-algebra-vector-calculus/09-vector-differential-calculus',d:'slope, outflow and swirl; backprop computes ∇L'},
-        {n:'10',t:'Integral Theorems',u:'part-b-linear-algebra-vector-calculus/10-vector-integral-calculus',d:'Green, Gauss and Stokes are one theorem'},
+      {name:'Tables and fields',chs:[
+        {n:'7',t:'Matrices and Linear Systems',u:'part-b-linear-algebra-vector-calculus/07-linear-algebra-matrices-systems',d:'a machine that moves every point at once'},
+        {n:'8',t:'Eigenvalues',u:'part-b-linear-algebra-vector-calculus/08-eigenvalue-problems',d:'the few directions a matrix does not turn'},
+        {n:'9',t:'Grad, Div and Curl',u:'part-b-linear-algebra-vector-calculus/09-vector-differential-calculus',d:'uphill, outflow and swirl'},
+        {n:'10',t:'Integral Theorems',u:'part-b-linear-algebra-vector-calculus/10-vector-integral-calculus',d:'what happens inside shows at the edge'},
       ]},
-      {name:'C · Fourier Analysis · PDEs',chs:[
-        {n:'11',t:'Fourier Analysis',u:'part-c-fourier-pdes/11-fourier-analysis',d:'FFT, JPEG, positional encodings'},
-        {n:'12',t:'Partial Differential Equations',u:'part-c-fourier-pdes/12-partial-differential-equations',d:'waves and heat; heat reappears in diffusion models'},
+      {name:'Waves and heat',chs:[
+        {n:'11',t:'Fourier Analysis',u:'part-c-fourier-pdes/11-fourier-analysis',d:'every sound is a recipe of pure notes'},
+        {n:'12',t:'Partial Differential Equations',u:'part-c-fourier-pdes/12-partial-differential-equations',d:'waves run, heat spreads, potentials settle'},
       ]},
-      {name:'D · Complex Analysis',chs:[
-        {n:'13',t:'Complex Numbers & Functions',u:'part-d-complex-analysis/13-complex-numbers-functions',d:'multiplication is rotation; Cauchy–Riemann; RoPE'},
-        {n:'14',t:'Complex Integration',u:'part-d-complex-analysis/14-complex-integration',d:'Cauchy’s formula: the boundary decides the inside'},
-        {n:'15',t:'Power Series · Taylor Series',u:'part-d-complex-analysis/15-power-series-taylor-series',d:'radius of convergence = distance to the nearest pole'},
-        {n:'16',t:'Laurent Series · Residues',u:'part-d-complex-analysis/16-laurent-series-residue-integration',d:'hard real integrals by summing residues'},
-        {n:'17',t:'Conformal Mapping',u:'part-d-complex-analysis/17-conformal-mapping',d:'Joukowski airfoils, Smith charts'},
-        {n:'18',t:'Potential Theory',u:'part-d-complex-analysis/18-complex-analysis-potential-theory',d:'electrostatics, heat and flow from one potential'},
+      {name:'Numbers that turn',chs:[
+        {n:'13',t:'Complex Numbers and Functions',u:'part-d-complex-analysis/13-complex-numbers-functions',d:'multiplying means turning'},
+        {n:'14',t:'Complex Integration',u:'part-d-complex-analysis/14-complex-integration',d:'only the points you go around count'},
+        {n:'15',t:'Power Series and Taylor Series',u:'part-d-complex-analysis/15-power-series-taylor-series',d:'how far a guess from one spot can reach'},
+        {n:'16',t:'Residues',u:'part-d-complex-analysis/16-laurent-series-residue-integration',d:'hard integrals, solved by counting poles'},
+        {n:'17',t:'Conformal Mapping',u:'part-d-complex-analysis/17-conformal-mapping',d:'bend the plane and keep every corner'},
+        {n:'18',t:'Potential Theory',u:'part-d-complex-analysis/18-complex-analysis-potential-theory',d:'heat, electricity and water share one solution'},
       ]},
-      {name:'E · Numerics',chs:[
-        {n:'19',t:'Numerics in General',u:'part-e-numerics/19-numerics-in-general',d:'floating point, Newton, splines; stable softmax'},
-        {n:'20',t:'Numeric Linear Algebra',u:'part-e-numerics/20-numeric-linear-algebra',d:'LU, condition numbers, least squares, power method'},
-        {n:'21',t:'Numerics for ODEs & PDEs',u:'part-e-numerics/21-numerics-odes-pdes',d:'stability and stiffness; samplers are ODE solvers'},
+      {name:'Answers from a computer',chs:[
+        {n:'19',t:'Numerics in General',u:'part-e-numerics/19-numerics-in-general',d:'good answers from numbers with too few digits'},
+        {n:'20',t:'Numeric Linear Algebra',u:'part-e-numerics/20-numeric-linear-algebra',d:'how far can you trust an answer?'},
+        {n:'21',t:'Numerics for ODEs and PDEs',u:'part-e-numerics/21-numerics-odes-pdes',d:'small steps in time, and why some explode'},
       ]},
-      {name:'F · Optimization · Graphs',chs:[
-        {n:'22',t:'Optimization · Linear Programming',u:'part-f-optimization-graphs/22-optimization-linear-programming',d:'steepest descent zig-zags; LP optima sit at vertices'},
-        {n:'23',t:'Graphs · Combinatorial Optimization',u:'part-f-optimization-graphs/23-graphs-combinatorial-optimization',d:'Dijkstra, spanning trees, max-flow, Bellman'},
+      {name:'The best choice',chs:[
+        {n:'22',t:'Steepest Descent and Linear Programming',u:'part-f-optimization-graphs/22-optimization-linear-programming',d:'the best plan is always in a corner'},
+        {n:'23',t:'Graphs and Combinatorial Optimization',u:'part-f-optimization-graphs/23-graphs-combinatorial-optimization',d:'shortest ways, cheapest nets, full pipes'},
       ]},
-      {name:'G · Probability · Statistics',chs:[
-        {n:'24',t:'Data Analysis · Probability',u:'part-g-probability-statistics/24-data-analysis-probability',d:'Bayes, distributions, the CLT, initialisation'},
-        {n:'25',t:'Mathematical Statistics',u:'part-g-probability-statistics/25-mathematical-statistics',d:'estimation, tests, regression; benchmark error bars'},
+      {name:'Chance and evidence',chs:[
+        {n:'24',t:'Probability',u:'part-g-probability-statistics/24-data-analysis-probability',d:'count a thousand people instead of guessing'},
+        {n:'25',t:'Statistics',u:'part-g-probability-statistics/25-mathematical-statistics',d:'how sure are you, and is it more than luck?'},
       ]},
-      {name:'H · Math for AI',chs:[
-        {n:'26',t:'Matrix Calculus & Autodiff',u:'part-h-math-for-ai/26-matrix-calculus-autodiff',d:'Jacobians; backprop is the chain rule on a graph'},
-        {n:'27',t:'Optimization for ML',u:'part-h-math-for-ai/27-optimization-for-ml',d:'SGD → Adam, KKT, schedules'},
-        {n:'28',t:'Information Theory',u:'part-h-math-for-ai/28-information-theory',d:'entropy, KL, perplexity; prediction is compression'},
-        {n:'29',t:'Bayesian Inference & Monte Carlo',u:'part-h-math-for-ai/29-bayesian-inference-sampling',d:'priors as regularisers, MCMC, variational inference'},
-        {n:'30',t:'SVD, PCA, Embeddings & LoRA',u:'part-h-math-for-ai/30-low-rank-svd-pca',d:'rotate, stretch, rotate; keep the biggest stretches'},
-        {n:'31',t:'Neural Networks & Transformers',u:'part-h-math-for-ai/31-neural-networks-transformers',d:'attention, √d scaling, RoPE, scaling laws'},
-        {n:'32',t:'Number Formats & Quantization',u:'part-h-math-for-ai/32-number-formats-quantization',d:'FP8/FP4/INT4, scales, outliers, GPTQ/AWQ'},
-        {n:'33',t:'Compression & Efficient Inference',u:'part-h-math-for-ai/33-efficient-inference',d:'roofline, KV cache, speculative decoding'},
-        {n:'34',t:'Stochastic Processes & Diffusion',u:'part-h-math-for-ai/34-stochastic-processes-diffusion',d:'Brownian motion, Itô; diffusion reverses heat'},
-        {n:'35',t:'Reinforcement Learning',u:'part-h-math-for-ai/35-reinforcement-learning',d:'Bellman, policy gradients, RLHF/DPO/GRPO'},
-        {n:'36',t:'Agentic Workflows',u:'part-h-math-for-ai/36-agentic-workflows',d:'reliability as pⁿ, voting, verify-and-retry'},
+      {name:'The mathematics of AI',chs:[
+        {n:'26',t:'Matrix Calculus and Autodiff',u:'part-h-math-for-ai/26-matrix-calculus-autodiff',d:'one walk backwards, and every weight gets its share'},
+        {n:'27',t:'Optimization for Machine Learning',u:'part-h-math-for-ai/27-optimization-for-ml',d:'downhill in a billion directions'},
+        {n:'28',t:'Information Theory',u:'part-h-math-for-ai/28-information-theory',d:'surprise, measured in bits'},
+        {n:'29',t:'Bayesian Inference and Monte Carlo',u:'part-h-math-for-ai/29-bayesian-inference-sampling',d:'change your mind by the right amount'},
+        {n:'30',t:'SVD, PCA, Embeddings and LoRA',u:'part-h-math-for-ai/30-low-rank-svd-pca',d:'say the most important thing first'},
+        {n:'31',t:'Neural Networks and Transformers',u:'part-h-math-for-ai/31-neural-networks-transformers',d:'attention, positions and the next word'},
+        {n:'32',t:'Number Formats and Quantization',u:'part-h-math-for-ai/32-number-formats-quantization',d:'fewer marks on the ruler'},
+        {n:'33',t:'Compression and Efficient Inference',u:'part-h-math-for-ai/33-efficient-inference',d:'the arithmetic is fast, the memory is far away'},
+        {n:'34',t:'Stochastic Processes and Diffusion',u:'part-h-math-for-ai/34-stochastic-processes-diffusion',d:'run the spreading of ink backwards'},
+        {n:'35',t:'Reinforcement Learning',u:'part-h-math-for-ai/35-reinforcement-learning',d:'good places next to good places'},
+        {n:'36',t:'Agentic Workflows',u:'part-h-math-for-ai/36-agentic-workflows',d:'twenty steps that each work nine times out of ten'},
       ]},
-      {name:'Appendix',chs:[
-        {n:'A3',t:'Formula Sheet',u:'appendix/A3-auxiliary-formulas',d:'special functions, series, ∇ in curvilinear coordinates'},
+      {name:'Reference',chs:[
+        {n:'A3',t:'Formula Sheet',u:'appendix/A3-auxiliary-formulas',d:'identities, series and coordinates'},
       ]},
     ]
   },
@@ -3587,9 +3588,9 @@ const stops = {
   'code-train':  { repo:'code', chs:['T5','T6','T7','T8','T9'], name:'Torch libraries & tracking', can:'use TorchVision, TorchAO, TorchMetrics, W&B and MLflow in a real project' },
   'code-deploy': { repo:'code', chs:['T10','T11'], name:'Ultralytics & TensorRT', can:'train a YOLO model and build a TensorRT engine from it' },
   /* mathematics */
-  'math-la':     { repo:'math', groups:['B · Linear Algebra · Vector Calculus'], name:'Linear algebra & vector calculus', can:'work fluently with matrices, eigenvalues and gradients' },
-  'math-prob':   { repo:'math', groups:['G · Probability · Statistics'], name:'Probability & statistics', can:'reason about distributions, estimators and uncertainty' },
-  'math-ai':     { repo:'math', groups:['H · Math for AI'], name:'Math for AI', can:'derive autodiff, optimizers, information theory and attention from first principles' },
+  'math-la':     { repo:'math', groups:['Tables and fields'], name:'Linear algebra & vector calculus', can:'work fluently with matrices, eigenvalues and gradients' },
+  'math-prob':   { repo:'math', groups:['Chance and evidence'], name:'Probability & statistics', can:'reason about distributions, estimators and uncertainty' },
+  'math-ai':     { repo:'math', groups:['The mathematics of AI'], name:'Math for AI', can:'derive autodiff, optimizers, information theory and attention from first principles' },
   /* machine learning */
   'ml-found':    { repo:'machine-learning', groups:['Foundations'], name:'Statistical learning', can:'fit, assess and resample regression and classification models' },
   'ml-beyond':   { repo:'machine-learning', groups:['Beyond Least Squares'], name:'Beyond least squares', can:'regularize, go non-linear, and use trees, SVMs and neural nets' },

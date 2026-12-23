@@ -1363,71 +1363,71 @@ Statistical learning, ISLP-style — regression and resampling to trees, SVMs an
 <summary><kbd>MATHEMATICS</kbd> &nbsp;·&nbsp; 37 chapters &nbsp;<a href="https://divine-benevolence.github.io/math/">↗</a></summary>
 <br>
 
-Kreyszig in one-page chapters — and the math behind modern AI
+The mathematics of engineering and of AI on one plucked string: 36 chapters after Kreyszig and beyond, 37 labs, and 64 formulas drawn in thread
 
-**A · Ordinary Differential Equations**
+**How things change**
 
-`01` [First-Order ODEs](https://divine-benevolence.github.io/math/chapters/part-a-odes/01-first-order-odes) · slope fields; the logistic curve is the sigmoid  
-`02` [Second-Order Linear ODEs](https://divine-benevolence.github.io/math/chapters/part-a-odes/02-second-order-linear-odes) · springs, RLC circuits; momentum as a damped spring  
-`03` [Higher-Order Linear ODEs](https://divine-benevolence.github.io/math/chapters/part-a-odes/03-higher-order-linear-odes) · characteristic roots decide grow, decay or oscillate  
-`04` [Systems of ODEs · Phase Plane](https://divine-benevolence.github.io/math/chapters/part-a-odes/04-systems-phase-plane) · trace and determinant classify a system’s fate  
-`05` [Series Solutions · Special Functions](https://divine-benevolence.github.io/math/chapters/part-a-odes/05-series-solutions-special-functions) · Legendre and Bessel: drums, antennas  
-`06` [Laplace Transforms](https://divine-benevolence.github.io/math/chapters/part-a-odes/06-laplace-transforms) · calculus into algebra; steps, impulses, convolution
+`1` [First-Order ODEs](https://divine-benevolence.github.io/math/chapters/part-a-odes/01-first-order-odes) · a rule for the slope at every point  
+`2` [Second-Order Linear ODEs](https://divine-benevolence.github.io/math/chapters/part-a-odes/02-second-order-linear-odes) · springs, swings and circuits  
+`3` [Higher-Order Linear ODEs](https://divine-benevolence.github.io/math/chapters/part-a-odes/03-higher-order-linear-odes) · roots tell you what grows, fades or rings  
+`4` [Systems and the Phase Plane](https://divine-benevolence.github.io/math/chapters/part-a-odes/04-systems-phase-plane) · two numbers decide the fate of a system  
+`5` [Series Solutions and Special Functions](https://divine-benevolence.github.io/math/chapters/part-a-odes/05-series-solutions-special-functions) · drums, spheres and Bessel functions  
+`6` [Laplace Transforms](https://divine-benevolence.github.io/math/chapters/part-a-odes/06-laplace-transforms) · calculus turned into algebra
 
-**B · Linear Algebra · Vector Calculus**
+**Tables and fields**
 
-`07` [Matrices, Vectors & Linear Systems](https://divine-benevolence.github.io/math/chapters/part-b-linear-algebra-vector-calculus/07-linear-algebra-matrices-systems) · rank decides the fate of Ax = b  
-`08` [Matrix Eigenvalue Problems](https://divine-benevolence.github.io/math/chapters/part-b-linear-algebra-vector-calculus/08-eigenvalue-problems) · PageRank, PCA, Hessians  
-`09` [Grad, Div, Curl](https://divine-benevolence.github.io/math/chapters/part-b-linear-algebra-vector-calculus/09-vector-differential-calculus) · slope, outflow and swirl; backprop computes ∇L  
-`10` [Integral Theorems](https://divine-benevolence.github.io/math/chapters/part-b-linear-algebra-vector-calculus/10-vector-integral-calculus) · Green, Gauss and Stokes are one theorem
+`7` [Matrices and Linear Systems](https://divine-benevolence.github.io/math/chapters/part-b-linear-algebra-vector-calculus/07-linear-algebra-matrices-systems) · a machine that moves every point at once  
+`8` [Eigenvalues](https://divine-benevolence.github.io/math/chapters/part-b-linear-algebra-vector-calculus/08-eigenvalue-problems) · the few directions a matrix does not turn  
+`9` [Grad, Div and Curl](https://divine-benevolence.github.io/math/chapters/part-b-linear-algebra-vector-calculus/09-vector-differential-calculus) · uphill, outflow and swirl  
+`10` [Integral Theorems](https://divine-benevolence.github.io/math/chapters/part-b-linear-algebra-vector-calculus/10-vector-integral-calculus) · what happens inside shows at the edge
 
-**C · Fourier Analysis · PDEs**
+**Waves and heat**
 
-`11` [Fourier Analysis](https://divine-benevolence.github.io/math/chapters/part-c-fourier-pdes/11-fourier-analysis) · FFT, JPEG, positional encodings  
-`12` [Partial Differential Equations](https://divine-benevolence.github.io/math/chapters/part-c-fourier-pdes/12-partial-differential-equations) · waves and heat; heat reappears in diffusion models
+`11` [Fourier Analysis](https://divine-benevolence.github.io/math/chapters/part-c-fourier-pdes/11-fourier-analysis) · every sound is a recipe of pure notes  
+`12` [Partial Differential Equations](https://divine-benevolence.github.io/math/chapters/part-c-fourier-pdes/12-partial-differential-equations) · waves run, heat spreads, potentials settle
 
-**D · Complex Analysis**
+**Numbers that turn**
 
-`13` [Complex Numbers & Functions](https://divine-benevolence.github.io/math/chapters/part-d-complex-analysis/13-complex-numbers-functions) · multiplication is rotation; Cauchy–Riemann; RoPE  
-`14` [Complex Integration](https://divine-benevolence.github.io/math/chapters/part-d-complex-analysis/14-complex-integration) · Cauchy’s formula: the boundary decides the inside  
-`15` [Power Series · Taylor Series](https://divine-benevolence.github.io/math/chapters/part-d-complex-analysis/15-power-series-taylor-series) · radius of convergence = distance to the nearest pole  
-`16` [Laurent Series · Residues](https://divine-benevolence.github.io/math/chapters/part-d-complex-analysis/16-laurent-series-residue-integration) · hard real integrals by summing residues  
-`17` [Conformal Mapping](https://divine-benevolence.github.io/math/chapters/part-d-complex-analysis/17-conformal-mapping) · Joukowski airfoils, Smith charts  
-`18` [Potential Theory](https://divine-benevolence.github.io/math/chapters/part-d-complex-analysis/18-complex-analysis-potential-theory) · electrostatics, heat and flow from one potential
+`13` [Complex Numbers and Functions](https://divine-benevolence.github.io/math/chapters/part-d-complex-analysis/13-complex-numbers-functions) · multiplying means turning  
+`14` [Complex Integration](https://divine-benevolence.github.io/math/chapters/part-d-complex-analysis/14-complex-integration) · only the points you go around count  
+`15` [Power Series and Taylor Series](https://divine-benevolence.github.io/math/chapters/part-d-complex-analysis/15-power-series-taylor-series) · how far a guess from one spot can reach  
+`16` [Residues](https://divine-benevolence.github.io/math/chapters/part-d-complex-analysis/16-laurent-series-residue-integration) · hard integrals, solved by counting poles  
+`17` [Conformal Mapping](https://divine-benevolence.github.io/math/chapters/part-d-complex-analysis/17-conformal-mapping) · bend the plane and keep every corner  
+`18` [Potential Theory](https://divine-benevolence.github.io/math/chapters/part-d-complex-analysis/18-complex-analysis-potential-theory) · heat, electricity and water share one solution
 
-**E · Numerics**
+**Answers from a computer**
 
-`19` [Numerics in General](https://divine-benevolence.github.io/math/chapters/part-e-numerics/19-numerics-in-general) · floating point, Newton, splines; stable softmax  
-`20` [Numeric Linear Algebra](https://divine-benevolence.github.io/math/chapters/part-e-numerics/20-numeric-linear-algebra) · LU, condition numbers, least squares, power method  
-`21` [Numerics for ODEs & PDEs](https://divine-benevolence.github.io/math/chapters/part-e-numerics/21-numerics-odes-pdes) · stability and stiffness; samplers are ODE solvers
+`19` [Numerics in General](https://divine-benevolence.github.io/math/chapters/part-e-numerics/19-numerics-in-general) · good answers from numbers with too few digits  
+`20` [Numeric Linear Algebra](https://divine-benevolence.github.io/math/chapters/part-e-numerics/20-numeric-linear-algebra) · how far can you trust an answer?  
+`21` [Numerics for ODEs and PDEs](https://divine-benevolence.github.io/math/chapters/part-e-numerics/21-numerics-odes-pdes) · small steps in time, and why some explode
 
-**F · Optimization · Graphs**
+**The best choice**
 
-`22` [Optimization · Linear Programming](https://divine-benevolence.github.io/math/chapters/part-f-optimization-graphs/22-optimization-linear-programming) · steepest descent zig-zags; LP optima sit at vertices  
-`23` [Graphs · Combinatorial Optimization](https://divine-benevolence.github.io/math/chapters/part-f-optimization-graphs/23-graphs-combinatorial-optimization) · Dijkstra, spanning trees, max-flow, Bellman
+`22` [Steepest Descent and Linear Programming](https://divine-benevolence.github.io/math/chapters/part-f-optimization-graphs/22-optimization-linear-programming) · the best plan is always in a corner  
+`23` [Graphs and Combinatorial Optimization](https://divine-benevolence.github.io/math/chapters/part-f-optimization-graphs/23-graphs-combinatorial-optimization) · shortest ways, cheapest nets, full pipes
 
-**G · Probability · Statistics**
+**Chance and evidence**
 
-`24` [Data Analysis · Probability](https://divine-benevolence.github.io/math/chapters/part-g-probability-statistics/24-data-analysis-probability) · Bayes, distributions, the CLT, initialisation  
-`25` [Mathematical Statistics](https://divine-benevolence.github.io/math/chapters/part-g-probability-statistics/25-mathematical-statistics) · estimation, tests, regression; benchmark error bars
+`24` [Probability](https://divine-benevolence.github.io/math/chapters/part-g-probability-statistics/24-data-analysis-probability) · count a thousand people instead of guessing  
+`25` [Statistics](https://divine-benevolence.github.io/math/chapters/part-g-probability-statistics/25-mathematical-statistics) · how sure are you, and is it more than luck?
 
-**H · Math for AI**
+**The mathematics of AI**
 
-`26` [Matrix Calculus & Autodiff](https://divine-benevolence.github.io/math/chapters/part-h-math-for-ai/26-matrix-calculus-autodiff) · Jacobians; backprop is the chain rule on a graph  
-`27` [Optimization for ML](https://divine-benevolence.github.io/math/chapters/part-h-math-for-ai/27-optimization-for-ml) · SGD → Adam, KKT, schedules  
-`28` [Information Theory](https://divine-benevolence.github.io/math/chapters/part-h-math-for-ai/28-information-theory) · entropy, KL, perplexity; prediction is compression  
-`29` [Bayesian Inference & Monte Carlo](https://divine-benevolence.github.io/math/chapters/part-h-math-for-ai/29-bayesian-inference-sampling) · priors as regularisers, MCMC, variational inference  
-`30` [SVD, PCA, Embeddings & LoRA](https://divine-benevolence.github.io/math/chapters/part-h-math-for-ai/30-low-rank-svd-pca) · rotate, stretch, rotate; keep the biggest stretches  
-`31` [Neural Networks & Transformers](https://divine-benevolence.github.io/math/chapters/part-h-math-for-ai/31-neural-networks-transformers) · attention, √d scaling, RoPE, scaling laws  
-`32` [Number Formats & Quantization](https://divine-benevolence.github.io/math/chapters/part-h-math-for-ai/32-number-formats-quantization) · FP8/FP4/INT4, scales, outliers, GPTQ/AWQ  
-`33` [Compression & Efficient Inference](https://divine-benevolence.github.io/math/chapters/part-h-math-for-ai/33-efficient-inference) · roofline, KV cache, speculative decoding  
-`34` [Stochastic Processes & Diffusion](https://divine-benevolence.github.io/math/chapters/part-h-math-for-ai/34-stochastic-processes-diffusion) · Brownian motion, Itô; diffusion reverses heat  
-`35` [Reinforcement Learning](https://divine-benevolence.github.io/math/chapters/part-h-math-for-ai/35-reinforcement-learning) · Bellman, policy gradients, RLHF/DPO/GRPO  
-`36` [Agentic Workflows](https://divine-benevolence.github.io/math/chapters/part-h-math-for-ai/36-agentic-workflows) · reliability as pⁿ, voting, verify-and-retry
+`26` [Matrix Calculus and Autodiff](https://divine-benevolence.github.io/math/chapters/part-h-math-for-ai/26-matrix-calculus-autodiff) · one walk backwards, and every weight gets its share  
+`27` [Optimization for Machine Learning](https://divine-benevolence.github.io/math/chapters/part-h-math-for-ai/27-optimization-for-ml) · downhill in a billion directions  
+`28` [Information Theory](https://divine-benevolence.github.io/math/chapters/part-h-math-for-ai/28-information-theory) · surprise, measured in bits  
+`29` [Bayesian Inference and Monte Carlo](https://divine-benevolence.github.io/math/chapters/part-h-math-for-ai/29-bayesian-inference-sampling) · change your mind by the right amount  
+`30` [SVD, PCA, Embeddings and LoRA](https://divine-benevolence.github.io/math/chapters/part-h-math-for-ai/30-low-rank-svd-pca) · say the most important thing first  
+`31` [Neural Networks and Transformers](https://divine-benevolence.github.io/math/chapters/part-h-math-for-ai/31-neural-networks-transformers) · attention, positions and the next word  
+`32` [Number Formats and Quantization](https://divine-benevolence.github.io/math/chapters/part-h-math-for-ai/32-number-formats-quantization) · fewer marks on the ruler  
+`33` [Compression and Efficient Inference](https://divine-benevolence.github.io/math/chapters/part-h-math-for-ai/33-efficient-inference) · the arithmetic is fast, the memory is far away  
+`34` [Stochastic Processes and Diffusion](https://divine-benevolence.github.io/math/chapters/part-h-math-for-ai/34-stochastic-processes-diffusion) · run the spreading of ink backwards  
+`35` [Reinforcement Learning](https://divine-benevolence.github.io/math/chapters/part-h-math-for-ai/35-reinforcement-learning) · good places next to good places  
+`36` [Agentic Workflows](https://divine-benevolence.github.io/math/chapters/part-h-math-for-ai/36-agentic-workflows) · twenty steps that each work nine times out of ten
 
-**Appendix**
+**Reference**
 
-`A3` [Formula Sheet](https://divine-benevolence.github.io/math/chapters/appendix/A3-auxiliary-formulas) · special functions, series, ∇ in curvilinear coordinates
+`A3` [Formula Sheet](https://divine-benevolence.github.io/math/chapters/appendix/A3-auxiliary-formulas) · identities, series and coordinates
 
 </details>
 
