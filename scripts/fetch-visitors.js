@@ -17,7 +17,7 @@ const code = (process.env.GOATCOUNTER_CODE || '').trim(), token = (process.env.G
   const v = { code };
   const ask = async p => {
     const r = await fetch(`https://${code}.goatcounter.com/api/v0/stats/${p}`, { headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(15000) });
-    if (!r.ok) throw Object.assign(new Error(`${p.split('?')[0]} answered ${r.status}` + ({ 401: ' (the token is not valid)', 403: ' (the token may not read statistics)', 404: ' (no such site?)' }[r.status] || '')), { final: r.status < 500 && r.status !== 429 });
+    if (!r.ok) throw Object.assign(new Error(`${p.split('?')[0]} answered ${r.status}: ` + (await r.text()).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 160)), { final: r.status < 500 && r.status !== 429 });
     return r.json();
   };
   const get = async p => {   // three tries, because one lost connection should not hide the count for a day
