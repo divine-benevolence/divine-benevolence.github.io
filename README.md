@@ -563,21 +563,37 @@ Tensors to multi-GPU — code-first PyTorch, minimal prose
 ---
 
 <details>
-<summary><kbd>MODELS</kbd> &nbsp;·&nbsp; 8 chapters &nbsp;<a href="https://divine-benevolence.github.io/models/">↗</a></summary>
+<summary><kbd>MODELS</kbd> &nbsp;·&nbsp; 15 chapters &nbsp;<a href="https://divine-benevolence.github.io/models/">↗</a></summary>
 <br>
 
-Architecture deep-dives across model generations and families
+Fifty-eight open models taken apart and weighed — which parts they are made of, and who borrowed what from whom
 
-**Model Families**
+**Reading the instructions**
 
-`01` [Qwen](https://divine-benevolence.github.io/models/01_Qwen) · v1 → 1.5 → 2 → 2.5 → 3  
-`02` [Llama](https://divine-benevolence.github.io/models/02_Llama) · v1 → 2 → 3 → 3.1 → 3.2 → 3.3 → 4  
-`03` DeepSeek *(planned)* · V1 → V2 → V3 → R1 · planned  
-`04` [Gemma](https://divine-benevolence.github.io/models/04_Gemma) · v1 → 2 → 3 → 4  
-`05` Mistral *(planned)* · 7B → Mixtral → Large · planned  
-`06` Phi *(planned)* · v1 → 1.5 → 2 → 3 → 4 · planned  
-`07` [Alpamayo](https://divine-benevolence.github.io/models/07_Alpamayo) · R1 → 1.5 (VLA)  
-`08` [Vision Transformer (ViT)](https://divine-benevolence.github.io/models/08_ViT) · ViT → DeiT → BEiT → MAE → DINOv2 → EVA-02 → ViT-22B
+`01` [What is in the box](https://divine-benevolence.github.io/models/00_whats_in_the_box) · reading a config, and where the parameters are  
+`02` [Attention](https://divine-benevolence.github.io/models/attention_parts) · GQA, MLA, windows, sparse and linear attention, and the memory they need  
+`03` [Experts](https://divine-benevolence.github.io/models/expert_parts) · mixture of experts: total against active, shared experts, balancing  
+`04` [The frame](https://divine-benevolence.github.io/models/frame_parts) · residual lanes, rotary positions, normalisation, gates
+
+**The kits**
+
+`05` [Llama and Muse](https://divine-benevolence.github.io/models/02_Llama) · the frame everyone copied, Llama 4, and Meta’s new Muse  
+`06` [Qwen](https://divine-benevolence.github.io/models/01_Qwen) · Qwen2 to Qwen4: hybrids, sparse attention, a 20-billion lookup table  
+`07` [Gemma](https://divine-benevolence.github.io/models/04_Gemma) · near-sighted layers, per-layer embeddings, phones  
+`08` [DeepSeek](https://divine-benevolence.github.io/models/03_DeepSeek) · folded notes, small experts, the scout, and V4’s fresh start  
+`09` [Mistral](https://divine-benevolence.github.io/models/05_Mistral) · sliding windows, Mixtral, Small 4, Large 4  
+`10` [Small kits](https://divine-benevolence.github.io/models/06_small_kits) · Phi, SmolLM3, LFM3, and what fits in your memory  
+`11` [The rest of the shelf](https://divine-benevolence.github.io/models/rest_of_the_shelf) · gpt-oss, Kimi, MiniMax, GLM, MiMo, Step, Hy, Inkling
+
+**Kits that see and move**
+
+`12` [Vision transformers](https://divine-benevolence.github.io/models/08_ViT) · ViT, MAE, DINOv3, SigLIP 2, V-JEPA  
+`13` [Giving language eyes](https://divine-benevolence.github.io/models/vision_language) · adapters, early fusion, and what a picture costs in tokens  
+`14` [Alpamayo and robots](https://divine-benevolence.github.io/models/07_Alpamayo) · cars and robot arms: reasoning plus an action expert
+
+**Other box shapes**
+
+`15` [Beyond the transformer](https://divine-benevolence.github.io/models/beyond_the_transformer) · Mamba, RWKV, DeltaNet, diffusion, and why mixtures won for now
 
 </details>
 

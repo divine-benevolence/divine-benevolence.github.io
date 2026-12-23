@@ -1957,13 +1957,14 @@ html[data-theme="dark"] .swatches label { background: var(--acc-d); }
     </div>
     <!-- updates:start (written by scripts/build-feeds.js from assets/updates.json) -->
     <ol class="new-list">
+      <li><time datetime="2026-12-23">23 December</time><a href="/models/"><span class="new-dot" style="background:var(--c-mint)"></span><b>Models, in kit form</b><span class="new-text">Fifty-eight open models taken apart and weighed. New: a layer you rebuild by scrolling, a chart of every part in every kit, and 20 live labs.</span></a></li>
       <li><time datetime="2026-12-23">23 December</time><a href="/nvidia/"><span class="new-dot" style="background:var(--c-ink)"></span><b>NVIDIA, taken apart</b><span class="new-text">One drawing zooms from a single multiplication to a hall of racks. New: every die on one wall, at one scale or at life size, and 22 live labs.</span></a></li>
       <li><time datetime="2026-12-23">23 December</time><a href="/inference/"><span class="new-dot" style="background:var(--c-butter)"></span><b>Inference, rebuilt from the ground up</b><span class="new-text">Seventeen chapters follow one question through seven floors of software. New: a ride-through Big Picture, a map of 28 tools and 18 live labs.</span></a></li>
       <li><time datetime="2026-12-22">22 December</time><a href="/evals/multimodal_evals.html"><span class="new-dot" style="background:var(--c-peach)"></span><b>Multimodal evals join the table</b><span class="new-text">The periodic table of evals now covers five dimensions and 70 cards, with images, video and documents in a dimension of their own.</span></a></li>
-      <li><time datetime="2026-12-22">22 December</time><a href="/quantization/big_picture.html"><span class="new-dot" style="background:var(--c-mint)"></span><b>The Big Picture, now narrated</b><span class="new-text">Scroll through quantization from one weight to a served model, or watch it as a video.</span></a></li>
     </ol>
     <details class="new-more"><summary>Earlier</summary>
     <ol class="new-list">
+      <li><time datetime="2026-12-22">22 December</time><a href="/quantization/big_picture.html"><span class="new-dot" style="background:var(--c-mint)"></span><b>The Big Picture, now narrated</b><span class="new-text">Scroll through quantization from one weight to a served model, or watch it as a video.</span></a></li>
       <li><time datetime="2026-12-22">22 December</time><a href="/blog/superpowers-how-to/"><span class="new-dot" style="background:var(--c-sky)"></span><b>Superpowers: How To</b><span class="new-text">A safety card for nineteen things AI models have learned to do, with the tensor shapes left on.</span></a></li>
       <li><time datetime="2026-12-22">22 December</time><a href="/training/"><span class="new-dot" style="background:var(--c-periwinkle)"></span><b>Training models that see and act</b><span class="new-text">Part VII covers training and evaluating multimodal models and agents.</span></a></li>
       <li><time datetime="2026-12-20">20 December</time><a href="/reinforcement-learning/"><span class="new-dot" style="background:var(--c-peach)"></span><b>Reinforcement Learning opens</b><span class="new-text">A pathway of 21 steps from zero, then 22 field-guide chapters, for people who train models.</span></a></li>
@@ -2920,20 +2921,33 @@ const repos = [
     ]
   },
   {
-    id:'models', label:'Models', color:'mint', status:'live',
-    blurb:'Architecture deep-dives across model generations and families',
+    id:'models', label:'Models', color:'mint', status:'live', updatedUntil:'2027-01-22',
+    blurb:'Fifty-eight open models taken apart and weighed — which parts they are made of, and who borrowed what from whom',
     url:'https://divine-benevolence.github.io/models/',
     base:'https://divine-benevolence.github.io/models/',
     groups:[
-      {name:'Model Families',chs:[
-        {n:'01',t:'Qwen',u:'01_Qwen',d:'v1 → 1.5 → 2 → 2.5 → 3'},
-        {n:'02',t:'Llama',u:'02_Llama',d:'v1 → 2 → 3 → 3.1 → 3.2 → 3.3 → 4'},
-        {n:'03',t:'DeepSeek',u:null,d:'V1 → V2 → V3 → R1 · planned'},
-        {n:'04',t:'Gemma',u:'04_Gemma',d:'v1 → 2 → 3 → 4'},
-        {n:'05',t:'Mistral',u:null,d:'7B → Mixtral → Large · planned'},
-        {n:'06',t:'Phi',u:null,d:'v1 → 1.5 → 2 → 3 → 4 · planned'},
-        {n:'07',t:'Alpamayo',u:'07_Alpamayo',d:'R1 → 1.5 (VLA)'},
-        {n:'08',t:'Vision Transformer (ViT)',u:'08_ViT',d:'ViT → DeiT → BEiT → MAE → DINOv2 → EVA-02 → ViT-22B'},
+      {name:'Reading the instructions',chs:[
+        {n:'01',t:'What is in the box',u:'00_whats_in_the_box',d:'reading a config, and where the parameters are'},
+        {n:'02',t:'Attention',u:'attention_parts',d:'GQA, MLA, windows, sparse and linear attention, and the memory they need'},
+        {n:'03',t:'Experts',u:'expert_parts',d:'mixture of experts: total against active, shared experts, balancing'},
+        {n:'04',t:'The frame',u:'frame_parts',d:'residual lanes, rotary positions, normalisation, gates'},
+      ]},
+      {name:'The kits',chs:[
+        {n:'05',t:'Llama and Muse',u:'02_Llama',d:'the frame everyone copied, Llama 4, and Meta’s new Muse'},
+        {n:'06',t:'Qwen',u:'01_Qwen',d:'Qwen2 to Qwen4: hybrids, sparse attention, a 20-billion lookup table'},
+        {n:'07',t:'Gemma',u:'04_Gemma',d:'near-sighted layers, per-layer embeddings, phones'},
+        {n:'08',t:'DeepSeek',u:'03_DeepSeek',d:'folded notes, small experts, the scout, and V4’s fresh start'},
+        {n:'09',t:'Mistral',u:'05_Mistral',d:'sliding windows, Mixtral, Small 4, Large 4'},
+        {n:'10',t:'Small kits',u:'06_small_kits',d:'Phi, SmolLM3, LFM3, and what fits in your memory'},
+        {n:'11',t:'The rest of the shelf',u:'rest_of_the_shelf',d:'gpt-oss, Kimi, MiniMax, GLM, MiMo, Step, Hy, Inkling'},
+      ]},
+      {name:'Kits that see and move',chs:[
+        {n:'12',t:'Vision transformers',u:'08_ViT',d:'ViT, MAE, DINOv3, SigLIP 2, V-JEPA'},
+        {n:'13',t:'Giving language eyes',u:'vision_language',d:'adapters, early fusion, and what a picture costs in tokens'},
+        {n:'14',t:'Alpamayo and robots',u:'07_Alpamayo',d:'cars and robot arms: reasoning plus an action expert'},
+      ]},
+      {name:'Other box shapes',chs:[
+        {n:'15',t:'Beyond the transformer',u:'beyond_the_transformer',d:'Mamba, RWKV, DeltaNet, diffusion, and why mixtures won for now'},
       ]},
     ]
   },
@@ -3630,7 +3644,7 @@ const stops = {
   'lm-scale':    { repo:'lm', groups:['Scale & New Architectures'], name:'Scale & new architectures', can:'reason with scaling laws, MoE, SSMs and hybrids' },
   'lm-reason':   { repo:'lm', groups:['Reasoning, Retrieval & Agents'], name:'Reasoning, RAG & agents', can:'explain reasoning models, retrieval and tool use' },
   /* models, evals */
-  'models-fam':  { repo:'models', groups:['Model Families'], name:'Model families', can:'read a Qwen, Llama or Gemma config and know why it is built that way' },
+  'models-fam':  { repo:'models', groups:['Reading the instructions','The kits','Kits that see and move','Other box shapes'], name:'Model families', can:'read any open model’s config, work out its size and memory, and know why it is built that way' },
   'evals-bench': { repo:'evals', chs:['01','05','20','21'], name:'Benchmarks', can:'say what perplexity, MMLU, MMMU and RealWorldQA really measure' },
   /* agents */
   'ag-found':    { repo:'agents', groups:['Foundation'], name:'What agents are', can:'describe the agent loop and the anatomy of an agent' },

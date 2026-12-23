@@ -1,4 +1,5 @@
 [
+  { "date": "2026-12-23", "guide": "Models", "color": "mint", "title": "Models, in kit form", "text": "Fifty-eight open models taken apart and weighed. New: a layer you rebuild by scrolling, a chart of every part in every kit, and 20 live labs.", "url": "/models/" },
   { "date": "2026-12-23", "guide": "NVIDIA", "color": "ink", "title": "NVIDIA, taken apart", "text": "One drawing zooms from a single multiplication to a hall of racks. New: every die on one wall, at one scale or at life size, and 22 live labs.", "url": "/nvidia/" },
   { "date": "2026-12-23", "guide": "Inference", "color": "butter", "title": "Inference, rebuilt from the ground up", "text": "Seventeen chapters follow one question through seven floors of software. New: a ride-through Big Picture, a map of 28 tools and 18 live labs.", "url": "/inference/" },
   { "date": "2026-12-22", "guide": "Evals", "color": "peach", "title": "Multimodal evals join the table", "text": "The periodic table of evals now covers five dimensions and 70 cards, with images, video and documents in a dimension of their own.", "url": "/evals/multimodal_evals.html" },
