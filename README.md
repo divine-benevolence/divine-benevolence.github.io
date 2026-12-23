@@ -391,48 +391,52 @@ From sand to supercomputers — the silicon behind every optimization decision
 ---
 
 <details>
-<summary><kbd>SOFTWARE ENGINEERING</kbd> &nbsp;·&nbsp; 23 chapters &nbsp;<a href="https://divine-benevolence.github.io/software/">↗</a></summary>
+<summary><kbd>SOFTWARE ENGINEERING</kbd> &nbsp;·&nbsp; 24 chapters &nbsp;<a href="https://divine-benevolence.github.io/software/">↗</a></summary>
 <br>
 
-Scripts to production — engineering practice for ML practitioners
+Nine lines that work, and the sixteen things that let other people rely on them, from Git to working with coding agents
 
-**Foundations**
+**Keep it**
 
-`01` [Software Development Lifecycle](https://divine-benevolence.github.io/software/01_software_development_lifecycle) · Agile & Scrum for ML teams, sprint planning  
-`02` [Version Control with Git](https://divine-benevolence.github.io/software/02_version_control_with_git) · branching strategies, conventional commits, monorepos  
-`03` [Code Quality & Style](https://divine-benevolence.github.io/software/03_code_quality_and_style) · Ruff, Black, mypy, PEP 8, pre-commit hooks  
-`04` [Testing for ML Software](https://divine-benevolence.github.io/software/04_testing_for_ml_software) · pytest, property-based testing, ML-specific patterns  
-`05` [Design Patterns](https://divine-benevolence.github.io/software/05_design_patterns) · Strategy, Factory, Observer, Registry, Pipeline for ML
+`01` [Remember every version](https://divine-benevolence.github.io/software/02_version_control_with_git) · snapshots, branches, and getting out of trouble  
+`02` [Pin what it leans on](https://divine-benevolence.github.io/software/09_dependency_and_package_management) · environments, lock files, and why install is a puzzle  
+`03` [Ship it in a box](https://divine-benevolence.github.io/software/11_containerization_and_reproducibility) · images, layers, seeds, and getting the same result twice  
+`04` [Take the settings out](https://divine-benevolence.github.io/software/12_configuration_management) · what belongs outside the code, and who has the last word
 
-**Architecture & Design**
+**Trust it**
 
-`06` [OOP & Functional Design](https://divine-benevolence.github.io/software/06_oop_and_functional_design) · SOLID, composition vs inheritance, Pydantic  
-`07` [API Design & REST](https://divine-benevolence.github.io/software/07_api_design_and_rest) · FastAPI for model serving, gRPC, versioning  
-`08` [Documentation](https://divine-benevolence.github.io/software/08_documentation) · Sphinx/MkDocs, docstrings, ADRs, README-driven dev  
-`09` [Dependency & Package Management](https://divine-benevolence.github.io/software/09_dependency_and_package_management) · pip, conda, uv, lock files  
-`10` [Build Systems & Automation](https://divine-benevolence.github.io/software/10_build_systems_and_automation) · Makefiles, CI/CD with GitHub Actions
+`05` [Code people can read](https://divine-benevolence.github.io/software/03_code_quality_and_style) · names, short functions, types, and letting a formatter argue  
+`06` [Tests that catch things](https://divine-benevolence.github.io/software/04_testing_for_ml_software) · tests that notice, saboteurs, and testing a model  
+`07` [When it breaks](https://divine-benevolence.github.io/software/14_error_handling_and_debugging) · failing loudly, trying again politely, and finding the cause  
+`08` [Let a machine check](https://divine-benevolence.github.io/software/10_build_systems_and_automation) · hooks, pipelines and releases nobody has to remember  
+`09` [Lock the workshop](https://divine-benevolence.github.io/software/18_security_best_practices) · keys, poisoned packages, and data that turns into commands
 
-**Infrastructure & Operations**
+**Shape it**
 
-`11` [Containerization & Reproducibility](https://divine-benevolence.github.io/software/11_containerization_and_reproducibility) · Docker, multi-stage builds, NVIDIA container toolkit  
-`12` [Configuration Management](https://divine-benevolence.github.io/software/12_configuration_management) · Hydra, OmegaConf, feature flags, 12-factor app  
-`13` [Logging, Monitoring & Observability](https://divine-benevolence.github.io/software/13_logging_monitoring_and_observability) · structured logging, W&B, MLflow  
-`14` [Error Handling & Debugging](https://divine-benevolence.github.io/software/14_error_handling_and_debugging) · pdb/ipdb, profiling, debugging distributed systems  
-`15` [Code Review & Collaboration](https://divine-benevolence.github.io/software/15_code_review_and_collaboration) · PR best practices, trunk-based development, RFC process
+`10` [Functions and objects](https://divine-benevolence.github.io/software/06_oop_and_functional_design) · a core that thinks, a shell that talks  
+`11` [Patterns worth knowing](https://divine-benevolence.github.io/software/05_design_patterns) · start from what hurts, not from the catalogue  
+`12` [Where the walls go](https://divine-benevolence.github.io/software/16_software_architecture) · dependencies that point one way, and when to split  
+`13` [Doors for others](https://divine-benevolence.github.io/software/07_api_design_and_rest) · promises, status codes, and asking twice safely  
+`14` [Write it down](https://divine-benevolence.github.io/software/08_documentation) · four kinds of page, and decisions worth writing down
 
-**Systems & Performance**
+**Run it**
 
-`16` [Software Architecture](https://divine-benevolence.github.io/software/16_software_architecture) · monolith vs microservices, event-driven, ML pipeline architectures  
-`17` [Performance & Profiling](https://divine-benevolence.github.io/software/17_performance_and_profiling) · cProfile, line_profiler, memory management, concurrency  
-`18` [Security Best Practices](https://divine-benevolence.github.io/software/18_security_best_practices) · secrets management, OWASP basics, secure ML pipelines  
-`19` [Data Engineering Basics](https://divine-benevolence.github.io/software/19_data_engineering_basics) · ETL/ELT, data validation, DVC, storage patterns  
-`20` [ML System Design](https://divine-benevolence.github.io/software/20_ml_system_design) · model registry, feature stores, A/B testing, MLOps
+`15` [See inside](https://divine-benevolence.github.io/software/13_logging_monitoring_and_observability) · metrics, traces, logs, and a budget for failure  
+`16` [Make it faster](https://divine-benevolence.github.io/software/17_performance_and_profiling) · measure first, then change one thing  
+`17` [Look after the data](https://divine-benevolence.github.io/software/19_data_engineering_basics) · raw, checked, ready, and rules at the door  
+`18` [A model in production](https://divine-benevolence.github.io/software/20_ml_system_design) · registries, canaries, drift, and beginning without a model
 
-**Appendices**
+**Work together**
 
-`A` [Package Management Deep Dive](https://divine-benevolence.github.io/software/appendix_a_package_management) · conda vs uv vs pip — complete workflows  
-`B` [Unix & Shell Essentials](https://divine-benevolence.github.io/software/appendix_b_unix_and_shell) · shell scripting, SSH, tmux, cron, dotfiles  
-`C` [VSCode Advanced Setup](https://divine-benevolence.github.io/software/appendix_c_vscode_setup) · extensions, debugging configs, remote dev, Copilot
+`19` [Plan less at once](https://divine-benevolence.github.io/software/01_software_development_lifecycle) · smaller pieces, fewer at once, honest estimates  
+`20` [A second pair of eyes](https://divine-benevolence.github.io/software/15_code_review_and_collaboration) · what a machine checks and what a person checks  
+`21` [Working with coding agents](https://divine-benevolence.github.io/software/coding_agents) · clear orders, small steps, short leash
+
+**Cookbooks**
+
+`A` [Package commands](https://divine-benevolence.github.io/software/appendix_a_package_management) · uv, pip, conda, Poetry and npm side by side  
+`B` [Shell and SSH](https://divine-benevolence.github.io/software/appendix_b_unix_and_shell) · pipes, scripts that stop, SSH and clusters  
+`C` [The editor](https://divine-benevolence.github.io/software/appendix_c_vscode_setup) · the few settings and shortcuts that pay
 
 </details>
 

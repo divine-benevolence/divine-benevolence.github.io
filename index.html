@@ -1957,13 +1957,14 @@ html[data-theme="dark"] .swatches label { background: var(--acc-d); }
     </div>
     <!-- updates:start (written by scripts/build-feeds.js from assets/updates.json) -->
     <ol class="new-list">
+      <li><time datetime="2026-12-23">23 December</time><a href="/software/"><span class="new-dot" style="background:var(--c-ink)"></span><b>Software, the workshop manual</b><span class="new-text">Nine lines that work, carried from your laptop to next year at 3 a.m. New: a wall of 72 tools sorted by job, an exploded Big Picture, and 41 live labs.</span></a></li>
       <li><time datetime="2026-12-23">23 December</time><a href="/metrics/"><span class="new-dot" style="background:var(--c-mint)"></span><b>Metrics, weighed and measured</b><span class="new-text">One crate of a hundred apples, scored fifteen ways. New: a cabinet of 76 instruments that says what each one cannot see, and 27 live labs.</span></a></li>
       <li><time datetime="2026-12-23">23 December</time><a href="/models/"><span class="new-dot" style="background:var(--c-mint)"></span><b>Models, in kit form</b><span class="new-text">Fifty-eight open models taken apart and weighed. New: a layer you rebuild by scrolling, a chart of every part in every kit, and 20 live labs.</span></a></li>
       <li><time datetime="2026-12-23">23 December</time><a href="/nvidia/"><span class="new-dot" style="background:var(--c-ink)"></span><b>NVIDIA, taken apart</b><span class="new-text">One drawing zooms from a single multiplication to a hall of racks. New: every die on one wall, at one scale or at life size, and 22 live labs.</span></a></li>
-      <li><time datetime="2026-12-23">23 December</time><a href="/inference/"><span class="new-dot" style="background:var(--c-butter)"></span><b>Inference, rebuilt from the ground up</b><span class="new-text">Seventeen chapters follow one question through seven floors of software. New: a ride-through Big Picture, a map of 28 tools and 18 live labs.</span></a></li>
     </ol>
     <details class="new-more"><summary>Earlier</summary>
     <ol class="new-list">
+      <li><time datetime="2026-12-23">23 December</time><a href="/inference/"><span class="new-dot" style="background:var(--c-butter)"></span><b>Inference, rebuilt from the ground up</b><span class="new-text">Seventeen chapters follow one question through seven floors of software. New: a ride-through Big Picture, a map of 28 tools and 18 live labs.</span></a></li>
       <li><time datetime="2026-12-22">22 December</time><a href="/evals/multimodal_evals.html"><span class="new-dot" style="background:var(--c-peach)"></span><b>Multimodal evals join the table</b><span class="new-text">The periodic table of evals now covers five dimensions and 70 cards, with images, video and documents in a dimension of their own.</span></a></li>
       <li><time datetime="2026-12-22">22 December</time><a href="/quantization/big_picture.html"><span class="new-dot" style="background:var(--c-mint)"></span><b>The Big Picture, now narrated</b><span class="new-text">Scroll through quantization from one weight to a served model, or watch it as a video.</span></a></li>
       <li><time datetime="2026-12-22">22 December</time><a href="/blog/superpowers-how-to/"><span class="new-dot" style="background:var(--c-sky)"></span><b>Superpowers: How To</b><span class="new-text">A safety card for nineteen things AI models have learned to do, with the tensor shapes left on.</span></a></li>
@@ -2775,43 +2776,46 @@ const repos = [
     ]
   },
   {
-    id:'software', label:'Software Engineering', color:'teal', status:'live',
-    blurb:'Scripts to production — engineering practice for ML practitioners',
+    id:'software', label:'Software Engineering', color:'teal', status:'live', updatedUntil:'2027-01-22',
+    blurb:'Nine lines that work, and the sixteen things that let other people rely on them, from Git to working with coding agents',
     url:'https://divine-benevolence.github.io/software/',
     base:'https://divine-benevolence.github.io/software/',
     groups:[
-      {name:'Foundations',chs:[
-        {n:'01',t:'Software Development Lifecycle',u:'01_software_development_lifecycle',d:'Agile & Scrum for ML teams, sprint planning'},
-        {n:'02',t:'Version Control with Git',u:'02_version_control_with_git',d:'branching strategies, conventional commits, monorepos'},
-        {n:'03',t:'Code Quality & Style',u:'03_code_quality_and_style',d:'Ruff, Black, mypy, PEP 8, pre-commit hooks'},
-        {n:'04',t:'Testing for ML Software',u:'04_testing_for_ml_software',d:'pytest, property-based testing, ML-specific patterns'},
-        {n:'05',t:'Design Patterns',u:'05_design_patterns',d:'Strategy, Factory, Observer, Registry, Pipeline for ML'},
+      {name:'Keep it',chs:[
+        {n:'01',t:'Remember every version',u:'02_version_control_with_git',d:'snapshots, branches, and getting out of trouble'},
+        {n:'02',t:'Pin what it leans on',u:'09_dependency_and_package_management',d:'environments, lock files, and why install is a puzzle'},
+        {n:'03',t:'Ship it in a box',u:'11_containerization_and_reproducibility',d:'images, layers, seeds, and getting the same result twice'},
+        {n:'04',t:'Take the settings out',u:'12_configuration_management',d:'what belongs outside the code, and who has the last word'},
       ]},
-      {name:'Architecture & Design',chs:[
-        {n:'06',t:'OOP & Functional Design',u:'06_oop_and_functional_design',d:'SOLID, composition vs inheritance, Pydantic'},
-        {n:'07',t:'API Design & REST',u:'07_api_design_and_rest',d:'FastAPI for model serving, gRPC, versioning'},
-        {n:'08',t:'Documentation',u:'08_documentation',d:'Sphinx/MkDocs, docstrings, ADRs, README-driven dev'},
-        {n:'09',t:'Dependency & Package Management',u:'09_dependency_and_package_management',d:'pip, conda, uv, lock files'},
-        {n:'10',t:'Build Systems & Automation',u:'10_build_systems_and_automation',d:'Makefiles, CI/CD with GitHub Actions'},
+      {name:'Trust it',chs:[
+        {n:'05',t:'Code people can read',u:'03_code_quality_and_style',d:'names, short functions, types, and letting a formatter argue'},
+        {n:'06',t:'Tests that catch things',u:'04_testing_for_ml_software',d:'tests that notice, saboteurs, and testing a model'},
+        {n:'07',t:'When it breaks',u:'14_error_handling_and_debugging',d:'failing loudly, trying again politely, and finding the cause'},
+        {n:'08',t:'Let a machine check',u:'10_build_systems_and_automation',d:'hooks, pipelines and releases nobody has to remember'},
+        {n:'09',t:'Lock the workshop',u:'18_security_best_practices',d:'keys, poisoned packages, and data that turns into commands'},
       ]},
-      {name:'Infrastructure & Operations',chs:[
-        {n:'11',t:'Containerization & Reproducibility',u:'11_containerization_and_reproducibility',d:'Docker, multi-stage builds, NVIDIA container toolkit'},
-        {n:'12',t:'Configuration Management',u:'12_configuration_management',d:'Hydra, OmegaConf, feature flags, 12-factor app'},
-        {n:'13',t:'Logging, Monitoring & Observability',u:'13_logging_monitoring_and_observability',d:'structured logging, W&B, MLflow'},
-        {n:'14',t:'Error Handling & Debugging',u:'14_error_handling_and_debugging',d:'pdb/ipdb, profiling, debugging distributed systems'},
-        {n:'15',t:'Code Review & Collaboration',u:'15_code_review_and_collaboration',d:'PR best practices, trunk-based development, RFC process'},
+      {name:'Shape it',chs:[
+        {n:'10',t:'Functions and objects',u:'06_oop_and_functional_design',d:'a core that thinks, a shell that talks'},
+        {n:'11',t:'Patterns worth knowing',u:'05_design_patterns',d:'start from what hurts, not from the catalogue'},
+        {n:'12',t:'Where the walls go',u:'16_software_architecture',d:'dependencies that point one way, and when to split'},
+        {n:'13',t:'Doors for others',u:'07_api_design_and_rest',d:'promises, status codes, and asking twice safely'},
+        {n:'14',t:'Write it down',u:'08_documentation',d:'four kinds of page, and decisions worth writing down'},
       ]},
-      {name:'Systems & Performance',chs:[
-        {n:'16',t:'Software Architecture',u:'16_software_architecture',d:'monolith vs microservices, event-driven, ML pipeline architectures'},
-        {n:'17',t:'Performance & Profiling',u:'17_performance_and_profiling',d:'cProfile, line_profiler, memory management, concurrency'},
-        {n:'18',t:'Security Best Practices',u:'18_security_best_practices',d:'secrets management, OWASP basics, secure ML pipelines'},
-        {n:'19',t:'Data Engineering Basics',u:'19_data_engineering_basics',d:'ETL/ELT, data validation, DVC, storage patterns'},
-        {n:'20',t:'ML System Design',u:'20_ml_system_design',d:'model registry, feature stores, A/B testing, MLOps'},
+      {name:'Run it',chs:[
+        {n:'15',t:'See inside',u:'13_logging_monitoring_and_observability',d:'metrics, traces, logs, and a budget for failure'},
+        {n:'16',t:'Make it faster',u:'17_performance_and_profiling',d:'measure first, then change one thing'},
+        {n:'17',t:'Look after the data',u:'19_data_engineering_basics',d:'raw, checked, ready, and rules at the door'},
+        {n:'18',t:'A model in production',u:'20_ml_system_design',d:'registries, canaries, drift, and beginning without a model'},
       ]},
-      {name:'Appendices',chs:[
-        {n:'A',t:'Package Management Deep Dive',u:'appendix_a_package_management',d:'conda vs uv vs pip — complete workflows'},
-        {n:'B',t:'Unix & Shell Essentials',u:'appendix_b_unix_and_shell',d:'shell scripting, SSH, tmux, cron, dotfiles'},
-        {n:'C',t:'VSCode Advanced Setup',u:'appendix_c_vscode_setup',d:'extensions, debugging configs, remote dev, Copilot'},
+      {name:'Work together',chs:[
+        {n:'19',t:'Plan less at once',u:'01_software_development_lifecycle',d:'smaller pieces, fewer at once, honest estimates'},
+        {n:'20',t:'A second pair of eyes',u:'15_code_review_and_collaboration',d:'what a machine checks and what a person checks'},
+        {n:'21',t:'Working with coding agents',u:'coding_agents',d:'clear orders, small steps, short leash'},
+      ]},
+      {name:'Cookbooks',chs:[
+        {n:'A',t:'Package commands',u:'appendix_a_package_management',d:'uv, pip, conda, Poetry and npm side by side'},
+        {n:'B',t:'Shell and SSH',u:'appendix_b_unix_and_shell',d:'pipes, scripts that stop, SSH and clusters'},
+        {n:'C',t:'The editor',u:'appendix_c_vscode_setup',d:'the few settings and shortcuts that pay'},
       ]},
     ]
   },
@@ -3574,10 +3578,10 @@ const stops = {
   'prog-para':   { repo:'programming', groups:['Paradigms','Metaprogramming'], name:'Paradigms & metaprogramming', can:'use typing, functional style, concurrency, decorators and descriptors on purpose' },
   'prog-algo':   { repo:'programming', groups:['Algorithmic Techniques','Performance','Synthesis'], name:'Algorithms & performance', can:'pick a DP, greedy or graph technique and reason about its cost' },
   /* software engineering */
-  'swe-found':   { repo:'software', groups:['Foundations'], name:'Engineering foundations', can:'work in git, write tests, and keep a codebase clean and reviewable' },
-  'swe-arch':    { repo:'software', groups:['Architecture & Design'], name:'Architecture & design', can:'design APIs, packages and builds that other people can depend on' },
-  'swe-ops':     { repo:'software', groups:['Infrastructure & Operations'], name:'Infrastructure & operations', can:'containerize, configure, log and debug a running service' },
-  'swe-sys':     { repo:'software', groups:['Systems & Performance'], name:'Systems & ML system design', can:'profile, secure and design an end-to-end ML system' },
+  'swe-found':   { repo:'software', groups:['Keep it','Trust it'], name:'Engineering foundations', can:'work in git, write tests, and keep a codebase clean and reviewable' },
+  'swe-arch':    { repo:'software', groups:['Shape it'], name:'Architecture & design', can:'design APIs, packages and builds that other people can depend on' },
+  'swe-ops':     { repo:'software', groups:['Run it'], name:'Running it', can:'see inside a running service, find the slow part, check its data and look after its model' },
+  'swe-sys':     { repo:'software', groups:['Work together'], name:'Working together', can:'plan in small pieces, review well, and direct a coding agent' },
   /* design patterns */
   'dp-core':     { repo:'design-patterns', groups:['Foundations','Creational Patterns','Structural Patterns','Behavioral Patterns'], name:'Patterns in Python', can:'apply SOLID and the classic patterns in idiomatic Python' },
   'dp-torch':    { repo:'design-patterns', groups:['PyTorch Design Patterns'], name:'PyTorch patterns', can:'structure modules, hooks, checkpoints and distributed code cleanly' },
@@ -3703,7 +3707,7 @@ const tracks = [
   { id:'swe',   name:'Software Engineering', goal:'Write code that lasts', color:'#3FD5C8',
     stops:['prog-exec','swe-found','prog-para','dp-core','swe-arch','swe-ops','prog-algo','swe-sys','dp-mlops'] },
   { id:'mle',   name:'ML Engineering', goal:'Learn from data, then ship the model', color:'#FFC14D',
-    stops:['math-la','math-prob','code-data','ml-found','ml-beyond','met-core','ml-further','pt-found','tr-loop','code-train','dp-torch','swe-sys','dp-mlops'] },
+    stops:['math-la','math-prob','code-data','ml-found','ml-beyond','met-core','ml-further','pt-found','tr-loop','code-train','dp-torch','swe-ops','dp-mlops'] },
   { id:'cv',    name:'Computer Vision', goal:'Teach a machine to see', color:'#FF6FB3',
     stops:['cv-found','code-data','pt-found','cv-tasks','cv-arch','od-found','met-vision','cv-train','tr-gpu','od-land','od-ship','code-deploy','q-cnn','cv-opt','cv-front'] },
   { id:'train', name:'Model Training', goal:'Build and train language models', color:'#A08CFF',
@@ -3715,7 +3719,7 @@ const tracks = [
   { id:'ai',    name:'AI Engineering', goal:'Build products and agents on LLMs', color:'#5AB1FF',
     stops:['prog-exec','lm-found','ag-found','ag-core','evals-bench','lm-reason','dp-agentic','ag-scale','met-rank','ag-prod'] },
   { id:'job',   name:'Tech Interviews', goal:'Crack the coding, design and ML rounds', color:'#FF5466',
-    stops:['prog-exec','code-patterns','dp-core','prog-algo','ml-found','code-ml','code-design','swe-sys','lm-found','lm-inf','code-loops','code-opt'] },
+    stops:['prog-exec','code-patterns','dp-core','prog-algo','ml-found','code-ml','code-design','swe-ops','lm-found','lm-inf','code-loops','code-opt'] },
   { id:'rl',    name:'Reinforcement Learning', goal:'Teach a model with rewards', color:'#C9EB55',
     stops:['math-prob','pt-found','rl-found','rl-deep','rl-robot','tr-llm','rl-llm','rl-vision','rl-practice'] },
 ];

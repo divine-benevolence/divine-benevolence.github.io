@@ -1,4 +1,5 @@
 [
+  { "date": "2026-12-23", "guide": "Software", "color": "ink", "title": "Software, the workshop manual", "text": "Nine lines that work, carried from your laptop to next year at 3 a.m. New: a wall of 72 tools sorted by job, an exploded Big Picture, and 41 live labs.", "url": "/software/" },
   { "date": "2026-12-23", "guide": "Metrics", "color": "mint", "title": "Metrics, weighed and measured", "text": "One crate of a hundred apples, scored fifteen ways. New: a cabinet of 76 instruments that says what each one cannot see, and 27 live labs.", "url": "/metrics/" },
   { "date": "2026-12-23", "guide": "Models", "color": "mint", "title": "Models, in kit form", "text": "Fifty-eight open models taken apart and weighed. New: a layer you rebuild by scrolling, a chart of every part in every kit, and 20 live labs.", "url": "/models/" },
   { "date": "2026-12-23", "guide": "NVIDIA", "color": "ink", "title": "NVIDIA, taken apart", "text": "One drawing zooms from a single multiplication to a hall of racks. New: every die on one wall, at one scale or at life size, and 22 live labs.", "url": "/nvidia/" },
