@@ -2,7 +2,8 @@
 /* Builds everything that announces the site, from assets/updates.json and the lists in index.html:
      index.html   the "What's new" section, between the updates:start and updates:end comments
      feed.xml     the RSS feed
-     sitemap.xml  the home site's own pages and the single-page apps
+     sitemap-home.xml  the home site's own pages and the single-page apps
+     sitemap.xml  the list of all sitemaps: that one and one for every guide
      robots.txt   which also names the sitemap of every guide
 
    Usage: node scripts/build-feeds.js           write the files
@@ -51,13 +52,14 @@ ${updates.map(u => `<item><title>${esc(u.title)}</title><link>${SITE}${esc(u.url
 /* sitemap.xml and robots.txt */
 const posts = list('posts').map(p => [`/${p.url}`, p.date]);
 const pages = [['/', updates[0].date], ['/evolution.html'], ...posts, ['/books/'], ['/fitness/'], ['/timeline/'], ['/timeline/sources.html']];
-out['sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?>
+out['sitemap-home.xml'] = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${pages.map(([u, d]) => `<url><loc>${SITE}${u}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`).join('\n')}
 </urlset>
 `;
 const NONE = ['vision']; /* guides that do not publish a sitemap yet */
 const guides = list('repos').filter(r => r.status === 'live' && r.url.startsWith(SITE)).map(r => r.url.slice(SITE.length).replace(/\//g, '')).filter(g => g && !NONE.includes(g));
+out['sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['sitemap-home.xml', ...guides.map(g => g + '/sitemap.xml')].map(u => `<sitemap><loc>${SITE}/${u}</loc></sitemap>`).join('\n')}\n</sitemapindex>\n`;
 out['robots.txt'] = `# Everything here is free to read, search and index.\nUser-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n${guides.map(g => `Sitemap: ${SITE}/${g}/sitemap.xml`).join('\n')}\n`;
 
 const stale = Object.keys(out).filter(f => !fs.existsSync(path.join(ROOT, f)) || read(f) !== out[f]);

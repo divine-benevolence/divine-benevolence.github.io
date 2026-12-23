@@ -1,14 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://divine-benevolence.github.io/</loc><lastmod>2026-12-23</lastmod></url>
-<url><loc>https://divine-benevolence.github.io/evolution.html</loc></url>
-<url><loc>https://divine-benevolence.github.io/blog/superpowers-how-to/</loc><lastmod>2026-12-22</lastmod></url>
-<url><loc>https://divine-benevolence.github.io/blog/road-to-doomsday/</loc><lastmod>2026-12-17</lastmod></url>
-<url><loc>https://divine-benevolence.github.io/blog/harry-potter-year-by-year/</loc><lastmod>2026-12-17</lastmod></url>
-<url><loc>https://divine-benevolence.github.io/blog/einsum-visualized/</loc><lastmod>2026-12-17</lastmod></url>
-<url><loc>https://divine-benevolence.github.io/blog/equations-that-changed-the-world/</loc><lastmod>2026-12-08</lastmod></url>
-<url><loc>https://divine-benevolence.github.io/books/</loc></url>
-<url><loc>https://divine-benevolence.github.io/fitness/</loc></url>
-<url><loc>https://divine-benevolence.github.io/timeline/</loc></url>
-<url><loc>https://divine-benevolence.github.io/timeline/sources.html</loc></url>
-</urlset>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<sitemap><loc>https://divine-benevolence.github.io/sitemap-home.xml</loc></sitemap>
+<sitemap><loc>https://divine-benevolence.github.io/reinforcement-learning/sitemap.xml</loc></sitemap>
+<sitemap><loc>https://divine-benevolence.github.io/training/sitemap.xml</loc></sitemap>
+<sitemap><loc>https://divine-benevolence.github.io/quantization/sitemap.xml</loc></sitemap>
+<sitemap><loc>https://divine-benevolence.github.io/model-optimization/sitemap.xml</loc></sitemap>
+<sitemap><loc>https://divine-benevolence.github.io/hardware/sitemap.xml</loc></sitemap>
+<sitemap><loc>https://divine-benevolence.github.io/language-modelling/sitemap.xml</loc></sitemap>
+<sitemap><loc>https://divine-benevolence.github.io/nvidia/sitemap.xml</loc></sitemap>
+<sitemap><loc>https://divine-benevolence.github.io/inference/sitemap.xml</loc></sitemap>
+<sitemap><loc>https://divine-benevolence.github.io/agents/sitemap.xml</loc></sitemap>
+<sitemap><loc>https://divine-benevolence.github.io/chips/sitemap.xml</loc></sitemap>
+<sitemap><loc>https://divine-benevolence.github.io/software/sitemap.xml</loc></sitemap>
+<sitemap><loc>https://divine-benevolence.github.io/design-patterns/sitemap.xml</loc></sitemap>
+<sitemap><loc>https://divine-benevolence.github.io/pytorch-essentials/sitemap.xml</loc></sitemap>
+<sitemap><loc>https://divine-benevolence.github.io/models/sitemap.xml</loc></sitemap>
+<sitemap><loc>https://divine-benevolence.github.io/code/sitemap.xml</loc></sitemap>
+<sitemap><loc>https://divine-benevolence.github.io/metrics/sitemap.xml</loc></sitemap>
+<sitemap><loc>https://divine-benevolence.github.io/evals/sitemap.xml</loc></sitemap>
+<sitemap><loc>https://divine-benevolence.github.io/object-detection/sitemap.xml</loc></sitemap>
+<sitemap><loc>https://divine-benevolence.github.io/vectorization/sitemap.xml</loc></sitemap>
+<sitemap><loc>https://divine-benevolence.github.io/programming/sitemap.xml</loc></sitemap>
+<sitemap><loc>https://divine-benevolence.github.io/machine-learning/sitemap.xml</loc></sitemap>
+<sitemap><loc>https://divine-benevolence.github.io/math/sitemap.xml</loc></sitemap>
+</sitemapindex>
