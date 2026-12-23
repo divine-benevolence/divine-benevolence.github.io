@@ -1957,13 +1957,14 @@ html[data-theme="dark"] .swatches label { background: var(--acc-d); }
     </div>
     <!-- updates:start (written by scripts/build-feeds.js from assets/updates.json) -->
     <ol class="new-list">
+      <li><time datetime="2026-12-23">23 December</time><a href="/design-patterns/"><span class="new-dot" style="background:var(--c-pink)"></span><b>Design Patterns, cut from cloth</b><span class="new-text">One script becomes a jacket of twelve pieces, so that the next wish touches one of them. New: a book of 44 woven swatches and 42 live labs.</span></a></li>
       <li><time datetime="2026-12-23">23 December</time><a href="/software/"><span class="new-dot" style="background:var(--c-ink)"></span><b>Software, the workshop manual</b><span class="new-text">Nine lines that work, carried from your laptop to next year at 3 a.m. New: a wall of 72 tools sorted by job, an exploded Big Picture, and 41 live labs.</span></a></li>
       <li><time datetime="2026-12-23">23 December</time><a href="/metrics/"><span class="new-dot" style="background:var(--c-mint)"></span><b>Metrics, weighed and measured</b><span class="new-text">One crate of a hundred apples, scored fifteen ways. New: a cabinet of 76 instruments that says what each one cannot see, and 27 live labs.</span></a></li>
       <li><time datetime="2026-12-23">23 December</time><a href="/models/"><span class="new-dot" style="background:var(--c-mint)"></span><b>Models, in kit form</b><span class="new-text">Fifty-eight open models taken apart and weighed. New: a layer you rebuild by scrolling, a chart of every part in every kit, and 20 live labs.</span></a></li>
-      <li><time datetime="2026-12-23">23 December</time><a href="/nvidia/"><span class="new-dot" style="background:var(--c-ink)"></span><b>NVIDIA, taken apart</b><span class="new-text">One drawing zooms from a single multiplication to a hall of racks. New: every die on one wall, at one scale or at life size, and 22 live labs.</span></a></li>
     </ol>
     <details class="new-more"><summary>Earlier</summary>
     <ol class="new-list">
+      <li><time datetime="2026-12-23">23 December</time><a href="/nvidia/"><span class="new-dot" style="background:var(--c-ink)"></span><b>NVIDIA, taken apart</b><span class="new-text">One drawing zooms from a single multiplication to a hall of racks. New: every die on one wall, at one scale or at life size, and 22 live labs.</span></a></li>
       <li><time datetime="2026-12-23">23 December</time><a href="/inference/"><span class="new-dot" style="background:var(--c-butter)"></span><b>Inference, rebuilt from the ground up</b><span class="new-text">Seventeen chapters follow one question through seven floors of software. New: a ride-through Big Picture, a map of 28 tools and 18 live labs.</span></a></li>
       <li><time datetime="2026-12-22">22 December</time><a href="/evals/multimodal_evals.html"><span class="new-dot" style="background:var(--c-peach)"></span><b>Multimodal evals join the table</b><span class="new-text">The periodic table of evals now covers five dimensions and 70 cards, with images, video and documents in a dimension of their own.</span></a></li>
       <li><time datetime="2026-12-22">22 December</time><a href="/quantization/big_picture.html"><span class="new-dot" style="background:var(--c-mint)"></span><b>The Big Picture, now narrated</b><span class="new-text">Scroll through quantization from one weight to a served model, or watch it as a video.</span></a></li>
@@ -2820,68 +2821,67 @@ const repos = [
     ]
   },
   {
-    id:'design-patterns', label:'Design Patterns', color:'pink', status:'live',
-    blurb:'GoF to agentic AI — design patterns for Python, ML and production systems',
+    id:'design-patterns', label:'Design Patterns', color:'pink', status:'live', updatedUntil:'2027-01-22',
+    blurb:'Where to cut a program so that the next wish touches one piece: 44 patterns, from the classic 23 to networks and agents',
     url:'https://divine-benevolence.github.io/design-patterns/',
     base:'https://divine-benevolence.github.io/design-patterns/',
     groups:[
-      {name:'Foundations',chs:[
-        {n:'01',t:'Introduction to Design Patterns',u:'01_introduction',d:'GoF history, the creational/structural/behavioral taxonomy'},
-        {n:'02',t:'SOLID Principles in Python',u:'02_solid_principles',d:'all five, with dataset, model-head and trainer examples'},
-        {n:'03',t:'Python Idioms & Protocols',u:'03_python_idioms',d:'context managers, descriptors, ABCs, Protocol, dataclasses'},
+      {name:'Where to cut',chs:[
+        {n:'01',t:'Why cut at all',u:'01_introduction',d:'what a pattern is, and when it pays'},
+        {n:'02',t:'Five rules for good seams',u:'02_solid_principles',d:'what makes one cut better than another'},
+        {n:'03',t:'What Python gives you',u:'03_python_idioms',d:'patterns that are already a word in the language'},
       ]},
-      {name:'Creational Patterns',chs:[
-        {n:'04',t:'Factory & Abstract Factory',u:'04_factory',d:'model, loss, dataset and transform factories from config'},
-        {n:'05',t:'Builder Pattern',u:'05_builder',d:'pipeline and config builders without telescoping constructors'},
-        {n:'06',t:'Singleton, Borg & Registry',u:'06_registry',d:'config and model registries, plugin systems, safe global state'},
-        {n:'07',t:'Prototype & Object Pool',u:'07_prototype',d:'model cloning, GPU memory pools, tensor buffer reuse'},
-        {n:'08',t:'Dependency Injection',u:'08_dependency_injection',d:'inversion of control, interface-based design, testability'},
+      {name:'Making things',chs:[
+        {n:'04',t:'Factory',u:'04_factory',d:'ask for a thing by name, and let one place decide'},
+        {n:'05',t:'Builder',u:'05_builder',d:'collect the wishes, check them, then make it'},
+        {n:'06',t:'Registry and singleton',u:'06_registry',d:'from a word in a file to a class, and why “only one” is a trap'},
+        {n:'07',t:'Prototype and pool',u:'07_prototype',d:'copying well, and lending instead of making'},
+        {n:'08',t:'Dependency injection',u:'08_dependency_injection',d:'hand it in: the largest idea with the smallest code'},
       ]},
-      {name:'Structural Patterns',chs:[
-        {n:'09',t:'Composite & Module Hierarchy',u:'09_composite',d:'nn.Module as a composite tree, recursive forward()'},
-        {n:'10',t:'Adapter & Bridge',u:'10_adapter_bridge',d:'HuggingFace ↔ PyTorch bridges, data format adapters'},
-        {n:'11',t:'Decorator & Wrapper',u:'11_decorator',d:'augmentation wrappers, timing, caching, instrumentation'},
-        {n:'12',t:'Facade & Service Layer',u:'12_facade',d:'Trainer, Pipeline — unified APIs that hide complexity'},
-        {n:'13',t:'Proxy & Lazy Loading',u:'13_proxy',d:'remote model proxies, lazy tensor loading, test mocks'},
-        {n:'14',t:'Flyweight & Parameter Sharing',u:'14_flyweight',d:'shared embeddings, weight tying, cross-layer sharing'},
+      {name:'Fitting things together',chs:[
+        {n:'09',t:'Composite',u:'09_composite',d:'a part and a box of parts look the same'},
+        {n:'10',t:'Adapter and bridge',u:'10_adapter_bridge',d:'two things that should fit, and two things that both vary'},
+        {n:'11',t:'Decorator',u:'11_decorator',d:'the same thing, with something around it'},
+        {n:'12',t:'Facade',u:'12_facade',d:'one plain door in front of a complicated house'},
+        {n:'13',t:'Proxy',u:'13_proxy',d:'a stand-in that decides when to wake the real thing'},
+        {n:'14',t:'Flyweight',u:'14_flyweight',d:'many small things that share one heavy part'},
       ]},
-      {name:'Behavioral Patterns',chs:[
-        {n:'15',t:'Strategy Pattern',u:'15_strategy',d:'interchangeable losses, optimizers, samplers, augmentation policies'},
-        {n:'16',t:'Observer, Callback & Event System',u:'16_observer',d:'training callbacks, PyTorch hooks, W&B integration'},
-        {n:'17',t:'Template Method & Training Loop',u:'17_template_method',d:'skeleton algorithms, Lightning’s training_step'},
-        {n:'18',t:'Chain of Responsibility & Transform Pipelines',u:'18_chain',d:'transforms.Compose, middleware stacks, filter pipelines'},
-        {n:'19',t:'Command & Job Scheduler',u:'19_command',d:'experiment queuing, reproducible job dispatch'},
-        {n:'20',t:'State Machine & Lifecycle',u:'20_state',d:'init → training → eval → serving, agent state management'},
-        {n:'21',t:'Iterator, Generator & Lazy Datasets',u:'21_iterator',d:'DataLoader internals, IterableDataset, WebDataset'},
-        {n:'22',t:'Visitor & Graph Traversal',u:'22_visitor',d:'FLOPs counting, ONNX export, pruning masks, .apply()'},
+      {name:'Who does what',chs:[
+        {n:'15',t:'Strategy',u:'15_strategy',d:'swap the way of doing it and keep the rest'},
+        {n:'16',t:'Observer',u:'16_observer',d:'say that something happened, and let others care'},
+        {n:'17',t:'Template method',u:'17_template_method',d:'a fixed frame with one open window'},
+        {n:'18',t:'Chain of responsibility',u:'18_chain',d:'each desk settles it or passes it on'},
+        {n:'19',t:'Command',u:'19_command',d:'turn “do it” into a thing you can keep'},
+        {n:'20',t:'State',u:'20_state',d:'what is allowed depends on where you are'},
+        {n:'21',t:'Iterator',u:'21_iterator',d:'one after the other, without holding them all'},
+        {n:'22',t:'Visitor',u:'22_visitor',d:'new questions for old parts'},
       ]},
-      {name:'PyTorch Design Patterns',chs:[
-        {n:'23',t:'nn.Module Composition Patterns',u:'23_module_composition',d:'Sequential, ModuleList, ModuleDict, skip connections'},
-        {n:'24',t:'Hook Pattern',u:'24_hooks',d:'forward/backward hooks, activation extraction, Grad-CAM internals'},
-        {n:'25',t:'Custom Training Components',u:'25_custom_components',d:'custom losses, optimizers, schedulers, samplers, collate fns'},
-        {n:'26',t:'Checkpoint & Serialization',u:'26_checkpoint',d:'state_dict, safetensors, resumable & distributed checkpointing'},
-        {n:'27',t:'Distributed & Parallel Patterns',u:'27_distributed',d:'DDP, FSDP, pipeline & tensor parallelism, ZeRO stages'},
+      {name:'Inside a network',chs:[
+        {n:'23',t:'Wiring a network',u:'23_module_composition',d:'in a row, side by side, or with a way round'},
+        {n:'24',t:'Hooks',u:'24_hooks',d:'look inside a part that you may not open'},
+        {n:'25',t:'Parts of your own',u:'25_custom_components',d:'layers, losses and collate functions that fit in'},
+        {n:'26',t:'Checkpoint',u:'26_checkpoint',d:'everything you need to come back to exactly here'},
+        {n:'27',t:'Splitting the work',u:'27_distributed',d:'four places to cut when one device is not enough'},
       ]},
-      {name:'ML Pipeline & MLOps Patterns',chs:[
-        {n:'28',t:'Data Pipeline & DAG Patterns',u:'28_data_pipeline',d:'Kedro, Airflow, Prefect, Metaflow, lineage, DVC'},
-        {n:'29',t:'Configuration Management Pattern',u:'29_configuration',d:'Hydra, OmegaConf, structured configs, feature flags'},
-        {n:'30',t:'Experiment Tracking & Reproducibility',u:'30_experiment_tracking',d:'MLflow, W&B, artifact versioning, determinism'},
-        {n:'31',t:'Model Serving Patterns',u:'31_serving',d:'REST/gRPC, shadow deployment, A/B testing, canary releases'},
-        {n:'32',t:'Resilience Patterns for ML',u:'32_resilience',d:'circuit breaker, bulkhead, retry with backoff, fallback models'},
+      {name:'Around a model',chs:[
+        {n:'28',t:'Pipeline',u:'28_data_pipeline',d:'steps with names, so that only what changed runs again'},
+        {n:'29',t:'Configuration',u:'29_configuration',d:'choices outside, work inside'},
+        {n:'30',t:'Run record',u:'30_experiment_tracking',d:'so that the good result of March can be made again'},
+        {n:'31',t:'Serving',u:'31_serving',d:'many questions at once, and new versions without fear'},
+        {n:'32',t:'Resilience',u:'32_resilience',d:'what to do when the others fail'},
       ]},
-      {name:'Agentic & LLM Design Patterns',chs:[
-        {n:'33',t:'ReAct & Chain-of-Thought',u:'33_react',d:'observe-think-act, scratchpad reasoning, self-correction'},
-        {n:'34',t:'Router & Dispatcher Pattern',u:'34_router',d:'LLM routing, multi-model switching, intent classification'},
-        {n:'35',t:'Orchestrator-Worker Pattern',u:'35_orchestrator_worker',d:'task delegation, parallel sub-agents, result aggregation'},
-        {n:'36',t:'Evaluator-Optimizer Pattern',u:'36_evaluator_optimizer',d:'self-reflection loops, auto-refinement, process reward models'},
-        {n:'37',t:'RAG & Retrieval Patterns',u:'37_rag',d:'dense/hybrid retrieval, reranking, context compression, self-RAG'},
-        {n:'38',t:'Multi-Agent Communication',u:'38_multi_agent',d:'message passing, blackboard, publish-subscribe, agent handoffs'},
-        {n:'39',t:'Memory & Context Management',u:'39_memory',d:'episodic & semantic memory, KV-cache eviction strategies'},
+      {name:'With language models',chs:[
+        {n:'33',t:'Reason and act',u:'33_react',d:'decide, do, look, and again'},
+        {n:'34',t:'Router',u:'34_router',d:'send each question where it belongs'},
+        {n:'35',t:'Orchestrator and workers',u:'35_orchestrator_worker',d:'one divides, many do, one puts together'},
+        {n:'36',t:'Maker and checker',u:'36_evaluator_optimizer',d:'one makes, one judges, and it goes round'},
+        {n:'37',t:'Retrieval',u:'37_rag',d:'look it up first, then answer'},
+        {n:'38',t:'Agents that talk',u:'38_multi_agent',d:'who tells whom, and what gets lost on the way'},
+        {n:'39',t:'Memory',u:'39_memory',d:'what to keep when not everything fits'},
       ]},
-      {name:'Appendices',chs:[
-        {n:'A',t:'Pattern Quick Reference',u:'appendix_a_quick_reference',d:'all 39 patterns on one page — intent, participants, use case'},
-        {n:'B',t:'Anti-Patterns in ML',u:'appendix_b_antipatterns',d:'god module, spaghetti training loop, data leakage — and the refactor'},
-        {n:'C',t:'Glossary',u:'appendix_c_glossary',d:'every pattern term from Abstract Factory to ZeRO'},
+      {name:'At the back',chs:[
+        {n:'A',t:'Which pattern?',u:'appendix_a_quick_reference',d:'two questions, one swatch'},
+        {n:'B',t:'Bad seams',u:'appendix_b_antipatterns',d:'cuts that make things worse'},
       ]},
     ]
   },
@@ -3583,10 +3583,10 @@ const stops = {
   'swe-ops':     { repo:'software', groups:['Run it'], name:'Running it', can:'see inside a running service, find the slow part, check its data and look after its model' },
   'swe-sys':     { repo:'software', groups:['Work together'], name:'Working together', can:'plan in small pieces, review well, and direct a coding agent' },
   /* design patterns */
-  'dp-core':     { repo:'design-patterns', groups:['Foundations','Creational Patterns','Structural Patterns','Behavioral Patterns'], name:'Patterns in Python', can:'apply SOLID and the classic patterns in idiomatic Python' },
-  'dp-torch':    { repo:'design-patterns', groups:['PyTorch Design Patterns'], name:'PyTorch patterns', can:'structure modules, hooks, checkpoints and distributed code cleanly' },
-  'dp-mlops':    { repo:'design-patterns', groups:['ML Pipeline & MLOps Patterns'], name:'MLOps patterns', can:'build pipelines, configs, tracking and serving that survive production' },
-  'dp-agentic':  { repo:'design-patterns', groups:['Agentic & LLM Design Patterns'], name:'Agentic patterns', can:'compose ReAct, routers, orchestrators and evaluators into a reliable system' },
+  'dp-core':     { repo:'design-patterns', groups:['Where to cut','Making things','Fitting things together','Who does what'], name:'Patterns in Python', can:'apply SOLID and the classic patterns in idiomatic Python' },
+  'dp-torch':    { repo:'design-patterns', groups:['Inside a network'], name:'PyTorch patterns', can:'structure modules, hooks, checkpoints and distributed code cleanly' },
+  'dp-mlops':    { repo:'design-patterns', groups:['Around a model'], name:'MLOps patterns', can:'build pipelines, configs, tracking and serving that survive production' },
+  'dp-agentic':  { repo:'design-patterns', groups:['With language models'], name:'Agentic patterns', can:'compose ReAct, routers, orchestrators and evaluators into a reliable system' },
   /* code — the interview guide */
   'code-patterns': { repo:'code', groups:['Orientation','Coding Patterns'], name:'Coding interview patterns', can:'spot the pattern behind a LeetCode-style problem and code it cleanly, out loud, against the clock' },
   'code-ml':     { repo:'code', groups:['ML Coding'], name:'ML coding rounds', can:'write k-means, backprop, attention and NMS from scratch in NumPy' },

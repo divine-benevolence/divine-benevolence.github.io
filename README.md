@@ -443,76 +443,75 @@ Nine lines that work, and the sixteen things that let other people rely on them,
 ---
 
 <details>
-<summary><kbd>DESIGN PATTERNS</kbd> &nbsp;·&nbsp; 42 chapters &nbsp;<a href="https://divine-benevolence.github.io/design-patterns/">↗</a></summary>
+<summary><kbd>DESIGN PATTERNS</kbd> &nbsp;·&nbsp; 41 chapters &nbsp;<a href="https://divine-benevolence.github.io/design-patterns/">↗</a></summary>
 <br>
 
-GoF to agentic AI — design patterns for Python, ML and production systems
+Where to cut a program so that the next wish touches one piece: 44 patterns, from the classic 23 to networks and agents
 
-**Foundations**
+**Where to cut**
 
-`01` [Introduction to Design Patterns](https://divine-benevolence.github.io/design-patterns/01_introduction) · GoF history, the creational/structural/behavioral taxonomy  
-`02` [SOLID Principles in Python](https://divine-benevolence.github.io/design-patterns/02_solid_principles) · all five, with dataset, model-head and trainer examples  
-`03` [Python Idioms & Protocols](https://divine-benevolence.github.io/design-patterns/03_python_idioms) · context managers, descriptors, ABCs, Protocol, dataclasses
+`01` [Why cut at all](https://divine-benevolence.github.io/design-patterns/01_introduction) · what a pattern is, and when it pays  
+`02` [Five rules for good seams](https://divine-benevolence.github.io/design-patterns/02_solid_principles) · what makes one cut better than another  
+`03` [What Python gives you](https://divine-benevolence.github.io/design-patterns/03_python_idioms) · patterns that are already a word in the language
 
-**Creational Patterns**
+**Making things**
 
-`04` [Factory & Abstract Factory](https://divine-benevolence.github.io/design-patterns/04_factory) · model, loss, dataset and transform factories from config  
-`05` [Builder Pattern](https://divine-benevolence.github.io/design-patterns/05_builder) · pipeline and config builders without telescoping constructors  
-`06` [Singleton, Borg & Registry](https://divine-benevolence.github.io/design-patterns/06_registry) · config and model registries, plugin systems, safe global state  
-`07` [Prototype & Object Pool](https://divine-benevolence.github.io/design-patterns/07_prototype) · model cloning, GPU memory pools, tensor buffer reuse  
-`08` [Dependency Injection](https://divine-benevolence.github.io/design-patterns/08_dependency_injection) · inversion of control, interface-based design, testability
+`04` [Factory](https://divine-benevolence.github.io/design-patterns/04_factory) · ask for a thing by name, and let one place decide  
+`05` [Builder](https://divine-benevolence.github.io/design-patterns/05_builder) · collect the wishes, check them, then make it  
+`06` [Registry and singleton](https://divine-benevolence.github.io/design-patterns/06_registry) · from a word in a file to a class, and why “only one” is a trap  
+`07` [Prototype and pool](https://divine-benevolence.github.io/design-patterns/07_prototype) · copying well, and lending instead of making  
+`08` [Dependency injection](https://divine-benevolence.github.io/design-patterns/08_dependency_injection) · hand it in: the largest idea with the smallest code
 
-**Structural Patterns**
+**Fitting things together**
 
-`09` [Composite & Module Hierarchy](https://divine-benevolence.github.io/design-patterns/09_composite) · nn.Module as a composite tree, recursive forward()  
-`10` [Adapter & Bridge](https://divine-benevolence.github.io/design-patterns/10_adapter_bridge) · HuggingFace ↔ PyTorch bridges, data format adapters  
-`11` [Decorator & Wrapper](https://divine-benevolence.github.io/design-patterns/11_decorator) · augmentation wrappers, timing, caching, instrumentation  
-`12` [Facade & Service Layer](https://divine-benevolence.github.io/design-patterns/12_facade) · Trainer, Pipeline — unified APIs that hide complexity  
-`13` [Proxy & Lazy Loading](https://divine-benevolence.github.io/design-patterns/13_proxy) · remote model proxies, lazy tensor loading, test mocks  
-`14` [Flyweight & Parameter Sharing](https://divine-benevolence.github.io/design-patterns/14_flyweight) · shared embeddings, weight tying, cross-layer sharing
+`09` [Composite](https://divine-benevolence.github.io/design-patterns/09_composite) · a part and a box of parts look the same  
+`10` [Adapter and bridge](https://divine-benevolence.github.io/design-patterns/10_adapter_bridge) · two things that should fit, and two things that both vary  
+`11` [Decorator](https://divine-benevolence.github.io/design-patterns/11_decorator) · the same thing, with something around it  
+`12` [Facade](https://divine-benevolence.github.io/design-patterns/12_facade) · one plain door in front of a complicated house  
+`13` [Proxy](https://divine-benevolence.github.io/design-patterns/13_proxy) · a stand-in that decides when to wake the real thing  
+`14` [Flyweight](https://divine-benevolence.github.io/design-patterns/14_flyweight) · many small things that share one heavy part
 
-**Behavioral Patterns**
+**Who does what**
 
-`15` [Strategy Pattern](https://divine-benevolence.github.io/design-patterns/15_strategy) · interchangeable losses, optimizers, samplers, augmentation policies  
-`16` [Observer, Callback & Event System](https://divine-benevolence.github.io/design-patterns/16_observer) · training callbacks, PyTorch hooks, W&B integration  
-`17` [Template Method & Training Loop](https://divine-benevolence.github.io/design-patterns/17_template_method) · skeleton algorithms, Lightning’s training_step  
-`18` [Chain of Responsibility & Transform Pipelines](https://divine-benevolence.github.io/design-patterns/18_chain) · transforms.Compose, middleware stacks, filter pipelines  
-`19` [Command & Job Scheduler](https://divine-benevolence.github.io/design-patterns/19_command) · experiment queuing, reproducible job dispatch  
-`20` [State Machine & Lifecycle](https://divine-benevolence.github.io/design-patterns/20_state) · init → training → eval → serving, agent state management  
-`21` [Iterator, Generator & Lazy Datasets](https://divine-benevolence.github.io/design-patterns/21_iterator) · DataLoader internals, IterableDataset, WebDataset  
-`22` [Visitor & Graph Traversal](https://divine-benevolence.github.io/design-patterns/22_visitor) · FLOPs counting, ONNX export, pruning masks, .apply()
+`15` [Strategy](https://divine-benevolence.github.io/design-patterns/15_strategy) · swap the way of doing it and keep the rest  
+`16` [Observer](https://divine-benevolence.github.io/design-patterns/16_observer) · say that something happened, and let others care  
+`17` [Template method](https://divine-benevolence.github.io/design-patterns/17_template_method) · a fixed frame with one open window  
+`18` [Chain of responsibility](https://divine-benevolence.github.io/design-patterns/18_chain) · each desk settles it or passes it on  
+`19` [Command](https://divine-benevolence.github.io/design-patterns/19_command) · turn “do it” into a thing you can keep  
+`20` [State](https://divine-benevolence.github.io/design-patterns/20_state) · what is allowed depends on where you are  
+`21` [Iterator](https://divine-benevolence.github.io/design-patterns/21_iterator) · one after the other, without holding them all  
+`22` [Visitor](https://divine-benevolence.github.io/design-patterns/22_visitor) · new questions for old parts
 
-**PyTorch Design Patterns**
+**Inside a network**
 
-`23` [nn.Module Composition Patterns](https://divine-benevolence.github.io/design-patterns/23_module_composition) · Sequential, ModuleList, ModuleDict, skip connections  
-`24` [Hook Pattern](https://divine-benevolence.github.io/design-patterns/24_hooks) · forward/backward hooks, activation extraction, Grad-CAM internals  
-`25` [Custom Training Components](https://divine-benevolence.github.io/design-patterns/25_custom_components) · custom losses, optimizers, schedulers, samplers, collate fns  
-`26` [Checkpoint & Serialization](https://divine-benevolence.github.io/design-patterns/26_checkpoint) · state_dict, safetensors, resumable & distributed checkpointing  
-`27` [Distributed & Parallel Patterns](https://divine-benevolence.github.io/design-patterns/27_distributed) · DDP, FSDP, pipeline & tensor parallelism, ZeRO stages
+`23` [Wiring a network](https://divine-benevolence.github.io/design-patterns/23_module_composition) · in a row, side by side, or with a way round  
+`24` [Hooks](https://divine-benevolence.github.io/design-patterns/24_hooks) · look inside a part that you may not open  
+`25` [Parts of your own](https://divine-benevolence.github.io/design-patterns/25_custom_components) · layers, losses and collate functions that fit in  
+`26` [Checkpoint](https://divine-benevolence.github.io/design-patterns/26_checkpoint) · everything you need to come back to exactly here  
+`27` [Splitting the work](https://divine-benevolence.github.io/design-patterns/27_distributed) · four places to cut when one device is not enough
 
-**ML Pipeline & MLOps Patterns**
+**Around a model**
 
-`28` [Data Pipeline & DAG Patterns](https://divine-benevolence.github.io/design-patterns/28_data_pipeline) · Kedro, Airflow, Prefect, Metaflow, lineage, DVC  
-`29` [Configuration Management Pattern](https://divine-benevolence.github.io/design-patterns/29_configuration) · Hydra, OmegaConf, structured configs, feature flags  
-`30` [Experiment Tracking & Reproducibility](https://divine-benevolence.github.io/design-patterns/30_experiment_tracking) · MLflow, W&B, artifact versioning, determinism  
-`31` [Model Serving Patterns](https://divine-benevolence.github.io/design-patterns/31_serving) · REST/gRPC, shadow deployment, A/B testing, canary releases  
-`32` [Resilience Patterns for ML](https://divine-benevolence.github.io/design-patterns/32_resilience) · circuit breaker, bulkhead, retry with backoff, fallback models
+`28` [Pipeline](https://divine-benevolence.github.io/design-patterns/28_data_pipeline) · steps with names, so that only what changed runs again  
+`29` [Configuration](https://divine-benevolence.github.io/design-patterns/29_configuration) · choices outside, work inside  
+`30` [Run record](https://divine-benevolence.github.io/design-patterns/30_experiment_tracking) · so that the good result of March can be made again  
+`31` [Serving](https://divine-benevolence.github.io/design-patterns/31_serving) · many questions at once, and new versions without fear  
+`32` [Resilience](https://divine-benevolence.github.io/design-patterns/32_resilience) · what to do when the others fail
 
-**Agentic & LLM Design Patterns**
+**With language models**
 
-`33` [ReAct & Chain-of-Thought](https://divine-benevolence.github.io/design-patterns/33_react) · observe-think-act, scratchpad reasoning, self-correction  
-`34` [Router & Dispatcher Pattern](https://divine-benevolence.github.io/design-patterns/34_router) · LLM routing, multi-model switching, intent classification  
-`35` [Orchestrator-Worker Pattern](https://divine-benevolence.github.io/design-patterns/35_orchestrator_worker) · task delegation, parallel sub-agents, result aggregation  
-`36` [Evaluator-Optimizer Pattern](https://divine-benevolence.github.io/design-patterns/36_evaluator_optimizer) · self-reflection loops, auto-refinement, process reward models  
-`37` [RAG & Retrieval Patterns](https://divine-benevolence.github.io/design-patterns/37_rag) · dense/hybrid retrieval, reranking, context compression, self-RAG  
-`38` [Multi-Agent Communication](https://divine-benevolence.github.io/design-patterns/38_multi_agent) · message passing, blackboard, publish-subscribe, agent handoffs  
-`39` [Memory & Context Management](https://divine-benevolence.github.io/design-patterns/39_memory) · episodic & semantic memory, KV-cache eviction strategies
+`33` [Reason and act](https://divine-benevolence.github.io/design-patterns/33_react) · decide, do, look, and again  
+`34` [Router](https://divine-benevolence.github.io/design-patterns/34_router) · send each question where it belongs  
+`35` [Orchestrator and workers](https://divine-benevolence.github.io/design-patterns/35_orchestrator_worker) · one divides, many do, one puts together  
+`36` [Maker and checker](https://divine-benevolence.github.io/design-patterns/36_evaluator_optimizer) · one makes, one judges, and it goes round  
+`37` [Retrieval](https://divine-benevolence.github.io/design-patterns/37_rag) · look it up first, then answer  
+`38` [Agents that talk](https://divine-benevolence.github.io/design-patterns/38_multi_agent) · who tells whom, and what gets lost on the way  
+`39` [Memory](https://divine-benevolence.github.io/design-patterns/39_memory) · what to keep when not everything fits
 
-**Appendices**
+**At the back**
 
-`A` [Pattern Quick Reference](https://divine-benevolence.github.io/design-patterns/appendix_a_quick_reference) · all 39 patterns on one page — intent, participants, use case  
-`B` [Anti-Patterns in ML](https://divine-benevolence.github.io/design-patterns/appendix_b_antipatterns) · god module, spaghetti training loop, data leakage — and the refactor  
-`C` [Glossary](https://divine-benevolence.github.io/design-patterns/appendix_c_glossary) · every pattern term from Abstract Factory to ZeRO
+`A` [Which pattern?](https://divine-benevolence.github.io/design-patterns/appendix_a_quick_reference) · two questions, one swatch  
+`B` [Bad seams](https://divine-benevolence.github.io/design-patterns/appendix_b_antipatterns) · cuts that make things worse
 
 </details>
 
