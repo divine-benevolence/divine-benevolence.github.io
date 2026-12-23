@@ -1,0 +1,14 @@
+[
+  { "date": "2026-12-23", "guide": "Inference", "color": "butter", "title": "Inference, rebuilt from the ground up", "text": "Seventeen chapters follow one question through seven floors of software. New: a ride-through Big Picture, a map of 28 tools and 18 live labs.", "url": "/inference/" },
+  { "date": "2026-12-22", "guide": "Evals", "color": "peach", "title": "Multimodal evals join the table", "text": "The periodic table of evals now covers five dimensions and 70 cards, with images, video and documents in a dimension of their own.", "url": "/evals/multimodal_evals.html" },
+  { "date": "2026-12-22", "guide": "Quantization", "color": "mint", "title": "The Big Picture, now narrated", "text": "Scroll through quantization from one weight to a served model, or watch it as a video.", "url": "/quantization/big_picture.html" },
+  { "date": "2026-12-22", "guide": "Blog", "color": "sky", "title": "Superpowers: How To", "text": "A safety card for nineteen things AI models have learned to do, with the tensor shapes left on.", "url": "/blog/superpowers-how-to/" },
+  { "date": "2026-12-22", "guide": "Training", "color": "periwinkle", "title": "Training models that see and act", "text": "Part VII covers training and evaluating multimodal models and agents.", "url": "/training/" },
+  { "date": "2026-12-20", "guide": "Reinforcement Learning", "color": "peach", "title": "Reinforcement Learning opens", "text": "A pathway of 21 steps from zero, then 22 field-guide chapters, for people who train models.", "url": "/reinforcement-learning/" },
+  { "date": "2026-12-17", "guide": "Library", "color": "sand", "title": "The reading room", "text": "Books I have read, on a walnut wall: chapters, highlights and my own take.", "url": "/books/" },
+  { "date": "2026-12-12", "guide": "Code", "color": "butter", "title": "Code becomes an interview guide", "text": "Coding patterns as live traces, system design, ML coding from scratch and a problem bank.", "url": "/code/" },
+  { "date": "2026-12-09", "guide": "Agents", "color": "salmon", "title": "Agents, the 2026 edition", "text": "Rewritten for modern agents, multi-agent systems and swarms.", "url": "/agents/" },
+  { "date": "2026-12-07", "guide": "AI Timeline", "color": "periwinkle", "title": "The AI Timeline", "text": "370 moments across nine dimensions, each traced back to the ideas it was built on.", "url": "/timeline/" },
+  { "date": "2026-12-07", "guide": "Object Detection", "color": "pink", "title": "Seven ways to find an object", "text": "Object Detection reorganised around the seven detector paradigms.", "url": "/object-detection/" },
+  { "date": "2026-12-02", "guide": "Hardware Engineering", "color": "sky", "title": "A path into chip design", "text": "A Big Picture and eighteen steps now come before the field guide, so nothing appears out of nowhere.", "url": "/hardware/" }
+]

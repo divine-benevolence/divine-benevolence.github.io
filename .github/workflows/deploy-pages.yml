@@ -39,6 +39,17 @@ jobs:
           done
           node scripts/build-search-index.js "$RUNNER_TEMP/kb" search-index.json
 
+      # What's new, feed.xml, sitemap.xml and robots.txt, from assets/updates.json.
+      - name: Build the feed and sitemap
+        run: node scripts/build-feeds.js
+
+      # The visitor count in every footer. Off until the variable and the secret exist.
+      - name: Read the visitor count
+        env:
+          GOATCOUNTER_CODE: ${{ vars.GOATCOUNTER_CODE }}
+          GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
+        run: node scripts/fetch-visitors.js
+
       - name: Setup Pages
         uses: actions/configure-pages@v4
 

@@ -5,6 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Karamjot Singh</title>
 <meta name="description" content="Chaptered technical guides on language modelling, vision, inference, agents, GPUs and the software around them.">
+<link rel="canonical" href="https://divine-benevolence.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Karamjot Singh">
+<meta property="og:url" content="https://divine-benevolence.github.io/">
+<meta property="og:title" content="Karamjot Singh: guides to how modern AI works">
+<meta property="og:description" content="Free, chaptered guides to how modern AI works, from the chip to the agent, with live labs, big pictures and honest numbers.">
+<meta property="og:image" content="https://divine-benevolence.github.io/assets/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Karamjot Singh">
+<link rel="alternate" type="application/rss+xml" title="What&#39;s new" href="/feed.xml">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -548,6 +560,24 @@ html.search-open { overflow: hidden; }
 .section-link span { display: inline-block; transition: transform .18s var(--ease); }
 .section-link:hover span { transform: translateX(3px); }
 html.pw-loading, html.pw-loading * { cursor: progress; }
+
+/* What's new: a dated list written by scripts/build-feeds.js */
+.new-list { list-style: none; margin: 0; padding: 0; }
+.new-list li { display: grid; grid-template-columns: 8.5rem 1fr; border-top: 1px solid var(--rule); }
+.new-list time { padding: 19px 0; font-size: 15px; color: var(--text-2); }
+.new-list a { display: grid; grid-template-columns: 12px minmax(0, 17rem) 1fr; gap: 4px 14px; align-items: baseline; padding: 18px 0; color: var(--text); text-decoration: none; }
+.new-list b { font-weight: 600; font-size: 17px; letter-spacing: -.01em; }
+.new-list a:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.new-dot { width: 12px; height: 12px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--text) 22%, transparent); align-self: baseline; transform: translateY(1px); }
+.new-text { font-size: 15px; line-height: 1.5; color: var(--text-2); }
+.new-more summary { padding: 16px 0; border-top: 1px solid var(--rule); font-size: 15px; color: var(--text-2); cursor: pointer; width: max-content; min-width: 100%; }
+.new-more summary:hover { color: var(--text); }
+@media (max-width: 860px) {
+  .new-list li { grid-template-columns: 1fr; }
+  .new-list time { padding: 14px 0 0; }
+  .new-list a { grid-template-columns: 12px 1fr; padding: 4px 0 16px; }
+  .new-text { grid-column: 2; }
+}
 
 /* ══════════════════════════════════════ 3. card grid ════════════════ */
 
@@ -1585,7 +1615,7 @@ html.is-arriving main, html.is-arriving .topbar, html.is-arriving footer.wrap { 
 .footer-note { font-size: 14px; color: var(--text-2); }
 .footer-note a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--rule); transition: color .18s var(--ease), border-color .18s var(--ease); }
 .footer-note a:hover { color: var(--text); border-color: currentColor; }
-.footer-links { display: inline-flex; gap: 20px; }
+.footer-links { display: inline-flex; flex-wrap: wrap; gap: 8px 20px; }
 
 /* The site directory: Apple-style columns of small links above the
    copyright line. Plain lists everywhere: five columns on desktop, three on
@@ -1916,6 +1946,34 @@ html[data-theme="dark"] .swatches label { background: var(--acc-d); }
       <a class="section-link" href="#pathways">New here? Find your path <span aria-hidden="true">→</span></a>
     </div>
     <div class="grid" id="grid-live"></div>
+  </section>
+
+  <div class="section-gap"></div>
+
+  <section class="section wrap" id="new" aria-labelledby="new-title">
+    <div class="section-head">
+      <h2 class="section-title" id="new-title">What&rsquo;s new</h2>
+      <a class="section-link" href="/feed.xml">Follow by RSS <span aria-hidden="true">→</span></a>
+    </div>
+    <!-- updates:start (written by scripts/build-feeds.js from assets/updates.json) -->
+    <ol class="new-list">
+      <li><time datetime="2026-12-23">23 December</time><a href="/inference/"><span class="new-dot" style="background:var(--c-butter)"></span><b>Inference, rebuilt from the ground up</b><span class="new-text">Seventeen chapters follow one question through seven floors of software. New: a ride-through Big Picture, a map of 28 tools and 18 live labs.</span></a></li>
+      <li><time datetime="2026-12-22">22 December</time><a href="/evals/multimodal_evals.html"><span class="new-dot" style="background:var(--c-peach)"></span><b>Multimodal evals join the table</b><span class="new-text">The periodic table of evals now covers five dimensions and 70 cards, with images, video and documents in a dimension of their own.</span></a></li>
+      <li><time datetime="2026-12-22">22 December</time><a href="/quantization/big_picture.html"><span class="new-dot" style="background:var(--c-mint)"></span><b>The Big Picture, now narrated</b><span class="new-text">Scroll through quantization from one weight to a served model, or watch it as a video.</span></a></li>
+      <li><time datetime="2026-12-22">22 December</time><a href="/blog/superpowers-how-to/"><span class="new-dot" style="background:var(--c-sky)"></span><b>Superpowers: How To</b><span class="new-text">A safety card for nineteen things AI models have learned to do, with the tensor shapes left on.</span></a></li>
+    </ol>
+    <details class="new-more"><summary>Earlier</summary>
+    <ol class="new-list">
+      <li><time datetime="2026-12-22">22 December</time><a href="/training/"><span class="new-dot" style="background:var(--c-periwinkle)"></span><b>Training models that see and act</b><span class="new-text">Part VII covers training and evaluating multimodal models and agents.</span></a></li>
+      <li><time datetime="2026-12-20">20 December</time><a href="/reinforcement-learning/"><span class="new-dot" style="background:var(--c-peach)"></span><b>Reinforcement Learning opens</b><span class="new-text">A pathway of 21 steps from zero, then 22 field-guide chapters, for people who train models.</span></a></li>
+      <li><time datetime="2026-12-17">17 December</time><a href="/books/"><span class="new-dot" style="background:var(--c-sand)"></span><b>The reading room</b><span class="new-text">Books I have read, on a walnut wall: chapters, highlights and my own take.</span></a></li>
+      <li><time datetime="2026-12-12">12 December</time><a href="/code/"><span class="new-dot" style="background:var(--c-butter)"></span><b>Code becomes an interview guide</b><span class="new-text">Coding patterns as live traces, system design, ML coding from scratch and a problem bank.</span></a></li>
+      <li><time datetime="2026-12-09">9 December</time><a href="/agents/"><span class="new-dot" style="background:var(--c-salmon)"></span><b>Agents, the 2026 edition</b><span class="new-text">Rewritten for modern agents, multi-agent systems and swarms.</span></a></li>
+      <li><time datetime="2026-12-07">7 December</time><a href="/timeline/"><span class="new-dot" style="background:var(--c-periwinkle)"></span><b>The AI Timeline</b><span class="new-text">370 moments across nine dimensions, each traced back to the ideas it was built on.</span></a></li>
+      <li><time datetime="2026-12-07">7 December</time><a href="/object-detection/"><span class="new-dot" style="background:var(--c-pink)"></span><b>Seven ways to find an object</b><span class="new-text">Object Detection reorganised around the seven detector paradigms.</span></a></li>
+      <li><time datetime="2026-12-02">2 December</time><a href="/hardware/"><span class="new-dot" style="background:var(--c-sky)"></span><b>A path into chip design</b><span class="new-text">A Big Picture and eighteen steps now come before the field guide, so nothing appears out of nowhere.</span></a></li>
+    </ol></details>
+    <!-- updates:end -->
   </section>
 
   <div class="section-gap"></div>
@@ -2576,24 +2634,35 @@ const repos = [
     ]
   },
   {
-    id:'inference', label:'Inference', color:'butter', status:'live',
-    blurb:'Quantized model to production — engines, runtimes, compilers, serving',
+    id:'inference', label:'Inference', color:'butter', status:'live', updatedUntil:'2027-01-22',
+    blurb:'How a model answers — KV cache, batching, engines, compilers, chips and serving',
     url:'https://divine-benevolence.github.io/inference/',
     base:'https://divine-benevolence.github.io/inference/',
     groups:[
-      {name:'',chs:[
-        {n:'01',t:'Grand Overview',u:'01_grand_overview',d:'full stack: PyTorch model → hardware execution'},
-        {n:'02',t:'Glossary & Concept Map',u:'02_glossary_and_concept_map',d:'every term defined + visual relationship maps'},
-        {n:'03',t:'Inference Engines Deep Dive',u:'03_inference_engines',d:'vLLM, SGLang, llama.cpp, TensorRT-LLM — compared'},
-        {n:'04',t:'Runtimes & Backends',u:'04_runtimes_and_backends',d:'ONNX Runtime, CUDA, ROCm, OpenVINO, ExecuTorch'},
-        {n:'05',t:'Hardware Landscape',u:'05_hardware_landscape',d:'NVIDIA, AMD, Intel, TPUs, NPUs, custom ASICs'},
-        {n:'06',t:'Quantization to Deployment Bridge',u:'06_quantization_to_deployment',d:'how your quantized model gets deployed end-to-end'},
-        {n:'07',t:'Company Landscape',u:'07_company_landscape',d:'NVIDIA, Renesas, Synopsys, Qualcomm'},
-        {n:'08',t:'Model Formats & Serialization',u:'08_model_formats',d:'GGUF, ONNX, SafeTensors, TorchScript'},
-        {n:'09',t:'Serving Infrastructure & Middleware',u:'09_serving_and_middleware',d:'Triton, KServe, API gateways, load balancers'},
-        {n:'10',t:'Edge & Embedded Deployment',u:'10_edge_and_embedded',d:'TFLite, ExecuTorch, microcontrollers, Renesas MCUs'},
-        {n:'11',t:'Compiler Stack',u:'11_compiler_stack',d:'TVM, XLA, Triton compiler, MLIR'},
-        {n:'12',t:'Practical Code Guide',u:'12_practical_code_guide',d:'PyTorch → quantize → export → deploy → serve'},
+      {name:'How an answer is made',chs:[
+        {n:'01',t:'Seven floors',u:'01_grand_overview',d:'web request to multiplier, one floor at a time'},
+        {n:'02',t:'Prefill and decode',u:'prefill_and_decode',d:'why reading a prompt and writing an answer have different limits'},
+        {n:'03',t:'The KV cache',u:'kv_cache',d:'the model’s notes, PagedAttention, prefix caching'},
+        {n:'04',t:'Batching and scheduling',u:'batching',d:'static, continuous and chunked prefill, played out seat by seat'},
+        {n:'05',t:'Speculative decoding',u:'speculative_decoding',d:'draft models, acceptance, when it stops paying'},
+      ]},
+      {name:'The software that makes it',chs:[
+        {n:'06',t:'Inference engines',u:'03_inference_engines',d:'vLLM, SGLang, TensorRT-LLM, llama.cpp'},
+        {n:'07',t:'Runtimes and backends',u:'04_runtimes_and_backends',d:'ONNX Runtime, OpenVINO, ExecuTorch, CUDA, ROCm'},
+        {n:'08',t:'The compiler stack',u:'11_compiler_stack',d:'torch.compile, XLA, TVM, Triton, kernel fusion'},
+        {n:'09',t:'Model formats',u:'08_model_formats',d:'safetensors, GGUF, ONNX, .pte'},
+        {n:'10',t:'From quantized model to production',u:'06_quantization_to_deployment',d:'calibrate, check, package and serve a quantized model'},
+      ]},
+      {name:'The chips underneath',chs:[
+        {n:'11',t:'The hardware landscape',u:'05_hardware_landscape',d:'memory against bandwidth, from phones to wafer scale'},
+        {n:'12',t:'Edge and embedded',u:'10_edge_and_embedded',d:'LiteRT, ExecuTorch, NPUs, microcontrollers'},
+      ]},
+      {name:'Serving it to people',chs:[
+        {n:'13',t:'Serving and middleware',u:'09_serving_and_middleware',d:'KServe, llm-d, Dynamo, routing, autoscaling, queues'},
+        {n:'14',t:'Splitting prefill from decode',u:'disaggregated_serving',d:'separate pools, cache transfer, when to bother'},
+        {n:'15',t:'Measuring speed and cost',u:'measuring',d:'TTFT, TPOT, goodput, cost per million tokens'},
+        {n:'16',t:'The runbook',u:'12_practical_code_guide',d:'launch, settings and symptoms, in order'},
+        {n:'17',t:'Who builds what',u:'07_company_landscape',d:'which company works on which floor'},
       ]},
     ]
   },
@@ -3567,8 +3636,8 @@ const stops = {
   'ag-scale':    { repo:'agents', groups:['Scaling Up'], name:'Multi-agent & frameworks', can:'choose between multi-agent designs and agent SDKs' },
   'ag-prod':     { repo:'agents', groups:['Hands-On & Production'], name:'Build & ship agents', can:'build a first agent and take it to production' },
   /* inference */
-  'inf-run':     { repo:'inference', chs:['01','02','03','04','05','06'], name:'Engines & runtimes', can:'trace a model from PyTorch to the hardware through engines and runtimes' },
-  'inf-serve':   { repo:'inference', chs:['07','08','09','10','11','12'], name:'Formats, serving & edge', can:'package, serve and deploy a quantized model — to a cluster or a microcontroller' },
+  'inf-run':     { repo:'inference', chs:['01','02','03','04','05','06','07','08'], name:'How an answer is made', can:'follow a request through prefill, the KV cache, batching and the engine down to the kernel' },
+  'inf-serve':   { repo:'inference', chs:['09','10','11','12','13','14','15','16','17'], name:'Formats, chips & serving', can:'package, serve and deploy a quantized model — to a cluster or a microcontroller' },
   /* chips */
   'chips-found': { repo:'chips', groups:['Foundations — What Is a Chip?'], name:'What a chip is', can:'go from transistors and logic to an instruction set and a processor' },
   'chips-mem':   { repo:'chips', groups:['Parallelism, Memory & Movement'], name:'Parallelism & memory', can:'explain the memory wall, bandwidth and interconnects' },
@@ -4771,5 +4840,6 @@ const arrival = (() => {
 <script src="assets/card-art.js?v=4" defer></script>
 <script src="assets/search.js?v=1" defer></script>
 <script src="assets/warmth.js" defer></script>
+<script src="assets/footbar.js" defer></script>
 </body>
 </html>

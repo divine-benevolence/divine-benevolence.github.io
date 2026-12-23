@@ -229,23 +229,39 @@ Silicon to supercomputers — GPUs, CUDA, interconnects, data centers
 ---
 
 <details>
-<summary><kbd>INFERENCE</kbd> &nbsp;·&nbsp; 12 chapters &nbsp;<a href="https://divine-benevolence.github.io/inference/">↗</a></summary>
+<summary><kbd>INFERENCE</kbd> &nbsp;·&nbsp; 17 chapters &nbsp;<a href="https://divine-benevolence.github.io/inference/">↗</a></summary>
 <br>
 
-Quantized model to production — engines, runtimes, compilers, serving
+How a model answers — KV cache, batching, engines, compilers, chips and serving
 
-`01` [Grand Overview](https://divine-benevolence.github.io/inference/01_grand_overview) · full stack: PyTorch model → hardware execution  
-`02` [Glossary & Concept Map](https://divine-benevolence.github.io/inference/02_glossary_and_concept_map) · every term defined + visual relationship maps  
-`03` [Inference Engines Deep Dive](https://divine-benevolence.github.io/inference/03_inference_engines) · vLLM, SGLang, llama.cpp, TensorRT-LLM — compared  
-`04` [Runtimes & Backends](https://divine-benevolence.github.io/inference/04_runtimes_and_backends) · ONNX Runtime, CUDA, ROCm, OpenVINO, ExecuTorch  
-`05` [Hardware Landscape](https://divine-benevolence.github.io/inference/05_hardware_landscape) · NVIDIA, AMD, Intel, TPUs, NPUs, custom ASICs  
-`06` [Quantization to Deployment Bridge](https://divine-benevolence.github.io/inference/06_quantization_to_deployment) · how your quantized model gets deployed end-to-end  
-`07` [Company Landscape](https://divine-benevolence.github.io/inference/07_company_landscape) · NVIDIA, Renesas, Synopsys, Qualcomm  
-`08` [Model Formats & Serialization](https://divine-benevolence.github.io/inference/08_model_formats) · GGUF, ONNX, SafeTensors, TorchScript  
-`09` [Serving Infrastructure & Middleware](https://divine-benevolence.github.io/inference/09_serving_and_middleware) · Triton, KServe, API gateways, load balancers  
-`10` [Edge & Embedded Deployment](https://divine-benevolence.github.io/inference/10_edge_and_embedded) · TFLite, ExecuTorch, microcontrollers, Renesas MCUs  
-`11` [Compiler Stack](https://divine-benevolence.github.io/inference/11_compiler_stack) · TVM, XLA, Triton compiler, MLIR  
-`12` [Practical Code Guide](https://divine-benevolence.github.io/inference/12_practical_code_guide) · PyTorch → quantize → export → deploy → serve
+**How an answer is made**
+
+`01` [Seven floors](https://divine-benevolence.github.io/inference/01_grand_overview) · web request to multiplier, one floor at a time  
+`02` [Prefill and decode](https://divine-benevolence.github.io/inference/prefill_and_decode) · why reading a prompt and writing an answer have different limits  
+`03` [The KV cache](https://divine-benevolence.github.io/inference/kv_cache) · the model’s notes, PagedAttention, prefix caching  
+`04` [Batching and scheduling](https://divine-benevolence.github.io/inference/batching) · static, continuous and chunked prefill, played out seat by seat  
+`05` [Speculative decoding](https://divine-benevolence.github.io/inference/speculative_decoding) · draft models, acceptance, when it stops paying
+
+**The software that makes it**
+
+`06` [Inference engines](https://divine-benevolence.github.io/inference/03_inference_engines) · vLLM, SGLang, TensorRT-LLM, llama.cpp  
+`07` [Runtimes and backends](https://divine-benevolence.github.io/inference/04_runtimes_and_backends) · ONNX Runtime, OpenVINO, ExecuTorch, CUDA, ROCm  
+`08` [The compiler stack](https://divine-benevolence.github.io/inference/11_compiler_stack) · torch.compile, XLA, TVM, Triton, kernel fusion  
+`09` [Model formats](https://divine-benevolence.github.io/inference/08_model_formats) · safetensors, GGUF, ONNX, .pte  
+`10` [From quantized model to production](https://divine-benevolence.github.io/inference/06_quantization_to_deployment) · calibrate, check, package and serve a quantized model
+
+**The chips underneath**
+
+`11` [The hardware landscape](https://divine-benevolence.github.io/inference/05_hardware_landscape) · memory against bandwidth, from phones to wafer scale  
+`12` [Edge and embedded](https://divine-benevolence.github.io/inference/10_edge_and_embedded) · LiteRT, ExecuTorch, NPUs, microcontrollers
+
+**Serving it to people**
+
+`13` [Serving and middleware](https://divine-benevolence.github.io/inference/09_serving_and_middleware) · KServe, llm-d, Dynamo, routing, autoscaling, queues  
+`14` [Splitting prefill from decode](https://divine-benevolence.github.io/inference/disaggregated_serving) · separate pools, cache transfer, when to bother  
+`15` [Measuring speed and cost](https://divine-benevolence.github.io/inference/measuring) · TTFT, TPOT, goodput, cost per million tokens  
+`16` [The runbook](https://divine-benevolence.github.io/inference/12_practical_code_guide) · launch, settings and symptoms, in order  
+`17` [Who builds what](https://divine-benevolence.github.io/inference/07_company_landscape) · which company works on which floor
 
 </details>
 
