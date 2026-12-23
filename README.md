@@ -511,48 +511,46 @@ Where to cut a program so that the next wish touches one piece: 44 patterns, fro
 ---
 
 <details>
-<summary><kbd>PYTORCH ESSENTIALS</kbd> &nbsp;·&nbsp; 20 chapters &nbsp;<a href="https://divine-benevolence.github.io/pytorch-essentials/">↗</a></summary>
+<summary><kbd>PYTORCH ESSENTIALS</kbd> &nbsp;·&nbsp; 21 chapters &nbsp;<a href="https://divine-benevolence.github.io/pytorch-essentials/">↗</a></summary>
 <br>
 
-Tensors to multi-GPU — code-first PyTorch, minimal prose
+Record what you compute, play it back, adjust. From the first tensor to training on many cards, with examples that were really run on PyTorch 2.16.
 
-**Foundations**
+**Record and play**
 
-`01` [Tensors](https://divine-benevolence.github.io/pytorch-essentials/01_tensors) · dtypes, views vs copies, memory layout, strides, broadcasting  
-`02` [Autograd](https://divine-benevolence.github.io/pytorch-essentials/02_autograd) · the graph, .backward(), custom autograd functions, checkpointing  
-`03` [nn.Module & Building Blocks](https://divine-benevolence.github.io/pytorch-essentials/03_nn_module) · module anatomy, parameter registration, hooks, state_dict  
-`04` [Data Loading & Preprocessing](https://divine-benevolence.github.io/pytorch-essentials/04_data_loading) · Dataset, DataLoader, samplers, prefetching, streaming  
-`05` [Training Loop Anatomy](https://divine-benevolence.github.io/pytorch-essentials/05_training_loop) · the canonical loop, clipping, accumulation, early stopping  
-`06` [Optimizers & Schedulers](https://divine-benevolence.github.io/pytorch-essentials/06_optimizers_schedulers) · SGD, Adam, AdamW, LAMB, warmup, cosine decay  
-`07` [Loss Functions](https://divine-benevolence.github.io/pytorch-essentials/07_loss_functions) · cross-entropy, focal, contrastive, numerical stability
+`01` [Tensors](https://divine-benevolence.github.io/pytorch-essentials/01_tensors) · strides, views, broadcasting, types  
+`02` [Autograd, the tape](https://divine-benevolence.github.io/pytorch-essentials/02_autograd) · the tape, leaves, no_grad, your own backward  
+`03` [Modules](https://divine-benevolence.github.io/pytorch-essentials/03_nn_module) · parameters, buffers, hooks, train and eval  
+`04` [Feeding it](https://divine-benevolence.github.io/pytorch-essentials/04_data_loading) · batches, helpers, augmentation, streams  
+`05` [The loop](https://divine-benevolence.github.io/pytorch-essentials/05_training_loop) · the five lines, accumulation, clipping, early stopping  
+`06` [Losses](https://divine-benevolence.github.io/pytorch-essentials/07_loss_functions) · cross-entropy, Huber, focal, contrastive, distillation  
+`07` [Optimizers](https://divine-benevolence.github.io/pytorch-essentials/06_optimizers_schedulers) · SGD, Adam, AdamW, Muon, warm-up, cosine  
+`08` [Debugging](https://divine-benevolence.github.io/pytorch-essentials/17_debugging) · twelve bugs to find, nan, seeds
 
-**Architecture Patterns**
+**Known tunes**
 
-`08` [CNNs in PyTorch](https://divine-benevolence.github.io/pytorch-essentials/08_cnns) · Conv2d internals, receptive fields, residual blocks  
-`09` [RNNs, LSTMs & Sequence Models](https://divine-benevolence.github.io/pytorch-essentials/09_rnns_lstms) · packed sequences, bidirectional, when to use vs transformers  
-`10` [Transformers from Scratch](https://divine-benevolence.github.io/pytorch-essentials/10_transformers) · self-attention, multi-head, nn.Transformer vs custom  
-`11` [Transfer Learning & Pretrained Models](https://divine-benevolence.github.io/pytorch-essentials/11_transfer_learning) · feature extraction, freezing layers, domain adaptation
+`09` [Pictures](https://divine-benevolence.github.io/pytorch-essentials/08_cnns) · convolution, receptive field, residual blocks  
+`10` [Sequences](https://divine-benevolence.github.io/pytorch-essentials/09_rnns_lstms) · LSTM, padding, when to use which  
+`11` [Transformers](https://divine-benevolence.github.io/pytorch-essentials/10_transformers) · attention, RoPE, a KV cache, fifty lines  
+`12` [Starting from a trained net](https://divine-benevolence.github.io/pytorch-essentials/11_transfer_learning) · a new end, freezing, small steps, LoRA
 
-**Performance & Optimization**
+**Faster**
 
-`12` [Mixed Precision & AMP](https://divine-benevolence.github.io/pytorch-essentials/12_mixed_precision) · torch.amp, GradScaler, BF16 vs FP16, loss scaling  
-`13` [Memory Management & Profiling](https://divine-benevolence.github.io/pytorch-essentials/13_memory_profiling) · the profiler, bottleneck analysis, activation checkpointing  
-`14` [Custom CUDA Extensions](https://divine-benevolence.github.io/pytorch-essentials/14_cuda_extensions) · C++/CUDA extensions, Triton kernels, fused operations  
-`15` [TorchScript & torch.compile](https://divine-benevolence.github.io/pytorch-essentials/15_torch_compile) · tracing vs scripting, graph breaks, dynamic shapes, AOTAutograd
+`13` [Fewer bits](https://divine-benevolence.github.io/pytorch-essentials/12_mixed_precision) · autocast, bfloat16, the scaler  
+`14` [Memory and time](https://divine-benevolence.github.io/pytorch-essentials/13_memory_profiling) · where the gigabytes and seconds go, checkpointing  
+`15` [torch.compile](https://divine-benevolence.github.io/pytorch-essentials/15_torch_compile) · fusion, graph breaks, guards, torch.cond  
+`16` [Your own operation](https://divine-benevolence.github.io/pytorch-essentials/14_cuda_extensions) · C++, custom_op, the dispatcher, Triton
 
-**Scaling**
+**Louder**
 
-`16` [Multi-GPU Training & Inference](https://divine-benevolence.github.io/pytorch-essentials/16_multi_gpu) · DDP, FSDP, tensor/pipeline parallelism, DeepSpeed, multi-node
+`17` [Many cards, one model each](https://divine-benevolence.github.io/pytorch-essentials/16_multi_gpu) · DDP, all_reduce, samplers, torchrun  
+`18` [Too large for one card](https://divine-benevolence.github.io/pytorch-essentials/19_sharding) · FSDP, tensor parallel, pipelines, checkpoints  
+`19` [Out of the notebook](https://divine-benevolence.github.io/pytorch-essentials/18_deployment) · torch.export, ONNX, AOTInductor, quantizing
 
-**Engineering**
+**Reference**
 
-`17` [Debugging & Reproducibility](https://divine-benevolence.github.io/pytorch-essentials/17_debugging) · deterministic mode, anomaly detection, common NaN sources  
-`18` [Production Deployment](https://divine-benevolence.github.io/pytorch-essentials/18_deployment) · TorchServe, ONNX export, torch.export, mobile/edge
-
-**Appendices**
-
-`A` [PyTorch Internals](https://divine-benevolence.github.io/pytorch-essentials/appendix_a_internals) · dispatcher, TensorImpl, ATen, C10, operator registration  
-`B` [Common Pitfalls](https://divine-benevolence.github.io/pytorch-essentials/appendix_b_pitfalls) · the 30 most common PyTorch bugs and how to avoid them
+`A` [Inside PyTorch](https://divine-benevolence.github.io/pytorch-essentials/appendix_a_internals) · from x + y down to the kernel and back  
+`B` [Thirty traps](https://divine-benevolence.github.io/pytorch-essentials/appendix_b_pitfalls) · sorted by what you notice first
 
 </details>
 

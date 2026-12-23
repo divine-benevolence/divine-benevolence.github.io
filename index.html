@@ -1957,13 +1957,14 @@ html[data-theme="dark"] .swatches label { background: var(--acc-d); }
     </div>
     <!-- updates:start (written by scripts/build-feeds.js from assets/updates.json) -->
     <ol class="new-list">
+      <li><time datetime="2026-12-23">23 December</time><a href="/pytorch-essentials/"><span class="new-dot" style="background:var(--c-periwinkle)"></span><b>PyTorch, on tape</b><span class="new-text">Draw a digit, record, play back, adjust: a real net learns on the front page. New: 19 written chapters, a Big Picture of one training, 64 operations on one wall, and 38 labs.</span></a></li>
       <li><time datetime="2026-12-23">23 December</time><a href="/math/"><span class="new-dot" style="background:var(--c-teal)"></span><b>Mathematics, on one string</b><span class="new-text">Pull a string on the front page, let go, and hear what it is made of. New: a Big Picture that follows this one string to diffusion models, 64 formulas drawn in thread, and 37 labs.</span></a></li>
       <li><time datetime="2026-12-23">23 December</time><a href="/vectorization/"><span class="new-dot" style="background:var(--c-sky)"></span><b>Vectorization, a regatta</b><span class="new-text">Four boats race with measured times, and the longest does not always win. New: a Big Picture down one river, 44 techniques painted on 44 oars, and 28 more labs.</span></a></li>
       <li><time datetime="2026-12-23">23 December</time><a href="/programming/"><span class="new-dot" style="background:var(--c-mint)"></span><b>Programming, line by line</b><span class="new-text">Six lines of Python fill four metres of paper, and one more line empties it. New: a Big Picture on one long printout, 95 ideas on 95 keys, and 20 more labs.</span></a></li>
-      <li><time datetime="2026-12-23">23 December</time><a href="/chips/"><span class="new-dot" style="background:var(--c-sand)"></span><b>Chips, drawn layer by layer</b><span class="new-text">Where red crosses green, there is a switch. New: a layout editor on the front page, a Big Picture in eighteen dies, a wafer that holds the whole guide, and 33 more labs.</span></a></li>
     </ol>
     <details class="new-more"><summary>Earlier</summary>
     <ol class="new-list">
+      <li><time datetime="2026-12-23">23 December</time><a href="/chips/"><span class="new-dot" style="background:var(--c-sand)"></span><b>Chips, drawn layer by layer</b><span class="new-text">Where red crosses green, there is a switch. New: a layout editor on the front page, a Big Picture in eighteen dies, a wafer that holds the whole guide, and 33 more labs.</span></a></li>
       <li><time datetime="2026-12-23">23 December</time><a href="/design-patterns/"><span class="new-dot" style="background:var(--c-pink)"></span><b>Design Patterns, cut from cloth</b><span class="new-text">One script becomes a jacket of twelve pieces, so that the next wish touches one of them. New: a book of 44 woven swatches and 42 live labs.</span></a></li>
       <li><time datetime="2026-12-23">23 December</time><a href="/software/"><span class="new-dot" style="background:var(--c-ink)"></span><b>Software, the workshop manual</b><span class="new-text">Nine lines that work, carried from your laptop to next year at 3 a.m. New: a wall of 72 tools sorted by job, an exploded Big Picture, and 41 live labs.</span></a></li>
       <li><time datetime="2026-12-23">23 December</time><a href="/metrics/"><span class="new-dot" style="background:var(--c-mint)"></span><b>Metrics, weighed and measured</b><span class="new-text">One crate of a hundred apples, scored fifteen ways. New: a cabinet of 76 instruments that says what each one cannot see, and 27 live labs.</span></a></li>
@@ -2884,42 +2885,41 @@ const repos = [
     ]
   },
   {
-    id:'pytorch-essentials', label:'PyTorch Essentials', color:'periwinkle', status:'live',
-    blurb:'Tensors to multi-GPU — code-first PyTorch, minimal prose',
+    id:'pytorch-essentials', label:'PyTorch Essentials', color:'periwinkle', status:'live', updatedUntil:'December 2026',
+    blurb:'Record what you compute, play it back, adjust. From the first tensor to training on many cards, with examples that were really run on PyTorch 2.16.',
     url:'https://divine-benevolence.github.io/pytorch-essentials/',
     base:'https://divine-benevolence.github.io/pytorch-essentials/',
     groups:[
-      {name:'Foundations',chs:[
-        {n:'01',t:'Tensors',u:'01_tensors',d:'dtypes, views vs copies, memory layout, strides, broadcasting'},
-        {n:'02',t:'Autograd',u:'02_autograd',d:'the graph, .backward(), custom autograd functions, checkpointing'},
-        {n:'03',t:'nn.Module & Building Blocks',u:'03_nn_module',d:'module anatomy, parameter registration, hooks, state_dict'},
-        {n:'04',t:'Data Loading & Preprocessing',u:'04_data_loading',d:'Dataset, DataLoader, samplers, prefetching, streaming'},
-        {n:'05',t:'Training Loop Anatomy',u:'05_training_loop',d:'the canonical loop, clipping, accumulation, early stopping'},
-        {n:'06',t:'Optimizers & Schedulers',u:'06_optimizers_schedulers',d:'SGD, Adam, AdamW, LAMB, warmup, cosine decay'},
-        {n:'07',t:'Loss Functions',u:'07_loss_functions',d:'cross-entropy, focal, contrastive, numerical stability'},
+      {name:'Record and play',chs:[
+        {n:'01',t:'Tensors',u:'01_tensors',d:'strides, views, broadcasting, types'},
+        {n:'02',t:'Autograd, the tape',u:'02_autograd',d:'the tape, leaves, no_grad, your own backward'},
+        {n:'03',t:'Modules',u:'03_nn_module',d:'parameters, buffers, hooks, train and eval'},
+        {n:'04',t:'Feeding it',u:'04_data_loading',d:'batches, helpers, augmentation, streams'},
+        {n:'05',t:'The loop',u:'05_training_loop',d:'the five lines, accumulation, clipping, early stopping'},
+        {n:'06',t:'Losses',u:'07_loss_functions',d:'cross-entropy, Huber, focal, contrastive, distillation'},
+        {n:'07',t:'Optimizers',u:'06_optimizers_schedulers',d:'SGD, Adam, AdamW, Muon, warm-up, cosine'},
+        {n:'08',t:'Debugging',u:'17_debugging',d:'twelve bugs to find, nan, seeds'},
       ]},
-      {name:'Architecture Patterns',chs:[
-        {n:'08',t:'CNNs in PyTorch',u:'08_cnns',d:'Conv2d internals, receptive fields, residual blocks'},
-        {n:'09',t:'RNNs, LSTMs & Sequence Models',u:'09_rnns_lstms',d:'packed sequences, bidirectional, when to use vs transformers'},
-        {n:'10',t:'Transformers from Scratch',u:'10_transformers',d:'self-attention, multi-head, nn.Transformer vs custom'},
-        {n:'11',t:'Transfer Learning & Pretrained Models',u:'11_transfer_learning',d:'feature extraction, freezing layers, domain adaptation'},
+      {name:'Known tunes',chs:[
+        {n:'09',t:'Pictures',u:'08_cnns',d:'convolution, receptive field, residual blocks'},
+        {n:'10',t:'Sequences',u:'09_rnns_lstms',d:'LSTM, padding, when to use which'},
+        {n:'11',t:'Transformers',u:'10_transformers',d:'attention, RoPE, a KV cache, fifty lines'},
+        {n:'12',t:'Starting from a trained net',u:'11_transfer_learning',d:'a new end, freezing, small steps, LoRA'},
       ]},
-      {name:'Performance & Optimization',chs:[
-        {n:'12',t:'Mixed Precision & AMP',u:'12_mixed_precision',d:'torch.amp, GradScaler, BF16 vs FP16, loss scaling'},
-        {n:'13',t:'Memory Management & Profiling',u:'13_memory_profiling',d:'the profiler, bottleneck analysis, activation checkpointing'},
-        {n:'14',t:'Custom CUDA Extensions',u:'14_cuda_extensions',d:'C++/CUDA extensions, Triton kernels, fused operations'},
-        {n:'15',t:'TorchScript & torch.compile',u:'15_torch_compile',d:'tracing vs scripting, graph breaks, dynamic shapes, AOTAutograd'},
+      {name:'Faster',chs:[
+        {n:'13',t:'Fewer bits',u:'12_mixed_precision',d:'autocast, bfloat16, the scaler'},
+        {n:'14',t:'Memory and time',u:'13_memory_profiling',d:'where the gigabytes and seconds go, checkpointing'},
+        {n:'15',t:'torch.compile',u:'15_torch_compile',d:'fusion, graph breaks, guards, torch.cond'},
+        {n:'16',t:'Your own operation',u:'14_cuda_extensions',d:'C++, custom_op, the dispatcher, Triton'},
       ]},
-      {name:'Scaling',chs:[
-        {n:'16',t:'Multi-GPU Training & Inference',u:'16_multi_gpu',d:'DDP, FSDP, tensor/pipeline parallelism, DeepSpeed, multi-node'},
+      {name:'Louder',chs:[
+        {n:'17',t:'Many cards, one model each',u:'16_multi_gpu',d:'DDP, all_reduce, samplers, torchrun'},
+        {n:'18',t:'Too large for one card',u:'19_sharding',d:'FSDP, tensor parallel, pipelines, checkpoints'},
+        {n:'19',t:'Out of the notebook',u:'18_deployment',d:'torch.export, ONNX, AOTInductor, quantizing'},
       ]},
-      {name:'Engineering',chs:[
-        {n:'17',t:'Debugging & Reproducibility',u:'17_debugging',d:'deterministic mode, anomaly detection, common NaN sources'},
-        {n:'18',t:'Production Deployment',u:'18_deployment',d:'TorchServe, ONNX export, torch.export, mobile/edge'},
-      ]},
-      {name:'Appendices',chs:[
-        {n:'A',t:'PyTorch Internals',u:'appendix_a_internals',d:'dispatcher, TensorImpl, ATen, C10, operator registration'},
-        {n:'B',t:'Common Pitfalls',u:'appendix_b_pitfalls',d:'the 30 most common PyTorch bugs and how to avoid them'},
+      {name:'Reference',chs:[
+        {n:'A',t:'Inside PyTorch',u:'appendix_a_internals',d:'from x + y down to the kernel and back'},
+        {n:'B',t:'Thirty traps',u:'appendix_b_pitfalls',d:'sorted by what you notice first'},
       ]},
     ]
   },
@@ -3601,10 +3601,10 @@ const stops = {
   'met-rank':    { repo:'metrics', groups:['Measuring predictions'], name:'Ranking metrics', can:'measure retrieval with NDCG, MRR and recall@K' },
   'met-tensor':  { repo:'metrics', groups:['Measuring machinery'], name:'Numerical debugging', can:'compare tensors after quantization or a port — cosine, SQNR, allclose' },
   /* pytorch */
-  'pt-found':    { repo:'pytorch-essentials', groups:['Foundations'], name:'PyTorch foundations', can:'write tensors, autograd, modules, data loading and a training loop by hand' },
-  'pt-arch':     { repo:'pytorch-essentials', groups:['Architecture Patterns'], name:'Architectures in PyTorch', can:'build a CNN, an RNN and a Transformer from scratch' },
-  'pt-perf':     { repo:'pytorch-essentials', groups:['Performance & Optimization'], name:'PyTorch performance', can:'use AMP, the profiler, custom CUDA ops and torch.compile' },
-  'pt-scale':    { repo:'pytorch-essentials', groups:['Scaling','Engineering'], name:'Scale & ship PyTorch', can:'train across GPUs, then debug, reproduce and deploy' },
+  'pt-found':    { repo:'pytorch-essentials', groups:['Record and play'], name:'PyTorch foundations', can:'write tensors, autograd, modules, data loading and a training loop by hand, and find the twelve usual bugs' },
+  'pt-arch':     { repo:'pytorch-essentials', groups:['Known tunes'], name:'Architectures in PyTorch', can:'build a CNN, an RNN and a Transformer from scratch' },
+  'pt-perf':     { repo:'pytorch-essentials', groups:['Faster'], name:'PyTorch performance', can:'use fewer bits, the profiler, torch.compile and operations of your own' },
+  'pt-scale':    { repo:'pytorch-essentials', groups:['Louder'], name:'Scale & ship PyTorch', can:'train across cards, cut a model that is too large, and export it' },
   /* vision */
   'cv-found':    { repo:'vision', groups:['Overview & Foundations'], name:'Vision foundations', can:'see an image as a tensor and map the whole field' },
   'cv-tasks':    { repo:'vision', groups:['Use Cases'], name:'Vision tasks', can:'name fifteen core tasks — classification to 3D — and how each is measured' },

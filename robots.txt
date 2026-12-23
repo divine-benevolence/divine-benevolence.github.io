@@ -14,6 +14,7 @@ Sitemap: https://divine-benevolence.github.io/agents/sitemap.xml
 Sitemap: https://divine-benevolence.github.io/chips/sitemap.xml
 Sitemap: https://divine-benevolence.github.io/software/sitemap.xml
 Sitemap: https://divine-benevolence.github.io/design-patterns/sitemap.xml
+Sitemap: https://divine-benevolence.github.io/pytorch-essentials/sitemap.xml
 Sitemap: https://divine-benevolence.github.io/models/sitemap.xml
 Sitemap: https://divine-benevolence.github.io/code/sitemap.xml
 Sitemap: https://divine-benevolence.github.io/metrics/sitemap.xml
