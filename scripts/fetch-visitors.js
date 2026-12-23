@@ -15,7 +15,17 @@ const code = (process.env.GOATCOUNTER_CODE || '').trim(), token = (process.env.G
   if (!code) return console.log('GOATCOUNTER_CODE is not set: visitor counts stay off');
   if (!/^[a-z0-9-]+$/.test(code)) return console.log('::warning::GOATCOUNTER_CODE should be only the first part of the address, such as mysite');
   const v = { code };
-  const get = async p => { const r = await fetch(`https://${code}.goatcounter.com/api/v0/stats/${p}`, { headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(20000) }); if (!r.ok) throw new Error(`${p.split('?')[0]} answered ${r.status}`); return r.json(); };
+  const ask = async p => {
+    const r = await fetch(`https://${code}.goatcounter.com/api/v0/stats/${p}`, { headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(15000) });
+    if (!r.ok) throw Object.assign(new Error(`${p.split('?')[0]} answered ${r.status}` + ({ 401: ' (the token is not valid)', 403: ' (the token may not read statistics)', 404: ' (no such site?)' }[r.status] || '')), { final: r.status < 500 && r.status !== 429 });
+    return r.json();
+  };
+  const get = async p => {   // three tries, because one lost connection should not hide the count for a day
+    for (let i = 1; ; i++) try { return await ask(p); } catch (e) {
+      const c = e.cause && (e.cause.code || e.cause.message); if (e.final || i === 3) throw new Error(e.message + (c ? ` (${c})` : ''));
+      console.log(`try ${i}: ${e.message}${c ? ` (${c})` : ''}`); await new Promise(r => setTimeout(r, 3000 * i));
+    }
+  };
   if (!token) console.log('::warning::GOATCOUNTER_TOKEN is not set: visits are counted but not shown');
   else try {
     const total = await get('total?start=' + SINCE), where = await get('locations?limit=6&start=' + SINCE);
