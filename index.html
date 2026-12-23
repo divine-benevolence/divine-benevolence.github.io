@@ -1957,13 +1957,14 @@ html[data-theme="dark"] .swatches label { background: var(--acc-d); }
     </div>
     <!-- updates:start (written by scripts/build-feeds.js from assets/updates.json) -->
     <ol class="new-list">
+      <li><time datetime="2026-12-23">23 December</time><a href="/vectorization/"><span class="new-dot" style="background:var(--c-sky)"></span><b>Vectorization, a regatta</b><span class="new-text">Four boats race with measured times, and the longest does not always win. New: a Big Picture down one river, 44 techniques painted on 44 oars, and 28 more labs.</span></a></li>
       <li><time datetime="2026-12-23">23 December</time><a href="/programming/"><span class="new-dot" style="background:var(--c-mint)"></span><b>Programming, line by line</b><span class="new-text">Six lines of Python fill four metres of paper, and one more line empties it. New: a Big Picture on one long printout, 95 ideas on 95 keys, and 20 more labs.</span></a></li>
       <li><time datetime="2026-12-23">23 December</time><a href="/chips/"><span class="new-dot" style="background:var(--c-sand)"></span><b>Chips, drawn layer by layer</b><span class="new-text">Where red crosses green, there is a switch. New: a layout editor on the front page, a Big Picture in eighteen dies, a wafer that holds the whole guide, and 33 more labs.</span></a></li>
       <li><time datetime="2026-12-23">23 December</time><a href="/design-patterns/"><span class="new-dot" style="background:var(--c-pink)"></span><b>Design Patterns, cut from cloth</b><span class="new-text">One script becomes a jacket of twelve pieces, so that the next wish touches one of them. New: a book of 44 woven swatches and 42 live labs.</span></a></li>
-      <li><time datetime="2026-12-23">23 December</time><a href="/software/"><span class="new-dot" style="background:var(--c-ink)"></span><b>Software, the workshop manual</b><span class="new-text">Nine lines that work, carried from your laptop to next year at 3 a.m. New: a wall of 72 tools sorted by job, an exploded Big Picture, and 41 live labs.</span></a></li>
     </ol>
     <details class="new-more"><summary>Earlier</summary>
     <ol class="new-list">
+      <li><time datetime="2026-12-23">23 December</time><a href="/software/"><span class="new-dot" style="background:var(--c-ink)"></span><b>Software, the workshop manual</b><span class="new-text">Nine lines that work, carried from your laptop to next year at 3 a.m. New: a wall of 72 tools sorted by job, an exploded Big Picture, and 41 live labs.</span></a></li>
       <li><time datetime="2026-12-23">23 December</time><a href="/metrics/"><span class="new-dot" style="background:var(--c-mint)"></span><b>Metrics, weighed and measured</b><span class="new-text">One crate of a hundred apples, scored fifteen ways. New: a cabinet of 76 instruments that says what each one cannot see, and 27 live labs.</span></a></li>
       <li><time datetime="2026-12-23">23 December</time><a href="/models/"><span class="new-dot" style="background:var(--c-mint)"></span><b>Models, in kit form</b><span class="new-text">Fifty-eight open models taken apart and weighed. New: a layer you rebuild by scrolling, a chart of every part in every kit, and 20 live labs.</span></a></li>
       <li><time datetime="2026-12-23">23 December</time><a href="/nvidia/"><span class="new-dot" style="background:var(--c-ink)"></span><b>NVIDIA, taken apart</b><span class="new-text">One drawing zooms from a single multiplication to a hall of racks. New: every die on one wall, at one scale or at life size, and 22 live labs.</span></a></li>
@@ -3259,60 +3260,54 @@ const repos = [
     ]
   },
   {
-    id:'vectorization', label:'Vectorization', color:'periwinkle', status:'live',
-    blurb:'One lane to ten thousand — SIMD, batching, vmap, GPUs and matrix engines',
+    id:'vectorization', label:'Vectorization', color:'periwinkle', status:'live', updatedUntil:'2027-01-22',
+    blurb:'How one order moves many numbers: when you may, when it pays, and who does it for you, with speeds that were measured',
     url:'https://divine-benevolence.github.io/vectorization/',
     base:'https://divine-benevolence.github.io/vectorization/',
     groups:[
-      {name:'Orientation',chs:[
-        {n:'00',t:'Why Think About Vectorization?',u:'00_why_vectorization',d:'unused lanes (14.4×), energy spent deciding, interpreter overhead (834×)'},
-        {n:'01',t:'The Whole Field on One Page',u:'01_grand_overview',d:'vectorization stack as a building, the six questions'},
-        {n:'02',t:'A Field Guide to Vectorizable Workloads',u:'02_domains',d:'ten loop species across 14 domains, batching across instances'},
+      {name:'Why bother',chs:[
+        {n:'00',t:'One order, many numbers',u:'00_why_vectorization',d:'the order costs more than the work'},
+        {n:'01',t:'The whole subject on one page',u:'01_grand_overview',d:'six questions, on every floor'},
+        {n:'02',t:'Ten kinds of loop',u:'02_domains',d:'a field guide, from tame to fierce'},
       ]},
-      {name:'The Mental Model',chs:[
-        {n:'03',t:'Lanes, Registers & the SIMD Contract',u:'03_lanes_and_registers',d:'V = w/e, the four promises of SIMD, eight instruction families'},
-        {n:'04',t:'Seeing Vectors: A Visual Grammar',u:'04_seeing_vectors',d:'seven drawings, from register strips to rooflines'},
-        {n:'05',t:'From Cray-1 to Tensor Cores',u:'05_history',d:'fifty years of vector machines and the arguments that recur'},
+      {name:'How a crew rows',chs:[
+        {n:'03',t:'A boat of 512 bits',u:'03_lanes_and_registers',d:'what everybody in the boat signs'},
+        {n:'04',t:'Seven drawings',u:'04_seeing_vectors',d:'one question, one drawing'},
+        {n:'05',t:'Fifty years of wider boats',u:'05_history',d:'a pendulum, and three old arguments'},
       ]},
-      {name:'Legality & Profitability',chs:[
-        {n:'06',t:'Dependences & Aliasing',u:'06_dependences',d:'d ≤ 0 or d ≥ V rule, aliasing, NumPy\'s copy semantics'},
-        {n:'07',t:'Memory Is the Real Vector',u:'07_memory_layout',d:'cache lines, stride, AoS vs SoA, tensor layouts, coalescing'},
-        {n:'08',t:'Masks, Predication, Divergence & Tails',u:'08_control_flow',d:'if-conversion, safe speculation, masking across ISAs'},
-        {n:'09',t:'Is It Worth It? Roofline, Amdahl & Real Ceilings',u:'09_profitability',d:'a measured roofline, the scalar ridge point, Amdahl, latency chains'},
+      {name:'May I, and should I?',chs:[
+        {n:'06',t:'May I change the order?',u:'06_dependences',d:'how far back does the loop reach?'},
+        {n:'07',t:'Getting the numbers on board',u:'07_memory_layout',d:'side by side, or sixteen times the traffic'},
+        {n:'08',t:'When not everybody has to row',u:'08_control_flow',d:'masks, both sides, and the last boat'},
+        {n:'09',t:'Is it worth it?',u:'09_profitability',d:'three simple sums before you begin'},
       ]},
-      {name:'The Toolbox',chs:[
-        {n:'10',t:'The Technique Catalogue',u:'10_technique_catalogue',d:'44 techniques as a periodic table, parallel scan, histograms'},
-        {n:'11',t:'Array Programming: NumPy, PyTorch & einsum',u:'11_array_programming',d:'per-call cost model, np.vectorize exposed, broadcasting, einsum'},
-        {n:'12',t:'Automatic Batching: vmap, jit & Friends',u:'12_vmap',d:'batching rules on real jaxprs, GEMV → GEMM, what vmap cannot batch'},
-        {n:'13',t:'Compiler Auto-Vectorization',u:'13_auto_vectorization',d:'vectorizer\'s six steps, real gcc/clang remarks'},
-        {n:'14',t:'Explicit SIMD: Intrinsics, Libraries & SPMD',u:'14_explicit_simd',d:'intrinsics, measured accumulators, SVE, RISC-V V, Highway, ISPC'},
+      {name:'Ways to do it',chs:[
+        {n:'10',t:'Forty-four tricks',u:'10_technique_catalogue',d:'twenty cards and a wall of oars'},
+        {n:'11',t:'One call for a million numbers',u:'11_array_programming',d:'NumPy, einsum, and what a call costs'},
+        {n:'12',t:'Write it for one, run it for all',u:'12_vmap',d:'and let someone else add the crowd'},
+        {n:'13',t:'Asking the compiler',u:'13_auto_vectorization',d:'read what it says when it refuses'},
+        {n:'14',t:'Writing it by hand',u:'14_explicit_simd',d:'intrinsics, and one program for every length'},
       ]},
-      {name:'Accelerators & Silicon',chs:[
-        {n:'15',t:'GPUs: SIMT, Warps & Tiles',u:'15_gpus_simt',d:'warps as vectors, coalescing, shuffles, tensor cores, Triton'},
-        {n:'16',t:'Matrix Engines: Systolic Arrays, Tensor Cores, AMX & SME',u:'16_matrix_engines',d:'operand reuse, systolic dataflows, AMX measured at 13× AVX-512'},
-        {n:'17',t:'The Architect\'s View: Designing Vector Hardware',u:'17_architects_view',d:'what grows with width, length-agnostic ISAs, datatypes as area'},
+      {name:'Bigger boats',chs:[
+        {n:'15',t:'A graphics card is a fleet',u:'15_gpus_simt',d:'warps of thirty-two'},
+        {n:'16',t:'From a row to a square',u:'16_matrix_engines',d:'fetch little, multiply much'},
+        {n:'17',t:'If you were building the chip',u:'17_architects_view',d:'what grows when the boat grows'},
       ]},
-      {name:'ML Systems',chs:[
-        {n:'18',t:'Vectorizing ML Kernels',u:'18_ml_kernels',d:'vectorized exp, online softmax, Welford, GEMM microkernel, FlashAttention'},
-        {n:'19',t:'Batching: Vectorization at System Scale',u:'19_batching_systems',d:'batch size is arithmetic intensity, continuous batching'},
+      {name:'In real models',chs:[
+        {n:'18',t:'Inside a language model',u:'18_ml_kernels',d:'softmax, attention, exp and the matrix product'},
+        {n:'19',t:'A thousand people in one boat',u:'19_batching_systems',d:'who gets off when'},
       ]},
-      {name:'Practice & Thinking',chs:[
-        {n:'20',t:'Hands-On: One Kernel, Eight Rungs',u:'20_handson_ladder',d:'pairwise distances from Python to AVX-512, measured'},
-        {n:'21',t:'The Debugging & Profiling Playbook',u:'21_debugging_playbook',d:'four symptoms, triage tables, a profiler-free "did it vectorize?" check'},
-        {n:'22',t:'Questions Worth Pondering & The Decision Guide',u:'22_questions_worth_pondering',d:'forty questions on seven cork boards, first moves by starting point'},
-        {n:'23',t:'Where to Go Next',u:'23_where_next',d:'a metro map into quantization, compilers, GPUs, silicon, serving'},
-      ]},
-      {name:'Interactive',chs:[
-        {n:'LAB',t:'Interactive Labs',u:'labs',d:'all ten labs on one page'},
-        {n:'MAP',t:'Vector ISA Atlas',u:'atlas',d:'every vector ISA and matrix engine from the Cray-1 to Ironwood'},
+      {name:'Your turn',chs:[
+        {n:'20',t:'One problem, eight tries',u:'20_handson_ladder',d:'834 times, in eight rungs'},
+        {n:'21',t:'What went wrong?',u:'21_debugging_playbook',d:'ten minutes with a loop that will not go'},
+        {n:'22',t:'Forty good questions',u:'22_questions_worth_pondering',d:'nobody has the answers yet'},
+        {n:'23',t:'Where to row from here',u:'23_where_next',d:'six rivers from here'},
       ]},
       {name:'Appendices',chs:[
-        {n:'A',t:'Glossary & Symbols',u:'appendix_a_glossary',d:'every term and symbol, one definition each'},
-        {n:'B',t:'Math Reference',u:'appendix_b_math',d:'every formula with its numerical check'},
-        {n:'C',t:'Technique Index',u:'appendix_c_technique_index',d:'44 techniques × legality × payoff × failure mode'},
-        {n:'D',t:'Hardware Matrix',u:'appendix_d_hardware_matrix',d:'ISA × width × masking × gather × ML types'},
-        {n:'E',t:'Bibliography',u:'appendix_e_bibliography',d:'reading list by theme, with a suggested order'},
-        {n:'F',t:'Question Bank',u:'appendix_f_question_bank',d:'sixty self-test and interview questions keyed to chapters'},
+        {n:'B',t:'Every formula, checked',u:'appendix_b_math',d:'the few you need again and again'},
+        {n:'C',t:'Forty-four tricks in one table',u:'appendix_c_technique_index',d:'all 44, with the small print'},
+        {n:'D',t:'What each chip can do',u:'appendix_d_hardware_matrix',d:'from the Cray-1 to today'},
+        {n:'F',t:'Sixty questions to test yourself',u:'appendix_f_question_bank',d:'for interviews and long journeys'},
       ]},
     ]
   },
@@ -3681,11 +3676,11 @@ const stops = {
   'nv-stack':    { repo:'nvidia', chs:['05','06','07','12'], name:'NVIDIA software stack', can:'pick the right library, and speed a model up in the right order' },
   'nv-scale':    { repo:'nvidia', chs:['08','09','10','11','13','14'], name:'Scale-out & economics', can:'design a multi-GPU system and put a price on a token' },
   /* vectorization */
-  'vec-mental':  { repo:'vectorization', groups:['Orientation','The Mental Model'], name:'Thinking in lanes', can:'think in SIMD lanes and registers and read a vector diagram' },
-  'vec-legal':   { repo:'vectorization', groups:['Legality & Profitability'], name:'When vectorizing pays', can:'judge dependences, memory traffic and roofline ceilings' },
-  'vec-tools':   { repo:'vectorization', groups:['The Toolbox'], name:'The vectorization toolbox', can:'vectorize with NumPy, einsum, vmap, compilers and intrinsics' },
-  'vec-accel':   { repo:'vectorization', groups:['Accelerators & Silicon','ML Systems'], name:'Warps, tiles & matrix engines', can:'map work onto warps, tensor cores and batches' },
-  'vec-prac':    { repo:'vectorization', groups:['Practice & Thinking','Interactive'], name:'Vectorization in practice', can:'take one kernel up eight rungs of optimization' },
+  'vec-mental':  { repo:'vectorization', groups:['Why bother','How a crew rows'], name:'Thinking in lanes', can:'think in SIMD lanes and registers and read a vector diagram' },
+  'vec-legal':   { repo:'vectorization', groups:['May I, and should I?'], name:'When vectorizing pays', can:'judge dependences, memory traffic and roofline ceilings' },
+  'vec-tools':   { repo:'vectorization', groups:['Ways to do it'], name:'The vectorization toolbox', can:'vectorize with NumPy, einsum, vmap, compilers and intrinsics' },
+  'vec-accel':   { repo:'vectorization', groups:['Bigger boats','In real models'], name:'Warps, tiles & matrix engines', can:'map work onto warps, tensor cores and batches' },
+  'vec-prac':    { repo:'vectorization', groups:['Your turn'], name:'Vectorization in practice', can:'take one kernel up eight rungs of optimization' },
   /* in progress — drawn dashed, no chapters yet */
   'wip-hf':      { repo:'huggingface', wip:true, name:'HuggingFace', can:'use the Hub, Transformers, Datasets and the HF toolchain' },
   'tr-loop':     { repo:'training', groups:['Orientation','The Training Loop'], name:'The training loop', can:'explain what one step does and tune the optimizer, schedule, init and batch size' },

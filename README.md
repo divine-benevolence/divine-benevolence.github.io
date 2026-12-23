@@ -943,69 +943,62 @@ IoU to YOLO26 — assignment, losses, DETRs, open-vocabulary, edge deployment
 ---
 
 <details>
-<summary><kbd>VECTORIZATION</kbd> &nbsp;·&nbsp; 32 chapters &nbsp;<a href="https://divine-benevolence.github.io/vectorization/">↗</a></summary>
+<summary><kbd>VECTORIZATION</kbd> &nbsp;·&nbsp; 28 chapters &nbsp;<a href="https://divine-benevolence.github.io/vectorization/">↗</a></summary>
 <br>
 
-One lane to ten thousand — SIMD, batching, vmap, GPUs and matrix engines
+How one order moves many numbers: when you may, when it pays, and who does it for you, with speeds that were measured
 
-**Orientation**
+**Why bother**
 
-`00` [Why Think About Vectorization?](https://divine-benevolence.github.io/vectorization/00_why_vectorization) · unused lanes (14.4×), energy spent deciding, interpreter overhead (834×)  
-`01` [The Whole Field on One Page](https://divine-benevolence.github.io/vectorization/01_grand_overview) · vectorization stack as a building, the six questions  
-`02` [A Field Guide to Vectorizable Workloads](https://divine-benevolence.github.io/vectorization/02_domains) · ten loop species across 14 domains, batching across instances
+`00` [One order, many numbers](https://divine-benevolence.github.io/vectorization/00_why_vectorization) · the order costs more than the work  
+`01` [The whole subject on one page](https://divine-benevolence.github.io/vectorization/01_grand_overview) · six questions, on every floor  
+`02` [Ten kinds of loop](https://divine-benevolence.github.io/vectorization/02_domains) · a field guide, from tame to fierce
 
-**The Mental Model**
+**How a crew rows**
 
-`03` [Lanes, Registers & the SIMD Contract](https://divine-benevolence.github.io/vectorization/03_lanes_and_registers) · V = w/e, the four promises of SIMD, eight instruction families  
-`04` [Seeing Vectors: A Visual Grammar](https://divine-benevolence.github.io/vectorization/04_seeing_vectors) · seven drawings, from register strips to rooflines  
-`05` [From Cray-1 to Tensor Cores](https://divine-benevolence.github.io/vectorization/05_history) · fifty years of vector machines and the arguments that recur
+`03` [A boat of 512 bits](https://divine-benevolence.github.io/vectorization/03_lanes_and_registers) · what everybody in the boat signs  
+`04` [Seven drawings](https://divine-benevolence.github.io/vectorization/04_seeing_vectors) · one question, one drawing  
+`05` [Fifty years of wider boats](https://divine-benevolence.github.io/vectorization/05_history) · a pendulum, and three old arguments
 
-**Legality & Profitability**
+**May I, and should I?**
 
-`06` [Dependences & Aliasing](https://divine-benevolence.github.io/vectorization/06_dependences) · d ≤ 0 or d ≥ V rule, aliasing, NumPy's copy semantics  
-`07` [Memory Is the Real Vector](https://divine-benevolence.github.io/vectorization/07_memory_layout) · cache lines, stride, AoS vs SoA, tensor layouts, coalescing  
-`08` [Masks, Predication, Divergence & Tails](https://divine-benevolence.github.io/vectorization/08_control_flow) · if-conversion, safe speculation, masking across ISAs  
-`09` [Is It Worth It? Roofline, Amdahl & Real Ceilings](https://divine-benevolence.github.io/vectorization/09_profitability) · a measured roofline, the scalar ridge point, Amdahl, latency chains
+`06` [May I change the order?](https://divine-benevolence.github.io/vectorization/06_dependences) · how far back does the loop reach?  
+`07` [Getting the numbers on board](https://divine-benevolence.github.io/vectorization/07_memory_layout) · side by side, or sixteen times the traffic  
+`08` [When not everybody has to row](https://divine-benevolence.github.io/vectorization/08_control_flow) · masks, both sides, and the last boat  
+`09` [Is it worth it?](https://divine-benevolence.github.io/vectorization/09_profitability) · three simple sums before you begin
 
-**The Toolbox**
+**Ways to do it**
 
-`10` [The Technique Catalogue](https://divine-benevolence.github.io/vectorization/10_technique_catalogue) · 44 techniques as a periodic table, parallel scan, histograms  
-`11` [Array Programming: NumPy, PyTorch & einsum](https://divine-benevolence.github.io/vectorization/11_array_programming) · per-call cost model, np.vectorize exposed, broadcasting, einsum  
-`12` [Automatic Batching: vmap, jit & Friends](https://divine-benevolence.github.io/vectorization/12_vmap) · batching rules on real jaxprs, GEMV → GEMM, what vmap cannot batch  
-`13` [Compiler Auto-Vectorization](https://divine-benevolence.github.io/vectorization/13_auto_vectorization) · vectorizer's six steps, real gcc/clang remarks  
-`14` [Explicit SIMD: Intrinsics, Libraries & SPMD](https://divine-benevolence.github.io/vectorization/14_explicit_simd) · intrinsics, measured accumulators, SVE, RISC-V V, Highway, ISPC
+`10` [Forty-four tricks](https://divine-benevolence.github.io/vectorization/10_technique_catalogue) · twenty cards and a wall of oars  
+`11` [One call for a million numbers](https://divine-benevolence.github.io/vectorization/11_array_programming) · NumPy, einsum, and what a call costs  
+`12` [Write it for one, run it for all](https://divine-benevolence.github.io/vectorization/12_vmap) · and let someone else add the crowd  
+`13` [Asking the compiler](https://divine-benevolence.github.io/vectorization/13_auto_vectorization) · read what it says when it refuses  
+`14` [Writing it by hand](https://divine-benevolence.github.io/vectorization/14_explicit_simd) · intrinsics, and one program for every length
 
-**Accelerators & Silicon**
+**Bigger boats**
 
-`15` [GPUs: SIMT, Warps & Tiles](https://divine-benevolence.github.io/vectorization/15_gpus_simt) · warps as vectors, coalescing, shuffles, tensor cores, Triton  
-`16` [Matrix Engines: Systolic Arrays, Tensor Cores, AMX & SME](https://divine-benevolence.github.io/vectorization/16_matrix_engines) · operand reuse, systolic dataflows, AMX measured at 13× AVX-512  
-`17` [The Architect's View: Designing Vector Hardware](https://divine-benevolence.github.io/vectorization/17_architects_view) · what grows with width, length-agnostic ISAs, datatypes as area
+`15` [A graphics card is a fleet](https://divine-benevolence.github.io/vectorization/15_gpus_simt) · warps of thirty-two  
+`16` [From a row to a square](https://divine-benevolence.github.io/vectorization/16_matrix_engines) · fetch little, multiply much  
+`17` [If you were building the chip](https://divine-benevolence.github.io/vectorization/17_architects_view) · what grows when the boat grows
 
-**ML Systems**
+**In real models**
 
-`18` [Vectorizing ML Kernels](https://divine-benevolence.github.io/vectorization/18_ml_kernels) · vectorized exp, online softmax, Welford, GEMM microkernel, FlashAttention  
-`19` [Batching: Vectorization at System Scale](https://divine-benevolence.github.io/vectorization/19_batching_systems) · batch size is arithmetic intensity, continuous batching
+`18` [Inside a language model](https://divine-benevolence.github.io/vectorization/18_ml_kernels) · softmax, attention, exp and the matrix product  
+`19` [A thousand people in one boat](https://divine-benevolence.github.io/vectorization/19_batching_systems) · who gets off when
 
-**Practice & Thinking**
+**Your turn**
 
-`20` [Hands-On: One Kernel, Eight Rungs](https://divine-benevolence.github.io/vectorization/20_handson_ladder) · pairwise distances from Python to AVX-512, measured  
-`21` [The Debugging & Profiling Playbook](https://divine-benevolence.github.io/vectorization/21_debugging_playbook) · four symptoms, triage tables, a profiler-free "did it vectorize?" check  
-`22` [Questions Worth Pondering & The Decision Guide](https://divine-benevolence.github.io/vectorization/22_questions_worth_pondering) · forty questions on seven cork boards, first moves by starting point  
-`23` [Where to Go Next](https://divine-benevolence.github.io/vectorization/23_where_next) · a metro map into quantization, compilers, GPUs, silicon, serving
-
-**Interactive**
-
-`LAB` [Interactive Labs](https://divine-benevolence.github.io/vectorization/labs) · all ten labs on one page  
-`MAP` [Vector ISA Atlas](https://divine-benevolence.github.io/vectorization/atlas) · every vector ISA and matrix engine from the Cray-1 to Ironwood
+`20` [One problem, eight tries](https://divine-benevolence.github.io/vectorization/20_handson_ladder) · 834 times, in eight rungs  
+`21` [What went wrong?](https://divine-benevolence.github.io/vectorization/21_debugging_playbook) · ten minutes with a loop that will not go  
+`22` [Forty good questions](https://divine-benevolence.github.io/vectorization/22_questions_worth_pondering) · nobody has the answers yet  
+`23` [Where to row from here](https://divine-benevolence.github.io/vectorization/23_where_next) · six rivers from here
 
 **Appendices**
 
-`A` [Glossary & Symbols](https://divine-benevolence.github.io/vectorization/appendix_a_glossary) · every term and symbol, one definition each  
-`B` [Math Reference](https://divine-benevolence.github.io/vectorization/appendix_b_math) · every formula with its numerical check  
-`C` [Technique Index](https://divine-benevolence.github.io/vectorization/appendix_c_technique_index) · 44 techniques × legality × payoff × failure mode  
-`D` [Hardware Matrix](https://divine-benevolence.github.io/vectorization/appendix_d_hardware_matrix) · ISA × width × masking × gather × ML types  
-`E` [Bibliography](https://divine-benevolence.github.io/vectorization/appendix_e_bibliography) · reading list by theme, with a suggested order  
-`F` [Question Bank](https://divine-benevolence.github.io/vectorization/appendix_f_question_bank) · sixty self-test and interview questions keyed to chapters
+`B` [Every formula, checked](https://divine-benevolence.github.io/vectorization/appendix_b_math) · the few you need again and again  
+`C` [Forty-four tricks in one table](https://divine-benevolence.github.io/vectorization/appendix_c_technique_index) · all 44, with the small print  
+`D` [What each chip can do](https://divine-benevolence.github.io/vectorization/appendix_d_hardware_matrix) · from the Cray-1 to today  
+`F` [Sixty questions to test yourself](https://divine-benevolence.github.io/vectorization/appendix_f_question_bank) · for interviews and long journeys
 
 </details>
 
