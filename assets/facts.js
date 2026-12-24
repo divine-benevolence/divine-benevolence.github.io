@@ -27,14 +27,16 @@
   }
 
   /* Half a turn takes the card edge-on, where nobody can see the faces
-     change places. The other half brings the new face round. */
+     change places. The other half brings the new face round. A card turns
+     back the way it came. One that turns back because another card was
+     clicked takes its time (`pace`), so that the eye goes to the new one. */
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const at = deg => 'perspective(1100px) rotateY(' + deg + 'deg)';
-  function turn(card, swap) {
+  function turn(card, swap, way, pace) {
     if (still.matches || !card.animate) { swap(); return Promise.resolve(); }
-    return card.animate([{ transform: at(0) }, { transform: at(90) }], { duration: 190, easing: 'cubic-bezier(.5,0,.9,.6)' }).finished.then(() => {
+    return card.animate([{ transform: at(0) }, { transform: at(90 * way) }], { duration: 190 * pace, easing: 'cubic-bezier(.5,0,.9,.6)' }).finished.then(() => {
       swap();
-      return card.animate([{ transform: at(-90) }, { transform: at(0) }], { duration: 300, easing: 'cubic-bezier(.15,.6,.3,1)' }).finished;
+      return card.animate([{ transform: at(-90 * way) }, { transform: at(0) }], { duration: 300 * pace, easing: 'cubic-bezier(.15,.6,.3,1)' }).finished;
     }).catch(() => {});
   }
 
@@ -68,15 +70,17 @@
       btn.setAttribute('aria-expanded', String(open));
     };
     /* A click during a turn is remembered and carried out when the card is still again. */
-    let want = false, busy = false;
+    let want = false, busy = false, pace = 1;
     const go = () => {
       if (busy || want === !back.hidden) return;
       busy = true;
-      turn(card, () => show(back.hidden)).then(() => { busy = false; go(); });
+      const open = back.hidden;
+      turn(card, () => show(open), open ? 1 : -1, open ? 1 : pace).then(() => { busy = false; go(); });
     };
-    const close = () => { want = false; go(); };
+    const close = () => { want = false; pace = 2; go(); };
     const flip = () => {
       want = !want;
+      pace = 1;
       if (want) { if (turnBack) turnBack(); turnBack = close; }
       else if (turnBack === close) turnBack = null;
       go();

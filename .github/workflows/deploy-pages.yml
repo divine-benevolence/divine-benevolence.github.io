@@ -34,10 +34,14 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/kb"
           for r in $(node scripts/build-search-index.js --list); do
-            git clone -q --depth 1 "https://github.com/divine-benevolence/$r" "$RUNNER_TEMP/kb/$r" \
+            git clone -q --depth 20 "https://github.com/divine-benevolence/$r" "$RUNNER_TEMP/kb/$r" \
               || echo "::warning::could not clone $r; its chapters are not searchable"
           done
           node scripts/build-search-index.js "$RUNNER_TEMP/kb" search-index.json
+
+      # assets/latest.json: the last commit of every guide, for the NEW and UPDATED banners.
+      - name: Read the latest commits
+        run: node scripts/latest-commits.js "$RUNNER_TEMP/kb"
 
       # What's new, feed.xml, sitemap.xml and robots.txt, from assets/updates.json.
       - name: Build the feed and sitemap

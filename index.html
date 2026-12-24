@@ -653,8 +653,8 @@ html[data-theme="dark"] .card.is-open { box-shadow: inset 0 0 0 2px rgba(255,255
 .tool:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; border-radius: 8px; }
 .card.is-open .tool-plus .up { display: none; }
 
-/* NEW marker — a bookmark ribbon laid across the card's top edge while the guide is new
-   (index.html: isNew / newUntil). Oxblood with cream capitals, no motion: it should read as a
+/* NEW marker — a bookmark ribbon laid across the top edge of the cards with the
+   latest commits (BANNERS). Oxblood with cream capitals, no motion: it should read as a
    library bookmark on a study site, not as a promotion. Cream on oxblood is about 8:1 over any
    card art; the dark theme uses a lighter oxblood so the half over the page stays visible. */
 .card-new {
@@ -678,7 +678,7 @@ html[data-theme="dark"] .card.is-open { box-shadow: inset 0 0 0 2px rgba(255,255
   text-transform: uppercase;
 }
 html[data-theme="dark"] .card-new { background: linear-gradient(#BF3852, #AE2D47); }
-/* UPDATED — the same bookmark in deep teal, for a guide that was rebuilt (updatedUntil).
+/* UPDATED — the same bookmark in deep teal, for a guide that is not new any more.
    Cream on teal is 6.7–9:1; the dark theme lifts the teal (5–7:1) like the oxblood above. */
 .card-updated { background: linear-gradient(#17605C, #114B48); }
 html[data-theme="dark"] .card-updated { background: linear-gradient(#1E7470, #18625E); }
@@ -2098,12 +2098,9 @@ html[data-theme="dark"] .swatches label { background: var(--acc-d); }
               Order: the five newest guides lead the grid (Language Modelling
               is 6th); the fifth NEW guide, Machine Learning, keeps its place.
      status — 'live' | 'wip'
-     newUntil — optional 'YYYY-MM-DD'. Until that date (local midnight) the card
-              wears a NEW banner; after it the banner disappears by itself —
-              no edit or deploy is needed to retire it.
-     updatedUntil — optional 'YYYY-MM-DD'. The same, for a guide that has been
-              substantially rebuilt: an UPDATED banner until that date. A card
-              that is still NEW wears only the NEW banner.
+     newUntil — optional 'YYYY-MM-DD'. Which guides wear a banner is decided by their
+              latest commits (BANNERS, below). Until this date the banner says NEW,
+              otherwise UPDATED.
    `u: null` means the chapter is planned but not written; it renders dim
    and non-clickable inside the expanded index.
    The scope badge is NOT stored — it is counted from groups/pillGroups at
@@ -2198,7 +2195,7 @@ const repos = [
     ]
   },
   {
-    id:'training', label:'Training', color:'periwinkle', status:'live', updatedUntil:'2027-01-23', newUntil:'2027-01-08',
+    id:'training', label:'Training', color:'periwinkle', status:'live', newUntil:'2027-01-08',
     blurb:'What happens between random numbers and a model that answers back',
     scope:'the training step, autograd, optimizers and mixed precision, then DDP, FSDP, tensor and pipeline parallelism, LLM pre-training, fine-tuning and RL, quantization-aware and FP8/FP4 training, multimodal models and agents',
     url:'https://divine-benevolence.github.io/training/',
@@ -2354,7 +2351,7 @@ const repos = [
     ]
   },
   {
-    id:'model-optimization', label:'Model Optimization', color:'salmon', status:'live', updatedUntil:'2027-01-23', newUntil:'2027-01-01',
+    id:'model-optimization', label:'Model Optimization', color:'salmon', status:'live', newUntil:'2027-01-01',
     blurb:'Smaller, faster, cheaper, and hopefully still right',
     scope:'quantization, distillation, LoRA, sparsity, pruning, low-rank factorization, architecture search, dynamic inference and graph compilers, with a table of 120 techniques and a finder to choose between them',
     url:'https://divine-benevolence.github.io/model-optimization/',
@@ -2503,7 +2500,7 @@ const repos = [
     ]
   },
   {
-    id:'lm', label:'Language Modelling', color:'mint', status:'live', updatedUntil:'2027-01-23',
+    id:'lm', label:'Language Modelling', color:'mint', status:'live',
     blurb:'Guess the next word. Repeat until it sounds like thinking',
     scope:'embeddings, attention and the transformer, then pre-training, alignment, LoRA, the KV cache, quantization, GPUs and distributed training, serving, mixture of experts, state-space models, reasoning, retrieval and agents',
     url:'https://divine-benevolence.github.io/language-modelling/',
@@ -2652,7 +2649,7 @@ const repos = [
     ]
   },
   {
-    id:'nvidia', label:'NVIDIA', color:'ink', status:'live', updatedUntil:'2027-01-22',
+    id:'nvidia', label:'NVIDIA', color:'ink', status:'live',
     blurb:'From drawing triangles to selling cabinets by the kilowatt',
     scope:'the streaming multiprocessor, ten years of GPU generations, CUDA, the libraries, number formats and optimization, then parallelism, NVLink, Grace and Vera, rack-scale systems, cost and the competition',
     url:'https://divine-benevolence.github.io/nvidia/',
@@ -2687,7 +2684,7 @@ const repos = [
     ]
   },
   {
-    id:'inference', label:'Inference', color:'butter', status:'live', updatedUntil:'2027-01-22',
+    id:'inference', label:'Inference', color:'butter', status:'live',
     blurb:'You press enter. Everything here happens before the first word',
     scope:'prefill, decode, the KV cache, batching and speculative decoding, then engines, runtimes, compilers, model formats, chips, edge devices, serving, disaggregation, and measuring speed and cost',
     url:'https://divine-benevolence.github.io/inference/',
@@ -2721,7 +2718,7 @@ const repos = [
     ]
   },
   {
-    id:'agents', label:'Agents', color:'salmon', status:'live', updatedUntil:'2027-01-23',
+    id:'agents', label:'Agents', color:'salmon', status:'live',
     blurb:'Give a model tools and a to-do list, then watch it closely',
     scope:'the agent loop, context engineering, tools and MCP, memory and planning, then multi-agent orchestration, swarms, frameworks, evaluation, security, and how agentic models are trained',
     url:'https://divine-benevolence.github.io/agents/',
@@ -2768,7 +2765,7 @@ const repos = [
     ]
   },
   {
-    id:'chips', label:'Chips', color:'sand', status:'live', updatedUntil:'2027-01-22',
+    id:'chips', label:'Chips', color:'sand', status:'live',
     blurb:'Tiny switches, enormous bills, and a lot of waiting for memory',
     scope:'transistors, binary arithmetic, instruction sets, caches and the memory wall, then CPUs, GPUs, TPUs, NPUs, DSPs, ISPs, FPGAs and ASICs, number formats, chip design, manufacturing and packaging',
     url:'https://divine-benevolence.github.io/chips/',
@@ -2837,7 +2834,7 @@ const repos = [
     ]
   },
   {
-    id:'software', label:'Software Engineering', color:'teal', status:'live', updatedUntil:'2027-01-22',
+    id:'software', label:'Software Engineering', color:'teal', status:'live',
     blurb:'It works on your laptop. Now make it work without you',
     scope:'Git, packaging, containers and configuration, then clean code, testing, CI and security, architecture, APIs and documentation, observability, performance, data, models in production, and coding agents',
     url:'https://divine-benevolence.github.io/software/',
@@ -2882,7 +2879,7 @@ const repos = [
     ]
   },
   {
-    id:'design-patterns', label:'Design Patterns', color:'pink', status:'live', updatedUntil:'2027-01-22',
+    id:'design-patterns', label:'Design Patterns', color:'pink', status:'live',
     blurb:'Where to cut a program so that the next wish hurts less',
     scope:'SOLID and the 23 classic patterns in Python, then PyTorch patterns such as hooks and checkpoints, patterns for pipelines, configuration and serving, and patterns for language models such as ReAct, routers and retrieval',
     url:'https://divine-benevolence.github.io/design-patterns/',
@@ -2948,7 +2945,7 @@ const repos = [
     ]
   },
   {
-    id:'pytorch-essentials', label:'PyTorch Essentials', color:'periwinkle', status:'live', updatedUntil:'December 2026',
+    id:'pytorch-essentials', label:'PyTorch Essentials', color:'periwinkle', status:'live',
     blurb:'Record, rewind, adjust. The rest is detail',
     scope:'tensors, autograd, modules, data loading, losses, optimizers and debugging, then CNNs, sequences and transformers, mixed precision, profiling, torch.compile, custom operations, training on many GPUs, and deployment',
     url:'https://divine-benevolence.github.io/pytorch-essentials/',
@@ -2988,7 +2985,7 @@ const repos = [
     ]
   },
   {
-    id:'models', label:'Models', color:'mint', status:'live', updatedUntil:'2027-01-22',
+    id:'models', label:'Models', color:'mint', status:'live',
     blurb:'58 open models, taken apart and weighed',
     scope:'how to read a model’s config, attention variants, mixture of experts and normalization, then Llama, Qwen, Gemma, DeepSeek, Mistral and small models, vision-language and driving models, and state-space models',
     url:'https://divine-benevolence.github.io/models/',
@@ -3020,7 +3017,7 @@ const repos = [
     ]
   },
   {
-    id:'code', label:'Code', color:'butter', status:'live', updatedUntil:'2027-01-23', newUntil:'2027-01-12',
+    id:'code', label:'Code', color:'butter', status:'live', newUntil:'2027-01-12',
     blurb:'Interview questions, slowed down until they make sense',
     scope:'coding patterns from hashing to segment trees, object-oriented and system design, machine learning from scratch, eleven Python tools, AI-assisted rounds, and interview loops at Apple, NVIDIA, OpenAI and Anthropic',
     url:'https://divine-benevolence.github.io/code/',
@@ -3117,7 +3114,7 @@ const repos = [
     ]
   },
   {
-    id:'metrics', label:'Metrics', color:'sky', status:'live', updatedUntil:'2027-01-22',
+    id:'metrics', label:'Metrics', color:'sky', status:'live',
     blurb:'76 ways to keep score, and what each one misses',
     scope:'regression errors, precision and recall, ROC, calibration and ranking, then IoU and AP, segmentation, image and text quality, comparing two tensors, confidence intervals, and the ways numbers mislead',
     url:'https://divine-benevolence.github.io/metrics/',
@@ -3149,7 +3146,7 @@ const repos = [
     ]
   },
   {
-    id:'evals', label:'Evals', color:'peach', status:'live', updatedUntil:'2027-01-20',
+    id:'evals', label:'Evals', color:'peach', status:'live',
     blurb:'The exams we set for machines, and how they pass them',
     scope:'how an eval is built and graded, then one card for each benchmark: language, multimodal, agent and swarm evals, from MMLU and GPQA to SWE-bench, GAIA and Vending-Bench',
     url:'https://divine-benevolence.github.io/evals/',
@@ -3242,7 +3239,7 @@ const repos = [
   },
 
   {
-    id:'object-detection', label:'Object Detection', color:'pink', status:'live', updatedUntil:'2027-01-23',
+    id:'object-detection', label:'Object Detection', color:'pink', status:'live',
     blurb:'Drawing a box around a dog is harder than it looks',
     scope:'IoU, anchors, label assignment, losses, NMS and AP, then backbones and necks, YOLO from v1 to YOLO26, DETRs, open-vocabulary and LLM-based detection, training data, quantization and deployment',
     url:'https://divine-benevolence.github.io/object-detection/',
@@ -3337,7 +3334,7 @@ const repos = [
     ]
   },
   {
-    id:'vectorization', label:'Vectorization', color:'periwinkle', status:'live', updatedUntil:'2027-01-22',
+    id:'vectorization', label:'Vectorization', color:'periwinkle', status:'live',
     blurb:'Why move one number when you can move sixteen',
     scope:'SIMD registers, dependences, memory layout, masks and when it pays, then NumPy, vmap, auto-vectorization and intrinsics, GPUs, matrix engines, and the kernels and batching inside language models',
     url:'https://divine-benevolence.github.io/vectorization/',
@@ -3390,7 +3387,7 @@ const repos = [
     ]
   },
   {
-    id:'programming', label:'Programming', color:'salmon', status:'live', updatedUntil:'2027-01-22',
+    id:'programming', label:'Programming', color:'salmon', status:'live',
     blurb:'What Python is up to while you wait',
     scope:'Python’s bytecode, names, scope and data model, typing and concurrency, decorators, descriptors and metaclasses, then complexity, recursion, dynamic programming, graphs, bits, profiling and native code',
     url:'https://divine-benevolence.github.io/programming/',
@@ -3444,7 +3441,7 @@ const repos = [
   },
 
   {
-    id:'machine-learning', label:'Machine Learning', color:'butter', status:'live', updatedUntil:'2027-01-23', newUntil:'2027-01-01',
+    id:'machine-learning', label:'Machine Learning', color:'butter', status:'live', newUntil:'2027-01-01',
     blurb:'Finding patterns, and proving you did not imagine them',
     scope:'regression, classification, resampling, ridge and lasso, splines, trees, support vector machines and deep learning, then survival analysis, PCA, clustering and multiple testing, in the order of the ISLP textbook',
     url:'https://divine-benevolence.github.io/machine-learning/',
@@ -3483,7 +3480,7 @@ const repos = [
     ]
   },
   {
-    id:'math', label:'Mathematics', color:'teal', status:'live', updatedUntil:'2027-01-22',
+    id:'math', label:'Mathematics', color:'teal', status:'live',
     blurb:'Everything one plucked string can teach you',
     scope:'differential equations, linear algebra, vector calculus, Fourier analysis, complex analysis, numerics, optimization, probability and statistics after Kreyszig, then the mathematics of AI from autodiff to diffusion',
     url:'https://divine-benevolence.github.io/math/',
@@ -3859,19 +3856,10 @@ const chapterCount = r =>
 
 const scopeOf = r => chapterCount(r) + (r.pillGroups ? ' metrics' : ' chapters');
 
-/* A guide wears the NEW banner until its `newUntil` date (YYYY-MM-DD, local midnight)
-   passes. Nothing is stored: the check runs on every page load, so the banner retires
-   itself. A missing or malformed date means no banner. */
+/* Until its `newUntil` date (YYYY-MM-DD, local midnight) a guide counts as new. */
 const isNew = r => {
   if (!r.newUntil) return false;
   const end = new Date(r.newUntil + 'T00:00:00');
-  return !isNaN(end) && new Date() < end;
-};
-
-/* The same check for the UPDATED banner (`updatedUntil`), shown only when the card is not NEW. */
-const isUpdated = r => {
-  if (!r.updatedUntil || isNew(r)) return false;
-  const end = new Date(r.updatedUntil + 'T00:00:00');
   return !isNaN(end) && new Date() < end;
 };
 
@@ -3966,9 +3954,8 @@ live.forEach(r => {
      guide. Each has a larger twin for the pointer: the chapter count, the
      card itself (assets/facts.js turns it over) and the drawing. The twins
      stay out of the tab order, so a keyboard meets every action once. */
-  const news = isNew(r) ? ' (new guide)' : isUpdated(r) ? ' (updated guide)' : '';
   const tools = el('div', 'card-tools');
-  const toggle = tool('button', 'plus', 'Chapters', 'Show the ' + scopeOf(r) + ' of ' + r.label + news);
+  const toggle = tool('button', 'plus', 'Chapters', 'Show the ' + scopeOf(r) + ' of ' + r.label);
   toggle.id = 'toggle-' + r.id;
   toggle.setAttribute('aria-expanded', 'false');
   toggle.setAttribute('aria-controls', 'panel-' + r.id);
@@ -4005,23 +3992,29 @@ live.forEach(r => {
   foot.appendChild(arrow);
   card.appendChild(foot);
 
-  if (isNew(r)) {
-    card.classList.add('is-new');
-    const flag = el('span', 'card-new', 'New');
-    flag.setAttribute('aria-hidden', 'true');   // the + button's label already says "new guide"
-    card.appendChild(flag);
-  }
-  else if (isUpdated(r)) {
-    card.classList.add('is-updated');
-    const flag = el('span', 'card-new card-updated', 'Updated');
-    flag.setAttribute('aria-hidden', 'true');   // the + button's label already says "updated guide"
-    card.appendChild(flag);
-  }
-
   toggle.addEventListener('click', () => toggleRepo(r.id));
   badge.addEventListener('click', () => toggleRepo(r.id));
   gridLive.appendChild(card);
 });
+
+/* ── BANNERS — NEW or UPDATED, on the guides with the latest commits and on no
+   others. assets/latest.json holds the time of each guide's last commit; the
+   site writes it afresh whenever it is built, at least once a day
+   (scripts/latest-commits.js). A banner is never older than a month. ── */
+const BANNERS = { most: 3, days: 30 };
+fetch('assets/latest.json').then(r => r.ok ? r.json() : {}).then(latest => {
+  const time = r => Date.parse(latest[r.id]) || 0;
+  live.filter(r => Date.now() - time(r) < BANNERS.days * 864e5)
+    .sort((a, b) => time(b) - time(a))
+    .slice(0, BANNERS.most)
+    .forEach(r => {
+      const fresh = isNew(r), flag = el('span', fresh ? 'card-new' : 'card-new card-updated', fresh ? 'New' : 'Updated');
+      flag.setAttribute('aria-hidden', 'true');   // the + button's label says it too
+      document.getElementById('card-' + r.id).appendChild(flag);
+      const plus = document.getElementById('toggle-' + r.id);
+      plus.setAttribute('aria-label', plus.getAttribute('aria-label') + (fresh ? ' (new guide)' : ' (updated guide)'));
+    });
+}).catch(() => {});
 
 /* ═══════════════════════════════════════════════════════════════════════
    TITLE FITTING — a title never breaks inside a word.
@@ -5035,7 +5028,7 @@ const arrival = (() => {
 }());
 </script>
 <script src="assets/card-art.js?v=6" defer></script>
-<script src="assets/facts.js?v=3" defer></script>
+<script src="assets/facts.js?v=4" defer></script>
 <script src="assets/search.js?v=2" defer></script>
 <script src="assets/warmth.js" defer></script>
 <script src="assets/footbar.js" defer></script>
