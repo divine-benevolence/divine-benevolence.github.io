@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* Builds everything that announces the site, from assets/updates.json and the lists in index.html:
-     index.html   the "What's new" section, between the updates:start and updates:end comments
+     index.html   the "What's new" section (the newest three; the feed has all), between the updates:start and updates:end comments
      feed.xml     the RSS feed
      sitemap-home.xml  the home site's own pages and the single-page apps
      sitemap.xml  the list of all sitemaps: that one and one for every guide
@@ -11,7 +11,7 @@
    To announce something, add it at the top of assets/updates.json and run this. */
 'use strict';
 const fs = require('fs'), path = require('path');
-const ROOT = path.join(__dirname, '..'), SITE = 'https://divine-benevolence.github.io', SHOWN = 4;
+const ROOT = path.join(__dirname, '..'), SITE = 'https://divine-benevolence.github.io', SHOWN = 3;
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const html = read('index.html'), updates = JSON.parse(read('assets/updates.json'));
@@ -30,10 +30,6 @@ const section = `<!-- updates:start (written by scripts/build-feeds.js from asse
     <ol class="new-list">
 ${updates.slice(0, SHOWN).map(row).join('\n')}
     </ol>
-    <details class="new-more"><summary>Earlier</summary>
-    <ol class="new-list">
-${updates.slice(SHOWN).map(row).join('\n')}
-    </ol></details>
     <!-- updates:end -->`;
 const out = { 'index.html': html.replace(/<!-- updates:start[\s\S]*?updates:end -->/, () => section) };
 if (!html.includes('<!-- updates:start')) throw new Error('updates markers missing from index.html');

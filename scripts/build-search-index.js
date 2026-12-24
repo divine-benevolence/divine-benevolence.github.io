@@ -324,7 +324,7 @@ repos.forEach(r => {
     const src = ['llms.txt', 'README.md'].map(f => path.join(dir, f)).find(f => fs.existsSync(f));
     if (!src && !a.local) console.warn(`! ${appRepo(a)}: not cloned, only its line on the home page is searchable`);
     index.docs.push({ r: ri, n: '', t: a.label, u: a.local ? SITE + a.url : a.url,
-      s: [{ h: a.label, x: clean(a.blurb) }, ...(src ? toSections(fs.readFileSync(src, 'utf8'), false) : [])] });
+      s: [{ h: a.label, x: clean(a.blurb + (a.keys ? '. ' + a.keys : '')) }, ...(src ? toSections(fs.readFileSync(src, 'utf8'), false) : [])] });
   }
   console.log(`apps: ${apps.length} pages`);
 }

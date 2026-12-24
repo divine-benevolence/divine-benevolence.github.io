@@ -571,8 +571,6 @@ html.pw-loading, html.pw-loading * { cursor: progress; }
 .new-list a:hover b { text-decoration: underline; text-underline-offset: 3px; }
 .new-dot { width: 12px; height: 12px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--text) 22%, transparent); align-self: baseline; transform: translateY(1px); }
 .new-text { font-size: 15px; line-height: 1.5; color: var(--text-2); }
-.new-more summary { padding: 16px 0; border-top: 1px solid var(--rule); font-size: 15px; color: var(--text-2); cursor: pointer; width: max-content; min-width: 100%; }
-.new-more summary:hover { color: var(--text); }
 @media (max-width: 860px) {
   .new-list li { grid-template-columns: 1fr; }
   .new-list time { padding: 14px 0 0; }
@@ -835,15 +833,77 @@ html[data-theme="dark"] .card.has-art.is-open { box-shadow: none; }
   border-radius: 10px;
   transition: transform .22s var(--ease);
 }
-.card:hover .card-arrow { transform: translateX(4px); }
+.card:hover .card-arrow:not(.card-drawing) { transform: translateX(4px); }
+/* the drawing that opens the guide (DRAWINGS, below) */
+.card-drawing { width: 80px; height: 44px; margin: 0; flex: 0 1 80px; min-width: 56px; transition: none; }
+.card-drawing svg { width: 100%; height: 100%; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.card-drawing .t { stroke-width: 1; opacity: .6; }
+.card-drawing .d { stroke-dasharray: .1 4.2; }
+.card-drawing .s { fill: currentColor; stroke: none; }
+.card-drawing .o { fill: var(--card-bg); }
+.card-drawing:hover svg { stroke-width: 2.3; }
+
+/* ── the back of a card: one odd fact a day (assets/facts.js). It covers the
+   front, so the card keeps its size. The foot stays on top of it. ── */
+.card-left { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; }
+.card-left .card-badge { padding-bottom: 0; }
+.dyk-btn {
+  pointer-events: auto;
+  position: relative;
+  z-index: 3;
+  margin: -6px -8px -2px;
+  padding: 6px 8px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 600 13px/1.3 var(--font-sans);
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 4px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.dyk-btn:hover { text-decoration-style: solid; }
+.dyk-btn:focus-visible { outline: 2px solid currentColor; outline-offset: 0; border-radius: 6px; }
+.card.has-art .card-drawing { color: var(--art-fg-draw, var(--art-fg-foot, var(--art-fg))); }
+.card.has-art .card-left { color: var(--art-fg-foot, var(--art-fg)); }
+.dyk {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 30px 30px 84px;
+  border-radius: 15px;
+  background: var(--card-bg, var(--surface));
+  color: var(--card-fg, var(--text));
+  animation: dyk-in .28s var(--ease);
+}
+.dyk[hidden] { display: none; }
+.dyk-text { margin: 0; padding-right: 16px; font-size: 17px; line-height: 1.4; text-wrap: pretty; }
+.dyk-link { pointer-events: auto; align-self: flex-start; color: inherit; font-size: 14px; line-height: 1.35; text-underline-offset: 3px; opacity: .85; }
+.dyk-link:hover { opacity: 1; }
+.dyk-link:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+.card.is-turned .card-foot { z-index: 3; }
+.card.is-turned .card-left, .card.is-turned .card-badge, .card.is-turned .card-arrow { color: var(--card-fg); }
+.card-app .dyk { border-radius: 14px; padding: 26px 26px 78px; }
+.card-app.is-turned .app-foot { position: relative; z-index: 3; pointer-events: none; }
+.card-app.is-live:not(.card-post) .app-foot:has(.dyk-btn) { justify-content: space-between; }
+@keyframes dyk-in { from { opacity: 0; transform: translateY(6px); } }
 .card-arrow:focus-visible { outline: 3px solid var(--card-fg); outline-offset: -3px; }
 
 @media (max-width: 600px) {
   .card { min-height: 250px; padding: 26px 24px 22px; }
+  .card .dyk { padding: 26px 24px 78px; }
   .card-title { font-size: 32px; }
   @supports (font-size: 1cqi) { .card .card-title { font-size: clamp(26px, 13.6cqi, 32px); } }
   .card.is-spine .card-title { left: 20px; top: 24px; bottom: 20px; }
 }
+
+@media (max-width: 350px) { .dyk-text { font-size: 15.5px; padding-right: 0; } .dyk { gap: 7px; } }
 
 /* ══════════════════════════════════════ 4. expansion panel ══════════ */
 
@@ -1841,6 +1901,7 @@ html[data-theme="dark"] .swatches label { background: var(--acc-d); }
   .rise, .rise.in { opacity: 1; transform: none; transition: none; }
   .dots { --bx: 0px !important; --by: 0px !important; }
   .dots::after { display: none; }
+  .dyk { animation: none; }
   .card, .card-arrow, .card:hover, .card:hover .card-arrow,
   .card.has-art:hover { transition: none; transform: none; }
   .card-art, .card.is-playing .card-art { transition: none; transform: scale(var(--art-zoom)); }
@@ -1958,40 +2019,13 @@ html[data-theme="dark"] .swatches label { background: var(--acc-d); }
   <section class="section wrap" id="new" aria-labelledby="new-title">
     <div class="section-head">
       <h2 class="section-title" id="new-title">What&rsquo;s new</h2>
-      <a class="section-link" href="/feed.xml">Follow by RSS <span aria-hidden="true">→</span></a>
     </div>
     <!-- updates:start (written by scripts/build-feeds.js from assets/updates.json) -->
     <ol class="new-list">
       <li><time datetime="2026-12-23">23 December</time><a href="/language-modelling/big_picture.html"><span class="new-dot" style="background:var(--c-mint)"></span><b>One word at every size</b><span class="new-text">Fall from a library into one switch inside a language model, and climb back out through attention, training and chips. New: a Big Picture, a summary for a ten-year-old in every chapter, and four more themes.</span></a></li>
       <li><time datetime="2026-12-23">23 December</time><a href="/training/big_picture.html"><span class="new-dot" style="background:var(--c-periwinkle)"></span><b>A real training run, from the first guess on</b><span class="new-text">A small model reads this guide for 3,000 steps, crashes, resumes and is taught to answer. New: a Big Picture from recorded numbers, and a summary for a ten-year-old in every chapter.</span></a></li>
       <li><time datetime="2026-12-23">23 December</time><a href="/code/big_picture.html"><span class="new-dot" style="background:var(--c-sand)"></span><b>Big Pictures for four more guides</b><span class="new-text">Agents, Machine Learning, Object Detection and Code now open with one drawing that explains the whole subject, and every chapter ends with a summary for a ten-year-old and something to try.</span></a></li>
-      <li><time datetime="2026-12-23">23 December</time><a href="/model-optimization/"><span class="new-dot" style="background:var(--c-salmon)"></span><b>Model Optimization, with 14 new labs</b><span class="new-text">Hand out bits, fold three roads into one, pack ten buffers into one room. New: a lab in every chapter, summaries for a ten-year-old, and one page with all 291 sources.</span></a></li>
     </ol>
-    <details class="new-more"><summary>Earlier</summary>
-    <ol class="new-list">
-      <li><time datetime="2026-12-23">23 December</time><a href="/pytorch-essentials/"><span class="new-dot" style="background:var(--c-periwinkle)"></span><b>PyTorch, on tape</b><span class="new-text">Draw a digit, record, play back, adjust: a real net learns on the front page. New: 19 written chapters, a Big Picture of one training, 64 operations on one wall, and 38 labs.</span></a></li>
-      <li><time datetime="2026-12-23">23 December</time><a href="/math/"><span class="new-dot" style="background:var(--c-teal)"></span><b>Mathematics, on one string</b><span class="new-text">Pull a string on the front page, let go, and hear what it is made of. New: a Big Picture that follows this one string to diffusion models, 64 formulas drawn in thread, and 37 labs.</span></a></li>
-      <li><time datetime="2026-12-23">23 December</time><a href="/vectorization/"><span class="new-dot" style="background:var(--c-sky)"></span><b>Vectorization, a regatta</b><span class="new-text">Four boats race with measured times, and the longest does not always win. New: a Big Picture down one river, 44 techniques painted on 44 oars, and 28 more labs.</span></a></li>
-      <li><time datetime="2026-12-23">23 December</time><a href="/programming/"><span class="new-dot" style="background:var(--c-mint)"></span><b>Programming, line by line</b><span class="new-text">Six lines of Python fill four metres of paper, and one more line empties it. New: a Big Picture on one long printout, 95 ideas on 95 keys, and 20 more labs.</span></a></li>
-      <li><time datetime="2026-12-23">23 December</time><a href="/chips/"><span class="new-dot" style="background:var(--c-sand)"></span><b>Chips, drawn layer by layer</b><span class="new-text">Where red crosses green, there is a switch. New: a layout editor on the front page, a Big Picture in eighteen dies, a wafer that holds the whole guide, and 33 more labs.</span></a></li>
-      <li><time datetime="2026-12-23">23 December</time><a href="/design-patterns/"><span class="new-dot" style="background:var(--c-pink)"></span><b>Design Patterns, cut from cloth</b><span class="new-text">One script becomes a jacket of twelve pieces, so that the next wish touches one of them. New: a book of 44 woven swatches and 42 live labs.</span></a></li>
-      <li><time datetime="2026-12-23">23 December</time><a href="/software/"><span class="new-dot" style="background:var(--c-ink)"></span><b>Software, the workshop manual</b><span class="new-text">Nine lines that work, carried from your laptop to next year at 3 a.m. New: a wall of 72 tools sorted by job, an exploded Big Picture, and 41 live labs.</span></a></li>
-      <li><time datetime="2026-12-23">23 December</time><a href="/metrics/"><span class="new-dot" style="background:var(--c-mint)"></span><b>Metrics, weighed and measured</b><span class="new-text">One crate of a hundred apples, scored fifteen ways. New: a cabinet of 76 instruments that says what each one cannot see, and 27 live labs.</span></a></li>
-      <li><time datetime="2026-12-23">23 December</time><a href="/models/"><span class="new-dot" style="background:var(--c-mint)"></span><b>Models, in kit form</b><span class="new-text">Fifty-eight open models taken apart and weighed. New: a layer you rebuild by scrolling, a chart of every part in every kit, and 20 live labs.</span></a></li>
-      <li><time datetime="2026-12-23">23 December</time><a href="/nvidia/"><span class="new-dot" style="background:var(--c-ink)"></span><b>NVIDIA, taken apart</b><span class="new-text">One drawing zooms from a single multiplication to a hall of racks. New: every die on one wall, at one scale or at life size, and 22 live labs.</span></a></li>
-      <li><time datetime="2026-12-23">23 December</time><a href="/inference/"><span class="new-dot" style="background:var(--c-butter)"></span><b>Inference, rebuilt from the ground up</b><span class="new-text">Seventeen chapters follow one question through seven floors of software. New: a ride-through Big Picture, a map of 28 tools and 18 live labs.</span></a></li>
-      <li><time datetime="2026-12-22">22 December</time><a href="/evals/multimodal_evals.html"><span class="new-dot" style="background:var(--c-peach)"></span><b>Multimodal evals join the table</b><span class="new-text">The periodic table of evals now covers five dimensions and 70 cards, with images, video and documents in a dimension of their own.</span></a></li>
-      <li><time datetime="2026-12-22">22 December</time><a href="/quantization/big_picture.html"><span class="new-dot" style="background:var(--c-mint)"></span><b>The Big Picture, now narrated</b><span class="new-text">Scroll through quantization from one weight to a served model, or watch it as a video.</span></a></li>
-      <li><time datetime="2026-12-22">22 December</time><a href="/blog/superpowers-how-to/"><span class="new-dot" style="background:var(--c-sky)"></span><b>Superpowers: How To</b><span class="new-text">A safety card for nineteen things AI models have learned to do, with the tensor shapes left on.</span></a></li>
-      <li><time datetime="2026-12-22">22 December</time><a href="/training/"><span class="new-dot" style="background:var(--c-periwinkle)"></span><b>Training models that see and act</b><span class="new-text">Part VII covers training and evaluating multimodal models and agents.</span></a></li>
-      <li><time datetime="2026-12-20">20 December</time><a href="/reinforcement-learning/"><span class="new-dot" style="background:var(--c-peach)"></span><b>Reinforcement Learning opens</b><span class="new-text">A pathway of 21 steps from zero, then 22 field-guide chapters, for people who train models.</span></a></li>
-      <li><time datetime="2026-12-17">17 December</time><a href="/books/"><span class="new-dot" style="background:var(--c-sand)"></span><b>The reading room</b><span class="new-text">Books I have read, on a walnut wall: chapters, highlights and my own take.</span></a></li>
-      <li><time datetime="2026-12-12">12 December</time><a href="/code/"><span class="new-dot" style="background:var(--c-butter)"></span><b>Code becomes an interview guide</b><span class="new-text">Coding patterns as live traces, system design, ML coding from scratch and a problem bank.</span></a></li>
-      <li><time datetime="2026-12-09">9 December</time><a href="/agents/"><span class="new-dot" style="background:var(--c-salmon)"></span><b>Agents, the 2026 edition</b><span class="new-text">Rewritten for modern agents, multi-agent systems and swarms.</span></a></li>
-      <li><time datetime="2026-12-07">7 December</time><a href="/timeline/"><span class="new-dot" style="background:var(--c-periwinkle)"></span><b>The AI Timeline</b><span class="new-text">370 moments across nine dimensions, each traced back to the ideas it was built on.</span></a></li>
-      <li><time datetime="2026-12-07">7 December</time><a href="/object-detection/"><span class="new-dot" style="background:var(--c-pink)"></span><b>Seven ways to find an object</b><span class="new-text">Object Detection reorganised around the seven detector paradigms.</span></a></li>
-      <li><time datetime="2026-12-02">2 December</time><a href="/hardware/"><span class="new-dot" style="background:var(--c-sky)"></span><b>A path into chip design</b><span class="new-text">A Big Picture and eighteen steps now come before the field guide, so nothing appears out of nowhere.</span></a></li>
-    </ol></details>
     <!-- updates:end -->
   </section>
 
@@ -2113,7 +2147,7 @@ html[data-theme="dark"] .swatches label { background: var(--acc-d); }
 const repos = [
   {
     id:'reinforcement-learning', label:'Reinforcement Learning', color:'peach', status:'live', newUntil:'2027-01-20',
-    blurb:'RL from zero for people who train models — the loop, PPO, robots, RLHF, DPO, GRPO and RL for vision',
+    blurb:'Learning by treats, and what happens when the treat is all that matters',
     url:'https://divine-benevolence.github.io/reinforcement-learning/',
     base:'https://divine-benevolence.github.io/reinforcement-learning/',
     groups:[
@@ -2198,7 +2232,7 @@ const repos = [
   },
   {
     id:'training', label:'Training', color:'periwinkle', status:'live', updatedUntil:'2027-01-23', newUntil:'2027-01-08',
-    blurb:'One GPU to ten thousand — the loop, every parallelism, LLM post-training, QAT, QAD, FP4, VLMs and agents',
+    blurb:'What happens between random numbers and a model that answers back',
     url:'https://divine-benevolence.github.io/training/',
     base:'https://divine-benevolence.github.io/training/',
     groups:[
@@ -2268,7 +2302,7 @@ const repos = [
   },
   {
     id:'quantization', label:'Quantization', color:'mint', status:'live', newUntil:'2027-01-01',
-    blurb:'The affine map to the accelerator — PTQ, QAT, GPTQ, AWQ, FP4, GGUF and kernels',
+    blurb:'How many digits you can throw away before anybody notices',
     url:'https://divine-benevolence.github.io/quantization/',
     base:'https://divine-benevolence.github.io/quantization/',
     groups:[
@@ -2352,7 +2386,7 @@ const repos = [
   },
   {
     id:'model-optimization', label:'Model Optimization', color:'salmon', status:'live', updatedUntil:'2027-01-23', newUntil:'2027-01-01',
-    blurb:'120 ways to make a network smaller, faster and cheaper, from number formats to silicon',
+    blurb:'Smaller, faster, cheaper, and hopefully still right',
     url:'https://divine-benevolence.github.io/model-optimization/',
     base:'https://divine-benevolence.github.io/model-optimization/',
     groups:[
@@ -2411,7 +2445,7 @@ const repos = [
   },
   {
     id:'hardware', label:'Hardware Engineering', color:'sky', status:'live', newUntil:'2027-01-01',
-    blurb:'Chip design for ML engineers, from one switch up — pathway, RTL, SRAM, bit-exactness, CoWoS',
+    blurb:'How a multiplication becomes a piece of silicon',
     url:'https://divine-benevolence.github.io/hardware/',
     base:'https://divine-benevolence.github.io/hardware/',
     groups:[
@@ -2499,7 +2533,7 @@ const repos = [
   },
   {
     id:'lm', label:'Language Modelling', color:'mint', status:'live', updatedUntil:'2027-01-23',
-    blurb:'Transformers end to end — attention, training, quantization, serving',
+    blurb:'Guess the next word. Repeat until it sounds like thinking',
     url:'https://divine-benevolence.github.io/language-modelling/',
     base:'https://divine-benevolence.github.io/language-modelling/',
     groups:[
@@ -2576,7 +2610,7 @@ const repos = [
   },
   {
     id:'vision', label:'Vision', color:'sky', status:'live',
-    blurb:'Pixels to predictions — CV tasks, architectures, optimization, deployment',
+    blurb:'How a grid of numbers turns into a cat',
     url:'https://divine-benevolence.github.io/vision/',
     base:'https://divine-benevolence.github.io/vision/',
     groups:[
@@ -2646,7 +2680,7 @@ const repos = [
   },
   {
     id:'nvidia', label:'NVIDIA', color:'ink', status:'live', updatedUntil:'2027-01-22',
-    blurb:'One chip, taken apart — from a single multiplier to a cabinet of 72 GPUs and its electricity bill',
+    blurb:'From drawing triangles to selling cabinets by the kilowatt',
     url:'https://divine-benevolence.github.io/nvidia/',
     base:'https://divine-benevolence.github.io/nvidia/',
     groups:[
@@ -2680,7 +2714,7 @@ const repos = [
   },
   {
     id:'inference', label:'Inference', color:'butter', status:'live', updatedUntil:'2027-01-22',
-    blurb:'How a model answers — KV cache, batching, engines, compilers, chips and serving',
+    blurb:'You press enter. Everything here happens before the first word',
     url:'https://divine-benevolence.github.io/inference/',
     base:'https://divine-benevolence.github.io/inference/',
     groups:[
@@ -2713,7 +2747,7 @@ const repos = [
   },
   {
     id:'agents', label:'Agents', color:'salmon', status:'live', updatedUntil:'2027-01-23',
-    blurb:'Zero to agent developer — tools, memory, planning, multi-agent systems',
+    blurb:'Give a model tools and a to-do list, then watch it closely',
     url:'https://divine-benevolence.github.io/agents/',
     base:'https://divine-benevolence.github.io/agents/',
     groups:[
@@ -2759,7 +2793,7 @@ const repos = [
   },
   {
     id:'chips', label:'Chips', color:'sand', status:'live', updatedUntil:'2027-01-22',
-    blurb:'From one switch to a hall full of chips: how silicon counts, remembers and waits, and why that decides how fast a model runs',
+    blurb:'Tiny switches, enormous bills, and a lot of waiting for memory',
     url:'https://divine-benevolence.github.io/chips/',
     base:'https://divine-benevolence.github.io/chips/',
     groups:[
@@ -2827,7 +2861,7 @@ const repos = [
   },
   {
     id:'software', label:'Software Engineering', color:'teal', status:'live', updatedUntil:'2027-01-22',
-    blurb:'Nine lines that work, and the sixteen things that let other people rely on them, from Git to working with coding agents',
+    blurb:'It works on your laptop. Now make it work without you',
     url:'https://divine-benevolence.github.io/software/',
     base:'https://divine-benevolence.github.io/software/',
     groups:[
@@ -2871,7 +2905,7 @@ const repos = [
   },
   {
     id:'design-patterns', label:'Design Patterns', color:'pink', status:'live', updatedUntil:'2027-01-22',
-    blurb:'Where to cut a program so that the next wish touches one piece: 44 patterns, from the classic 23 to networks and agents',
+    blurb:'Where to cut a program so that the next wish hurts less',
     url:'https://divine-benevolence.github.io/design-patterns/',
     base:'https://divine-benevolence.github.io/design-patterns/',
     groups:[
@@ -2936,7 +2970,7 @@ const repos = [
   },
   {
     id:'pytorch-essentials', label:'PyTorch Essentials', color:'periwinkle', status:'live', updatedUntil:'December 2026',
-    blurb:'Record what you compute, play it back, adjust. From the first tensor to training on many cards, with examples that were really run on PyTorch 2.16.',
+    blurb:'Record, rewind, adjust. The rest is detail',
     url:'https://divine-benevolence.github.io/pytorch-essentials/',
     base:'https://divine-benevolence.github.io/pytorch-essentials/',
     groups:[
@@ -2975,7 +3009,7 @@ const repos = [
   },
   {
     id:'models', label:'Models', color:'mint', status:'live', updatedUntil:'2027-01-22',
-    blurb:'Fifty-eight open models taken apart and weighed — which parts they are made of, and who borrowed what from whom',
+    blurb:'58 open models, taken apart and weighed',
     url:'https://divine-benevolence.github.io/models/',
     base:'https://divine-benevolence.github.io/models/',
     groups:[
@@ -3006,7 +3040,7 @@ const repos = [
   },
   {
     id:'code', label:'Code', color:'butter', status:'live', updatedUntil:'2027-01-23', newUntil:'2027-01-12',
-    blurb:'The interview guide — coding patterns, system design, ML coding and the big-tech loops, every pattern as a live trace',
+    blurb:'Interview questions, slowed down until they make sense',
     url:'https://divine-benevolence.github.io/code/',
     base:'https://divine-benevolence.github.io/code/',
     groups:[
@@ -3102,7 +3136,7 @@ const repos = [
   },
   {
     id:'metrics', label:'Metrics', color:'sky', status:'live', updatedUntil:'2027-01-22',
-    blurb:'Seventy-six measuring instruments on one bench — what each one asks, how it works, and what it cannot see',
+    blurb:'76 ways to keep score, and what each one misses',
     url:'https://divine-benevolence.github.io/metrics/',
     base:'https://divine-benevolence.github.io/metrics/',
     groups:[
@@ -3133,7 +3167,7 @@ const repos = [
   },
   {
     id:'evals', label:'Evals', color:'peach', status:'live', updatedUntil:'2027-01-20',
-    blurb:'61 evals for LLMs, agents and swarms — how each is run and scored, and who leads it now',
+    blurb:'The exams we set for machines, and how they pass them',
     url:'https://divine-benevolence.github.io/evals/',
     base:'https://divine-benevolence.github.io/evals/',
     groups:[
@@ -3225,7 +3259,7 @@ const repos = [
 
   {
     id:'object-detection', label:'Object Detection', color:'pink', status:'live', updatedUntil:'2027-01-23',
-    blurb:'IoU to YOLO26 — assignment, losses, DETRs, open-vocabulary, edge deployment',
+    blurb:'Drawing a box around a dog is harder than it looks',
     url:'https://divine-benevolence.github.io/object-detection/',
     base:'https://divine-benevolence.github.io/object-detection/',
     groups:[
@@ -3319,7 +3353,7 @@ const repos = [
   },
   {
     id:'vectorization', label:'Vectorization', color:'periwinkle', status:'live', updatedUntil:'2027-01-22',
-    blurb:'How one order moves many numbers: when you may, when it pays, and who does it for you, with speeds that were measured',
+    blurb:'Why move one number when you can move sixteen',
     url:'https://divine-benevolence.github.io/vectorization/',
     base:'https://divine-benevolence.github.io/vectorization/',
     groups:[
@@ -3371,7 +3405,7 @@ const repos = [
   },
   {
     id:'programming', label:'Programming', color:'salmon', status:'live', updatedUntil:'2027-01-22',
-    blurb:'What Python really does with your code, how programs can write programs, and the few ideas that turn hours into milliseconds',
+    blurb:'What Python is up to while you wait',
     url:'https://divine-benevolence.github.io/programming/',
     base:'https://divine-benevolence.github.io/programming/',
     groups:[
@@ -3424,7 +3458,7 @@ const repos = [
 
   {
     id:'machine-learning', label:'Machine Learning', color:'butter', status:'live', updatedUntil:'2027-01-23', newUntil:'2027-01-01',
-    blurb:'Statistical learning, ISLP-style — regression and resampling to trees, SVMs and deep nets',
+    blurb:'Finding patterns, and proving you did not imagine them',
     url:'https://divine-benevolence.github.io/machine-learning/',
     base:'https://divine-benevolence.github.io/machine-learning/',
     groups:[
@@ -3462,7 +3496,7 @@ const repos = [
   },
   {
     id:'math', label:'Mathematics', color:'teal', status:'live', updatedUntil:'2027-01-22',
-    blurb:'The mathematics of engineering and of AI on one plucked string: 36 chapters after Kreyszig and beyond, 37 labs, and 64 formulas drawn in thread',
+    blurb:'Everything one plucked string can teach you',
     url:'https://divine-benevolence.github.io/math/',
     base:'https://divine-benevolence.github.io/math/chapters/',
     groups:[
@@ -3525,12 +3559,12 @@ const repos = [
   },
 
   /* ── in progress: README stub only, no published site ── */
-  { id:'huggingface',        label:'HuggingFace',         status:'wip', blurb:'The Hub, Transformers, Datasets and the HF toolchain' },
-  { id:'jax-essentials',     label:'JAX Essentials',      status:'wip', blurb:'JAX, XLA and functional numerical computing' },
-  { id:'networking',         label:'Networking',          status:'wip', blurb:'Static IPs, multi-GPU fabrics, DGX Spark QSFP setup' },
-  { id:'export',             label:'Export',              status:'wip', blurb:'Model lowering 101' },
-  { id:'arithmetics',        label:'Arithmetics',         status:'wip', blurb:'Arithmetics 101' },
-  { id:'apple',              label:'Apple',               status:'wip', blurb:'Apple 101' },
+  { id:'huggingface',        label:'HuggingFace',         status:'wip', blurb:'Where the models live, and how to take one home' },
+  { id:'jax-essentials',     label:'JAX Essentials',      status:'wip', blurb:'Write the maths once and let the compiler sweat' },
+  { id:'networking',         label:'Networking',          status:'wip', blurb:'Getting machines to talk, then to talk faster' },
+  { id:'export',             label:'Export',              status:'wip', blurb:'Getting a model out of Python alive' },
+  { id:'arithmetics',        label:'Arithmetics',         status:'wip', blurb:'How computers count, and where they slip' },
+  { id:'apple',              label:'Apple',               status:'wip', blurb:'Machine learning on the Mac and the phone' },
 ];
 
 /* ── apps: things to use rather than read. `stage: 'dev'` renders an inert
@@ -3542,17 +3576,17 @@ const repos = [
    the dotted background is left (see LAUNCH, below). ── */
 const apps = [
   { id:'mojo', color:'#E0569B', label:'Mojo', url:'https://divine-benevolence.github.io/fitness/', glyph:'pulse',
-    blurb:'Follow-along 10 and 20 minute workouts led by a live 3D coach, plus vegetarian nutrition, breathing and sleep' },
+    blurb:'Short workouts with a coach who never gets tired' },
   { id:'ai-timeline', color:'#8A6FE0', label:'AI Timeline', url:'https://divine-benevolence.github.io/timeline/', glyph:'weave',
-    blurb:'Every thread that led here — 370 moments across nine dimensions, from Bayes to agent swarms, in five ways to read' },
+    blurb:'370 moments, from a dead clergyman’s theorem to agent swarms' },
   { id:'library', color:'#DE7F3A', label:'Library', url:'https://divine-benevolence.github.io/books/', glyph:'shelf',
-    blurb:'The books I have read, shelved on a walnut wall — open one for its index, the author\'s own ideas and my take' },
-  { id:'nosleep', color:'#3A9BE0', label:'No Sleep', url:'nosleep/', local:true, glyph:'dots',
-    blurb:'Keeps a screen or laptop awake behind a slow field of drifting dots — nothing on screen, burn-in protection for OLED' },
+    blurb:'The books I have read, on a wall you can walk along' },
+  { id:'nosleep', keys:'OLED burn-in protection screensaver', color:'#3A9BE0', label:'No Sleep', url:'nosleep/', local:true, glyph:'dots',
+    blurb:'Keeps your screen awake so that you do not have to be' },
   { id:'daybreak', color:'#D9860B', label:'Daybreak', url:'https://github.com/divine-benevolence/daybreak', glyph:'sunrise',
-    blurb:'Your Claude usage in the Mac menu bar, and a ping the moment the limit resets — free and open source' },
+    blurb:'Tells you when your Claude limit resets, so you can stop checking' },
   { id:'stock-notes', color:'#1FB39A', label:'Stock Notes', stage:'dev',
-    blurb:'A personal stock tracker that runs locally — your watchlist, your notes, your layout' },
+    blurb:'A watchlist and notes that never leave your computer' },
 ];
 
 /* ── blog: one page per post under blog/. `date` is 'YYYY-MM-DD', `mins`
@@ -3859,6 +3893,60 @@ const el = (tag, cls, text) => {
   return n;
 };
 
+/* ── card drawings: one small line drawing per guide, the subject in a few
+   strokes. It stands in the card's corner and is the link that opens the
+   guide. One ink, no motion. In a drawing: plain is a line, `t` a faint
+   line, `d` dashes, `s` solid ink, `o` a ring with paper inside. A guide
+   without a drawing gets the arrow. ── */
+const DRAWINGS = {
+  'reinforcement-learning':
+    '<circle class="s" cx="6" cy="36" r="3.2"/><path class="d" d="M12 34C24 26 6 14 20 9S34 38 44 30S42 12 56 14"/><path d="M62 40V6l11 5-11 5"/>',
+  'training':
+    '<path d="M4 4V40H74"/><path d="M8 8C14 30 24 33 36 34.5S60 36 72 36"/><circle class="s" cx="21" cy="28.8" r="3.2"/>',
+  'quantization':
+    '<path class="t" d="M4 38C24 38 34 6 74 6"/><path d="M4 38H17V30H28V22H38V14H50V6H74"/>',
+  'model-optimization':
+    '<rect class="t" x="4" y="3" width="38" height="38"/><rect x="58" y="25" width="16" height="16"/><path class="d" d="M42 3L74 25M42 41H58"/>',
+  'hardware':
+    '<path d="M4 14H22M4 30H22M22 5H36A17 17 0 0 1 36 39H22ZM60 22H76"/><circle cx="56.5" cy="22" r="3.5"/>',
+  'lm':
+    '<path d="M4 9H26M32 9H52M58 9H74M4 22H18M24 22H44"/><rect class="d" x="50" y="15" width="24" height="14" rx="3"/><path d="M4 35H12"/>',
+  'vision':
+    '<path d="M6 22C20 2 58 2 72 22C58 42 20 42 6 22Z"/><path d="M30 13H48V31H30ZM36 13V31M42 13V31M30 19H48M30 25H48"/><path class="s" d="M36 19H42V25H36Z"/>',
+  'nvidia':
+    '<rect x="26" y="2" width="28" height="40" rx="2"/><path d="M30 8H50M30 12.5H50M30 31.5H50M30 36H50"/><path class="s" d="M30 16.5H50V27.5H30Z"/><path class="t" d="M8 42V14L20 8V42M72 42V14L60 8V42"/>',
+  'inference':
+    '<path d="M4 5H34V25H16L9 32V25H4Z"/><path d="M10 12H28M10 18H22"/><path d="M42 22H74V40H42Z"/><circle class="s" cx="50" cy="31" r="2.2"/><circle class="s" cx="58" cy="31" r="2.2"/><circle class="s" cx="66" cy="31" r="2.2"/>',
+  'agents':
+    '<rect x="5" y="13" width="28" height="22" rx="5"/><path d="M19 13V6M13 41H25M5 24H2M36 24H33"/><circle class="s" cx="19" cy="4.5" r="2.5"/><circle class="s" cx="13.5" cy="23" r="2.2"/><circle class="s" cx="24.5" cy="23" r="2.2"/><path d="M45 9L48 12L53 6M45 22L48 25L53 19M45 33H53V41H45ZM59 9H75M59 22H75M59 37H75"/>',
+  'chips':
+    '<circle cx="50" cy="22" r="20"/><path d="M38 6.0V38.0"/><path d="M46 2.4V41.6"/><path d="M54 2.4V41.6"/><path d="M62 6.0V38.0"/><path d="M34.0 10H66.0"/><path d="M30.4 18H69.6"/><path d="M30.4 26H69.6"/><path d="M34.0 34H66.0"/><path class="s" d="M54 10H62V18H54ZM46 26H54V34H46Z"/>',
+  'software':
+    '<path d="M4 32H74M18 32C26 32 24 12 34 12H46C56 12 54 32 62 32"/><circle class="s" cx="10" cy="32" r="4"/><circle class="s" cx="40" cy="32" r="4"/><circle class="o" cx="34" cy="12" r="4"/><circle class="o" cx="47" cy="12" r="4"/><circle class="s" cx="67" cy="32" r="4"/>',
+  'design-patterns':
+    '<path d="M30 4L22 7L8 28L16 33L23 24V41H55V24L62 33L70 28L56 7L48 4C45 10 33 10 30 4Z"/><path class="d" d="M39 9V41M23 24L25 10M55 24L53 10"/>',
+  'pytorch-essentials':
+    '<rect x="8" y="3" width="62" height="38" rx="4"/><rect x="18" y="11" width="42" height="15" rx="7.5"/><circle cx="27" cy="18.5" r="3.5"/><circle cx="51" cy="18.5" r="3.5"/><path d="M34 18.5H44M22 41L26 33H52L56 41"/>',
+  'models':
+    '<path d="M39 2L70 11L39 20L8 11Z"/><path d="M8 20L39 29L70 20M8 29L39 38L70 29"/><path class="d" d="M8 11V29M70 11V29"/>',
+  'code':
+    '<path d="M4 10H76V26H4ZM16 10V26M28 10V26M40 10V26M52 10V26M64 10V26"/><path class="s" d="M10 30L14 38H6ZM70 30L74 38H66Z"/><path class="d" d="M18 35H36M62 35H44"/>',
+  'metrics':
+    '<path d="M9 38A30 30 0 0 1 69 38Z"/><path d="M39 38L56 17M15.5 36L19 36M20 18L23 21M39 8V13M58 18L55 21"/><circle class="s" cx="39" cy="38" r="3.5"/>',
+  'evals':
+    '<path d="M22 2H50L58 10V42H22Z"/><path d="M50 2V10H58M28 14L31 17L36 11M28 24L31 27L36 21M29 32L35 38M35 32L29 38M42 15H52M42 25H52M42 35H52"/>',
+  'object-detection':
+    '<path d="M4 12V3H15M63 3H74V12M74 32V41H63M15 41H4V32"/><circle cx="24" cy="28" r="7.5"/><circle cx="54" cy="28" r="7.5"/><path d="M24 28L32 15H48L54 28M32 15L40 28H24M40 28L48 15M29 11H35M48 15L46 10H52"/>',
+  'vectorization':
+    '<path d="M9.5 12H69.5M39.5 12V7"/><circle class="s" cx="39.5" cy="4.5" r="3"/><path d="M9.5 12V23M6.5 20L9.5 23.5L12.5 20"/><path d="M24.5 12V23M21.5 20L24.5 23.5L27.5 20"/><path d="M39.5 12V23M36.5 20L39.5 23.5L42.5 20"/><path d="M54.5 12V23M51.5 20L54.5 23.5L57.5 20"/><path d="M69.5 12V23M66.5 20L69.5 23.5L72.5 20"/><rect x="4" y="28" width="11" height="12" rx="1.5"/><rect x="19" y="28" width="11" height="12" rx="1.5"/><rect x="34" y="28" width="11" height="12" rx="1.5"/><rect x="49" y="28" width="11" height="12" rx="1.5"/><rect x="64" y="28" width="11" height="12" rx="1.5"/>',
+  'programming':
+    '<path d="M6 6H34M16 15H52M26 24H64M26 33H46M6 41H22"/><path class="t" d="M8 11V36M18 20V33"/><path class="s" d="M50 29H54V37H50Z"/>',
+  'machine-learning':
+    '<path class="t" d="M4 3V41H76"/><path d="M8 37L72 8"/><circle class="s" cx="13" cy="29" r="2.2"/><circle class="s" cx="20" cy="37" r="2.2"/><circle class="s" cx="27" cy="23" r="2.2"/><circle class="s" cx="34" cy="31" r="2.2"/><circle class="s" cx="40" cy="17" r="2.2"/><circle class="s" cx="47" cy="26" r="2.2"/><circle class="s" cx="54" cy="11" r="2.2"/><circle class="s" cx="60" cy="19" r="2.2"/><circle class="s" cx="68" cy="16" r="2.2"/>',
+  'math':
+    '<path d="M6 6V38M72 6V38"/><path d="M6 22C20 0 25 0 39 22S58 44 72 22"/><path class="t" d="M6 22C20 44 25 44 39 22S58 0 72 22M6 22H72"/>'
+};
+
 /* ── live cards ── */
 const gridLive = document.getElementById('grid-live');
 
@@ -3891,7 +3979,11 @@ live.forEach(r => {
 
   const foot = el('div', 'card-foot');
   foot.appendChild(el('span', 'card-badge', scopeOf(r)));
-  const arrow = el('a', 'card-arrow', '→');
+  const arrow = el('a', 'card-arrow', DRAWINGS[r.id] ? null : '→');
+  if (DRAWINGS[r.id]) {
+    arrow.classList.add('card-drawing');
+    arrow.innerHTML = '<svg viewBox="0 0 80 44" aria-hidden="true">' + DRAWINGS[r.id] + '</svg>';
+  }
   arrow.href = r.url;
   arrow.target = '_blank';
   arrow.rel = 'noopener';
@@ -4925,8 +5017,9 @@ const arrival = (() => {
   paint();
 }());
 </script>
-<script src="assets/card-art.js?v=4" defer></script>
-<script src="assets/search.js?v=1" defer></script>
+<script src="assets/card-art.js?v=5" defer></script>
+<script src="assets/facts.js" defer></script>
+<script src="assets/search.js?v=2" defer></script>
 <script src="assets/warmth.js" defer></script>
 <script src="assets/footbar.js" defer></script>
 </body>

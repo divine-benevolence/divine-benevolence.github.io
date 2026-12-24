@@ -26,7 +26,7 @@ Karamjot Singh · GitHub: **divine-benevolence** (previously karam-nus)
 <summary><kbd>LANGUAGE MODELLING</kbd> &nbsp;·&nbsp; 45 chapters &nbsp;<a href="https://divine-benevolence.github.io/language-modelling/">↗</a></summary>
 <br>
 
-Transformers end to end — attention, training, quantization, serving
+Guess the next word. Repeat until it sounds like thinking
 
 **Start here**
 
@@ -117,7 +117,7 @@ Transformers end to end — attention, training, quantization, serving
 <summary><kbd>VISION</kbd> &nbsp;·&nbsp; 46 chapters &nbsp;<a href="https://divine-benevolence.github.io/vision/">↗</a></summary>
 <br>
 
-Pixels to predictions — CV tasks, architectures, optimization, deployment
+How a grid of numbers turns into a cat
 
 **Overview & Foundations**
 
@@ -197,7 +197,7 @@ Pixels to predictions — CV tasks, architectures, optimization, deployment
 <summary><kbd>NVIDIA</kbd> &nbsp;·&nbsp; 16 chapters &nbsp;<a href="https://divine-benevolence.github.io/nvidia/">↗</a></summary>
 <br>
 
-One chip, taken apart — from a single multiplier to a cabinet of 72 GPUs and its electricity bill
+From drawing triangles to selling cabinets by the kilowatt
 
 **The chip**
 
@@ -238,7 +238,7 @@ One chip, taken apart — from a single multiplier to a cabinet of 72 GPUs and i
 <summary><kbd>INFERENCE</kbd> &nbsp;·&nbsp; 17 chapters &nbsp;<a href="https://divine-benevolence.github.io/inference/">↗</a></summary>
 <br>
 
-How a model answers — KV cache, batching, engines, compilers, chips and serving
+You press enter. Everything here happens before the first word
 
 **How an answer is made**
 
@@ -277,7 +277,7 @@ How a model answers — KV cache, batching, engines, compilers, chips and servin
 <summary><kbd>AGENTS</kbd> &nbsp;·&nbsp; 24 chapters &nbsp;<a href="https://divine-benevolence.github.io/agents/">↗</a></summary>
 <br>
 
-Zero to agent developer — tools, memory, planning, multi-agent systems
+Give a model tools and a to-do list, then watch it closely
 
 **Start here**
 
@@ -332,7 +332,7 @@ Zero to agent developer — tools, memory, planning, multi-agent systems
 <summary><kbd>CHIPS</kbd> &nbsp;·&nbsp; 42 chapters &nbsp;<a href="https://divine-benevolence.github.io/chips/">↗</a></summary>
 <br>
 
-From one switch to a hall full of chips: how silicon counts, remembers and waits, and why that decides how fast a model runs
+Tiny switches, enormous bills, and a lot of waiting for memory
 
 **Foundations**
 
@@ -411,7 +411,7 @@ From one switch to a hall full of chips: how silicon counts, remembers and waits
 <summary><kbd>SOFTWARE ENGINEERING</kbd> &nbsp;·&nbsp; 24 chapters &nbsp;<a href="https://divine-benevolence.github.io/software/">↗</a></summary>
 <br>
 
-Nine lines that work, and the sixteen things that let other people rely on them, from Git to working with coding agents
+It works on your laptop. Now make it work without you
 
 **Keep it**
 
@@ -463,7 +463,7 @@ Nine lines that work, and the sixteen things that let other people rely on them,
 <summary><kbd>DESIGN PATTERNS</kbd> &nbsp;·&nbsp; 41 chapters &nbsp;<a href="https://divine-benevolence.github.io/design-patterns/">↗</a></summary>
 <br>
 
-Where to cut a program so that the next wish touches one piece: 44 patterns, from the classic 23 to networks and agents
+Where to cut a program so that the next wish hurts less
 
 **Where to cut**
 
@@ -538,7 +538,7 @@ Where to cut a program so that the next wish touches one piece: 44 patterns, fro
 <summary><kbd>PYTORCH ESSENTIALS</kbd> &nbsp;·&nbsp; 21 chapters &nbsp;<a href="https://divine-benevolence.github.io/pytorch-essentials/">↗</a></summary>
 <br>
 
-Record what you compute, play it back, adjust. From the first tensor to training on many cards, with examples that were really run on PyTorch 2.16.
+Record, rewind, adjust. The rest is detail
 
 **Record and play**
 
@@ -584,7 +584,7 @@ Record what you compute, play it back, adjust. From the first tensor to training
 <summary><kbd>MODELS</kbd> &nbsp;·&nbsp; 15 chapters &nbsp;<a href="https://divine-benevolence.github.io/models/">↗</a></summary>
 <br>
 
-Fifty-eight open models taken apart and weighed — which parts they are made of, and who borrowed what from whom
+58 open models, taken apart and weighed
 
 **Reading the instructions**
 
@@ -621,7 +621,7 @@ Fifty-eight open models taken apart and weighed — which parts they are made of
 <summary><kbd>CODE</kbd> &nbsp;·&nbsp; 66 chapters &nbsp;<a href="https://divine-benevolence.github.io/code/">↗</a></summary>
 <br>
 
-The interview guide — coding patterns, system design, ML coding and the big-tech loops, every pattern as a live trace
+Interview questions, slowed down until they make sense
 
 **Start here**
 
@@ -730,7 +730,7 @@ The interview guide — coding patterns, system design, ML coding and the big-te
 <summary><kbd>METRICS</kbd> &nbsp;·&nbsp; 13 chapters &nbsp;<a href="https://divine-benevolence.github.io/metrics/">↗</a></summary>
 <br>
 
-Seventy-six measuring instruments on one bench — what each one asks, how it works, and what it cannot see
+76 ways to keep score, and what each one misses
 
 **Before you measure**
 
@@ -768,7 +768,7 @@ Seventy-six measuring instruments on one bench — what each one asks, how it wo
 <summary><kbd>EVALS</kbd> &nbsp;·&nbsp; 65 chapters &nbsp;<a href="https://divine-benevolence.github.io/evals/">↗</a></summary>
 <br>
 
-61 evals for LLMs, agents and swarms — how each is run and scored, and who leads it now
+The exams we set for machines, and how they pass them
 
 **Start here**
 
@@ -870,7 +870,7 @@ Seventy-six measuring instruments on one bench — what each one asks, how it wo
 <summary><kbd>OBJECT DETECTION</kbd> &nbsp;·&nbsp; 64 chapters &nbsp;<a href="https://divine-benevolence.github.io/object-detection/">↗</a></summary>
 <br>
 
-IoU to YOLO26 — assignment, losses, DETRs, open-vocabulary, edge deployment
+Drawing a box around a dog is harder than it looks
 
 **Start here**
 
@@ -977,7 +977,7 @@ IoU to YOLO26 — assignment, losses, DETRs, open-vocabulary, edge deployment
 <summary><kbd>VECTORIZATION</kbd> &nbsp;·&nbsp; 28 chapters &nbsp;<a href="https://divine-benevolence.github.io/vectorization/">↗</a></summary>
 <br>
 
-How one order moves many numbers: when you may, when it pays, and who does it for you, with speeds that were measured
+Why move one number when you can move sixteen
 
 **Why bother**
 
@@ -1039,7 +1039,7 @@ How one order moves many numbers: when you may, when it pays, and who does it fo
 <summary><kbd>PROGRAMMING</kbd> &nbsp;·&nbsp; 28 chapters &nbsp;<a href="https://divine-benevolence.github.io/programming/">↗</a></summary>
 <br>
 
-What Python really does with your code, how programs can write programs, and the few ideas that turn hours into milliseconds
+What Python is up to while you wait
 
 **Start here**
 
@@ -1101,7 +1101,7 @@ What Python really does with your code, how programs can write programs, and the
 <summary><kbd>QUANTIZATION</kbd> &nbsp;·&nbsp; 56 chapters &nbsp;<a href="https://divine-benevolence.github.io/quantization/">↗</a></summary>
 <br>
 
-The affine map to the accelerator — PTQ, QAT, GPTQ, AWQ, FP4, GGUF and kernels
+How many digits you can throw away before anybody notices
 
 **Orientation**
 
@@ -1197,7 +1197,7 @@ The affine map to the accelerator — PTQ, QAT, GPTQ, AWQ, FP4, GGUF and kernels
 <summary><kbd>MODEL OPTIMIZATION</kbd> &nbsp;·&nbsp; 31 chapters &nbsp;<a href="https://divine-benevolence.github.io/model-optimization/">↗</a></summary>
 <br>
 
-120 ways to make a network smaller, faster and cheaper, from number formats to silicon
+Smaller, faster, cheaper, and hopefully still right
 
 **Start here**
 
@@ -1268,7 +1268,7 @@ The affine map to the accelerator — PTQ, QAT, GPTQ, AWQ, FP4, GGUF and kernels
 <summary><kbd>HARDWARE ENGINEERING</kbd> &nbsp;·&nbsp; 48 chapters &nbsp;<a href="https://divine-benevolence.github.io/hardware/">↗</a></summary>
 <br>
 
-Chip design for ML engineers, from one switch up — pathway, RTL, SRAM, bit-exactness, CoWoS
+How a multiplication becomes a piece of silicon
 
 **Pathway · Start here**
 
@@ -1374,7 +1374,7 @@ Chip design for ML engineers, from one switch up — pathway, RTL, SRAM, bit-exa
 <summary><kbd>MACHINE LEARNING</kbd> &nbsp;·&nbsp; 20 chapters &nbsp;<a href="https://divine-benevolence.github.io/machine-learning/">↗</a></summary>
 <br>
 
-Statistical learning, ISLP-style — regression and resampling to trees, SVMs and deep nets
+Finding patterns, and proving you did not imagine them
 
 **Start here**
 
@@ -1419,7 +1419,7 @@ Statistical learning, ISLP-style — regression and resampling to trees, SVMs an
 <summary><kbd>MATHEMATICS</kbd> &nbsp;·&nbsp; 37 chapters &nbsp;<a href="https://divine-benevolence.github.io/math/">↗</a></summary>
 <br>
 
-The mathematics of engineering and of AI on one plucked string: 36 chapters after Kreyszig and beyond, 37 labs, and 64 formulas drawn in thread
+Everything one plucked string can teach you
 
 **How things change**
 
@@ -1493,7 +1493,7 @@ The mathematics of engineering and of AI on one plucked string: 36 chapters afte
 <summary><kbd>TRAINING</kbd> &nbsp;·&nbsp; 44 chapters &nbsp;<a href="https://divine-benevolence.github.io/training/">↗</a></summary>
 <br>
 
-One GPU to ten thousand — the loop, every parallelism, LLM post-training, QAT, QAD, FP4, VLMs and agents
+What happens between random numbers and a model that answers back
 
 **Start here**
 
@@ -1574,7 +1574,7 @@ One GPU to ten thousand — the loop, every parallelism, LLM post-training, QAT,
 <summary><kbd>REINFORCEMENT LEARNING</kbd> &nbsp;·&nbsp; 49 chapters &nbsp;<a href="https://divine-benevolence.github.io/reinforcement-learning/">↗</a></summary>
 <br>
 
-RL from zero for people who train models — the loop, PPO, robots, RLHF, DPO, GRPO and RL for vision
+Learning by treats, and what happens when the treat is all that matters
 
 **Pathway · Start here**
 
@@ -1673,24 +1673,24 @@ RL from zero for people who train models — the loop, PPO, robots, RLHF, DPO, G
 
 ## In Progress
 
-- **HuggingFace** · The Hub, Transformers, Datasets and the HF toolchain
-- **JAX Essentials** · JAX, XLA and functional numerical computing
-- **Networking** · Static IPs, multi-GPU fabrics, DGX Spark QSFP setup
-- **Export** · Model lowering 101
-- **Arithmetics** · Arithmetics 101
-- **Apple** · Apple 101
+- **HuggingFace** · Where the models live, and how to take one home
+- **JAX Essentials** · Write the maths once and let the compiler sweat
+- **Networking** · Getting machines to talk, then to talk faster
+- **Export** · Getting a model out of Python alive
+- **Arithmetics** · How computers count, and where they slip
+- **Apple** · Machine learning on the Mac and the phone
 - **Books** · Books 101
 
 ## Apps
 
-- **[Mojo](https://divine-benevolence.github.io/fitness/)** · Follow-along 10 and 20 minute workouts led by a live 3D coach, plus vegetarian nutrition, breathing and sleep
-- **[AI Timeline](https://divine-benevolence.github.io/timeline/)** · Every thread that led here — 370 moments across nine dimensions, from Bayes to agent swarms, in five ways to read
-- **[No Sleep](https://divine-benevolence.github.io/nosleep/)** · Keeps a screen or laptop awake behind a slow field of drifting dots — nothing on screen, burn-in protection for OLED
-- **[Daybreak](https://github.com/divine-benevolence/daybreak)** · Your Claude usage in the Mac menu bar, and a ping the moment the limit resets — free and open source
+- **[Mojo](https://divine-benevolence.github.io/fitness/)** · Short workouts with a coach who never gets tired
+- **[AI Timeline](https://divine-benevolence.github.io/timeline/)** · 370 moments, from a dead clergyman’s theorem to agent swarms
+- **[No Sleep](https://divine-benevolence.github.io/nosleep/)** · Keeps your screen awake so that you do not have to be
+- **[Daybreak](https://github.com/divine-benevolence/daybreak)** · Tells you when your Claude limit resets, so you can stop checking
 
 *In development*
 
-- **Stock Notes** · A personal stock tracker that runs locally — your watchlist, your notes, your layout. Coming soon.
+- **Stock Notes** · A watchlist and notes that never leave your computer. Coming soon.
 
 ## Blogs
 
