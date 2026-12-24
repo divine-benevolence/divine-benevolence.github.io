@@ -606,8 +606,8 @@ html.pw-loading, html.pw-loading * { cursor: progress; }
   color: var(--card-fg);
   border: 1px solid var(--card-border, transparent);
   border-radius: 16px;
-  padding: 58px 30px 26px;
-  min-height: 312px;
+  padding: 30px 30px 26px;
+  min-height: 300px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -625,30 +625,33 @@ html.pw-loading, html.pw-loading * { cursor: progress; }
 .card.is-open { box-shadow: inset 0 0 0 2px rgba(0,0,0,.14), inset 0 2px 10px rgba(0,0,0,.12); }
 html[data-theme="dark"] .card.is-open { box-shadow: inset 0 0 0 2px rgba(255,255,255,.22); }
 
-/* The three small buttons (index.html: tool). A click on the rest of the
-   front or the back turns the card. */
+/* The three small symbols (index.html: tool), one above the other in the top
+   right corner. They only hint at what a card can do, so they stay out of
+   sight until the pointer is on the card, are faint then, and take the card's
+   full ink when the pointer comes near one: each symbol is 17px in a box of
+   36 by 28. A screen without a pointer shows them faintly all the time. A
+   click on the rest of the front or the back turns the card. */
 .card[data-turns] { cursor: pointer; }
-.card-tools { position: absolute; top: 21px; left: 28px; z-index: 4; display: flex; gap: 7px; }
+.card-tools { position: absolute; top: 20px; right: 10px; z-index: 4; display: flex; flex-direction: column; }
 .tool {
-  position: relative;
   display: grid;
   place-items: center;
-  width: 24px;
-  height: 24px;
+  width: 36px;
+  height: 28px;
   padding: 0;
-  border: 1px solid color-mix(in srgb, currentColor 42%, transparent);
-  border-radius: 50%;
+  border: 0;
   background: none;
   color: inherit;
   cursor: pointer;
-  transition: background .18s var(--ease), border-color .18s var(--ease);
+  opacity: 0;
+  transition: opacity .2s var(--ease);
 }
-.tool::before { content: ''; position: absolute; inset: -7px -3.5px; }   /* a larger place to tap */
-.tool svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.tool:hover { border-color: currentColor; background: color-mix(in srgb, currentColor 16%, transparent); }
-.tool:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.tool svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.card:hover .tool, .card-app:hover .tool, .card-tools:focus-within .tool { opacity: .36; }
+@media (hover: none) { .tool { opacity: .36; } }
+.card .tool:hover, .card-app .tool:hover, .card-tools .tool:focus-visible { opacity: 1; }
+.tool:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; border-radius: 8px; }
 .card.is-open .tool-plus .up { display: none; }
-.is-turned .tool-fact { background: color-mix(in srgb, currentColor 16%, transparent); border-color: currentColor; }
 
 /* NEW marker — a bookmark ribbon laid across the card's top edge while the guide is new
    (index.html: isNew / newUntil). Oxblood with cream capitals, no motion: it should read as a
@@ -689,6 +692,7 @@ html[data-theme="dark"] .card-updated { background: linear-gradient(#1E7470, #18
   font-weight: 600;
   letter-spacing: -.02em;
   line-height: 1.05;
+  padding-right: 28px;
   min-height: 2.1em;   /* two lines */
   /* Titles only ever break between words. A word that will not fit is
      handled by the fitting script (TITLE FITTING, below), never split. */
@@ -710,7 +714,7 @@ html[data-theme="dark"] .card-updated { background: linear-gradient(#1E7470, #18
 .card.is-spine .card-foot { padding-left: var(--spine-w, 60px); }
 .card.is-spine .card-title {
   position: absolute;
-  top: 58px;
+  top: 28px;
   bottom: 24px;
   left: 24px;
   z-index: 0;
@@ -857,7 +861,7 @@ html[data-theme="dark"] .card.has-art.is-open { box-shadow: none; }
   display: flex;
   flex-direction: column;
   gap: 12px;
-  padding: 62px 28px 24px;
+  padding: 30px 48px 24px 29px;
   border-radius: 15px;
   background: var(--card-bg, var(--surface));
   color: var(--card-fg, var(--text));
@@ -870,21 +874,18 @@ html[data-theme="dark"] .card.has-art.is-open { box-shadow: none; }
 .dyk-link:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
 .is-turned > .card-tools { color: var(--card-fg); }
 .is-turned > .card-foot { visibility: hidden; }
-.card-app .dyk { border-radius: 14px; padding-top: 70px; }
-/* on an app's back the arrow is only a button again, and the buttons lie on top */
-.card-app.is-turned .card-tools { position: relative; top: 0; left: 0; z-index: 4; }
+.card-app .dyk { border-radius: 14px; }
+
 .card-app.is-turned .app-foot { visibility: hidden; }
 .card-arrow:focus-visible { outline: 3px solid var(--card-fg); outline-offset: -3px; }
 
 @media (max-width: 600px) {
-  .card { min-height: 274px; padding: 62px 24px 22px; }
-  .card-tools { top: 20px; left: 23px; gap: 10px; }
-  .tool { width: 28px; height: 28px; }
-  .tool::before { inset: -8px -5px; }
-  .dyk { padding: 64px 24px 22px; }
+  .card { min-height: 250px; padding: 26px 24px 22px; }
+  .card-tools { top: 16px; right: 6px; }
+  .dyk { padding: 26px 44px 22px 24px; }
   .card-title { font-size: 32px; }
   @supports (font-size: 1cqi) { .card .card-title { font-size: clamp(26px, 13.6cqi, 32px); } }
-  .card.is-spine .card-title { left: 20px; top: 60px; bottom: 20px; }
+  .card.is-spine .card-title { left: 20px; top: 24px; bottom: 20px; }
 }
 
 @media (max-width: 350px) { .dyk-text { font-size: 16px; } .dyk { gap: 8px; } }
@@ -1230,11 +1231,10 @@ html[data-theme="dark"] .card.has-art.is-open { box-shadow: none; }
   color: var(--text);
   background: var(--surface);
 }
-.card-app .card-title { padding-right: 0; min-height: 0; }
+.card-app .card-title { padding-right: 26px; min-height: 0; }
 /* the open link sits in the body now: let its ::after reach the card's
    edges (body unpositioned) and take clicks (body has pointer-events off) */
 .card-app .card-body { position: static; z-index: auto; }
-.card-app:not(.is-live):not(.card-post) .card-body { padding-top: 38px; }   /* no buttons, same title line */
 .card-app .app-open { pointer-events: auto; }
 .card-app .card-desc { color: var(--text-2); opacity: 1; min-height: 0; margin-top: 14px; }
 .app-foot {
@@ -1260,27 +1260,9 @@ html[data-theme="dark"] .card.has-art.is-open { box-shadow: none; }
 }
 .card-app.is-live:hover { transform: translateY(-3px); box-shadow: 0 14px 34px rgba(0,0,0,.14); }
 .card-app.is-live:focus-within { outline: 3px solid var(--focus); outline-offset: 3px; }
-.app-open {
-  font-family: var(--font-mono);
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: .04em;
-  color: var(--text);
-  text-decoration: none;
-  white-space: nowrap;
-  padding-bottom: 6px;
-}
+.app-open { display: block; height: 0; }
 .app-open::after { content: ''; position: absolute; inset: 0; border-radius: 16px; }
 .app-open:focus-visible { outline: none; }
-/* colour only: a transform here would make the link the containing block
-   for its ::after, shrinking the card-wide click area down to the arrow */
-.card-app .card-tools { position: static; margin-bottom: 14px; }
-.card-app .tool { color: var(--text); pointer-events: auto; }
-.card-app .tool-fact { z-index: 1; }
-.card-app .tool.app-open { position: static; padding: 0; }
-.card-app .tool.app-open::before { display: none; }
-.card-app.is-turned .tool.app-open { position: relative; }
-.card-app.is-live:hover .tool.app-open { color: var(--glyph, var(--text)); border-color: currentColor; }
 .card-app.is-live:not(.card-post) .app-foot { justify-content: flex-end; }
 .app-spark { width: 112px; height: 40px; flex-shrink: 0; }
 .app-spark .line { fill: none; stroke: var(--glyph, var(--text)); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -3954,7 +3936,7 @@ const DRAWINGS = {
     '<path d="M6 6V38M72 6V38"/><path d="M6 22C20 0 25 0 39 22S58 44 72 22"/><path class="t" d="M6 22C20 44 25 44 39 22S58 0 72 22M6 22H72"/>'
 };
 
-/* ── the small round buttons in a card's top left corner ── */
+/* ── the small buttons in a card's top right corner ── */
 const TOOL_ICONS = {
   plus: '<path d="M5 12H19"/><path class="up" d="M12 5V19"/>',
   fact: '<path d="M8.6 9A3.5 3.5 0 1 1 13.8 12C12.6 12.8 12 13.5 12 15"/><path d="M12 18.9V19"/>',
@@ -4057,7 +4039,7 @@ live.forEach(r => {
    its text contrast (the text has moved).
    ═══════════════════════════════════════════════════════════════════════ */
 const fitTitles = (function () {
-  const SIZE = { max: 36, floor: 27, maxNarrow: 32, floorNarrow: 25, signRoom: 0 };
+  const SIZE = { max: 36, floor: 27, maxNarrow: 32, floorNarrow: 25, signRoom: 28 };
   const narrow = window.matchMedia('(max-width: 600px)');
 
   /* Widths per pixel of font size: the title's longest word, and the whole
@@ -4222,22 +4204,24 @@ apps.forEach(a => {
   const body = el('div', 'card-body');
   const foot = el('div', 'app-foot');
   if (live) {
-    /* the link stretches over the whole card (see .app-open::after), so the
-       row of buttons is not positioned. The ? is for apps with facts. */
-    const open = tool('a', 'go', 'Open the app', '');
-    open.classList.add('app-open');
-    open.href = a.url;
+    /* the link stretches over the whole card (see .app-open::after). Its twin
+       among the small buttons is for the pointer only; the ? is for apps with facts. */
+    const open = el('a', 'app-open'), go = tool('a', 'go', 'Open the app', '');
+    go.tabIndex = -1;
+    go.setAttribute('aria-hidden', 'true');
+    open.href = go.href = a.url;
     if (a.local) {
-      open.dataset.launch = '';
+      open.dataset.launch = go.dataset.launch = '';
       open.setAttribute('aria-label', 'Open ' + a.label);
     } else {
-      open.target = '_blank';
-      open.rel = 'noopener';
+      open.target = go.target = '_blank';
+      open.rel = go.rel = 'noopener';
       open.setAttribute('aria-label', 'Open ' + a.label + ' in a new tab');
     }
     const tools = el('div', 'card-tools');
-    tools.append(tool('button', 'fact', 'An odd fact', 'Turn the ' + a.label + ' card over for an odd fact'), open);
-    body.appendChild(tools);
+    tools.append(tool('button', 'fact', 'An odd fact', 'Turn the ' + a.label + ' card over for an odd fact'), go);
+    body.appendChild(open);
+    card.appendChild(tools);
   } else {
     foot.appendChild(el('span', 'app-soon', a.stage === 'dev' ? 'Coming soon' : ''));
   }
