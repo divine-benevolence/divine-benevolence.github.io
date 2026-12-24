@@ -274,7 +274,7 @@ How a model answers — KV cache, batching, engines, compilers, chips and servin
 ---
 
 <details>
-<summary><kbd>AGENTS</kbd> &nbsp;·&nbsp; 16 chapters &nbsp;<a href="https://divine-benevolence.github.io/agents/">↗</a></summary>
+<summary><kbd>AGENTS</kbd> &nbsp;·&nbsp; 24 chapters &nbsp;<a href="https://divine-benevolence.github.io/agents/">↗</a></summary>
 <br>
 
 Zero to agent developer — tools, memory, planning, multi-agent systems
@@ -283,31 +283,45 @@ Zero to agent developer — tools, memory, planning, multi-agent systems
 
 `✦` [The Big Picture](https://divine-benevolence.github.io/agents/big_picture) · one small job from start to finish, in one long transcript
 
-**Foundation**
+**Foundations**
 
-`01` [What Are Agents?](https://divine-benevolence.github.io/agents/01_what_are_agents) · definition, paradigm shift, when to use agents vs plain LLMs  
-`02` [History & Evolution](https://divine-benevolence.github.io/agents/02_history_and_evolution) · ELIZA → expert systems → ReAct → autonomous agents  
-`03` [Anatomy of an Agent](https://divine-benevolence.github.io/agents/03_anatomy_of_an_agent) · the 4 pillars: LLM brain, tools, memory, planning  
-`04` [The Agent Loop](https://divine-benevolence.github.io/agents/04_the_agent_loop) · observe → think → act cycle, autonomous execution
+`01` [What Are Agents?](https://divine-benevolence.github.io/agents/01_what_are_agents) · workflows vs agents, and when an agent is the wrong tool  
+`02` [History & Evolution](https://divine-benevolence.github.io/agents/02_history_and_evolution) · ELIZA → ReAct → reasoning models, protocols and swarms  
+`03` [Anatomy of an Agent](https://divine-benevolence.github.io/agents/03_anatomy_of_an_agent) · a model and its harness: context, tools, memory, planning  
+`04` [The Agent Loop](https://divine-benevolence.github.io/agents/04_the_agent_loop) · observe → think → act, stop conditions and steering
 
-**Core Capabilities**
+**Single-Agent Engineering**
 
-`05` [Tools & Function Calling](https://divine-benevolence.github.io/agents/05_tools_and_function_calling) · function calling APIs, MCP protocol, custom tools  
-`06` [Memory Systems](https://divine-benevolence.github.io/agents/06_memory_systems) · working memory, short/long-term, vector stores, RAG  
-`07` [Planning & Reasoning](https://divine-benevolence.github.io/agents/07_planning_and_reasoning) · CoT, ReAct, Reflexion, task decomposition, self-correction
+`05` [Context Engineering](https://divine-benevolence.github.io/agents/05_context_engineering) · every token the model sees: rot, compaction, caching, retrieval  
+`06` [Tools, MCP & Skills](https://divine-benevolence.github.io/agents/06_tools_mcp_and_skills) · tool design, code as action, computer use, MCP, Skills and hooks  
+`07` [Memory Systems](https://divine-benevolence.github.io/agents/07_memory_systems) · working, episodic, semantic and procedural memory; agentic RAG  
+`08` [Planning & Reasoning](https://divine-benevolence.github.io/agents/08_planning_and_reasoning) · CoT, ReAct, plan-and-execute, Reflexion and plan mode
 
-**Scaling Up**
+**Multi-Agent Systems & Swarms**
 
-`08` [Multi-Agent Systems](https://divine-benevolence.github.io/agents/08_multi_agent_systems) · communication patterns, supervisor & swarm architectures  
-`09` [Agentic Frameworks & SDKs](https://divine-benevolence.github.io/agents/09_agentic_frameworks) · LangGraph, CrewAI, AutoGen, OpenAI Agents SDK
+`09` [Multi-Agent Systems](https://divine-benevolence.github.io/agents/09_multi_agent_systems) · why and when to use more than one agent, and every major topology  
+`10` [Orchestration Engineering](https://divine-benevolence.github.io/agents/10_orchestration_engineering) · task graphs, scheduling, aggregation and failure handling  
+`11` [Agent Swarms](https://divine-benevolence.github.io/agents/11_agent_swarms) · stigmergy, shared task boards, agent teams and parallel RL  
+`12` [Agent Interoperability](https://divine-benevolence.github.io/agents/12_agent_interoperability) · MCP vs A2A, AG-UI, AGENTS.md and Agent Skills
 
-**Hands-On & Production**
+**Building**
 
-`10` [Build Your First Agent](https://divine-benevolence.github.io/agents/10_build_your_first_agent) · research assistant with OpenAI SDK + LangGraph  
-`11` [Agentic Design Patterns](https://divine-benevolence.github.io/agents/11_agentic_design_patterns) · router, orchestrator-worker, evaluator-optimizer, HITL  
-`12` [Deployment & Production](https://divine-benevolence.github.io/agents/12_deployment_and_production) · observability, cost management, safety guardrails  
-`13` [Open Source Landscape](https://divine-benevolence.github.io/agents/13_open_source_landscape) · 30+ curated projects: frameworks, apps, benchmarks, infra  
-`14` [Career Guide](https://divine-benevolence.github.io/agents/14_career_guide) · skills roadmap, portfolio projects, interview topics  
+`13` [Agentic Frameworks & SDKs](https://divine-benevolence.github.io/agents/13_agentic_frameworks) · Claude Agent SDK, OpenAI Agents SDK, Google ADK, LangGraph, CrewAI  
+`14` [Build Your First Agent](https://divine-benevolence.github.io/agents/14_build_your_first_agent) · a cited research assistant on the raw API, with an eval and tests  
+`15` [Build a Multi-Agent Orchestrator](https://divine-benevolence.github.io/agents/15_build_a_multi_agent_orchestrator) · a lead agent that plans, fans out workers and synthesises  
+`16` [Agentic Design Patterns](https://divine-benevolence.github.io/agents/16_agentic_design_patterns) · workflow and agent patterns, guardrails, human in the loop
+
+**Production**
+
+`17` [Production & Runtime](https://divine-benevolence.github.io/agents/17_production_and_runtime) · retries, streaming, checkpoints, cost, tracing and sandboxes  
+`18` [Evaluating Agents](https://divine-benevolence.github.io/agents/18_evaluation) · outcome vs trajectory, LLM judges, pass@k vs pass^k  
+`19` [Safety & Security](https://divine-benevolence.github.io/agents/19_safety_and_security) · prompt injection, the lethal trifecta and real defences
+
+**Beyond**
+
+`20` [How Agentic Models Are Trained](https://divine-benevolence.github.io/agents/20_training_agentic_models) · agentic RL, environments, verifiable rewards, reward hacking  
+`21` [Open Source Landscape](https://divine-benevolence.github.io/agents/21_open_source_landscape) · frameworks, protocols, coding agents, sandboxes and open models  
+`22` [Career Guide](https://divine-benevolence.github.io/agents/22_career_guide) · roles, a skills roadmap, a portfolio and a 12-week plan  
 `§` [Sources & Further Reading](https://divine-benevolence.github.io/agents/sources) · everything the guide relies on
 
 </details>

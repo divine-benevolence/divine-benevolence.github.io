@@ -2720,27 +2720,39 @@ const repos = [
       {name:'Start here',chs:[
         {n:'✦',t:'The Big Picture',u:'big_picture',d:'one small job from start to finish, in one long transcript'},
       ]},
-      {name:'Foundation',chs:[
-        {n:'01',t:'What Are Agents?',u:'01_what_are_agents',d:'definition, paradigm shift, when to use agents vs plain LLMs'},
-        {n:'02',t:'History & Evolution',u:'02_history_and_evolution',d:'ELIZA → expert systems → ReAct → autonomous agents'},
-        {n:'03',t:'Anatomy of an Agent',u:'03_anatomy_of_an_agent',d:'the 4 pillars: LLM brain, tools, memory, planning'},
-        {n:'04',t:'The Agent Loop',u:'04_the_agent_loop',d:'observe → think → act cycle, autonomous execution'},
+      {name:'Foundations',chs:[
+        {n:'01',t:'What Are Agents?',u:'01_what_are_agents',d:'workflows vs agents, and when an agent is the wrong tool'},
+        {n:'02',t:'History & Evolution',u:'02_history_and_evolution',d:'ELIZA → ReAct → reasoning models, protocols and swarms'},
+        {n:'03',t:'Anatomy of an Agent',u:'03_anatomy_of_an_agent',d:'a model and its harness: context, tools, memory, planning'},
+        {n:'04',t:'The Agent Loop',u:'04_the_agent_loop',d:'observe → think → act, stop conditions and steering'},
       ]},
-      {name:'Core Capabilities',chs:[
-        {n:'05',t:'Tools & Function Calling',u:'05_tools_and_function_calling',d:'function calling APIs, MCP protocol, custom tools'},
-        {n:'06',t:'Memory Systems',u:'06_memory_systems',d:'working memory, short/long-term, vector stores, RAG'},
-        {n:'07',t:'Planning & Reasoning',u:'07_planning_and_reasoning',d:'CoT, ReAct, Reflexion, task decomposition, self-correction'},
+      {name:'Single-Agent Engineering',chs:[
+        {n:'05',t:'Context Engineering',u:'05_context_engineering',d:'every token the model sees: rot, compaction, caching, retrieval'},
+        {n:'06',t:'Tools, MCP & Skills',u:'06_tools_mcp_and_skills',d:'tool design, code as action, computer use, MCP, Skills and hooks'},
+        {n:'07',t:'Memory Systems',u:'07_memory_systems',d:'working, episodic, semantic and procedural memory; agentic RAG'},
+        {n:'08',t:'Planning & Reasoning',u:'08_planning_and_reasoning',d:'CoT, ReAct, plan-and-execute, Reflexion and plan mode'},
       ]},
-      {name:'Scaling Up',chs:[
-        {n:'08',t:'Multi-Agent Systems',u:'08_multi_agent_systems',d:'communication patterns, supervisor & swarm architectures'},
-        {n:'09',t:'Agentic Frameworks & SDKs',u:'09_agentic_frameworks',d:'LangGraph, CrewAI, AutoGen, OpenAI Agents SDK'},
+      {name:'Multi-Agent Systems & Swarms',chs:[
+        {n:'09',t:'Multi-Agent Systems',u:'09_multi_agent_systems',d:'why and when to use more than one agent, and every major topology'},
+        {n:'10',t:'Orchestration Engineering',u:'10_orchestration_engineering',d:'task graphs, scheduling, aggregation and failure handling'},
+        {n:'11',t:'Agent Swarms',u:'11_agent_swarms',d:'stigmergy, shared task boards, agent teams and parallel RL'},
+        {n:'12',t:'Agent Interoperability',u:'12_agent_interoperability',d:'MCP vs A2A, AG-UI, AGENTS.md and Agent Skills'},
       ]},
-      {name:'Hands-On & Production',chs:[
-        {n:'10',t:'Build Your First Agent',u:'10_build_your_first_agent',d:'research assistant with OpenAI SDK + LangGraph'},
-        {n:'11',t:'Agentic Design Patterns',u:'11_agentic_design_patterns',d:'router, orchestrator-worker, evaluator-optimizer, HITL'},
-        {n:'12',t:'Deployment & Production',u:'12_deployment_and_production',d:'observability, cost management, safety guardrails'},
-        {n:'13',t:'Open Source Landscape',u:'13_open_source_landscape',d:'30+ curated projects: frameworks, apps, benchmarks, infra'},
-        {n:'14',t:'Career Guide',u:'14_career_guide',d:'skills roadmap, portfolio projects, interview topics'},
+      {name:'Building',chs:[
+        {n:'13',t:'Agentic Frameworks & SDKs',u:'13_agentic_frameworks',d:'Claude Agent SDK, OpenAI Agents SDK, Google ADK, LangGraph, CrewAI'},
+        {n:'14',t:'Build Your First Agent',u:'14_build_your_first_agent',d:'a cited research assistant on the raw API, with an eval and tests'},
+        {n:'15',t:'Build a Multi-Agent Orchestrator',u:'15_build_a_multi_agent_orchestrator',d:'a lead agent that plans, fans out workers and synthesises'},
+        {n:'16',t:'Agentic Design Patterns',u:'16_agentic_design_patterns',d:'workflow and agent patterns, guardrails, human in the loop'},
+      ]},
+      {name:'Production',chs:[
+        {n:'17',t:'Production & Runtime',u:'17_production_and_runtime',d:'retries, streaming, checkpoints, cost, tracing and sandboxes'},
+        {n:'18',t:'Evaluating Agents',u:'18_evaluation',d:'outcome vs trajectory, LLM judges, pass@k vs pass^k'},
+        {n:'19',t:'Safety & Security',u:'19_safety_and_security',d:'prompt injection, the lethal trifecta and real defences'},
+      ]},
+      {name:'Beyond',chs:[
+        {n:'20',t:'How Agentic Models Are Trained',u:'20_training_agentic_models',d:'agentic RL, environments, verifiable rewards, reward hacking'},
+        {n:'21',t:'Open Source Landscape',u:'21_open_source_landscape',d:'frameworks, protocols, coding agents, sandboxes and open models'},
+        {n:'22',t:'Career Guide',u:'22_career_guide',d:'roles, a skills roadmap, a portfolio and a 12-week plan'},
         {n:'§',t:'Sources & Further Reading',u:'sources',d:'everything the guide relies on'},
       ]},
     ]
@@ -3690,7 +3702,7 @@ const stops = {
   'hw-rtl':      { repo:'hardware', groups:['Describing Hardware'], name:'RTL, clocks & FPGAs', can:'read Verilog, reason about clocks and pipelines, and choose between hand RTL, HLS and generators' },
   'hw-budget':   { repo:'hardware', groups:['The Physical Budget'], name:'Gates, SRAM & PPA', can:'size a MAC array in gates and mm², weigh SRAM against compute, and cost a die' },
   'hw-exact':    { repo:'hardware', groups:['Bit-Exactness'], name:'Bit-exactness', can:'specify fixed-point rounding and requantization and compare four models bit for bit' },
-  'hw-verify':   { repo:'hardware', groups:['Proving It Works'], name:'Simulate & verify', can:'choose a simulator, emulator or prototype and write a self-checking test with coverage' },
+  'hw-verify':   { repo:'hardware', groups:['Proving It Works','Build & Verify a Block'], name:'Simulate & verify', can:'choose a simulator, emulator or prototype, and build a MAC unit and prove it right with a self-checking test' },
   'hw-system':   { repo:'hardware', groups:['From Die to System'], name:'SoC, CoWoS & compilers', can:'explain SoC vs SiP vs chiplets, what CoWoS limits, and compiler mode vs non-compiler mode' },
   'hw-arch':     { repo:'hardware', groups:['Architecture & Co-design','Instruments'], name:'Architectures & co-design', can:'place von Neumann, systolic and dataflow designs on one map and price a quantizer choice in silicon' },
   /* language modelling */
@@ -3707,10 +3719,10 @@ const stops = {
   'models-fam':  { repo:'models', groups:['Reading the instructions','The kits','Kits that see and move','Other box shapes'], name:'Model families', can:'read any open model’s config, work out its size and memory, and know why it is built that way' },
   'evals-bench': { repo:'evals', chs:['01','05','20','21'], name:'Benchmarks', can:'say what perplexity, MMLU, MMMU and RealWorldQA really measure' },
   /* agents */
-  'ag-found':    { repo:'agents', groups:['Foundation'], name:'What agents are', can:'describe the agent loop and the anatomy of an agent' },
-  'ag-core':     { repo:'agents', groups:['Core Capabilities'], name:'Tools, memory & planning', can:'give a model tools, memory and a plan' },
-  'ag-scale':    { repo:'agents', groups:['Scaling Up'], name:'Multi-agent & frameworks', can:'choose between multi-agent designs and agent SDKs' },
-  'ag-prod':     { repo:'agents', groups:['Hands-On & Production'], name:'Build & ship agents', can:'build a first agent and take it to production' },
+  'ag-found':    { repo:'agents', groups:['Foundations'], name:'What agents are', can:'describe the agent loop and the anatomy of an agent' },
+  'ag-core':     { repo:'agents', groups:['Single-Agent Engineering'], name:'Tools, memory & planning', can:'choose what goes into the context, and give a model tools, memory and a plan' },
+  'ag-scale':    { repo:'agents', groups:['Multi-Agent Systems & Swarms'], name:'Multi-agent & swarms', can:'choose between multi-agent designs, orchestrate them and connect them with MCP and A2A' },
+  'ag-prod':     { repo:'agents', groups:['Building','Production','Beyond'], name:'Build & ship agents', can:'pick an SDK, build a first agent, evaluate it and run it safely in production' },
   /* inference */
   'inf-run':     { repo:'inference', chs:['01','02','03','04','05','06','07','08'], name:'How an answer is made', can:'follow a request through prefill, the KV cache, batching and the engine down to the kernel' },
   'inf-serve':   { repo:'inference', chs:['09','10','11','12','13','14','15','16','17'], name:'Formats, chips & serving', can:'package, serve and deploy a quantized model — to a cluster or a microcontroller' },
