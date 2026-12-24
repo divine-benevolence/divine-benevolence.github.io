@@ -31,15 +31,15 @@
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const at = deg => 'perspective(1100px) rotateY(' + deg + 'deg)';
   function turn(card, swap) {
-    if (card.dataset.turning) return;
-    if (still.matches || !card.animate) { swap(); return; }
-    card.dataset.turning = '1';
-    const over = () => { delete card.dataset.turning; };
-    card.animate([{ transform: at(0) }, { transform: at(90) }], { duration: 190, easing: 'cubic-bezier(.5,0,.9,.6)' }).finished.then(() => {
+    if (still.matches || !card.animate) { swap(); return Promise.resolve(); }
+    return card.animate([{ transform: at(0) }, { transform: at(90) }], { duration: 190, easing: 'cubic-bezier(.5,0,.9,.6)' }).finished.then(() => {
       swap();
       return card.animate([{ transform: at(-90) }, { transform: at(0) }], { duration: 300, easing: 'cubic-bezier(.15,.6,.3,1)' }).finished;
-    }).then(over, over);
+    }).catch(() => {});
   }
+
+  /* Only one card lies on its face at a time: this turns that one back. */
+  let turnBack = null;
 
   function add(card, label, list, nth, linkOf, whole) {
     const btn = card.querySelector('.tool-fact');
@@ -53,8 +53,7 @@
     btn.setAttribute('aria-expanded', 'false');
     btn.setAttribute('aria-controls', back.id);
 
-    const flip = () => turn(card, () => {
-      const open = back.hidden;
+    const show = open => {
       if (open) {
         const [fact, page] = list[(today() + nth) % list.length];
         const to = linkOf(page);
@@ -67,7 +66,21 @@
       btn.title = open ? 'Turn back' : 'An odd fact';
       btn.setAttribute('aria-label', open ? 'Turn the ' + label + ' card back' : 'Turn the ' + label + ' card over for an odd fact');
       btn.setAttribute('aria-expanded', String(open));
-    });
+    };
+    /* A click during a turn is remembered and carried out when the card is still again. */
+    let want = false, busy = false;
+    const go = () => {
+      if (busy || want === !back.hidden) return;
+      busy = true;
+      turn(card, () => show(back.hidden)).then(() => { busy = false; go(); });
+    };
+    const close = () => { want = false; go(); };
+    const flip = () => {
+      want = !want;
+      if (want) { if (turnBack) turnBack(); turnBack = close; }
+      else if (turnBack === close) turnBack = null;
+      go();
+    };
     btn.addEventListener('click', flip);
     /* the card itself, except its buttons and links, and not while text is being selected */
     (whole ? card : back).addEventListener('click', e => {
