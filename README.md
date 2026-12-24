@@ -28,6 +28,8 @@ Karamjot Singh · GitHub: **divine-benevolence** (previously karam-nus)
 
 Guess the next word. Repeat until it sounds like thinking
 
+*This interactive book covers embeddings, attention and the transformer, then pre-training, alignment, LoRA, the KV cache, quantization, GPUs and distributed training, serving, mixture of experts, state-space models, reasoning, retrieval and agents.*
+
 **Start here**
 
 `✦` [The Big Picture](https://divine-benevolence.github.io/language-modelling/big_picture) · one word at every size, from a library to a single bit and back
@@ -119,6 +121,8 @@ Guess the next word. Repeat until it sounds like thinking
 
 How a grid of numbers turns into a cat
 
+*This interactive book covers image fundamentals, classification, object detection and segmentation in full. The chapters on tracking, pose, depth, OCR, 3D, architectures, compression and deployment are outlines so far.*
+
 **Overview & Foundations**
 
 `00` [Grand Overview](https://divine-benevolence.github.io/vision/00_grand_overview) · full CV landscape — tasks, history, benchmarks  
@@ -199,6 +203,8 @@ How a grid of numbers turns into a cat
 
 From drawing triangles to selling cabinets by the kilowatt
 
+*This interactive book covers the streaming multiprocessor, ten years of GPU generations, CUDA, the libraries, number formats and optimization, then parallelism, NVLink, Grace and Vera, rack-scale systems, cost and the competition.*
+
 **The chip**
 
 `01` [Why a GPU](https://divine-benevolence.github.io/nvidia/01_gpu_fundamentals) · many slow workers against one fast one, and the roofline  
@@ -240,6 +246,8 @@ From drawing triangles to selling cabinets by the kilowatt
 
 You press enter. Everything here happens before the first word
 
+*This interactive book covers prefill, decode, the KV cache, batching and speculative decoding, then engines, runtimes, compilers, model formats, chips, edge devices, serving, disaggregation, and measuring speed and cost.*
+
 **How an answer is made**
 
 `01` [Seven floors](https://divine-benevolence.github.io/inference/01_grand_overview) · web request to multiplier, one floor at a time  
@@ -278,6 +286,8 @@ You press enter. Everything here happens before the first word
 <br>
 
 Give a model tools and a to-do list, then watch it closely
+
+*This interactive book covers the agent loop, context engineering, tools and MCP, memory and planning, then multi-agent orchestration, swarms, frameworks, evaluation, security, and how agentic models are trained.*
 
 **Start here**
 
@@ -333,6 +343,8 @@ Give a model tools and a to-do list, then watch it closely
 <br>
 
 Tiny switches, enormous bills, and a lot of waiting for memory
+
+*This interactive book covers transistors, binary arithmetic, instruction sets, caches and the memory wall, then CPUs, GPUs, TPUs, NPUs, DSPs, ISPs, FPGAs and ASICs, number formats, chip design, manufacturing and packaging.*
 
 **Foundations**
 
@@ -413,6 +425,8 @@ Tiny switches, enormous bills, and a lot of waiting for memory
 
 It works on your laptop. Now make it work without you
 
+*This interactive book covers Git, packaging, containers and configuration, then clean code, testing, CI and security, architecture, APIs and documentation, observability, performance, data, models in production, and coding agents.*
+
 **Keep it**
 
 `01` [Remember every version](https://divine-benevolence.github.io/software/02_version_control_with_git) · snapshots, branches, and getting out of trouble  
@@ -464,6 +478,8 @@ It works on your laptop. Now make it work without you
 <br>
 
 Where to cut a program so that the next wish hurts less
+
+*This interactive book covers SOLID and the 23 classic patterns in Python, then PyTorch patterns such as hooks and checkpoints, patterns for pipelines, configuration and serving, and patterns for language models such as ReAct, routers and retrieval.*
 
 **Where to cut**
 
@@ -540,6 +556,8 @@ Where to cut a program so that the next wish hurts less
 
 Record, rewind, adjust. The rest is detail
 
+*This interactive book covers tensors, autograd, modules, data loading, losses, optimizers and debugging, then CNNs, sequences and transformers, mixed precision, profiling, torch.compile, custom operations, training on many GPUs, and deployment.*
+
 **Record and play**
 
 `01` [Tensors](https://divine-benevolence.github.io/pytorch-essentials/01_tensors) · strides, views, broadcasting, types  
@@ -586,6 +604,8 @@ Record, rewind, adjust. The rest is detail
 
 58 open models, taken apart and weighed
 
+*This interactive book covers how to read a model’s config, attention variants, mixture of experts and normalization, then Llama, Qwen, Gemma, DeepSeek, Mistral and small models, vision-language and driving models, and state-space models.*
+
 **Reading the instructions**
 
 `01` [What is in the box](https://divine-benevolence.github.io/models/00_whats_in_the_box) · reading a config, and where the parameters are  
@@ -622,6 +642,8 @@ Record, rewind, adjust. The rest is detail
 <br>
 
 Interview questions, slowed down until they make sense
+
+*This interactive book covers coding patterns from hashing to segment trees, object-oriented and system design, machine learning from scratch, eleven Python tools, AI-assisted rounds, and interview loops at Apple, NVIDIA, OpenAI and Anthropic.*
 
 **Start here**
 
@@ -732,6 +754,8 @@ Interview questions, slowed down until they make sense
 
 76 ways to keep score, and what each one misses
 
+*This interactive book covers regression errors, precision and recall, ROC, calibration and ranking, then IoU and AP, segmentation, image and text quality, comparing two tensors, confidence intervals, and the ways numbers mislead.*
+
 **Before you measure**
 
 `01` [Choosing an instrument](https://divine-benevolence.github.io/metrics/choosing) · two questions that narrow 76 instruments to three
@@ -769,6 +793,8 @@ Interview questions, slowed down until they make sense
 <br>
 
 The exams we set for machines, and how they pass them
+
+*This interactive book covers how an eval is built and graded, then one card for each benchmark: language, multimodal, agent and swarm evals, from MMLU and GPQA to SWE-bench, GAIA and Vending-Bench.*
 
 **Start here**
 
@@ -871,6 +897,8 @@ The exams we set for machines, and how they pass them
 <br>
 
 Drawing a box around a dog is harder than it looks
+
+*This interactive book covers IoU, anchors, label assignment, losses, NMS and AP, then backbones and necks, YOLO from v1 to YOLO26, DETRs, open-vocabulary and LLM-based detection, training data, quantization and deployment.*
 
 **Start here**
 
@@ -979,6 +1007,8 @@ Drawing a box around a dog is harder than it looks
 
 Why move one number when you can move sixteen
 
+*This interactive book covers SIMD registers, dependences, memory layout, masks and when it pays, then NumPy, vmap, auto-vectorization and intrinsics, GPUs, matrix engines, and the kernels and batching inside language models.*
+
 **Why bother**
 
 `00` [One order, many numbers](https://divine-benevolence.github.io/vectorization/00_why_vectorization) · the order costs more than the work  
@@ -1041,6 +1071,8 @@ Why move one number when you can move sixteen
 
 What Python is up to while you wait
 
+*This interactive book covers Python’s bytecode, names, scope and data model, typing and concurrency, decorators, descriptors and metaclasses, then complexity, recursion, dynamic programming, graphs, bits, profiling and native code.*
+
 **Start here**
 
 `00` [The whole subject on one page](https://divine-benevolence.github.io/programming/00_grand_overview) · three floors, two staircases
@@ -1102,6 +1134,8 @@ What Python is up to while you wait
 <br>
 
 How many digits you can throw away before anybody notices
+
+*This interactive book covers number formats, scales and zero-points, calibration, PTQ and QAT for CNNs, then GPTQ, AWQ, SmoothQuant, rotations and FP8/FP4 for language models, GGUF, kernels, toolchains and five hands-on projects.*
 
 **Orientation**
 
@@ -1199,6 +1233,8 @@ How many digits you can throw away before anybody notices
 
 Smaller, faster, cheaper, and hopefully still right
 
+*This interactive book covers quantization, distillation, LoRA, sparsity, pruning, low-rank factorization, architecture search, dynamic inference and graph compilers, with a table of 120 techniques and a finder to choose between them.*
+
 **Start here**
 
 `✦` [The Big Picture](https://divine-benevolence.github.io/model-optimization/big_picture) · the whole field in 25 moving scenes
@@ -1269,6 +1305,8 @@ Smaller, faster, cheaper, and hopefully still right
 <br>
 
 How a multiplication becomes a piece of silicon
+
+*This interactive book covers transistors, gates, Verilog, synthesis and timing, then SRAM, MAC arrays, fixed point, bit-exactness, verification with cocotb and UVM, SoC packaging, AXI4-Stream, HLS and co-design.*
 
 **Pathway · Start here**
 
@@ -1376,6 +1414,8 @@ How a multiplication becomes a piece of silicon
 
 Finding patterns, and proving you did not imagine them
 
+*This interactive book covers regression, classification, resampling, ridge and lasso, splines, trees, support vector machines and deep learning, then survival analysis, PCA, clustering and multiple testing, in the order of the ISLP textbook.*
+
 **Start here**
 
 `✦` [The Big Picture](https://divine-benevolence.github.io/machine-learning/big_picture) · forty days at an ice-cream stall, looked at in sixteen ways
@@ -1420,6 +1460,8 @@ Finding patterns, and proving you did not imagine them
 <br>
 
 Everything one plucked string can teach you
+
+*This interactive book covers differential equations, linear algebra, vector calculus, Fourier analysis, complex analysis, numerics, optimization, probability and statistics after Kreyszig, then the mathematics of AI from autodiff to diffusion.*
 
 **How things change**
 
@@ -1494,6 +1536,8 @@ Everything one plucked string can teach you
 <br>
 
 What happens between random numbers and a model that answers back
+
+*This interactive book covers the training step, autograd, optimizers and mixed precision, then DDP, FSDP, tensor and pipeline parallelism, LLM pre-training, fine-tuning and RL, quantization-aware and FP8/FP4 training, multimodal models and agents.*
 
 **Start here**
 
@@ -1575,6 +1619,8 @@ What happens between random numbers and a model that answers back
 <br>
 
 Learning by treats, and what happens when the treat is all that matters
+
+*This interactive book covers the agent loop, Bellman equations, Q-learning and policy gradients, then DQN, PPO and SAC, sim-to-real robots, RLHF, DPO and GRPO for language models, and reinforcement learning for vision.*
 
 **Pathway · Start here**
 

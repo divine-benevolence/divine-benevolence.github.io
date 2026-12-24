@@ -1055,8 +1055,8 @@ void main(){
     const src = shown(e);
     const title = sampleBox(e, src, q('.card-title'), 2);
     const desc = sampleBox(e, src, q('.card-desc'), 2);
-    const sign = sampleBox(e, src, q('.card-sign'), 2);
-    const badge = sampleBox(e, src, q('.card-left') || q('.card-badge'), 2);
+    const sign = sampleBox(e, src, q('.card-tools'), 2);
+    const badge = sampleBox(e, src, q('.card-badge'), 2);
     const drawing = q('.card-drawing');
     const arrow = sampleBox(e, src, q('.card-arrow'), drawing ? 0 : -8);
     const top = solveZone(e, [[title, 3], [desc, 4.5], [sign, 3]]);
@@ -1074,7 +1074,7 @@ void main(){
        beside it. It takes the other ink when that is clearly easier to see there. */
     const typical = ink => { const c = fa.px.map(p => ratio(lum(ink), lum(p))).sort((a, b) => a - b); return c[c.length >> 1]; };
     const other = footInk === e.inkLight ? e.inkDark : e.inkLight;
-    const drawInk = fa && fa.px.length && typical(other) > 1.4 * typical(footInk) ? other : footInk;
+    const drawInk = fa && fa.px.length && typical(other) > 1.15 * typical(footInk) ? other : footInk;
     const st = e.card.style;
     st.setProperty('--art-fg-draw', css(drawInk));
     st.setProperty('--art-fg', css(top.ink));

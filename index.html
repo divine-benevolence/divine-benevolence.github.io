@@ -606,8 +606,8 @@ html.pw-loading, html.pw-loading * { cursor: progress; }
   color: var(--card-fg);
   border: 1px solid var(--card-border, transparent);
   border-radius: 16px;
-  padding: 30px 30px 26px;
-  min-height: 300px;
+  padding: 58px 30px 26px;
+  min-height: 312px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -625,33 +625,30 @@ html.pw-loading, html.pw-loading * { cursor: progress; }
 .card.is-open { box-shadow: inset 0 0 0 2px rgba(0,0,0,.14), inset 0 2px 10px rgba(0,0,0,.12); }
 html[data-theme="dark"] .card.is-open { box-shadow: inset 0 0 0 2px rgba(255,255,255,.22); }
 
-/* The toggle covers the whole card. The arrow sits above it with a higher
-   stacking order so a click on the arrow never reaches the toggle. No <a>
-   is ever nested inside the <button>. */
-.card-toggle {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  border: 0;
+/* The three small buttons (index.html: tool). A click on the rest of the
+   front or the back turns the card. */
+.card[data-turns] { cursor: pointer; }
+.card-tools { position: absolute; top: 21px; left: 28px; z-index: 4; display: flex; gap: 7px; }
+.tool {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, currentColor 42%, transparent);
+  border-radius: 50%;
   background: none;
-  border-radius: 16px;
-  cursor: pointer;
-  font: inherit;
   color: inherit;
+  cursor: pointer;
+  transition: background .18s var(--ease), border-color .18s var(--ease);
 }
-.card-toggle:focus-visible { outline: 3px solid var(--card-fg); outline-offset: -6px; }
-
-.card-sign {
-  position: absolute;
-  top: 22px;
-  right: 26px;
-  z-index: 2;
-  pointer-events: none;
-  font-family: var(--font-mono);
-  font-size: 20px;
-  line-height: 1;
-  opacity: .58;
-}
+.tool::before { content: ''; position: absolute; inset: -7px -3.5px; }   /* a larger place to tap */
+.tool svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.tool:hover { border-color: currentColor; background: color-mix(in srgb, currentColor 16%, transparent); }
+.tool:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.card.is-open .tool-plus .up { display: none; }
+.is-turned .tool-fact { background: color-mix(in srgb, currentColor 16%, transparent); border-color: currentColor; }
 
 /* NEW marker — a bookmark ribbon laid across the card's top edge while the guide is new
    (index.html: isNew / newUntil). Oxblood with cream capitals, no motion: it should read as a
@@ -692,7 +689,6 @@ html[data-theme="dark"] .card-updated { background: linear-gradient(#1E7470, #18
   font-weight: 600;
   letter-spacing: -.02em;
   line-height: 1.05;
-  padding-right: 28px;
   min-height: 2.1em;   /* two lines */
   /* Titles only ever break between words. A word that will not fit is
      handled by the fitting script (TITLE FITTING, below), never split. */
@@ -714,7 +710,7 @@ html[data-theme="dark"] .card-updated { background: linear-gradient(#1E7470, #18
 .card.is-spine .card-foot { padding-left: var(--spine-w, 60px); }
 .card.is-spine .card-title {
   position: absolute;
-  top: 28px;
+  top: 58px;
   bottom: 24px;
   left: 24px;
   z-index: 0;
@@ -772,11 +768,10 @@ html[data-cards="basic"] .card-media { display: none; }
    description and sign, --art-fg-foot for the badge and arrow. Kept apart
    from --card-fg so the flat cards keep their own text colours. */
 .card.has-art { border-color: transparent; color: var(--art-fg, var(--card-fg)); }
-.card.has-art .card-toggle:focus-visible { outline-color: var(--art-fg, var(--card-fg)); }
 .card.has-art .card-desc { opacity: 1; }        /* contrast is checked at full ink */
-.card.has-art .card-sign { opacity: .85; }
 .card.has-art .card-badge { opacity: 1; color: var(--art-fg-foot, var(--art-fg)); }
 .card.has-art .card-arrow { color: var(--art-fg-foot, var(--art-fg)); }
+.card.has-art .card-drawing { color: var(--art-fg-draw, var(--art-fg-foot, var(--art-fg))); }
 .card.has-art .card-arrow:focus-visible { outline-color: var(--art-fg-foot, var(--art-fg)); }
 /* a slight tilt toward the cursor; --rx/--ry are written by the script */
 .card.has-art:hover {
@@ -814,9 +809,19 @@ html[data-theme="dark"] .card.has-art.is-open { box-shadow: none; }
   font-size: 13px;
   font-weight: 500;
   letter-spacing: .04em;
-  opacity: .72;
-  padding-bottom: 10px;
+  pointer-events: auto;
+  margin: 0 -10px -8px;
+  padding: 9px 10px 8px;
+  border: 0;
+  background: none;
+  color: inherit;
+  opacity: .8;
+  cursor: pointer;
+  text-decoration: underline transparent;
+  text-underline-offset: 4px;
+  transition: text-decoration-color .18s var(--ease);
 }
+.card-badge:hover { opacity: 1; text-decoration-color: currentColor; }
 .card-arrow {
   pointer-events: auto;
   flex-shrink: 0;
@@ -844,66 +849,45 @@ html[data-theme="dark"] .card.has-art.is-open { box-shadow: none; }
 .card-drawing:hover svg { stroke-width: 2.3; }
 
 /* ── the back of a card: one odd fact a day (assets/facts.js). It covers the
-   front, so the card keeps its size. The foot stays on top of it. ── */
-.card-left { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; }
-.card-left .card-badge { padding-bottom: 0; }
-.dyk-btn {
-  pointer-events: auto;
-  position: relative;
-  z-index: 3;
-  margin: -6px -8px -2px;
-  padding: 6px 8px;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: 600 13px/1.3 var(--font-sans);
-  text-align: left;
-  text-decoration: underline;
-  text-decoration-style: dotted;
-  text-underline-offset: 4px;
-  white-space: nowrap;
-  cursor: pointer;
-}
-.dyk-btn:hover { text-decoration-style: solid; }
-.dyk-btn:focus-visible { outline: 2px solid currentColor; outline-offset: 0; border-radius: 6px; }
-.card.has-art .card-drawing { color: var(--art-fg-draw, var(--art-fg-foot, var(--art-fg))); }
-.card.has-art .card-left { color: var(--art-fg-foot, var(--art-fg)); }
+   front, so the card keeps its size. ── */
 .dyk {
   position: absolute;
   inset: 0;
-  z-index: 2;
-  pointer-events: none;
+  z-index: 3;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 30px 30px 84px;
+  gap: 12px;
+  padding: 62px 28px 24px;
   border-radius: 15px;
   background: var(--card-bg, var(--surface));
   color: var(--card-fg, var(--text));
-  animation: dyk-in .28s var(--ease);
+  cursor: pointer;
 }
 .dyk[hidden] { display: none; }
-.dyk-text { margin: 0; padding-right: 16px; font-size: 17px; line-height: 1.4; text-wrap: pretty; }
-.dyk-link { pointer-events: auto; align-self: flex-start; color: inherit; font-size: 14px; line-height: 1.35; text-underline-offset: 3px; opacity: .85; }
+.dyk-text { margin: 0; font-size: 18px; line-height: 1.4; text-wrap: pretty; }
+.dyk-link { margin-top: auto; align-self: flex-start; color: inherit; font-size: 14px; line-height: 1.35; text-underline-offset: 3px; opacity: .85; }
 .dyk-link:hover { opacity: 1; }
 .dyk-link:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
-.card.is-turned .card-foot { z-index: 3; }
-.card.is-turned .card-left, .card.is-turned .card-badge, .card.is-turned .card-arrow { color: var(--card-fg); }
-.card-app .dyk { border-radius: 14px; padding: 26px 26px 78px; }
-.card-app.is-turned .app-foot { position: relative; z-index: 3; pointer-events: none; }
-.card-app.is-live:not(.card-post) .app-foot:has(.dyk-btn) { justify-content: space-between; }
-@keyframes dyk-in { from { opacity: 0; transform: translateY(6px); } }
+.is-turned > .card-tools { color: var(--card-fg); }
+.is-turned > .card-foot { visibility: hidden; }
+.card-app .dyk { border-radius: 14px; padding-top: 70px; }
+/* on an app's back the arrow is only a button again, and the buttons lie on top */
+.card-app.is-turned .card-tools { position: relative; top: 0; left: 0; z-index: 4; }
+.card-app.is-turned .app-foot { visibility: hidden; }
 .card-arrow:focus-visible { outline: 3px solid var(--card-fg); outline-offset: -3px; }
 
 @media (max-width: 600px) {
-  .card { min-height: 250px; padding: 26px 24px 22px; }
-  .card .dyk { padding: 26px 24px 78px; }
+  .card { min-height: 274px; padding: 62px 24px 22px; }
+  .card-tools { top: 20px; left: 23px; gap: 10px; }
+  .tool { width: 28px; height: 28px; }
+  .tool::before { inset: -8px -5px; }
+  .dyk { padding: 64px 24px 22px; }
   .card-title { font-size: 32px; }
   @supports (font-size: 1cqi) { .card .card-title { font-size: clamp(26px, 13.6cqi, 32px); } }
-  .card.is-spine .card-title { left: 20px; top: 24px; bottom: 20px; }
+  .card.is-spine .card-title { left: 20px; top: 60px; bottom: 20px; }
 }
 
-@media (max-width: 350px) { .dyk-text { font-size: 15.5px; padding-right: 0; } .dyk { gap: 7px; } }
+@media (max-width: 350px) { .dyk-text { font-size: 16px; } .dyk { gap: 8px; } }
 
 /* ══════════════════════════════════════ 4. expansion panel ══════════ */
 
@@ -970,6 +954,9 @@ html[data-theme="dark"] .card.has-art.is-open { box-shadow: none; }
   transition: color .18s var(--ease), border-color .18s var(--ease);
 }
 .panel-close:hover { color: var(--text); border-color: var(--text-2); }
+
+/* what the guide covers, before its chapters */
+.panel-scope { margin: 0 0 20px; max-width: 78ch; font-size: 16px; line-height: 1.55; color: var(--text); text-wrap: pretty; }
 
 /* "On the pathways": the tracks that run through this guide */
 .panel-paths {
@@ -1246,7 +1233,8 @@ html[data-theme="dark"] .card.has-art.is-open { box-shadow: none; }
 .card-app .card-title { padding-right: 0; min-height: 0; }
 /* the open link sits in the body now: let its ::after reach the card's
    edges (body unpositioned) and take clicks (body has pointer-events off) */
-.card-app .card-body { position: static; }
+.card-app .card-body { position: static; z-index: auto; }
+.card-app:not(.is-live):not(.card-post) .card-body { padding-top: 38px; }   /* no buttons, same title line */
 .card-app .app-open { pointer-events: auto; }
 .card-app .card-desc { color: var(--text-2); opacity: 1; min-height: 0; margin-top: 14px; }
 .app-foot {
@@ -1284,20 +1272,15 @@ html[data-theme="dark"] .card.has-art.is-open { box-shadow: none; }
 }
 .app-open::after { content: ''; position: absolute; inset: 0; border-radius: 16px; }
 .app-open:focus-visible { outline: none; }
-/* app cards: the open link is a bare arrow in the top-right corner, and
-   the foot carries only the sketch, pushed to the right */
-.app-open-icon {
-  float: right;
-  margin: -4px -6px 8px 14px;
-  padding: 0;
-  font-family: var(--font-sans, inherit);
-  font-size: 24px;
-  line-height: 1;
-  transition: color .22s var(--ease);
-}
 /* colour only: a transform here would make the link the containing block
    for its ::after, shrinking the card-wide click area down to the arrow */
-.card-app.is-live:hover .app-open-icon { color: var(--glyph, var(--text)); }
+.card-app .card-tools { position: static; margin-bottom: 14px; }
+.card-app .tool { color: var(--text); pointer-events: auto; }
+.card-app .tool-fact { z-index: 1; }
+.card-app .tool.app-open { position: static; padding: 0; }
+.card-app .tool.app-open::before { display: none; }
+.card-app.is-turned .tool.app-open { position: relative; }
+.card-app.is-live:hover .tool.app-open { color: var(--glyph, var(--text)); border-color: currentColor; }
 .card-app.is-live:not(.card-post) .app-foot { justify-content: flex-end; }
 .app-spark { width: 112px; height: 40px; flex-shrink: 0; }
 .app-spark .line { fill: none; stroke: var(--glyph, var(--text)); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -1901,7 +1884,6 @@ html[data-theme="dark"] .swatches label { background: var(--acc-d); }
   .rise, .rise.in { opacity: 1; transform: none; transition: none; }
   .dots { --bx: 0px !important; --by: 0px !important; }
   .dots::after { display: none; }
-  .dyk { animation: none; }
   .card, .card-arrow, .card:hover, .card:hover .card-arrow,
   .card.has-art:hover { transition: none; transform: none; }
   .card-art, .card.is-playing .card-art { transition: none; transform: scale(var(--art-zoom)); }
@@ -2126,6 +2108,8 @@ html[data-theme="dark"] .swatches label { background: var(--acc-d); }
    DATA
    Each repo carries its chapter index plus three presentation fields:
      blurb  — the card's one-liner
+     scope  — what the guide covers, in its own technical terms; it completes the sentence
+              "This interactive book covers …" above the chapter list
      color  — palette token. Hues are spread so no two neighbours in a
               desktop row sit close on the wheel; `ink` is used once, as the
               single near-black anchor, in the second row.
@@ -2148,6 +2132,7 @@ const repos = [
   {
     id:'reinforcement-learning', label:'Reinforcement Learning', color:'peach', status:'live', newUntil:'2027-01-20',
     blurb:'Learning by treats, and what happens when the treat is all that matters',
+    scope:'the agent loop, Bellman equations, Q-learning and policy gradients, then DQN, PPO and SAC, sim-to-real robots, RLHF, DPO and GRPO for language models, and reinforcement learning for vision',
     url:'https://divine-benevolence.github.io/reinforcement-learning/',
     base:'https://divine-benevolence.github.io/reinforcement-learning/',
     groups:[
@@ -2233,6 +2218,7 @@ const repos = [
   {
     id:'training', label:'Training', color:'periwinkle', status:'live', updatedUntil:'2027-01-23', newUntil:'2027-01-08',
     blurb:'What happens between random numbers and a model that answers back',
+    scope:'the training step, autograd, optimizers and mixed precision, then DDP, FSDP, tensor and pipeline parallelism, LLM pre-training, fine-tuning and RL, quantization-aware and FP8/FP4 training, multimodal models and agents',
     url:'https://divine-benevolence.github.io/training/',
     base:'https://divine-benevolence.github.io/training/',
     groups:[
@@ -2303,6 +2289,7 @@ const repos = [
   {
     id:'quantization', label:'Quantization', color:'mint', status:'live', newUntil:'2027-01-01',
     blurb:'How many digits you can throw away before anybody notices',
+    scope:'number formats, scales and zero-points, calibration, PTQ and QAT for CNNs, then GPTQ, AWQ, SmoothQuant, rotations and FP8/FP4 for language models, GGUF, kernels, toolchains and five hands-on projects',
     url:'https://divine-benevolence.github.io/quantization/',
     base:'https://divine-benevolence.github.io/quantization/',
     groups:[
@@ -2387,6 +2374,7 @@ const repos = [
   {
     id:'model-optimization', label:'Model Optimization', color:'salmon', status:'live', updatedUntil:'2027-01-23', newUntil:'2027-01-01',
     blurb:'Smaller, faster, cheaper, and hopefully still right',
+    scope:'quantization, distillation, LoRA, sparsity, pruning, low-rank factorization, architecture search, dynamic inference and graph compilers, with a table of 120 techniques and a finder to choose between them',
     url:'https://divine-benevolence.github.io/model-optimization/',
     base:'https://divine-benevolence.github.io/model-optimization/',
     groups:[
@@ -2446,6 +2434,7 @@ const repos = [
   {
     id:'hardware', label:'Hardware Engineering', color:'sky', status:'live', newUntil:'2027-01-01',
     blurb:'How a multiplication becomes a piece of silicon',
+    scope:'transistors, gates, Verilog, synthesis and timing, then SRAM, MAC arrays, fixed point, bit-exactness, verification with cocotb and UVM, SoC packaging, AXI4-Stream, HLS and co-design',
     url:'https://divine-benevolence.github.io/hardware/',
     base:'https://divine-benevolence.github.io/hardware/',
     groups:[
@@ -2534,6 +2523,7 @@ const repos = [
   {
     id:'lm', label:'Language Modelling', color:'mint', status:'live', updatedUntil:'2027-01-23',
     blurb:'Guess the next word. Repeat until it sounds like thinking',
+    scope:'embeddings, attention and the transformer, then pre-training, alignment, LoRA, the KV cache, quantization, GPUs and distributed training, serving, mixture of experts, state-space models, reasoning, retrieval and agents',
     url:'https://divine-benevolence.github.io/language-modelling/',
     base:'https://divine-benevolence.github.io/language-modelling/',
     groups:[
@@ -2611,6 +2601,7 @@ const repos = [
   {
     id:'vision', label:'Vision', color:'sky', status:'live',
     blurb:'How a grid of numbers turns into a cat',
+    scope:'image fundamentals, classification, object detection and segmentation in full. The chapters on tracking, pose, depth, OCR, 3D, architectures, compression and deployment are outlines so far',
     url:'https://divine-benevolence.github.io/vision/',
     base:'https://divine-benevolence.github.io/vision/',
     groups:[
@@ -2681,6 +2672,7 @@ const repos = [
   {
     id:'nvidia', label:'NVIDIA', color:'ink', status:'live', updatedUntil:'2027-01-22',
     blurb:'From drawing triangles to selling cabinets by the kilowatt',
+    scope:'the streaming multiprocessor, ten years of GPU generations, CUDA, the libraries, number formats and optimization, then parallelism, NVLink, Grace and Vera, rack-scale systems, cost and the competition',
     url:'https://divine-benevolence.github.io/nvidia/',
     base:'https://divine-benevolence.github.io/nvidia/',
     groups:[
@@ -2715,6 +2707,7 @@ const repos = [
   {
     id:'inference', label:'Inference', color:'butter', status:'live', updatedUntil:'2027-01-22',
     blurb:'You press enter. Everything here happens before the first word',
+    scope:'prefill, decode, the KV cache, batching and speculative decoding, then engines, runtimes, compilers, model formats, chips, edge devices, serving, disaggregation, and measuring speed and cost',
     url:'https://divine-benevolence.github.io/inference/',
     base:'https://divine-benevolence.github.io/inference/',
     groups:[
@@ -2748,6 +2741,7 @@ const repos = [
   {
     id:'agents', label:'Agents', color:'salmon', status:'live', updatedUntil:'2027-01-23',
     blurb:'Give a model tools and a to-do list, then watch it closely',
+    scope:'the agent loop, context engineering, tools and MCP, memory and planning, then multi-agent orchestration, swarms, frameworks, evaluation, security, and how agentic models are trained',
     url:'https://divine-benevolence.github.io/agents/',
     base:'https://divine-benevolence.github.io/agents/',
     groups:[
@@ -2794,6 +2788,7 @@ const repos = [
   {
     id:'chips', label:'Chips', color:'sand', status:'live', updatedUntil:'2027-01-22',
     blurb:'Tiny switches, enormous bills, and a lot of waiting for memory',
+    scope:'transistors, binary arithmetic, instruction sets, caches and the memory wall, then CPUs, GPUs, TPUs, NPUs, DSPs, ISPs, FPGAs and ASICs, number formats, chip design, manufacturing and packaging',
     url:'https://divine-benevolence.github.io/chips/',
     base:'https://divine-benevolence.github.io/chips/',
     groups:[
@@ -2862,6 +2857,7 @@ const repos = [
   {
     id:'software', label:'Software Engineering', color:'teal', status:'live', updatedUntil:'2027-01-22',
     blurb:'It works on your laptop. Now make it work without you',
+    scope:'Git, packaging, containers and configuration, then clean code, testing, CI and security, architecture, APIs and documentation, observability, performance, data, models in production, and coding agents',
     url:'https://divine-benevolence.github.io/software/',
     base:'https://divine-benevolence.github.io/software/',
     groups:[
@@ -2906,6 +2902,7 @@ const repos = [
   {
     id:'design-patterns', label:'Design Patterns', color:'pink', status:'live', updatedUntil:'2027-01-22',
     blurb:'Where to cut a program so that the next wish hurts less',
+    scope:'SOLID and the 23 classic patterns in Python, then PyTorch patterns such as hooks and checkpoints, patterns for pipelines, configuration and serving, and patterns for language models such as ReAct, routers and retrieval',
     url:'https://divine-benevolence.github.io/design-patterns/',
     base:'https://divine-benevolence.github.io/design-patterns/',
     groups:[
@@ -2971,6 +2968,7 @@ const repos = [
   {
     id:'pytorch-essentials', label:'PyTorch Essentials', color:'periwinkle', status:'live', updatedUntil:'December 2026',
     blurb:'Record, rewind, adjust. The rest is detail',
+    scope:'tensors, autograd, modules, data loading, losses, optimizers and debugging, then CNNs, sequences and transformers, mixed precision, profiling, torch.compile, custom operations, training on many GPUs, and deployment',
     url:'https://divine-benevolence.github.io/pytorch-essentials/',
     base:'https://divine-benevolence.github.io/pytorch-essentials/',
     groups:[
@@ -3010,6 +3008,7 @@ const repos = [
   {
     id:'models', label:'Models', color:'mint', status:'live', updatedUntil:'2027-01-22',
     blurb:'58 open models, taken apart and weighed',
+    scope:'how to read a model’s config, attention variants, mixture of experts and normalization, then Llama, Qwen, Gemma, DeepSeek, Mistral and small models, vision-language and driving models, and state-space models',
     url:'https://divine-benevolence.github.io/models/',
     base:'https://divine-benevolence.github.io/models/',
     groups:[
@@ -3041,6 +3040,7 @@ const repos = [
   {
     id:'code', label:'Code', color:'butter', status:'live', updatedUntil:'2027-01-23', newUntil:'2027-01-12',
     blurb:'Interview questions, slowed down until they make sense',
+    scope:'coding patterns from hashing to segment trees, object-oriented and system design, machine learning from scratch, eleven Python tools, AI-assisted rounds, and interview loops at Apple, NVIDIA, OpenAI and Anthropic',
     url:'https://divine-benevolence.github.io/code/',
     base:'https://divine-benevolence.github.io/code/',
     groups:[
@@ -3137,6 +3137,7 @@ const repos = [
   {
     id:'metrics', label:'Metrics', color:'sky', status:'live', updatedUntil:'2027-01-22',
     blurb:'76 ways to keep score, and what each one misses',
+    scope:'regression errors, precision and recall, ROC, calibration and ranking, then IoU and AP, segmentation, image and text quality, comparing two tensors, confidence intervals, and the ways numbers mislead',
     url:'https://divine-benevolence.github.io/metrics/',
     base:'https://divine-benevolence.github.io/metrics/',
     groups:[
@@ -3168,6 +3169,7 @@ const repos = [
   {
     id:'evals', label:'Evals', color:'peach', status:'live', updatedUntil:'2027-01-20',
     blurb:'The exams we set for machines, and how they pass them',
+    scope:'how an eval is built and graded, then one card for each benchmark: language, multimodal, agent and swarm evals, from MMLU and GPQA to SWE-bench, GAIA and Vending-Bench',
     url:'https://divine-benevolence.github.io/evals/',
     base:'https://divine-benevolence.github.io/evals/',
     groups:[
@@ -3260,6 +3262,7 @@ const repos = [
   {
     id:'object-detection', label:'Object Detection', color:'pink', status:'live', updatedUntil:'2027-01-23',
     blurb:'Drawing a box around a dog is harder than it looks',
+    scope:'IoU, anchors, label assignment, losses, NMS and AP, then backbones and necks, YOLO from v1 to YOLO26, DETRs, open-vocabulary and LLM-based detection, training data, quantization and deployment',
     url:'https://divine-benevolence.github.io/object-detection/',
     base:'https://divine-benevolence.github.io/object-detection/',
     groups:[
@@ -3354,6 +3357,7 @@ const repos = [
   {
     id:'vectorization', label:'Vectorization', color:'periwinkle', status:'live', updatedUntil:'2027-01-22',
     blurb:'Why move one number when you can move sixteen',
+    scope:'SIMD registers, dependences, memory layout, masks and when it pays, then NumPy, vmap, auto-vectorization and intrinsics, GPUs, matrix engines, and the kernels and batching inside language models',
     url:'https://divine-benevolence.github.io/vectorization/',
     base:'https://divine-benevolence.github.io/vectorization/',
     groups:[
@@ -3406,6 +3410,7 @@ const repos = [
   {
     id:'programming', label:'Programming', color:'salmon', status:'live', updatedUntil:'2027-01-22',
     blurb:'What Python is up to while you wait',
+    scope:'Python’s bytecode, names, scope and data model, typing and concurrency, decorators, descriptors and metaclasses, then complexity, recursion, dynamic programming, graphs, bits, profiling and native code',
     url:'https://divine-benevolence.github.io/programming/',
     base:'https://divine-benevolence.github.io/programming/',
     groups:[
@@ -3459,6 +3464,7 @@ const repos = [
   {
     id:'machine-learning', label:'Machine Learning', color:'butter', status:'live', updatedUntil:'2027-01-23', newUntil:'2027-01-01',
     blurb:'Finding patterns, and proving you did not imagine them',
+    scope:'regression, classification, resampling, ridge and lasso, splines, trees, support vector machines and deep learning, then survival analysis, PCA, clustering and multiple testing, in the order of the ISLP textbook',
     url:'https://divine-benevolence.github.io/machine-learning/',
     base:'https://divine-benevolence.github.io/machine-learning/',
     groups:[
@@ -3497,6 +3503,7 @@ const repos = [
   {
     id:'math', label:'Mathematics', color:'teal', status:'live', updatedUntil:'2027-01-22',
     blurb:'Everything one plucked string can teach you',
+    scope:'differential equations, linear algebra, vector calculus, Fourier analysis, complex analysis, numerics, optimization, probability and statistics after Kreyszig, then the mathematics of AI from autodiff to diffusion',
     url:'https://divine-benevolence.github.io/math/',
     base:'https://divine-benevolence.github.io/math/chapters/',
     groups:[
@@ -3947,6 +3954,21 @@ const DRAWINGS = {
     '<path d="M6 6V38M72 6V38"/><path d="M6 22C20 0 25 0 39 22S58 44 72 22"/><path class="t" d="M6 22C20 44 25 44 39 22S58 0 72 22M6 22H72"/>'
 };
 
+/* ── the small round buttons in a card's top left corner ── */
+const TOOL_ICONS = {
+  plus: '<path d="M5 12H19"/><path class="up" d="M12 5V19"/>',
+  fact: '<path d="M8.6 9A3.5 3.5 0 1 1 13.8 12C12.6 12.8 12 13.5 12 15"/><path d="M12 18.9V19"/>',
+  go: '<path d="M7 17L17 7M8.5 7H17V15.5"/>'
+};
+function tool(tag, icon, tip, label) {
+  const b = el(tag, 'tool tool-' + icon);
+  if (tag === 'button') b.type = 'button';
+  b.title = tip;
+  b.setAttribute('aria-label', label);
+  b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + TOOL_ICONS[icon] + '</svg>';
+  return b;
+}
+
 /* ── live cards ── */
 const gridLive = document.getElementById('grid-live');
 
@@ -3958,17 +3980,22 @@ live.forEach(r => {
   card.style.setProperty('--card-fg', 'var(--t-' + r.color + ')');
   if (r.color === 'ink') card.style.setProperty('--card-border', 'var(--ink-border)');
 
-  const toggle = el('button', 'card-toggle');
-  toggle.type = 'button';
+  /* What a card can do, as three small buttons: the chapters, a fact, the
+     guide. Each has a larger twin for the pointer: the chapter count, the
+     card itself (assets/facts.js turns it over) and the drawing. The twins
+     stay out of the tab order, so a keyboard meets every action once. */
+  const news = isNew(r) ? ' (new guide)' : isUpdated(r) ? ' (updated guide)' : '';
+  const tools = el('div', 'card-tools');
+  const toggle = tool('button', 'plus', 'Chapters', 'Show the ' + scopeOf(r) + ' of ' + r.label + news);
   toggle.id = 'toggle-' + r.id;
   toggle.setAttribute('aria-expanded', 'false');
   toggle.setAttribute('aria-controls', 'panel-' + r.id);
-  toggle.appendChild(el('span', 'sr-only', 'Show the chapter index for ' + r.label + (isNew(r) ? ' (new guide)' : isUpdated(r) ? ' (updated guide)' : '')));
-  card.appendChild(toggle);
-
-  const sign = el('span', 'card-sign', '+');
-  sign.setAttribute('aria-hidden', 'true');
-  card.appendChild(sign);
+  const go = tool('a', 'go', 'Open the guide', 'Open the ' + r.label + ' site in a new tab');
+  go.href = r.url;
+  go.target = '_blank';
+  go.rel = 'noopener';
+  tools.append(toggle, tool('button', 'fact', 'An odd fact', 'Turn the ' + r.label + ' card over for an odd fact'), go);
+  card.appendChild(tools);
 
   const body = el('div', 'card-body');
   const title = el('h3', 'card-title', r.label);
@@ -3978,7 +4005,11 @@ live.forEach(r => {
   card.appendChild(body);
 
   const foot = el('div', 'card-foot');
-  foot.appendChild(el('span', 'card-badge', scopeOf(r)));
+  const badge = el('button', 'card-badge', scopeOf(r));
+  badge.type = 'button';
+  badge.tabIndex = -1;
+  badge.setAttribute('aria-hidden', 'true');
+  foot.appendChild(badge);
   const arrow = el('a', 'card-arrow', DRAWINGS[r.id] ? null : '→');
   if (DRAWINGS[r.id]) {
     arrow.classList.add('card-drawing');
@@ -3987,25 +4018,26 @@ live.forEach(r => {
   arrow.href = r.url;
   arrow.target = '_blank';
   arrow.rel = 'noopener';
-  arrow.setAttribute('aria-label', 'Open the ' + r.label + ' site in a new tab');
-  arrow.addEventListener('click', e => e.stopPropagation());
+  arrow.tabIndex = -1;
+  arrow.setAttribute('aria-hidden', 'true');
   foot.appendChild(arrow);
   card.appendChild(foot);
 
   if (isNew(r)) {
     card.classList.add('is-new');
     const flag = el('span', 'card-new', 'New');
-    flag.setAttribute('aria-hidden', 'true');   // the toggle's label already says "new guide"
+    flag.setAttribute('aria-hidden', 'true');   // the + button's label already says "new guide"
     card.appendChild(flag);
   }
   else if (isUpdated(r)) {
     card.classList.add('is-updated');
     const flag = el('span', 'card-new card-updated', 'Updated');
-    flag.setAttribute('aria-hidden', 'true');   // the toggle's label already says "updated guide"
+    flag.setAttribute('aria-hidden', 'true');   // the + button's label already says "updated guide"
     card.appendChild(flag);
   }
 
   toggle.addEventListener('click', () => toggleRepo(r.id));
+  badge.addEventListener('click', () => toggleRepo(r.id));
   gridLive.appendChild(card);
 });
 
@@ -4013,7 +4045,7 @@ live.forEach(r => {
    TITLE FITTING — a title never breaks inside a word.
 
      1. Every title in the grid is set at one shared size: the largest at
-        which each card's longest word fits beside the +/− sign, capped at
+        which each card's longest word fits capped at
         the design size (36px, or 32px on phones). Rows stay even.
      2. That shared size never drops below a floor (27px / 25px). A card
         whose longest word would need less than the floor is the outlier,
@@ -4025,7 +4057,7 @@ live.forEach(r => {
    its text contrast (the text has moved).
    ═══════════════════════════════════════════════════════════════════════ */
 const fitTitles = (function () {
-  const SIZE = { max: 36, floor: 27, maxNarrow: 32, floorNarrow: 25, signRoom: 28 };
+  const SIZE = { max: 36, floor: 27, maxNarrow: 32, floorNarrow: 25, signRoom: 0 };
   const narrow = window.matchMedia('(max-width: 600px)');
 
   /* Widths per pixel of font size: the title's longest word, and the whole
@@ -4190,9 +4222,10 @@ apps.forEach(a => {
   const body = el('div', 'card-body');
   const foot = el('div', 'app-foot');
   if (live) {
-    /* an arrow button in the top-right corner; the link stretches over the
-       whole card (see .app-open::after), so it is floated, not positioned */
-    const open = el('a', 'app-open app-open-icon', a.local ? '→' : '↗');
+    /* the link stretches over the whole card (see .app-open::after), so the
+       row of buttons is not positioned. The ? is for apps with facts. */
+    const open = tool('a', 'go', 'Open the app', '');
+    open.classList.add('app-open');
     open.href = a.url;
     if (a.local) {
       open.dataset.launch = '';
@@ -4202,7 +4235,9 @@ apps.forEach(a => {
       open.rel = 'noopener';
       open.setAttribute('aria-label', 'Open ' + a.label + ' in a new tab');
     }
-    body.appendChild(open);
+    const tools = el('div', 'card-tools');
+    tools.append(tool('button', 'fact', 'An odd fact', 'Turn the ' + a.label + ' card over for an odd fact'), open);
+    body.appendChild(tools);
   } else {
     foot.appendChild(el('span', 'app-soon', a.stage === 'dev' ? 'Coming soon' : ''));
   }
@@ -4537,6 +4572,8 @@ function buildPanel(r) {
       .map((sid, i) => ({ sid, i }))
       .filter(x => stops[x.sid] && stops[x.sid].repo === r.id) }))
     .filter(x => x.at.length);
+  if (r.scope) inner.appendChild(el('p', 'panel-scope', 'This interactive book covers ' + r.scope + '.'));
+
   if (onTracks.length) {
     const row = el('div', 'panel-paths');
     row.appendChild(el('span', 'panel-paths-label', 'On the pathways'));
@@ -4625,8 +4662,6 @@ function closePanel(returnFocus, immediate) {
   if (card) card.classList.remove('is-open');
   gridLive.classList.remove('has-open');
   if (toggle) toggle.setAttribute('aria-expanded', 'false');
-  const sign = card && card.querySelector('.card-sign');
-  if (sign) sign.textContent = '+';
 
   if (history.replaceState) history.replaceState(null, '', location.pathname + location.search);
 
@@ -4670,8 +4705,6 @@ function openRepo(id, scroll) {
   card.classList.add('is-open');
   gridLive.classList.add('has-open');
   toggle.setAttribute('aria-expanded', 'true');
-  const sign = card.querySelector('.card-sign');
-  if (sign) sign.textContent = '−';
 
   if (history.replaceState) history.replaceState(null, '', '#' + id);
 
@@ -5017,8 +5050,8 @@ const arrival = (() => {
   paint();
 }());
 </script>
-<script src="assets/card-art.js?v=5" defer></script>
-<script src="assets/facts.js" defer></script>
+<script src="assets/card-art.js?v=6" defer></script>
+<script src="assets/facts.js?v=2" defer></script>
 <script src="assets/search.js?v=2" defer></script>
 <script src="assets/warmth.js" defer></script>
 <script src="assets/footbar.js" defer></script>
