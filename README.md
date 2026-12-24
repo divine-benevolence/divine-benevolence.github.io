@@ -1341,7 +1341,7 @@ Chip design for ML engineers, from one switch up — pathway, RTL, SRAM, bit-exa
 
 `20` [Shifts & Scales: Dividing by Moving Wires](https://divine-benevolence.github.io/hardware/20_shift_and_scale) · `>>` and `>>>`, rounding with one adder, and why a power-of-two scale costs no gates  
 `21` [Build a Fixed-Point MAC Unit](https://divine-benevolence.github.io/hardware/21_mac_unit) · from spec and golden model to pipelined Verilog, checked on 907 vectors  
-`22` [Streaming Interfaces: Valid, Ready & AXI4-Stream](https://divine-benevolence.github.io/hardware/22_streaming_interfaces) · the handshake, backpressure, FIFOs and skid buffers  
+`22` [Streaming Interfaces & AXI4-Stream](https://divine-benevolence.github.io/hardware/22_streaming_interfaces) · the handshake, backpressure, FIFOs and skid buffers  
 `23` [Testbench, DUT & Test Vectors](https://divine-benevolence.github.io/hardware/23_testbench_dut_vectors) · the same vectors on Icarus, Verilator, a C model over DPI, and cocotb  
 `24` [The UVM Flow](https://divine-benevolence.github.io/hardware/24_uvm_flow) · sequences, agents, phases and the factory, as a complete bench in Python  
 `25` [From C to RTL: HLS, Refinement & SystemC](https://divine-benevolence.github.io/hardware/25_c_to_rtl_and_systemc) · let a tool schedule the C, or refine it by hand one level at a time
