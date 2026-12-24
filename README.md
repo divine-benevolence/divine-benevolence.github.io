@@ -1251,7 +1251,7 @@ The affine map to the accelerator — PTQ, QAT, GPTQ, AWQ, FP4, GGUF and kernels
 ---
 
 <details>
-<summary><kbd>HARDWARE ENGINEERING</kbd> &nbsp;·&nbsp; 42 chapters &nbsp;<a href="https://divine-benevolence.github.io/hardware/">↗</a></summary>
+<summary><kbd>HARDWARE ENGINEERING</kbd> &nbsp;·&nbsp; 48 chapters &nbsp;<a href="https://divine-benevolence.github.io/hardware/">↗</a></summary>
 <br>
 
 Chip design for ML engineers, from one switch up — pathway, RTL, SRAM, bit-exactness, CoWoS
@@ -1259,7 +1259,7 @@ Chip design for ML engineers, from one switch up — pathway, RTL, SRAM, bit-exa
 **Pathway · Start here**
 
 `S00` [The Big Picture](https://divine-benevolence.github.io/hardware/big_picture) · scroll from one PyTorch layer down to a transistor and back out to a packaged chip  
-`MAP` [The Pathway Map](https://divine-benevolence.github.io/hardware/pathway) · eighteen steps in six legs, and a concept map of all 155 ideas
+`MAP` [The Pathway Map](https://divine-benevolence.github.io/hardware/pathway) · eighteen steps in six legs, and a concept map of all 171 ideas
 
 **Pathway A · Switch to circuit**
 
@@ -1337,10 +1337,19 @@ Chip design for ML engineers, from one switch up — pathway, RTL, SRAM, bit-exa
 `18` [Beyond von Neumann: The Zoo](https://divine-benevolence.github.io/hardware/18_architecture_zoo) · systolic, spatial dataflow, CGRA, PIM, analog CIM, wafer-scale  
 `19` [Co-Design: Your Quantizer Is a Hardware Spec](https://divine-benevolence.github.io/hardware/19_codesign) · pricing every quantizer knob in gates, SRAM and cycles
 
+**Build & Verify a Block**
+
+`20` [Shifts & Scales: Dividing by Moving Wires](https://divine-benevolence.github.io/hardware/20_shift_and_scale) · `>>` and `>>>`, rounding with one adder, and why a power-of-two scale costs no gates  
+`21` [Build a Fixed-Point MAC Unit](https://divine-benevolence.github.io/hardware/21_mac_unit) · from spec and golden model to pipelined Verilog, checked on 907 vectors  
+`22` [Streaming Interfaces: Valid, Ready & AXI4-Stream](https://divine-benevolence.github.io/hardware/22_streaming_interfaces) · the handshake, backpressure, FIFOs and skid buffers  
+`23` [Testbench, DUT & Test Vectors](https://divine-benevolence.github.io/hardware/23_testbench_dut_vectors) · the same vectors on Icarus, Verilator, a C model over DPI, and cocotb  
+`24` [The UVM Flow](https://divine-benevolence.github.io/hardware/24_uvm_flow) · sequences, agents, phases and the factory, as a complete bench in Python  
+`25` [From C to RTL: HLS, Refinement & SystemC](https://divine-benevolence.github.io/hardware/25_c_to_rtl_and_systemc) · let a tool schedule the C, or refine it by hand one level at a time
+
 **Instruments**
 
-`P` [The Phrasebook](https://divine-benevolence.github.io/hardware/phrasebook) · 129 meeting terms, each with its nearest ML-world idea  
-`L` [The Bench](https://divine-benevolence.github.io/hardware/labs) · all eighteen interactive labs  
+`P` [The Phrasebook](https://divine-benevolence.github.io/hardware/phrasebook) · 171 meeting terms, each with its nearest ML-world idea  
+`L` [The Bench](https://divine-benevolence.github.io/hardware/labs) · all twenty-two interactive labs  
 `R` [Sources & Further Reading](https://divine-benevolence.github.io/hardware/sources) · every repository, book, paper and standard behind the guide
 
 </details>

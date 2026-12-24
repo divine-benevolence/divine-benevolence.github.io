@@ -2417,7 +2417,7 @@ const repos = [
     groups:[
       {name:'Pathway · Start here',chs:[
         {n:'S00',t:'The Big Picture',u:'big_picture',d:'scroll from one PyTorch layer down to a transistor and back out to a packaged chip'},
-        {n:'MAP',t:'The Pathway Map',u:'pathway',d:'eighteen steps in six legs, and a concept map of all 155 ideas'},
+        {n:'MAP',t:'The Pathway Map',u:'pathway',d:'eighteen steps in six legs, and a concept map of all 171 ideas'},
       ]},
       {name:'Pathway A · Switch to circuit',chs:[
         {n:'S01',t:'Switches: Bits, Transistors & Dies',u:'p01_switches',d:'what a bit physically is, CMOS, and what “5 nm” means'},
@@ -2482,9 +2482,17 @@ const repos = [
         {n:'18',t:'Beyond von Neumann: The Zoo',u:'18_architecture_zoo',d:'systolic, spatial dataflow, CGRA, PIM, analog CIM, wafer-scale'},
         {n:'19',t:'Co-Design: Your Quantizer Is a Hardware Spec',u:'19_codesign',d:'pricing every quantizer knob in gates, SRAM and cycles'},
       ]},
+      {name:'Build & Verify a Block',chs:[
+        {n:'20',t:'Shifts & Scales: Dividing by Moving Wires',u:'20_shift_and_scale',d:'>> and >>>, rounding with one adder, and why a power-of-two scale costs no gates'},
+        {n:'21',t:'Build a Fixed-Point MAC Unit',u:'21_mac_unit',d:'from spec and golden model to pipelined Verilog, checked on 907 vectors'},
+        {n:'22',t:'Streaming Interfaces: Valid, Ready & AXI4-Stream',u:'22_streaming_interfaces',d:'the handshake, backpressure, FIFOs and skid buffers'},
+        {n:'23',t:'Testbench, DUT & Test Vectors',u:'23_testbench_dut_vectors',d:'the same vectors on Icarus, Verilator, a C model over DPI, and cocotb'},
+        {n:'24',t:'The UVM Flow',u:'24_uvm_flow',d:'sequences, agents, phases and the factory, as a complete bench in Python'},
+        {n:'25',t:'From C to RTL: HLS, Refinement & SystemC',u:'25_c_to_rtl_and_systemc',d:'let a tool schedule the C, or refine it by hand one level at a time'},
+      ]},
       {name:'Instruments',chs:[
-        {n:'P',t:'The Phrasebook',u:'phrasebook',d:'129 meeting terms, each with its nearest ML-world idea'},
-        {n:'L',t:'The Bench',u:'labs',d:'all eighteen interactive labs'},
+        {n:'P',t:'The Phrasebook',u:'phrasebook',d:'171 meeting terms, each with its nearest ML-world idea'},
+        {n:'L',t:'The Bench',u:'labs',d:'all twenty-two interactive labs'},
         {n:'R',t:'Sources & Further Reading',u:'sources',d:'every repository, book, paper and standard behind the guide'},
       ]},
     ]
