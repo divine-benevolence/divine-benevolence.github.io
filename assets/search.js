@@ -245,7 +245,8 @@
 
   function blurb() {
     if (!data) return 'Loading the index…';
-    return 'Search ' + data.docs.length + ' chapters across ' + data.repos.length + ' guides — a word, a phrase, or a "quoted phrase" for exact matches only.';
+    const guides = data.repos.filter(r => r.kind !== 'apps').length;
+    return 'Search ' + data.docs.length + ' pages across ' + guides + ' guides and the apps — a word, a phrase, or a "quoted phrase" for exact matches only.';
   }
 
   function run() {
