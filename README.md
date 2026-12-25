@@ -466,7 +466,7 @@ Guess the next word. Repeat until it sounds like thinking
 `A` [History of Language Modelling](https://divine-benevolence.github.io/language-modelling/appendix_a_history) · from Shannon to 2026  
 `B` [Tokenization Deep Dive](https://divine-benevolence.github.io/language-modelling/appendix_b_tokenization) · BPE, byte-level BPE, Unigram — with a trainer  
 `C` [Model Config Reference](https://divine-benevolence.github.io/language-modelling/appendix_c_model_config) · every field of a modern config.json  
-`§` [Sources & Further Reading](https://divine-benevolence.github.io/language-modelling/sources) · 350 sources, with the chapters that use them
+`§` [Sources & Further Reading](https://divine-benevolence.github.io/language-modelling/sources) · 353 sources, with the chapters that use them
 
 </details>
 
@@ -1146,7 +1146,7 @@ Interview questions, slowed down until they make sense
 ---
 
 <details>
-<summary><kbd>EVALS</kbd> &nbsp;·&nbsp; 65 chapters &nbsp;<a href="https://divine-benevolence.github.io/evals/">↗</a></summary>
+<summary><kbd>EVALS</kbd> &nbsp;·&nbsp; 74 chapters &nbsp;<a href="https://divine-benevolence.github.io/evals/">↗</a></summary>
 <br>
 
 The exams we set for machines, and how they pass them
@@ -1156,7 +1156,7 @@ The exams we set for machines, and how they pass them
 **Start here**
 
 `BP` [The Big Picture](https://divine-benevolence.github.io/evals/big_picture) · the six phases of a model's life, the question each asks, the evals that answer it  
-`PT` [The Periodic Table of Evals](https://divine-benevolence.github.io/evals/periodic_table) · all 61 evals on one page, in 19 family columns coloured by phase  
+`PT` [The Periodic Table of Evals](https://divine-benevolence.github.io/evals/periodic_table) · all 70 evals on one page, in 23 family columns coloured by phase  
 `AN` [Anatomy of an Eval](https://divine-benevolence.github.io/evals/anatomy) · datasets, harnesses, graders and the metrics every eval card uses  
 `AA` [The AA Intelligence Index](https://divine-benevolence.github.io/evals/aa_index) · nine evals in four categories, and how the index moved from quizzes to agents  
 
@@ -1176,8 +1176,6 @@ The exams we set for machines, and how they pass them
 `08` [Global-MMLU-Lite](https://divine-benevolence.github.io/evals/evals/global-mmlu-lite) · knowledge across languages, with culturally sensitive and agnostic splits  
 `12` [MATH-500](https://divine-benevolence.github.io/evals/evals/math-500) · high-school competition maths with exact final answers  
 `18` [RULER](https://divine-benevolence.github.io/evals/evals/ruler) · retrieval and reasoning that still works deep into the context window  
-`20` [MMMU](https://divine-benevolence.github.io/evals/evals/mmmu) · expert-level reasoning over images  
-`21` [RealWorldQA](https://divine-benevolence.github.io/evals/evals/realworldqa) · basic real-world spatial understanding  
 
 **LLM evals · Post-training**
 
@@ -1189,7 +1187,6 @@ The exams we set for machines, and how they pass them
 `16` [LiveCodeBench](https://divine-benevolence.github.io/evals/evals/livecodebench) · algorithmic problem solving under hidden tests  
 `17` [SciCode](https://divine-benevolence.github.io/evals/evals/scicode) · turning scientific knowledge into correct numerical code  
 `19` [AA-LCR](https://divine-benevolence.github.io/evals/evals/aa-lcr) · finding and combining facts spread across several long documents  
-`22` [MMMU-Pro](https://divine-benevolence.github.io/evals/evals/mmmu-pro) · expert reasoning that truly needs the image  
 `23` [LMArena](https://divine-benevolence.github.io/evals/evals/lmarena) · which answer real users prefer, across everyday prompts  
 `24` [IFEval](https://divine-benevolence.github.io/evals/evals/ifeval) · obeying explicit, checkable format and content constraints  
 `25` [IFBench](https://divine-benevolence.github.io/evals/evals/ifbench) · following new, out-of-distribution output constraints  
@@ -1197,6 +1194,24 @@ The exams we set for machines, and how they pass them
 `27` [Humanity's Last Exam](https://divine-benevolence.github.io/evals/evals/hle) · expert-level closed-ended questions no model could answer at launch  
 `28` [CritPt](https://divine-benevolence.github.io/evals/evals/critpt) · solving full research problems in modern physics  
 `29` [HLE-Diamond](https://divine-benevolence.github.io/evals/evals/hle-diamond) · frontier academic reasoning and knowledge on vetted questions  
+
+**Multimodal evals**
+
+`20` [MMMU](https://divine-benevolence.github.io/evals/evals/mmmu) · expert-level reasoning over images  
+`21` [RealWorldQA](https://divine-benevolence.github.io/evals/evals/realworldqa) · basic real-world spatial understanding  
+`22` [MMMU-Pro](https://divine-benevolence.github.io/evals/evals/mmmu-pro) · expert reasoning that truly needs the image  
+`59` [Big Bench Audio](https://divine-benevolence.github.io/evals/evals/big-bench-audio) · reasoning on spoken input, for native audio and speech-to-speech models  
+`60` [Image Arena](https://divine-benevolence.github.io/evals/evals/image-arena) · human preference for generated images  
+`61` [LIBERO](https://divine-benevolence.github.io/evals/evals/libero) · following language instructions to manipulate objects  
+`62` [DocVQA](https://divine-benevolence.github.io/evals/evals/docvqa) · reading the answer off a scanned letter, form or table  
+`63` [Video-MME](https://divine-benevolence.github.io/evals/evals/video-mme) · following videos from 11 seconds to an hour  
+`64` [Video-MMMU](https://divine-benevolence.github.io/evals/evals/video-mmmu) · learning from a lecture, then answering something it never covered  
+`65` [ScreenSpot-Pro](https://divine-benevolence.github.io/evals/evals/screenspot-pro) · clicking the right small target in a 4K screenshot  
+`66` [VIALS-AA](https://divine-benevolence.github.io/evals/evals/vials-aa) · reading gels, maps and plots the way a lab scientist would  
+`67` [MKA](https://divine-benevolence.github.io/evals/evals/mka) · professional work whose key facts are in drawings and scans  
+`68` [ImageNet zero-shot](https://divine-benevolence.github.io/evals/evals/imagenet-zs) · naming photos without ever training on the labels  
+`69` [Word error rate](https://divine-benevolence.github.io/evals/evals/speech-wer) · the share of words a transcript got wrong  
+`70` [GenEval](https://divine-benevolence.github.io/evals/evals/geneval) · whether a generated image contains what the prompt asked for  
 
 **Agent evals · Tools & software**
 
@@ -1238,12 +1253,6 @@ The exams we set for machines, and how they pass them
 `56` [MAST](https://divine-benevolence.github.io/evals/evals/mast) · where and why multi-agent systems break  
 `57` [WideSearch](https://divine-benevolence.github.io/evals/evals/widesearch) · collecting many facts completely and correctly at scale  
 `58` [Vending-Bench Arena](https://divine-benevolence.github.io/evals/evals/vending-arena) · strategy and conduct when agents compete and trade with each other  
-
-**Superpowers**
-
-`59` [Big Bench Audio](https://divine-benevolence.github.io/evals/evals/big-bench-audio) · reasoning on spoken input, for native audio and speech-to-speech models  
-`60` [Image Arena](https://divine-benevolence.github.io/evals/evals/image-arena) · human preference for generated images  
-`61` [LIBERO](https://divine-benevolence.github.io/evals/evals/libero) · following language instructions to manipulate objects
 
 </details>
 

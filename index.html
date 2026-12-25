@@ -2575,7 +2575,7 @@ const repos = [
         {n:'A',t:'History of Language Modelling',u:'appendix_a_history',d:'from Shannon to 2026'},
         {n:'B',t:'Tokenization Deep Dive',u:'appendix_b_tokenization',d:'BPE, byte-level BPE, Unigram — with a trainer'},
         {n:'C',t:'Model Config Reference',u:'appendix_c_model_config',d:'every field of a modern config.json'},
-        {n:'§',t:'Sources & Further Reading',u:'sources',d:'350 sources, with the chapters that use them'},
+        {n:'§',t:'Sources & Further Reading',u:'sources',d:'353 sources, with the chapters that use them'},
       ]},
     ]
   },
@@ -3156,7 +3156,7 @@ const repos = [
     groups:[
       {name:'Start here',chs:[
         {n:'BP',t:'The Big Picture',u:'big_picture',d:'the six phases of a model\'s life, the question each asks, the evals that answer it'},
-        {n:'PT',t:'The Periodic Table of Evals',u:'periodic_table',d:'all 61 evals on one page, in 19 family columns coloured by phase'},
+        {n:'PT',t:'The Periodic Table of Evals',u:'periodic_table',d:'all 70 evals on one page, in 23 family columns coloured by phase'},
         {n:'AN',t:'Anatomy of an Eval',u:'anatomy',d:'datasets, harnesses, graders and the metrics every eval card uses'},
         {n:'AA',t:'The AA Intelligence Index',u:'aa_index',d:'nine evals in four categories, and how the index moved from quizzes to agents'},
       ]},
@@ -3174,8 +3174,6 @@ const repos = [
         {n:'08',t:'Global-MMLU-Lite',u:'evals/global-mmlu-lite',d:'knowledge across languages, with culturally sensitive and agnostic splits'},
         {n:'12',t:'MATH-500',u:'evals/math-500',d:'high-school competition maths with exact final answers'},
         {n:'18',t:'RULER',u:'evals/ruler',d:'retrieval and reasoning that still works deep into the context window'},
-        {n:'20',t:'MMMU',u:'evals/mmmu',d:'expert-level reasoning over images'},
-        {n:'21',t:'RealWorldQA',u:'evals/realworldqa',d:'basic real-world spatial understanding'},
       ]},
       {name:'LLM evals · Post-training',chs:[
         {n:'06',t:'GPQA Diamond',u:'evals/gpqa',d:'expert-level scientific reasoning that search does not solve'},
@@ -3186,7 +3184,6 @@ const repos = [
         {n:'16',t:'LiveCodeBench',u:'evals/livecodebench',d:'algorithmic problem solving under hidden tests'},
         {n:'17',t:'SciCode',u:'evals/scicode',d:'turning scientific knowledge into correct numerical code'},
         {n:'19',t:'AA-LCR',u:'evals/aa-lcr',d:'finding and combining facts spread across several long documents'},
-        {n:'22',t:'MMMU-Pro',u:'evals/mmmu-pro',d:'expert reasoning that truly needs the image'},
         {n:'23',t:'LMArena',u:'evals/lmarena',d:'which answer real users prefer, across everyday prompts'},
         {n:'24',t:'IFEval',u:'evals/ifeval',d:'obeying explicit, checkable format and content constraints'},
         {n:'25',t:'IFBench',u:'evals/ifbench',d:'following new, out-of-distribution output constraints'},
@@ -3194,6 +3191,23 @@ const repos = [
         {n:'27',t:'Humanity\'s Last Exam',u:'evals/hle',d:'expert-level closed-ended questions no model could answer at launch'},
         {n:'28',t:'CritPt',u:'evals/critpt',d:'solving full research problems in modern physics'},
         {n:'29',t:'HLE-Diamond',u:'evals/hle-diamond',d:'frontier academic reasoning and knowledge on vetted questions'},
+      ]},
+      {name:'Multimodal evals',chs:[
+        {n:'20',t:'MMMU',u:'evals/mmmu',d:'expert-level reasoning over images'},
+        {n:'21',t:'RealWorldQA',u:'evals/realworldqa',d:'basic real-world spatial understanding'},
+        {n:'22',t:'MMMU-Pro',u:'evals/mmmu-pro',d:'expert reasoning that truly needs the image'},
+        {n:'59',t:'Big Bench Audio',u:'evals/big-bench-audio',d:'reasoning on spoken input, for native audio and speech-to-speech models'},
+        {n:'60',t:'Image Arena',u:'evals/image-arena',d:'human preference for generated images'},
+        {n:'61',t:'LIBERO',u:'evals/libero',d:'following language instructions to manipulate objects'},
+        {n:'62',t:'DocVQA',u:'evals/docvqa',d:'reading the answer off a scanned letter, form or table'},
+        {n:'63',t:'Video-MME',u:'evals/video-mme',d:'following videos from 11 seconds to an hour'},
+        {n:'64',t:'Video-MMMU',u:'evals/video-mmmu',d:'learning from a lecture, then answering something it never covered'},
+        {n:'65',t:'ScreenSpot-Pro',u:'evals/screenspot-pro',d:'clicking the right small target in a 4K screenshot'},
+        {n:'66',t:'VIALS-AA',u:'evals/vials-aa',d:'reading gels, maps and plots the way a lab scientist would'},
+        {n:'67',t:'MKA',u:'evals/mka',d:'professional work whose key facts are in drawings and scans'},
+        {n:'68',t:'ImageNet zero-shot',u:'evals/imagenet-zs',d:'naming photos without ever training on the labels'},
+        {n:'69',t:'Word error rate',u:'evals/speech-wer',d:'the share of words a transcript got wrong'},
+        {n:'70',t:'GenEval',u:'evals/geneval',d:'whether a generated image contains what the prompt asked for'},
       ]},
       {name:'Agent evals · Tools & software',chs:[
         {n:'30',t:'BFCL',u:'evals/bfcl',d:'calling the right function with the right arguments — or none'},
@@ -3231,11 +3245,6 @@ const repos = [
         {n:'56',t:'MAST',u:'evals/mast',d:'where and why multi-agent systems break'},
         {n:'57',t:'WideSearch',u:'evals/widesearch',d:'collecting many facts completely and correctly at scale'},
         {n:'58',t:'Vending-Bench Arena',u:'evals/vending-arena',d:'strategy and conduct when agents compete and trade with each other'},
-      ]},
-      {name:'Superpowers',chs:[
-        {n:'59',t:'Big Bench Audio',u:'evals/big-bench-audio',d:'reasoning on spoken input, for native audio and speech-to-speech models'},
-        {n:'60',t:'Image Arena',u:'evals/image-arena',d:'human preference for generated images'},
-        {n:'61',t:'LIBERO',u:'evals/libero',d:'following language instructions to manipulate objects'},
       ]},
     ]
   },
