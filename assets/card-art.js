@@ -2,7 +2,7 @@
    CARD ART — generative artwork for the Knowledge Base cards.
 
    Every live card gets its own piece, drawn by one fragment shader that
-   knows twenty-three motifs. Each motif is a picture of its guide's subject:
+   knows twenty-eight motifs. Each motif is a picture of its guide's subject:
    attention as warped silk, Vision as an iris, Chips as an iridescent
    wafer, Quantization as a smooth field crushed into steps, Hardware as a die
    floorplan on blueprint paper, Training as a sweep of loss curves, and so on.
@@ -39,7 +39,8 @@
 
   const MOTIFS = ['silk', 'lens', 'chrome', 'trails', 'orbits', 'wafer', 'contour', 'stained',
                   'lattice', 'slabs', 'code', 'roc', 'dial', 'boxes', 'lanes', 'spiral',
-                  'steps', 'halftone', 'terrain', 'stream', 'floorplan', 'runs', 'gridworld'];
+                  'steps', 'halftone', 'terrain', 'stream', 'floorplan', 'runs', 'gridworld',
+                  'loom', 'lift', 'guilloche', 'aperture', 'parcels'];
 
   /* id → [motif, c0, c1, c2, c3, c4] */
   const GALLERY = {
@@ -66,6 +67,11 @@
     'math':               ['stream',   '#BFEDE6', '#0F6F72', '#1E9C9A', '#7FE0D3', '#F1FFFC'],
     'training':           ['runs',     '#ECE8FF', '#C4BAFF', '#7464E6', '#1B1450', '#F26B1D'],
     'reinforcement-learning': ['gridworld', '#FCEBDC', '#F4CDAE', '#D9774A', '#4A1E10', '#FF6A1F'],
+    'jax-essentials':     ['loom',     '#1D1250', '#3A23A6', '#6C52F0', '#FFD24D', '#F2EEFF'],
+    'export':             ['lift',     '#06251D', '#0D4A3B', '#1C7D62', '#EDBE47', '#EAF7F0'],
+    'security':           ['guilloche', '#FBE4EA', '#F3B8C8', '#A3204A', '#5E0F2B', '#FFF7F2'],
+    'computational-photography': ['aperture', '#0C0C0E', '#26262A', '#5B5B62', '#F4B63F', '#F3F3F0'],
+    'huggingface':        ['parcels',  '#FBE3A4', '#F2B52E', '#C98312', '#6A4210', '#FFF8E3'],
   };
 
   /* ───────────────────────────────────────────────────────── shaders ── */
@@ -783,6 +789,123 @@ vec3 m_gridworld(vec2 p, vec2 uv, float t){
   return mix(col, u_c3, stroke(length(q) - cs*.13, 1.4));
 }
 
+/* ── 23 loom · JAX Essentials ── a Jacquard weave: over or under, by a punched pattern
+   c0 gap · c1 warp · c2 warp light · c3 weft · c4 light */
+vec3 m_loom(vec2 p, vec2 uv, float t){
+  vec2 q = p*26.; vec2 cell = floor(q); vec2 f = fract(q) - .5;
+  float wave = sin(cell.x*.42 + u_seed*6.) + cos(cell.y*.5 - cell.x*.17);
+  float d = length((cell + .5)/26. - vec2(.2, -.24));
+  float on = step(.35, sin(d*34. - t*1.1)*.5 + .5)*step(d, .46);
+  float twill = step(mod(cell.x + cell.y, 4.), 1.5);
+  float over = mix(twill, on, step(d, .5));
+  over = mix(over, 0., smoothstep(.55, .1, zone));
+  float warp = smoothstep(.5, .36, abs(f.x)), weft = smoothstep(.5, .36, abs(f.y));
+  vec3 cw = mix(u_c1, u_c2, .5 + .5*cos(f.x*3.1) - .25 + .12*wave);
+  vec3 cf = mix(u_c3*.82, u_c3, .5 + .5*cos(f.y*3.1));
+  vec3 a = mix(mix(u_c0, cf, weft*.35), cw*(1. - .28*smoothstep(.3, .5, abs(f.y))), warp);
+  vec3 b = mix(mix(u_c0, cw, warp*.6), cf*(1. - .28*smoothstep(.3, .5, abs(f.x))), weft);
+  return mix(a, b, over);
+}
+
+/* ── 24 lift · Export ── floors of a building, and a lift on its way down
+   c0 shaft · c1 wall · c2 wall light · c3 lit window · c4 light */
+vec3 m_lift(vec2 p, vec2 uv, float t){
+  float n = 7.; float y = uv.y*n; float fl = floor(y); float fy = fract(y);
+  vec3 col = mix(u_c1, u_c2, .25 + .5*zone*(1. - uv.y*.6));
+  col = mix(col, u_c0, smoothstep(.06, .03, abs(fy - .02)));
+  vec2 w = vec2(p.x*13., fy); vec2 wc = vec2(floor(w.x), fl); vec2 wf = vec2(fract(w.x) - .5, fy - .52);
+  float win = fill(sdBox(wf*vec2(1., 1.5), vec2(.3, .32), .04));
+  float lit = step(.62, hash(wc + floor(t*.25 + hash(wc)*4.)*.37 + u_seed*9.));
+  float shaftX = .24; float inS = fill(abs(p.x - shaftX) - .095);
+  col = mix(col, mix(u_c0, u_c3, lit*.9), win*smoothstep(.12, .5, zone)*.85);
+  col = mix(col, u_c0, inS);
+  col = mix(col, u_c2, stroke(abs(p.x - shaftX) - .095, 1.5)*.8);
+  float s = t*.32; float k = floor(s), e = smoothstep(0., .55, fract(s)); float pos = mod(k, 2.*n - 2.); float a = pos < n - 1. ? pos : 2.*n - 2. - pos; float nx = mod(k + 1., 2.*n - 2.); float b = nx < n - 1. ? nx : 2.*n - 2. - nx;
+  float cy = (n - .5 - mix(a, b, e))/n - .5;
+  vec2 c = p - vec2(shaftX, cy);
+  col = mix(col, u_c2, inS*step(c.y, 2.)*step(0., c.y)*smoothstep(.006, .003, abs(abs(c.x) - .03)));
+  col = screen(col, u_c3*exp(-dot(c, c)*50.)*.5);
+  float cab = sdBox(c, vec2(.075, .058), .008);
+  col = mix(col, u_c3, fill(cab)); col = mix(col, u_c4, fill(sdBox(c, vec2(.06, .043), .004))*.75);
+  return mix(col, u_c0, smoothstep(.0045, .002, abs(c.x))*fill(cab));
+}
+
+/* ── 25 guilloche · Security ── the rosette of a banknote, drawn by turning envelopes
+   c0 paper · c1 tint · c2 ink · c3 dark ink · c4 light */
+vec3 m_guilloche(vec2 p, vec2 uv, float t){
+  vec3 col = mix(u_c4, u_c0, sat(uv.x*.6 + (1. - uv.y)*.6));
+  vec2 c = p - vec2(.22, -.26); float r = length(c), a = atan(c.y, c.x);
+  float bg = 0.;
+  for (int i = 0; i < 9; i++){ float fi = float(i); float y = .11*sin(p.x*9. + fi*.7 + t*.15 + u_seed*6.)*cos(p.x*3.1 - fi*.35) + (fi - 4.)*.012 + .3; bg += stroke(p.y - y, 1.)*.28; }
+  col = mix(col, u_c1, sat(bg));
+  float ink = 0.;
+  for (int i = 0; i < 14; i++){
+    float ph = float(i)/14.*TAU;
+    float R = .26 + .075*sin(a*12. + ph + t*.16)*cos(a*4. - ph*2. - t*.1);
+    float Q = .125 + .05*sin(a*18. - ph*2. - t*.2);
+    ink += stroke(r - R, 1.1)*.55 + stroke(r - Q, 1.)*.5;
+  }
+  col = mix(col, u_c1, smoothstep(.36, .1, r)*.55);
+  col = mix(col, mix(u_c2, u_c3, smoothstep(.3, .1, r)), sat(ink));
+  float body = min(length(c - vec2(0., .012)) - .022, max(abs(c.x) - .011 - max(-c.y, 0.)*.16, max(-c.y - .05, c.y)));
+  col = mix(col, u_c4, fill(r - .066)); col = mix(col, u_c3, stroke(r - .066, 2.));
+  return mix(col, u_c3, fill(body));
+}
+
+/* ── 26 aperture · Computational Photography ── six blades, and light becoming a picture
+   c0 dark · c1 blade · c2 blade edge · c3 flare · c4 light */
+vec3 m_aperture(vec2 p, vec2 uv, float t){
+  vec2 c = p - vec2(.21, -.25); float r = length(c), R = .33;
+  vec3 col = mix(u_c1, u_c0, sat(r*1.4 + .1));
+  vec2 g = floor(gl_FragCoord.xy/(5.*u_dpr)); float ph = hash(g + floor(t*5.)); 
+  col += u_c4*step(1. - .12*smoothstep(.2, 1., zone), ph)*.16;
+  float open = .11 + .055*sin(t*.55 + u_seed*6.);
+  float inside = 1e3, edge = 0.; float shade = 0.;
+  for (int i = 0; i < 6; i++){
+    float an = float(i)/6.*TAU + open*2.6; vec2 n = vec2(cos(an), sin(an)); float d = dot(c, n) - open;
+    inside = i == 0 ? d : max(inside, d);
+    vec2 tn = vec2(-n.y, n.x); float side = dot(c, tn);
+    if (d > 0. && side > -open*.58) { shade = .25 + .75*fract(float(i)*.37 + .2) ; edge = max(edge, stroke(d, 1.6)); }
+  }
+  float disc = fill(r - R);
+  vec3 blade = mix(u_c1, u_c2, shade*.7*(1. - r*1.3) + .1);
+  col = mix(col, blade, disc);
+  float hole = fill(inside);
+  vec3 spect = .5 + .5*cos(TAU*(vec3(0., .33, .67) + r*2.2 + atan(c.y, c.x)/TAU + t*.03));
+  vec3 light = mix(u_c4, mix(u_c3, spect, .45), sat(r/open));
+  col = mix(col, light, hole);
+  col = mix(col, u_c4, edge*disc*.45*(1. - hole));
+  col = mix(col, u_c2, stroke(r - R, 2.5)); col = mix(col, u_c0, stroke(r - R - .018, 5.)*.8);
+  return screen(col, u_c3*exp(-r*r*16.)*.32);
+}
+
+/* ── 27 parcels · Hugging Face ── stacked parcels, and now and then one is lifted
+   c0 ground · c1 lid · c2 side · c3 dark side · c4 tape */
+vec3 m_parcels(vec2 p, vec2 uv, float t){
+  float s = 5.2; vec2 q = (p + vec2(.03, .01))*s;
+  vec3 col = mix(u_c4, u_c0, sat(uv.x*.5 + (1. - uv.y)*.7));
+  for (int k = 0; k < 5; k++) for (int j = 0; j < 6; j++){
+    float row = floor(q.y*1.333) + 2. - float(k); float off = mod(row, 2.)*.866;
+    float cx = (floor((q.x - off)/1.732 + .5) + float(j == 0 ? 0 : j == 1 ? 1 : j == 2 ? -1 : 9))*1.732 + off; if (j > 2) continue;
+    vec2 id = vec2(cx, row); float h = hash(id*1.7 + u_seed*11.);
+    vec2 ctr = vec2(cx, row*.75); vec2 u = ctr/s; float z = smoothstep(0., 1., (u.x/(u_res.x/u_res.y) + .5)*.55 + (.5 - u.y)*.75 - .25);
+    if (h > z*1.5 - .12) continue;
+    float up = .2*pow(max(0., sin(t*.7 + h*40.)), 12.); vec2 d = q - ctr - vec2(0., up); d /= .47; 
+    vec2 e = vec2(d.x/.866, d.y);
+    float top = max(abs(e.x)*.5 + abs(e.y - .5) - .5, -9.);
+    float left = max(max(-e.x - 1., e.x), max(e.y - .5 - (e.x + 1.)*-.5 - .0, -(e.y + .5 + e.x*.5 + .5) + 0.));
+    left = max(max(-e.x - 1., e.x), max(e.y + e.x*.5, -(e.y + e.x*.5 + 1.)));
+    float right = max(max(e.x - 1., -e.x), max(e.y - e.x*.5, -(e.y - e.x*.5 + 1.)));
+    float w = fwidth(q.y)*3.; float a1 = smoothstep(w, -w*.2, top), a2 = smoothstep(w, -w*.2, left), a3 = smoothstep(w, -w*.2, right);
+    vec3 tone = mix(u_c1, u_c2, h*.35);
+    col = mix(col, tone*.86, a2); col = mix(col, mix(u_c2, u_c3, .25), a3); col = mix(col, tone, a1);
+    float tp = abs((e.y - .5) - e.x*.5*-1. - 0.); tp = abs((e.y - .5) + e.x*.5);
+    col = mix(col, u_c4, a1*step(tp, .13)*.9);
+    col = mix(col, u_c4, a3*step(abs(e.x - .5), .13)*step(-.42 + e.x*.5, e.y)*.8);
+  }
+  return col;
+}
+
 void main(){
   vec2 uv = v_uv;
   float a = u_res.x/u_res.y;
@@ -812,7 +935,12 @@ void main(){
   else if (u_motif == 19) col = m_stream(p, uv, t);
   else if (u_motif == 20) col = m_floorplan(p, uv, t);
   else if (u_motif == 21) col = m_runs(p, uv, t);
-  else                    col = m_gridworld(p, uv, t);
+  else if (u_motif == 22) col = m_gridworld(p, uv, t);
+  else if (u_motif == 23) col = m_loom(p, uv, t);
+  else if (u_motif == 24) col = m_lift(p, uv, t);
+  else if (u_motif == 25) col = m_guilloche(p, uv, t);
+  else if (u_motif == 26) col = m_aperture(p, uv, t);
+  else                    col = m_parcels(p, uv, t);
   /* a soft light that follows the pointer while the piece plays */
   vec2 md = vec2((uv.x - u_mouse.x)*a, uv.y - u_mouse.y);
   col = screen(col, u_c4*exp(-dot(md, md)*7.)*.18*u_hover);

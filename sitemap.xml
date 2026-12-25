@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <sitemap><loc>https://divine-benevolence.github.io/sitemap-home.xml</loc></sitemap>
+<sitemap><loc>https://divine-benevolence.github.io/computational-photography/sitemap.xml</loc></sitemap>
+<sitemap><loc>https://divine-benevolence.github.io/security/sitemap.xml</loc></sitemap>
+<sitemap><loc>https://divine-benevolence.github.io/export/sitemap.xml</loc></sitemap>
+<sitemap><loc>https://divine-benevolence.github.io/huggingface/sitemap.xml</loc></sitemap>
+<sitemap><loc>https://divine-benevolence.github.io/jax-essentials/sitemap.xml</loc></sitemap>
 <sitemap><loc>https://divine-benevolence.github.io/reinforcement-learning/sitemap.xml</loc></sitemap>
 <sitemap><loc>https://divine-benevolence.github.io/training/sitemap.xml</loc></sitemap>
 <sitemap><loc>https://divine-benevolence.github.io/quantization/sitemap.xml</loc></sitemap>

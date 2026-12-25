@@ -3,6 +3,11 @@ User-agent: *
 Allow: /
 
 Sitemap: https://divine-benevolence.github.io/sitemap.xml
+Sitemap: https://divine-benevolence.github.io/computational-photography/sitemap.xml
+Sitemap: https://divine-benevolence.github.io/security/sitemap.xml
+Sitemap: https://divine-benevolence.github.io/export/sitemap.xml
+Sitemap: https://divine-benevolence.github.io/huggingface/sitemap.xml
+Sitemap: https://divine-benevolence.github.io/jax-essentials/sitemap.xml
 Sitemap: https://divine-benevolence.github.io/reinforcement-learning/sitemap.xml
 Sitemap: https://divine-benevolence.github.io/training/sitemap.xml
 Sitemap: https://divine-benevolence.github.io/quantization/sitemap.xml

@@ -23,6 +23,276 @@ Karamjot Singh · GitHub: **divine-benevolence** (previously karam-nus)
 ## Knowledge Base
 
 <details>
+<summary><kbd>HUGGING FACE</kbd> &nbsp;·&nbsp; 23 chapters &nbsp;<a href="https://divine-benevolence.github.io/huggingface/">↗</a></summary>
+<br>
+
+Where the models live, and how to take one home
+
+*This interactive book covers the Hub, safetensors, Xet, licences and trust, then tokenizers, chat templates, loading and generating, datasets, Trainer, LoRA, TRL with DPO and GRPO, Accelerate, quantization, serving, Spaces and Jobs.*
+
+**Start here**
+
+`✦` [The Big Picture](https://divine-benevolence.github.io/huggingface/big_picture) · a parcel arrives, is opened, taught, shrunk and sent on  
+`▶` [The Film](https://divine-benevolence.github.io/huggingface/video) · a short film with a script of its own  
+`⊞` [The Periodic Table](https://divine-benevolence.github.io/huggingface/table) · every idea, tool and format on one page
+
+**The Hub**
+
+`01` [What the Hub is](https://divine-benevolence.github.io/huggingface/01_hub) · three million folders with a history, and one address for each  
+`02` [What is in the box](https://divine-benevolence.github.io/huggingface/02_files) · six files make a model. What each one decides  
+`03` [safetensors](https://divine-benevolence.github.io/huggingface/03_safetensors) · eight bytes, a list, and then only numbers  
+`04` [Moving large files](https://divine-benevolence.github.io/huggingface/04_moving) · cache, chunks, Xet and buckets. Why the second upload is so fast  
+`05` [Choosing and trusting](https://divine-benevolence.github.io/huggingface/05_trust) · cards, licences, gates, and code that comes along
+
+**Using models**
+
+`06` [Tokenizers](https://divine-benevolence.github.io/huggingface/06_tokenizers) · train one in a second and see what it learns  
+`07` [Chat templates](https://divine-benevolence.github.io/huggingface/07_chat) · a few lines of Jinja between you and a silent error  
+`08` [Loading a model](https://divine-benevolence.github.io/huggingface/08_models) · auto classes, dtype, device_map, and the code you should read  
+`09` [Generating](https://divine-benevolence.github.io/huggingface/09_generate) · pick, append, repeat. Temperature, cache, stopping, streaming  
+`10` [Pipelines, embeddings and pictures](https://divine-benevolence.github.io/huggingface/10_pipelines) · the other tasks, in three lines each
+
+**Data and training**
+
+`11` [Datasets](https://divine-benevolence.github.io/huggingface/11_datasets) · Arrow, map, streaming: a terabyte on a laptop  
+`12` [Trainer](https://divine-benevolence.github.io/huggingface/12_trainer) · from plain text to an assistant in seven seconds  
+`13` [LoRA with PEFT](https://divine-benevolence.github.io/huggingface/13_peft) · train a tenth of the weights, ship a small file  
+`14` [TRL: taste and reward](https://divine-benevolence.github.io/huggingface/14_trl) · SFT, DPO and GRPO on one model, and a run that fails  
+`15` [Accelerate and many devices](https://divine-benevolence.github.io/huggingface/15_accelerate) · the same loop on one processor or a hundred GPUs
+
+**Smaller, faster, outside**
+
+`16` [Quantization](https://divine-benevolence.github.io/huggingface/16_quantize) · how far the depot shrinks before it gives wrong prices  
+`17` [Serving](https://divine-benevolence.github.io/huggingface/17_serving) · your laptop, a rented GPU, or someone else's API  
+`18` [Spaces, Jobs and publishing](https://divine-benevolence.github.io/huggingface/18_publish) · a demo, a computer by the minute, and a card people can use
+
+**Reference**
+
+`A` [Which library for what](https://divine-benevolence.github.io/huggingface/a_which) · fourteen names and the question each one answers  
+`B` [Version 5: what changed](https://divine-benevolence.github.io/huggingface/b_v5) · old tutorials, new names, and how to translate them
+
+</details>
+
+---
+
+<details>
+<summary><kbd>JAX ESSENTIALS</kbd> &nbsp;·&nbsp; 23 chapters &nbsp;<a href="https://divine-benevolence.github.io/jax-essentials/">↗</a></summary>
+<br>
+
+Write the maths once and let the compiler sweat
+
+*This interactive book covers arrays, tracing, jit, grad, vmap, random keys, control flow and pytrees, then Flax NNX and Optax, debugging, XLA, precision, speed and memory, sharding, shard_map, your own kernels, and export.*
+
+**Start here**
+
+`✦` [The Big Picture](https://divine-benevolence.github.io/jax-essentials/big_picture) · one function in sixteen pictures  
+`▶` [The Film](https://divine-benevolence.github.io/jax-essentials/video) · a short film with a script of its own  
+`⊞` [The Periodic Table](https://divine-benevolence.github.io/jax-essentials/table) · every idea, tool and format on one page
+
+**One function**
+
+`01` [Arrays that never change](https://divine-benevolence.github.io/jax-essentials/01_arrays) · NumPy's interface, with one rule that everything else rests on  
+`02` [Tracing](https://divine-benevolence.github.io/jax-essentials/02_tracing) · JAX runs your function once, on shapes instead of numbers  
+`03` [jit](https://divine-benevolence.github.io/jax-essentials/03_jit) · compile once per shape, then skip Python  
+`04` [grad](https://divine-benevolence.github.io/jax-essentials/04_grad) · a function in, its derivative out, as another function  
+`05` [vmap](https://divine-benevolence.github.io/jax-essentials/05_vmap) · write it for one example, run it on a batch  
+`06` [Randomness](https://divine-benevolence.github.io/jax-essentials/06_random) · keys you hold in your hand, not a hidden state
+
+**A whole program**
+
+`07` [Control flow](https://divine-benevolence.github.io/jax-essentials/07_control_flow) · cond, scan and while_loop, and when plain Python is right  
+`08` [Pytrees](https://divine-benevolence.github.io/jax-essentials/08_pytrees) · nested containers of arrays, treated as one value  
+`09` [A training loop](https://divine-benevolence.github.io/jax-essentials/09_training) · one pure step function, from scratch  
+`10` [Flax NNX and Optax](https://divine-benevolence.github.io/jax-essentials/10_flax) · modules, optimizers and checkpoints on top of the same idea  
+`11` [Debugging](https://divine-benevolence.github.io/jax-essentials/11_debugging) · what the errors mean, and the switches that find NaNs
+
+**Down to the machine**
+
+`12` [XLA and StableHLO](https://divine-benevolence.github.io/jax-essentials/12_xla) · from jaxpr to fused machine code, one listing at a time  
+`13` [Precision](https://divine-benevolence.github.io/jax-essentials/13_precision) · bfloat16, FP8 and FP4, and an int8 matmul by hand  
+`14` [Speed and memory](https://divine-benevolence.github.io/jax-essentials/14_performance) · measure it properly, donate, rematerialize
+
+**Many devices**
+
+`15` [Sharding](https://divine-benevolence.github.io/jax-essentials/15_sharding) · say where an array lives. The compiler adds the messages  
+`16` [shard_map and collectives](https://divine-benevolence.github.io/jax-essentials/16_shard_map) · write the program of one device yourself  
+`17` [Your own kernels](https://divine-benevolence.github.io/jax-essentials/17_kernels) · Pallas and the foreign function interface  
+`18` [Export and serving](https://divine-benevolence.github.io/jax-essentials/18_export) · a StableHLO file that outlives your Python
+
+**Reference**
+
+`A` [Coming from PyTorch](https://divine-benevolence.github.io/jax-essentials/a_from_pytorch) · the same twelve tasks, side by side  
+`B` [What changed lately](https://divine-benevolence.github.io/jax-essentials/b_versions) · JAX 0.8 to 0.12, and which tutorials are out of date
+
+</details>
+
+---
+
+<details>
+<summary><kbd>EXPORT</kbd> &nbsp;·&nbsp; 23 chapters &nbsp;<a href="https://divine-benevolence.github.io/export/">↗</a></summary>
+<br>
+
+Getting a model out of Python alive
+
+*This interactive book covers torch.export, operators and decompositions, dynamic shapes, MLIR and StableHLO, graph passes, quantized graphs and memory planning, then ONNX, TensorRT, OpenVINO, ExecuTorch, Core AI, LiteRT and AOTInductor, and proving that the result is still right.*
+
+**Start here**
+
+`✦` [The Big Picture](https://divine-benevolence.github.io/export/big_picture) · from a Python program on the top floor down to machine code  
+`▶` [The Film](https://divine-benevolence.github.io/export/video) · a short film with a script of its own  
+`⊞` [The Periodic Table](https://divine-benevolence.github.io/export/table) · every idea, tool and format on one page
+
+**Getting in**
+
+`01` [Why lower a model](https://divine-benevolence.github.io/export/01_why_lower) · Python is a fine place to design a model and a poor place to run it  
+`02` [Capturing a graph](https://divine-benevolence.github.io/export/02_capture) · trace, script, export: what each one saw, and which is left  
+`03` [Reading an exported program](https://divine-benevolence.github.io/export/03_exported_program) · graph, signature, constraints. Every line has a job  
+`04` [When export fails](https://divine-benevolence.github.io/export/04_when_it_fails) · six reasons, and the small rewrite for each  
+`05` [Dynamic shapes](https://divine-benevolence.github.io/export/05_dynamic_shapes) · which sizes may change, and who promises it
+
+**Going down**
+
+`06` [Operators and decompositions](https://divine-benevolence.github.io/export/06_decompositions) · two thousand operators above, two hundred below  
+`07` [MLIR and StableHLO](https://divine-benevolence.github.io/export/07_mlir) · one infrastructure, many languages, one step at a time  
+`08` [Rewriting the graph](https://divine-benevolence.github.io/export/08_graph_passes) · fold, fuse, delete. Then write a pass of your own  
+`09` [Quantized graphs](https://divine-benevolence.github.io/export/09_quantized_graphs) · q and DQ are promises. The backend has to keep them  
+`10` [Memory and layout](https://divine-benevolence.github.io/export/10_memory) · every buffer gets an address before anything runs  
+`11` [Down to machine code](https://divine-benevolence.github.io/export/11_codegen) · loops, vectors, and the kernel library that beats both
+
+**Landing**
+
+`12` [ONNX and ONNX Runtime](https://divine-benevolence.github.io/export/12_onnx) · the common file format, and the runtime that reads it  
+`13` [TensorRT](https://divine-benevolence.github.io/export/13_tensorrt) · the last bit of speed on an NVIDIA card  
+`14` [ExecuTorch](https://divine-benevolence.github.io/export/14_executorch) · PyTorch without PyTorch, on phones and smaller  
+`15` [Core ML, OpenVINO, LiteRT](https://divine-benevolence.github.io/export/15_vendor_runtimes) · three vendors, one net, three answers  
+`16` [Language models](https://divine-benevolence.github.io/export/16_llms) · why an LLM is rarely exported as one graph
+
+**Trust**
+
+`17` [Is it still the same model?](https://divine-benevolence.github.io/export/17_parity) · compare numbers, then layers, then decisions  
+`18` [Shipping it](https://divine-benevolence.github.io/export/18_shipping) · versions, signatures, tests, and a way back
+
+**Reference**
+
+`A` [Which route?](https://divine-benevolence.github.io/export/a_which_route) · from where you are to where it must run  
+`B` [Error messages](https://divine-benevolence.github.io/export/b_errors) · what they say and what they mean
+
+</details>
+
+---
+
+<details>
+<summary><kbd>SECURITY</kbd> &nbsp;·&nbsp; 25 chapters &nbsp;<a href="https://divine-benevolence.github.io/security/">↗</a></summary>
+<br>
+
+Six attacks, eight switches, and a checklist for this afternoon
+
+*This interactive book covers threat modelling, hashes, encryption, TLS, passkeys, permissions, networks, web and containers, secrets and the supply chain, then model files, attacks on models, prompt injection, privacy, detection and incident response.*
+
+**Start here**
+
+`✦` [The Big Picture](https://divine-benevolence.github.io/security/big_picture) · one request to an assistant, and a dozen borders on the way  
+`▶` [The Film](https://divine-benevolence.github.io/security/video) · a short film with a script of its own  
+`⊞` [The Periodic Table](https://divine-benevolence.github.io/security/table) · every idea, tool and format on one page
+
+**Think first**
+
+`01` [What are you protecting?](https://divine-benevolence.github.io/security/01_what_to_protect) · not computers. Three properties of the things on them  
+`02` [Threat modelling](https://divine-benevolence.github.io/security/02_threat_modelling) · four questions and one drawing, before the first line of code  
+`03` [How attacks unfold](https://divine-benevolence.github.io/security/03_how_attacks_unfold) · a chain of ordinary steps, and a chance to break it at each
+
+**Locks and keys**
+
+`04` [Hashes and randomness](https://divine-benevolence.github.io/security/04_hashes) · fingerprints for data, and dice that nobody can predict  
+`05` [Encryption](https://divine-benevolence.github.io/security/05_encryption) · one key, one nonce, one tag. Never your own invention  
+`06` [Public keys and signatures](https://divine-benevolence.github.io/security/06_public_keys) · how strangers agree on a secret, also after quantum computers  
+`07` [TLS](https://divine-benevolence.github.io/security/07_tls) · what happens before the padlock appears  
+`08` [Passwords and passkeys](https://divine-benevolence.github.io/security/08_identity) · who are you? Three ways to prove it, and the one to prefer  
+`09` [Permissions](https://divine-benevolence.github.io/security/09_permissions) · what may you do? As little as possible, checked every time
+
+**The building**
+
+`10` [Networks](https://divine-benevolence.github.io/security/10_networks) · fewer doors, and no trust in the corridor  
+`11` [Web applications and APIs](https://divine-benevolence.github.io/security/11_web) · data that turns into commands, and how to stop it  
+`12` [Hosts and containers](https://divine-benevolence.github.io/security/12_containers) · small images, no root, and nothing more than needed  
+`13` [Secrets](https://divine-benevolence.github.io/security/13_secrets) · where keys leak, and how not to have any  
+`14` [The supply chain](https://divine-benevolence.github.io/security/14_supply_chain) · you run thousands of lines from people you have never met
+
+**Machine learning**
+
+`15` [Model files](https://divine-benevolence.github.io/security/15_model_files) · some of them are programs. Know which  
+`16` [Attacks on models](https://divine-benevolence.github.io/security/16_attacks_on_models) · fool it, poison it, copy it, question it. Measured on a small net  
+`17` [Prompt injection and agents](https://divine-benevolence.github.io/security/17_prompt_injection) · the model will be fooled. Build so that it does not matter  
+`18` [Privacy](https://divine-benevolence.github.io/security/18_privacy) · what a model remembers, and how to limit it with a proof
+
+**The bad day**
+
+`19` [Noticing](https://divine-benevolence.github.io/security/19_noticing) · logs, rare events, and the arithmetic of false alarms  
+`20` [Responding](https://divine-benevolence.github.io/security/20_responding) · six phases, decided before you need them
+
+**Reference**
+
+`A` [Checklist for an ML service](https://divine-benevolence.github.io/security/a_checklist) · forty points, sorted by what they cost and what they save  
+`B` [Names, scores and laws](https://divine-benevolence.github.io/security/b_names) · CVE, CVSS, KEV, OWASP, ATLAS, CRA. What each is for
+
+</details>
+
+---
+
+<details>
+<summary><kbd>COMPUTATIONAL PHOTOGRAPHY</kbd> &nbsp;·&nbsp; 23 chapters &nbsp;<a href="https://divine-benevolence.github.io/computational-photography/">↗</a></summary>
+<br>
+
+A lens the size of a pea, and a great deal of arithmetic
+
+*This interactive book covers photons, sensors, demosaicing, colour and tone, then burst merging, HDR, night mode, multi-frame zoom, portrait blur and panoramas, denoising and deblurring, networks on eight bits, generated detail, image quality, gain maps and signatures.*
+
+**Start here**
+
+`✦` [The Big Picture](https://divine-benevolence.github.io/computational-photography/big_picture) · one press of the button, sixteen pictures, less than a second  
+`▶` [The Film](https://divine-benevolence.github.io/computational-photography/video) · a short film with a script of its own  
+`⊞` [The Periodic Table](https://divine-benevolence.github.io/computational-photography/table) · every idea, tool and format on one page
+
+**Light into numbers**
+
+`01` [What a camera measures](https://divine-benevolence.github.io/computational-photography/01_light) · photons, counted. The noise comes free with the light  
+`02` [The sensor](https://divine-benevolence.github.io/computational-photography/02_sensor) · wells, read noise, ISO, and why small pixels are not so bad  
+`03` [Colour from a mosaic](https://divine-benevolence.github.io/computational-photography/03_demosaic) · two thirds of all colour values in a photo are invented  
+`04` [The pipeline](https://divine-benevolence.github.io/computational-photography/04_pipeline) · from raw numbers to a picture in eight steps  
+`05` [White balance and colour](https://divine-benevolence.github.io/computational-photography/05_color) · your eye corrects the light. The camera has to guess it  
+`06` [Tone](https://divine-benevolence.github.io/computational-photography/06_tone) · fourteen stops of light on a screen that shows eight
+
+**Many frames, one photo**
+
+`07` [Align and merge](https://divine-benevolence.github.io/computational-photography/07_burst) · eight noisy frames are worth a lens twice as wide, and more  
+`08` [High dynamic range](https://divine-benevolence.github.io/computational-photography/08_hdr) · the window and the room, both  
+`09` [Night](https://divine-benevolence.github.io/computational-photography/09_night) · long exposures without a tripod  
+`10` [Zoom and super-resolution](https://divine-benevolence.github.io/computational-photography/10_superres) · a trembling hand carries information  
+`11` [Depth and portrait blur](https://divine-benevolence.github.io/computational-photography/11_depth) · a large lens, imitated with arithmetic  
+`12` [Panoramas](https://divine-benevolence.github.io/computational-photography/12_panorama) · find the same corner twice, then bend the plane
+
+**Repair and learn**
+
+`13` [Denoising](https://divine-benevolence.github.io/computational-photography/13_denoise) · average what belongs together. The question is what does  
+`14` [Sharpening and deblurring](https://divine-benevolence.github.io/computational-photography/14_deblur) · undoing a blur, and why it amplifies everything else  
+`15` [Networks in the camera](https://divine-benevolence.github.io/computational-photography/15_learned) · what they do better, on 33 milliseconds and two watts  
+`16` [When the camera imagines](https://divine-benevolence.github.io/computational-photography/16_generative) · between restoring and inventing runs a line. Where?
+
+**Judge and deliver**
+
+`17` [Measuring quality](https://divine-benevolence.github.io/computational-photography/17_quality) · numbers that agree with eyes, and numbers that do not  
+`18` [Files and proof](https://divine-benevolence.github.io/computational-photography/18_files) · JPEG to gain maps, and a signature for what is real
+
+**Reference**
+
+`A` [Numbers worth knowing](https://divine-benevolence.github.io/computational-photography/a_numbers) · stops, f-numbers, pixel sizes, electrons, milliseconds  
+`B` [The whole camera in one file](https://divine-benevolence.github.io/computational-photography/b_camera) · seventy lines that turn light into a photograph
+
+</details>
+
+---
+
+<details>
 <summary><kbd>LANGUAGE MODELLING</kbd> &nbsp;·&nbsp; 45 chapters &nbsp;<a href="https://divine-benevolence.github.io/language-modelling/">↗</a></summary>
 <br>
 
@@ -1719,10 +1989,7 @@ Learning by treats, and what happens when the treat is all that matters
 
 ## In Progress
 
-- **HuggingFace** · Where the models live, and how to take one home
-- **JAX Essentials** · Write the maths once and let the compiler sweat
 - **Networking** · Getting machines to talk, then to talk faster
-- **Export** · Getting a model out of Python alive
 - **Arithmetics** · How computers count, and where they slip
 - **Apple** · Machine learning on the Mac and the phone
 - **Books** · Books 101

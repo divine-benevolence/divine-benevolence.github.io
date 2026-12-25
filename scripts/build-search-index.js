@@ -139,6 +139,7 @@ const DATA = [
   [/^labs$/, ['labs']],
   [/^sources$/, ['sources']],
   [/^workflows$/, ['workflows']],
+  [/^table$/, ['elements']],
   [/^problems$/, ['problems']],
   [/^runbook$/, ['recipes']],
   [/^(techniques|atlas)$/, ['techniques']],
@@ -183,6 +184,23 @@ function readYaml(files) {
   yamlFailed = true;
   console.log('::warning::no YAML parser found; pages built from _data have only their own text in the search index');
   return {};
+}
+
+/* Newer guides keep the end of a page in its front matter: `sum` (In short), `quiz` (Check yourself), `ten` and `try`
+   (Told to a ten-year-old). fms: [doc, front matter] → these become sections of the doc. */
+function frontSections(fms) {
+  if (!fms.length) return;
+  const tmp = fs.mkdtempSync(path.join(require('os').tmpdir(), 'fm-'));
+  const files = fms.map(([, fm], i) => { const f = path.join(tmp, i + '.yml'); fs.writeFileSync(f, fm); return f; });
+  const y = readYaml(files);
+  fms.forEach(([doc], i) => {
+    const d = y[files[i]]; if (!d) return;
+    if (d.dek && !doc.s.some(s => s.x.includes(clean(String(d.dek)).slice(0, 60)))) doc.s.unshift({ h: '', x: clean(String(d.dek)) });
+    for (const [h, v] of [['In short', d.sum], ['Check yourself', d.quiz], ['Told to a ten-year-old', [d.ten, d.try].filter(Boolean)]]) {
+      const x = v ? textOf(v) : ''; if (x) doc.s.push({ h, x });
+    }
+  });
+  fs.rmSync(tmp, { recursive: true, force: true });
 }
 
 /* every piece of text inside a value, in order */
@@ -258,7 +276,7 @@ repos.forEach(r => {
   const chs = (r.groups || []).flatMap(g => g.chs).filter(c => c.u);
   let n = 0;
   if (chs.length) {
-    const fromData = [];                       // [doc, its data files]
+    const fromData = [], fms = [];             // [doc, its data files], [doc, its front matter]
     const add = (num, title, u, src) => {
       const text = fs.readFileSync(src, 'utf8');
       const doc = { r: ri, n: num, t: title, u, s: toSections(text, /\.html$/.test(src)) };
@@ -266,6 +284,7 @@ repos.forEach(r => {
       if (about && !field(fm, 'eval') && doc.s.reduce((a, s) => a + s.x.length, 0) < 1500) doc.s.unshift({ h: clean(title), x: about });
       const files = dataFiles(dir, path.relative(dir, src).replace(/\.\w+$/, ''), fm);
       if (files.length) fromData.push([doc, files]);
+      if (/^(sum|quiz|ten):/m.test(fm)) fms.push([doc, fm]);
       index.docs.push(doc);
       n++;
       return doc;
@@ -302,6 +321,7 @@ repos.forEach(r => {
       doc.s.push(...(card ? evalSections(yaml[f]) : dataSections(yaml[f])));
     }
     for (const [doc] of fromData) doc.s = doc.s.filter(s => s.x || s.h);
+    frontSections(fms);
   } else {
     for (const src of walkMd(dir)) {
       const rel = path.relative(dir, src).replace(/\\/g, '/');

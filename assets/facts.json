@@ -298,5 +298,65 @@
   ["Your body can make vitamin B3 by itself, out of a piece of protein.", "", "also makes it from tryptophan"],
   ["Below about 130 g of carbohydrate a day, your brain starts to run on a different fuel.", "", "brain relies on ketones"],
   ["The coach in Mojo is not a video. All 69 exercises are worked out live, joint by joint.", "", "69"]
+],
+"jax-essentials": [
+  ["Ask JAX for the tenth element of an array of three and it does not complain. It hands you the last one.", "01_arrays", "clamped to the last element"],
+  ["A print inside a compiled JAX function prints once, on the first call, and never again.", "02_tracing", "Python side effects happen while tracing, once"],
+  ["JAX runs your function a single time, and with no numbers in it at all, only shapes.", "02_tracing", "hold no numbers"],
+  ["The same training step took 6.7 milliseconds operation by operation and 0.14 compiled.", "03_jit", "0.14 ms compiled"],
+  ["Ask the same key twice and JAX gives you the same “random” numbers. Not similar ones. The same.", "06_random", "identical, not merely similar"],
+  ["A Python loop of 1,000 rounds becomes 1,000 copies of its body inside the compiled program.", "07_control_flow", "1,000 rounds become 1,000 copies"],
+  ["By default JAX takes three quarters of the graphics memory before it has computed anything.", "14_performance", "75 percent by default"],
+  ["Four kinds of JAX bugs never raise an error. Each of them has a switch that makes it speak.", "11_debugging", "The silent four"],
+  ["One change of a letter in a sharding spec turns data parallelism into tensor parallelism. The program stays the same.", "15_sharding", "are the same program with different"],
+  ["On Christmas Day 2026 the newest Flax and the newest JAX could not be imported together. They were four days apart.", "10_flax", "does not import on JAX 0.12.2"]
+],
+"export": [
+  ["In December 2026 PyTorch deleted TorchScript. A file saved the old way now needs an older PyTorch to open it.", "02_capture", "TorchScript is gone"],
+  ["PyTorch has 2,172 variants of its operators. A backend only has to know 189 of them.", "06_decompositions", "2,172 variants"],
+  ["The compiler turned a multiplication by two into an addition. It is cheaper to add a number to itself.", "11_codegen", "became an addition"],
+  ["Rounding a very small net to 8 bits made it slower. Always measure.", "09_quantized_graphs", "a third smaller and the model slower"],
+  ["A .pt2 file is a ZIP archive. Rename it and look inside.", "03_exported_program", "ZIP archive"],
+  ["A model needs 24.9 KB for its intermediate results and fits into 14.3, because some of them never meet.", "10_memory", "gets by with a block of 14.3 KB"],
+  ["TensorRT does not calculate which kernel is fastest. It tries them on the card and takes the time.", "13_tensorrt", "chooses kernels by measuring"],
+  ["A model can lose a whole layer without any loss: batch normalization folds into the convolution before it.", "08_graph_passes", "removes a whole layer for free"],
+  ["Most models that go wrong after export are right. The picture was resized differently.", "17_parity", "Most differences come from preprocessing"],
+  ["Export with a batch of two, and the model may insist on a batch of two for ever.", "05_dynamic_shapes", "a batch of 2 forever"]
+],
+"security": [
+  ["Most attackers have nothing against you. They try every door on the internet and take the open ones.", "01_what_to_protect", "try every door on the internet"],
+  ["Change one bit of a file and about half of the bits of its SHA-256 hash flip.", "04_hashes", "changes completely when one bit changes"],
+  ["Two people can agree on a secret in front of everybody, and nobody who listened knows it.", "06_public_keys", "gives two parties a shared secret"],
+  ["From 2029 a website certificate will last 47 days. People will not be able to renew them by hand any more.", "07_tls", "47 days"],
+  ["A password in a public repository for one second counts as stolen. Bots read faster than you can delete.", "13_secrets", "it is stolen"],
+  ["The median company needed 43 days to install an important update. Attackers needed less.", "12_containers", "43 days in 2025"],
+  ["A passkey cannot be typed into a false website, because there is nothing to type.", "08_identity", "it does not work on a false site"],
+  ["Two percent of doctored training examples were enough to plant a secret trigger in a neural net.", "16_attacks_on_models", "2 percent of prepared training examples"],
+  ["The cheapest burglar alarm is a fake password that nobody has a reason to touch.", "19_noticing", "bait that nobody has a reason to touch"],
+  ["Loading some model files means running a program written by a stranger.", "15_model_files", "is a small programming language"]
+],
+"computational-photography": [
+  ["Two thirds of all the colour values in your photos were never measured. The camera worked them out.", "03_demosaic", "Two thirds of all the values"],
+  ["Night photos take their time: up to fifteen looks of a third of a second, laid on top of each other.", "09_night", "15 frames of a third of a second"],
+  ["When you press the button by day, the photo has already been taken.", "07_burst", "takes the ones from just before"],
+  ["A trembling hand makes zoomed pictures sharper. On a tripod, phones shake the lens on purpose.", "10_superres", "move the lens or the sensor slightly on purpose"],
+  ["A higher ISO does not make the sensor more sensitive. It turns up the volume, noise included.", "01_light", "amplifies what was collected"],
+  ["Even a perfect camera makes noisy pictures in the dark. The grain is in the light itself.", "01_light", "What you see is light itself"],
+  ["In 2023 a phone put craters on a photo of the moon that had been blurred on purpose.", "16_generative", "photographed a deliberately blurred moon"],
+  ["JPEG has been quantizing pictures since 1992, long before anybody did it to neural networks.", "18_files", "It is quantization, from 1992"],
+  ["The “one inch” sensor in a camera measures no inch anywhere.", "a_numbers", "measure nothing on the sensor itself"],
+  ["A denoising filter from 2005 beat our small neural network. Size and data matter more than being a network.", "15_learned", "A filter from 2005 is slightly ahead"]
+],
+"huggingface": [
+  ["Train DPO for thirty steps and a chatty model stops chatting: from half of its answers to almost none.", "14_trl", "from 49% of the answers"],
+  ["One wrong number in a config file, and a model quotes 16 euros instead of 10. No error, a flawless sentence.", "02_files", "the price is wrong"],
+  ["Insert eight bytes at the front of a file: cut one way, everything is uploaded again. Cut another way, one piece.", "04_moving", "only one content-defined chunk"],
+  ["A model of a hundred gigabytes and one of a megabyte consist of the same six files.", "02_files", "Six files are enough"],
+  ["safetensors fits into one sentence: eight bytes, a list, and then only numbers.", "03_safetensors", "after that come only numbers"],
+  ["Without its chat template our model went from 100% right to 0%, and never said a word about it.", "07_chat", "with the template 100% right, without it 0%"],
+  ["At four bits every price is right. At two bits nearly all are wrong. In between there is no slope but an edge.", "16_quantize", "There is no slope but an edge"],
+  ["A tokenizer that has never seen Japanese can still encode it, byte by byte.", "06_tokenizers", "at the bottom lie the 256 bytes"],
+  ["You can build a model with eight billion weights on a small laptop, as long as it is on the “meta” device.", "15_accelerate", "without a single weight existing"],
+  ["An error in an old tutorial is usually not an error. It was written for version 4.", "b_v5", "Most tutorials on the web were written for version 4"]
 ]
 }

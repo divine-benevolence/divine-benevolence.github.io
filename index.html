@@ -1986,9 +1986,9 @@ html[data-theme="dark"] .swatches label { background: var(--acc-d); }
     </div>
     <!-- updates:start (written by scripts/build-feeds.js from assets/updates.json) -->
     <ol class="new-list">
-      <li><time datetime="2026-12-23">23 December</time><a href="/language-modelling/big_picture.html"><span class="new-dot" style="background:var(--c-mint)"></span><b>One word at every size</b><span class="new-text">Fall from a library into one switch inside a language model, and climb back out through attention, training and chips. New: a Big Picture, a summary for a ten-year-old in every chapter, and four more themes.</span></a></li>
-      <li><time datetime="2026-12-23">23 December</time><a href="/training/big_picture.html"><span class="new-dot" style="background:var(--c-periwinkle)"></span><b>A real training run, from the first guess on</b><span class="new-text">A small model reads this guide for 3,000 steps, crashes, resumes and is taught to answer. New: a Big Picture from recorded numbers, and a summary for a ten-year-old in every chapter.</span></a></li>
-      <li><time datetime="2026-12-23">23 December</time><a href="/code/big_picture.html"><span class="new-dot" style="background:var(--c-sand)"></span><b>Big Pictures for four more guides</b><span class="new-text">Agents, Machine Learning, Object Detection and Code now open with one drawing that explains the whole subject, and every chapter ends with a summary for a ten-year-old and something to try.</span></a></li>
+      <li><time datetime="2026-12-25">25 December</time><a href="/computational-photography/"><span class="new-dot" style="background:var(--c-ink)"></span><b>A small lens, and a great deal of arithmetic</b><span class="new-text">How a phone makes a photo from a handful of photons. One still life was rendered as pure light, so every algorithm in 18 chapters gets a true score: bursts, night, HDR, zoom, portrait blur, networks and forged detail.</span></a></li>
+      <li><time datetime="2026-12-25">25 December</time><a href="/huggingface/"><span class="new-dot" style="background:var(--c-butter)"></span><b>Open the box</b><span class="new-text">A model of one megabyte that works at a parcel depot is opened, trained, taught by reward, shrunk and served. 18 chapters, every example run, and one training run that fails on purpose.</span></a></li>
+      <li><time datetime="2026-12-25">25 December</time><a href="/security/"><span class="new-dot" style="background:var(--c-pink)"></span><b>Six attacks, eight switches</b><span class="new-text">Cybersecurity from the ground up for people who build with models: 20 chapters from threat models and passkeys to prompt injection and the bad day, and a checklist for this afternoon.</span></a></li>
     </ol>
     <!-- updates:end -->
   </section>
@@ -2108,6 +2108,230 @@ html[data-theme="dark"] .swatches label { background: var(--acc-d); }
    ═══════════════════════════════════════════════════════════════════════ */
 
 const repos = [
+  {
+    id:'computational-photography', label:'Computational Photography', color:'ink', status:'live', newUntil:'2027-01-25',
+    blurb:'A lens the size of a pea, and a great deal of arithmetic',
+    scope:'photons, sensors, demosaicing, colour and tone, then burst merging, HDR, night mode, multi-frame zoom, portrait blur and panoramas, denoising and deblurring, networks on eight bits, generated detail, image quality, gain maps and signatures',
+    url:'https://divine-benevolence.github.io/computational-photography/',
+    base:'https://divine-benevolence.github.io/computational-photography/',
+    groups:[
+      {name:'Start here',chs:[
+        {n:'✦',t:'The Big Picture',u:'big_picture',d:'one press of the button, sixteen pictures, less than a second'},
+        {n:'▶',t:'The Film',u:'video',d:'a short film with a script of its own'},
+        {n:'⊞',t:'The Periodic Table',u:'table',d:'every idea, tool and format on one page'},
+      ]},
+      {name:'Light into numbers',chs:[
+        {n:'01',t:'What a camera measures',u:'01_light',d:'photons, counted. The noise comes free with the light'},
+        {n:'02',t:'The sensor',u:'02_sensor',d:'wells, read noise, ISO, and why small pixels are not so bad'},
+        {n:'03',t:'Colour from a mosaic',u:'03_demosaic',d:'two thirds of all colour values in a photo are invented'},
+        {n:'04',t:'The pipeline',u:'04_pipeline',d:'from raw numbers to a picture in eight steps'},
+        {n:'05',t:'White balance and colour',u:'05_color',d:'your eye corrects the light. The camera has to guess it'},
+        {n:'06',t:'Tone',u:'06_tone',d:'fourteen stops of light on a screen that shows eight'},
+      ]},
+      {name:'Many frames, one photo',chs:[
+        {n:'07',t:'Align and merge',u:'07_burst',d:'eight noisy frames are worth a lens twice as wide, and more'},
+        {n:'08',t:'High dynamic range',u:'08_hdr',d:'the window and the room, both'},
+        {n:'09',t:'Night',u:'09_night',d:'long exposures without a tripod'},
+        {n:'10',t:'Zoom and super-resolution',u:'10_superres',d:'a trembling hand carries information'},
+        {n:'11',t:'Depth and portrait blur',u:'11_depth',d:'a large lens, imitated with arithmetic'},
+        {n:'12',t:'Panoramas',u:'12_panorama',d:'find the same corner twice, then bend the plane'},
+      ]},
+      {name:'Repair and learn',chs:[
+        {n:'13',t:'Denoising',u:'13_denoise',d:'average what belongs together. The question is what does'},
+        {n:'14',t:'Sharpening and deblurring',u:'14_deblur',d:'undoing a blur, and why it amplifies everything else'},
+        {n:'15',t:'Networks in the camera',u:'15_learned',d:'what they do better, on 33 milliseconds and two watts'},
+        {n:'16',t:'When the camera imagines',u:'16_generative',d:'between restoring and inventing runs a line. Where?'},
+      ]},
+      {name:'Judge and deliver',chs:[
+        {n:'17',t:'Measuring quality',u:'17_quality',d:'numbers that agree with eyes, and numbers that do not'},
+        {n:'18',t:'Files and proof',u:'18_files',d:'JPEG to gain maps, and a signature for what is real'},
+      ]},
+      {name:'Reference',chs:[
+        {n:'A',t:'Numbers worth knowing',u:'a_numbers',d:'stops, f-numbers, pixel sizes, electrons, milliseconds'},
+        {n:'B',t:'The whole camera in one file',u:'b_camera',d:'seventy lines that turn light into a photograph'},
+      ]},
+    ]
+  },
+  {
+    id:'security', label:'Security', color:'pink', status:'live', newUntil:'2027-01-25',
+    blurb:'Six attacks, eight switches, and a checklist for this afternoon',
+    scope:'threat modelling, hashes, encryption, TLS, passkeys, permissions, networks, web and containers, secrets and the supply chain, then model files, attacks on models, prompt injection, privacy, detection and incident response',
+    url:'https://divine-benevolence.github.io/security/',
+    base:'https://divine-benevolence.github.io/security/',
+    groups:[
+      {name:'Start here',chs:[
+        {n:'✦',t:'The Big Picture',u:'big_picture',d:'one request to an assistant, and a dozen borders on the way'},
+        {n:'▶',t:'The Film',u:'video',d:'a short film with a script of its own'},
+        {n:'⊞',t:'The Periodic Table',u:'table',d:'every idea, tool and format on one page'},
+      ]},
+      {name:'Think first',chs:[
+        {n:'01',t:'What are you protecting?',u:'01_what_to_protect',d:'not computers. Three properties of the things on them'},
+        {n:'02',t:'Threat modelling',u:'02_threat_modelling',d:'four questions and one drawing, before the first line of code'},
+        {n:'03',t:'How attacks unfold',u:'03_how_attacks_unfold',d:'a chain of ordinary steps, and a chance to break it at each'},
+      ]},
+      {name:'Locks and keys',chs:[
+        {n:'04',t:'Hashes and randomness',u:'04_hashes',d:'fingerprints for data, and dice that nobody can predict'},
+        {n:'05',t:'Encryption',u:'05_encryption',d:'one key, one nonce, one tag. Never your own invention'},
+        {n:'06',t:'Public keys and signatures',u:'06_public_keys',d:'how strangers agree on a secret, also after quantum computers'},
+        {n:'07',t:'TLS',u:'07_tls',d:'what happens before the padlock appears'},
+        {n:'08',t:'Passwords and passkeys',u:'08_identity',d:'who are you? Three ways to prove it, and the one to prefer'},
+        {n:'09',t:'Permissions',u:'09_permissions',d:'what may you do? As little as possible, checked every time'},
+      ]},
+      {name:'The building',chs:[
+        {n:'10',t:'Networks',u:'10_networks',d:'fewer doors, and no trust in the corridor'},
+        {n:'11',t:'Web applications and APIs',u:'11_web',d:'data that turns into commands, and how to stop it'},
+        {n:'12',t:'Hosts and containers',u:'12_containers',d:'small images, no root, and nothing more than needed'},
+        {n:'13',t:'Secrets',u:'13_secrets',d:'where keys leak, and how not to have any'},
+        {n:'14',t:'The supply chain',u:'14_supply_chain',d:'you run thousands of lines from people you have never met'},
+      ]},
+      {name:'Machine learning',chs:[
+        {n:'15',t:'Model files',u:'15_model_files',d:'some of them are programs. Know which'},
+        {n:'16',t:'Attacks on models',u:'16_attacks_on_models',d:'fool it, poison it, copy it, question it. Measured on a small net'},
+        {n:'17',t:'Prompt injection and agents',u:'17_prompt_injection',d:'the model will be fooled. Build so that it does not matter'},
+        {n:'18',t:'Privacy',u:'18_privacy',d:'what a model remembers, and how to limit it with a proof'},
+      ]},
+      {name:'The bad day',chs:[
+        {n:'19',t:'Noticing',u:'19_noticing',d:'logs, rare events, and the arithmetic of false alarms'},
+        {n:'20',t:'Responding',u:'20_responding',d:'six phases, decided before you need them'},
+      ]},
+      {name:'Reference',chs:[
+        {n:'A',t:'Checklist for an ML service',u:'a_checklist',d:'forty points, sorted by what they cost and what they save'},
+        {n:'B',t:'Names, scores and laws',u:'b_names',d:'CVE, CVSS, KEV, OWASP, ATLAS, CRA. What each is for'},
+      ]},
+    ]
+  },
+  {
+    id:'export', label:'Export', color:'teal', status:'live', newUntil:'2027-01-25',
+    blurb:'Getting a model out of Python alive',
+    scope:'torch.export, operators and decompositions, dynamic shapes, MLIR and StableHLO, graph passes, quantized graphs and memory planning, then ONNX, TensorRT, OpenVINO, ExecuTorch, Core AI, LiteRT and AOTInductor, and proving that the result is still right',
+    url:'https://divine-benevolence.github.io/export/',
+    base:'https://divine-benevolence.github.io/export/',
+    groups:[
+      {name:'Start here',chs:[
+        {n:'✦',t:'The Big Picture',u:'big_picture',d:'from a Python program on the top floor down to machine code'},
+        {n:'▶',t:'The Film',u:'video',d:'a short film with a script of its own'},
+        {n:'⊞',t:'The Periodic Table',u:'table',d:'every idea, tool and format on one page'},
+      ]},
+      {name:'Getting in',chs:[
+        {n:'01',t:'Why lower a model',u:'01_why_lower',d:'Python is a fine place to design a model and a poor place to run it'},
+        {n:'02',t:'Capturing a graph',u:'02_capture',d:'trace, script, export: what each one saw, and which is left'},
+        {n:'03',t:'Reading an exported program',u:'03_exported_program',d:'graph, signature, constraints. Every line has a job'},
+        {n:'04',t:'When export fails',u:'04_when_it_fails',d:'six reasons, and the small rewrite for each'},
+        {n:'05',t:'Dynamic shapes',u:'05_dynamic_shapes',d:'which sizes may change, and who promises it'},
+      ]},
+      {name:'Going down',chs:[
+        {n:'06',t:'Operators and decompositions',u:'06_decompositions',d:'two thousand operators above, two hundred below'},
+        {n:'07',t:'MLIR and StableHLO',u:'07_mlir',d:'one infrastructure, many languages, one step at a time'},
+        {n:'08',t:'Rewriting the graph',u:'08_graph_passes',d:'fold, fuse, delete. Then write a pass of your own'},
+        {n:'09',t:'Quantized graphs',u:'09_quantized_graphs',d:'q and DQ are promises. The backend has to keep them'},
+        {n:'10',t:'Memory and layout',u:'10_memory',d:'every buffer gets an address before anything runs'},
+        {n:'11',t:'Down to machine code',u:'11_codegen',d:'loops, vectors, and the kernel library that beats both'},
+      ]},
+      {name:'Landing',chs:[
+        {n:'12',t:'ONNX and ONNX Runtime',u:'12_onnx',d:'the common file format, and the runtime that reads it'},
+        {n:'13',t:'TensorRT',u:'13_tensorrt',d:'the last bit of speed on an NVIDIA card'},
+        {n:'14',t:'ExecuTorch',u:'14_executorch',d:'PyTorch without PyTorch, on phones and smaller'},
+        {n:'15',t:'Core ML, OpenVINO, LiteRT',u:'15_vendor_runtimes',d:'three vendors, one net, three answers'},
+        {n:'16',t:'Language models',u:'16_llms',d:'why an LLM is rarely exported as one graph'},
+      ]},
+      {name:'Trust',chs:[
+        {n:'17',t:'Is it still the same model?',u:'17_parity',d:'compare numbers, then layers, then decisions'},
+        {n:'18',t:'Shipping it',u:'18_shipping',d:'versions, signatures, tests, and a way back'},
+      ]},
+      {name:'Reference',chs:[
+        {n:'A',t:'Which route?',u:'a_which_route',d:'from where you are to where it must run'},
+        {n:'B',t:'Error messages',u:'b_errors',d:'what they say and what they mean'},
+      ]},
+    ]
+  },
+  {
+    id:'huggingface', label:'Hugging Face', color:'butter', status:'live', newUntil:'2027-01-25',
+    blurb:'Where the models live, and how to take one home',
+    scope:'the Hub, safetensors, Xet, licences and trust, then tokenizers, chat templates, loading and generating, datasets, Trainer, LoRA, TRL with DPO and GRPO, Accelerate, quantization, serving, Spaces and Jobs',
+    url:'https://divine-benevolence.github.io/huggingface/',
+    base:'https://divine-benevolence.github.io/huggingface/',
+    groups:[
+      {name:'Start here',chs:[
+        {n:'✦',t:'The Big Picture',u:'big_picture',d:'a parcel arrives, is opened, taught, shrunk and sent on'},
+        {n:'▶',t:'The Film',u:'video',d:'a short film with a script of its own'},
+        {n:'⊞',t:'The Periodic Table',u:'table',d:'every idea, tool and format on one page'},
+      ]},
+      {name:'The Hub',chs:[
+        {n:'01',t:'What the Hub is',u:'01_hub',d:'three million folders with a history, and one address for each'},
+        {n:'02',t:'What is in the box',u:'02_files',d:'six files make a model. What each one decides'},
+        {n:'03',t:'safetensors',u:'03_safetensors',d:'eight bytes, a list, and then only numbers'},
+        {n:'04',t:'Moving large files',u:'04_moving',d:'cache, chunks, Xet and buckets. Why the second upload is so fast'},
+        {n:'05',t:'Choosing and trusting',u:'05_trust',d:'cards, licences, gates, and code that comes along'},
+      ]},
+      {name:'Using models',chs:[
+        {n:'06',t:'Tokenizers',u:'06_tokenizers',d:'train one in a second and see what it learns'},
+        {n:'07',t:'Chat templates',u:'07_chat',d:'a few lines of Jinja between you and a silent error'},
+        {n:'08',t:'Loading a model',u:'08_models',d:'auto classes, dtype, device_map, and the code you should read'},
+        {n:'09',t:'Generating',u:'09_generate',d:'pick, append, repeat. Temperature, cache, stopping, streaming'},
+        {n:'10',t:'Pipelines, embeddings and pictures',u:'10_pipelines',d:'the other tasks, in three lines each'},
+      ]},
+      {name:'Data and training',chs:[
+        {n:'11',t:'Datasets',u:'11_datasets',d:'Arrow, map, streaming: a terabyte on a laptop'},
+        {n:'12',t:'Trainer',u:'12_trainer',d:'from plain text to an assistant in seven seconds'},
+        {n:'13',t:'LoRA with PEFT',u:'13_peft',d:'train a tenth of the weights, ship a small file'},
+        {n:'14',t:'TRL: taste and reward',u:'14_trl',d:'SFT, DPO and GRPO on one model, and a run that fails'},
+        {n:'15',t:'Accelerate and many devices',u:'15_accelerate',d:'the same loop on one processor or a hundred GPUs'},
+      ]},
+      {name:'Smaller, faster, outside',chs:[
+        {n:'16',t:'Quantization',u:'16_quantize',d:'how far the depot shrinks before it gives wrong prices'},
+        {n:'17',t:'Serving',u:'17_serving',d:'your laptop, a rented GPU, or someone else’s API'},
+        {n:'18',t:'Spaces, Jobs and publishing',u:'18_publish',d:'a demo, a computer by the minute, and a card people can use'},
+      ]},
+      {name:'Reference',chs:[
+        {n:'A',t:'Which library for what',u:'a_which',d:'fourteen names and the question each one answers'},
+        {n:'B',t:'Version 5: what changed',u:'b_v5',d:'old tutorials, new names, and how to translate them'},
+      ]},
+    ]
+  },
+  {
+    id:'jax-essentials', label:'JAX Essentials', color:'periwinkle', status:'live', newUntil:'2027-01-25',
+    blurb:'Write the maths once and let the compiler sweat',
+    scope:'arrays, tracing, jit, grad, vmap, random keys, control flow and pytrees, then Flax NNX and Optax, debugging, XLA, precision, speed and memory, sharding, shard_map, your own kernels, and export',
+    url:'https://divine-benevolence.github.io/jax-essentials/',
+    base:'https://divine-benevolence.github.io/jax-essentials/',
+    groups:[
+      {name:'Start here',chs:[
+        {n:'✦',t:'The Big Picture',u:'big_picture',d:'one function in sixteen pictures'},
+        {n:'▶',t:'The Film',u:'video',d:'a short film with a script of its own'},
+        {n:'⊞',t:'The Periodic Table',u:'table',d:'every idea, tool and format on one page'},
+      ]},
+      {name:'One function',chs:[
+        {n:'01',t:'Arrays that never change',u:'01_arrays',d:'NumPy’s interface, with one rule that everything else rests on'},
+        {n:'02',t:'Tracing',u:'02_tracing',d:'JAX runs your function once, on shapes instead of numbers'},
+        {n:'03',t:'jit',u:'03_jit',d:'compile once per shape, then skip Python'},
+        {n:'04',t:'grad',u:'04_grad',d:'a function in, its derivative out, as another function'},
+        {n:'05',t:'vmap',u:'05_vmap',d:'write it for one example, run it on a batch'},
+        {n:'06',t:'Randomness',u:'06_random',d:'keys you hold in your hand, not a hidden state'},
+      ]},
+      {name:'A whole program',chs:[
+        {n:'07',t:'Control flow',u:'07_control_flow',d:'cond, scan and while_loop, and when plain Python is right'},
+        {n:'08',t:'Pytrees',u:'08_pytrees',d:'nested containers of arrays, treated as one value'},
+        {n:'09',t:'A training loop',u:'09_training',d:'one pure step function, from scratch'},
+        {n:'10',t:'Flax NNX and Optax',u:'10_flax',d:'modules, optimizers and checkpoints on top of the same idea'},
+        {n:'11',t:'Debugging',u:'11_debugging',d:'what the errors mean, and the switches that find NaNs'},
+      ]},
+      {name:'Down to the machine',chs:[
+        {n:'12',t:'XLA and StableHLO',u:'12_xla',d:'from jaxpr to fused machine code, one listing at a time'},
+        {n:'13',t:'Precision',u:'13_precision',d:'bfloat16, FP8 and FP4, and an int8 matmul by hand'},
+        {n:'14',t:'Speed and memory',u:'14_performance',d:'measure it properly, donate, rematerialize'},
+      ]},
+      {name:'Many devices',chs:[
+        {n:'15',t:'Sharding',u:'15_sharding',d:'say where an array lives. The compiler adds the messages'},
+        {n:'16',t:'shard_map and collectives',u:'16_shard_map',d:'write the program of one device yourself'},
+        {n:'17',t:'Your own kernels',u:'17_kernels',d:'Pallas and the foreign function interface'},
+        {n:'18',t:'Export and serving',u:'18_export',d:'a StableHLO file that outlives your Python'},
+      ]},
+      {name:'Reference',chs:[
+        {n:'A',t:'Coming from PyTorch',u:'a_from_pytorch',d:'the same twelve tasks, side by side'},
+        {n:'B',t:'What changed lately',u:'b_versions',d:'JAX 0.8 to 0.12, and which tutorials are out of date'},
+      ]},
+    ]
+  },
   {
     id:'reinforcement-learning', label:'Reinforcement Learning', color:'peach', status:'live', newUntil:'2027-01-20',
     blurb:'Learning by treats, and what happens when the treat is all that matters',
@@ -3545,10 +3769,7 @@ const repos = [
   },
 
   /* ── in progress: README stub only, no published site ── */
-  { id:'huggingface',        label:'HuggingFace',         status:'wip', blurb:'Where the models live, and how to take one home' },
-  { id:'jax-essentials',     label:'JAX Essentials',      status:'wip', blurb:'Write the maths once and let the compiler sweat' },
   { id:'networking',         label:'Networking',          status:'wip', blurb:'Getting machines to talk, then to talk faster' },
-  { id:'export',             label:'Export',              status:'wip', blurb:'Getting a model out of Python alive' },
   { id:'arithmetics',        label:'Arithmetics',         status:'wip', blurb:'How computers count, and where they slip' },
   { id:'apple',              label:'Apple',               status:'wip', blurb:'Machine learning on the Mac and the phone' },
 ];
@@ -3609,10 +3830,10 @@ const posts = [
    section mentions is added under "More guides", so a new guide is never
    left out of the directory. ── */
 const directory = [
-  [ { title:'Foundations', guides:['math','programming','machine-learning','pytorch-essentials','metrics'] },
-    { title:'Engineering', guides:['software','design-patterns','code','vectorization'] } ],
-  [ { title:'Models', guides:['lm','models','training','reinforcement-learning','vision','object-detection','evals','agents'] } ],
-  [ { title:'Efficiency', guides:['quantization','model-optimization','inference'] },
+  [ { title:'Foundations', guides:['math','programming','machine-learning','pytorch-essentials','jax-essentials','metrics'] },
+    { title:'Engineering', guides:['software','design-patterns','code','vectorization','security'] } ],
+  [ { title:'Models', guides:['lm','models','huggingface','training','reinforcement-learning','vision','object-detection','computational-photography','evals','agents'] } ],
+  [ { title:'Efficiency', guides:['quantization','model-optimization','inference','export'] },
     { title:'Hardware', guides:['chips','hardware','nvidia'] },
     { title:'In Progress', list:'wip' } ],
   [ { title:'Pathways', list:'tracks' } ],
@@ -3763,33 +3984,48 @@ const stops = {
   'vec-tools':   { repo:'vectorization', groups:['Ways to do it'], name:'The vectorization toolbox', can:'vectorize with NumPy, einsum, vmap, compilers and intrinsics' },
   'vec-accel':   { repo:'vectorization', groups:['Bigger boats','In real models'], name:'Warps, tiles & matrix engines', can:'map work onto warps, tensor cores and batches' },
   'vec-prac':    { repo:'vectorization', groups:['Your turn'], name:'Vectorization in practice', can:'take one kernel up eight rungs of optimization' },
+  /* hugging face */
+  'hf-use':      { repo:'huggingface', groups:['The Hub','Using models'], name:'The Hub & its models', can:'find, check, load and run a model, and say what every file in its folder does' },
+  'hf-train':    { repo:'huggingface', groups:['Data and training'], name:'Adapt a model', can:'fine-tune with Trainer, LoRA, DPO and GRPO, and know why a run learns nothing' },
+  'hf-ship':     { repo:'huggingface', groups:['Smaller, faster, outside'], name:'Shrink, serve, publish', can:'quantize, serve and publish a model, with a card and a demo' },
+  /* jax */
+  'jax-fn':      { repo:'jax-essentials', groups:['One function','A whole program'], name:'JAX foundations', can:'write pure functions, transform them with jit, grad and vmap, and train a net' },
+  'jax-big':     { repo:'jax-essentials', groups:['Down to the machine','Many devices'], name:'JAX on many devices', can:'read what XLA made, and shard one program over many chips' },
+  /* export */
+  'ex-graph':    { repo:'export', groups:['Getting in','Going down'], name:'From Python to a graph', can:'capture a model with torch.export, handle dynamic shapes and lower it through MLIR' },
+  'ex-run':      { repo:'export', groups:['Landing','Trust'], name:'Runtimes & proof', can:'run a model on ONNX Runtime, TensorRT, ExecuTorch, Core AI or LiteRT, and prove that it is still right' },
+  /* security */
+  'sec-base':    { repo:'security', groups:['Think first','Locks and keys'], name:'Security foundations', can:'draw a threat model and use hashes, encryption, signatures, TLS and passkeys properly' },
+  'sec-ops':     { repo:'security', groups:['The building'], name:'Securing systems', can:'secure networks, web apps, containers, secrets and the supply chain' },
+  'sec-ai':      { repo:'security', groups:['Machine learning','The bad day'], name:'Securing AI', can:'load model files safely, contain prompt injection, notice a break-in and respond to it' },
+  /* computational photography */
+  'cp-cam':      { repo:'computational-photography', groups:['Light into numbers','Many frames, one photo'], name:'How a phone takes a photo', can:'follow light from photon to picture, and merge bursts for noise, range, night and zoom' },
+  'cp-learn':    { repo:'computational-photography', groups:['Repair and learn','Judge and deliver'], name:'Learned imaging', can:'denoise and deblur, fit a network into the camera, and tell restored from invented' },
   /* in progress — drawn dashed, no chapters yet */
-  'wip-hf':      { repo:'huggingface', wip:true, name:'HuggingFace', can:'use the Hub, Transformers, Datasets and the HF toolchain' },
   'tr-loop':     { repo:'training', groups:['Orientation','The Training Loop'], name:'The training loop', can:'explain what one step does and tune the optimizer, schedule, init and batch size' },
   'tr-gpu':      { repo:'training', groups:['One GPU'], name:'Training on one GPU', can:'train a CNN end to end, fit it in memory, profile it and debug a bad run' },
   'tr-dist':     { repo:'training', groups:['Many GPUs'], name:'Multi-GPU parallelism', can:'pick and compose DDP, FSDP, tensor, context, pipeline and expert parallelism' },
   'tr-llm':      { repo:'training', groups:['Training LLMs'], name:'The LLM lifecycle', can:'plan pre-training and run SFT, LoRA, DPO, GRPO and distillation' },
   'tr-deploy':   { repo:'training', groups:['Training for Deployment'], name:'QAT, QAD & FP8/FP4', can:'train models that survive 8- and 4-bit deployment' },
   'tr-practice': { repo:'training', groups:['Practice & Beyond'], name:'Tuning & the training stack', can:'transfer hyperparameters with µP, keep runs reproducible and choose a framework' },
-  'wip-jax':     { repo:'jax-essentials', wip:true, name:'JAX Essentials', can:'write functional numerical code with JAX and XLA' },
   'wip-net':     { repo:'networking', wip:true, name:'Networking', can:'set up static IPs, multi-GPU fabrics and a DGX Spark QSFP link' },
 };
 
 const tracks = [
   { id:'swe',   name:'Software Engineering', goal:'Write code that lasts', color:'#3FD5C8',
-    stops:['prog-exec','swe-found','prog-para','dp-core','swe-arch','swe-ops','prog-algo','swe-sys','dp-mlops'] },
+    stops:['prog-exec','swe-found','prog-para','dp-core','swe-arch','swe-ops','sec-base','sec-ops','prog-algo','swe-sys','dp-mlops'] },
   { id:'mle',   name:'ML Engineering', goal:'Learn from data, then ship the model', color:'#FFC14D',
-    stops:['math-la','math-prob','code-data','ml-found','ml-beyond','met-core','ml-further','pt-found','tr-loop','code-train','dp-torch','swe-ops','dp-mlops'] },
+    stops:['math-la','math-prob','code-data','ml-found','ml-beyond','met-core','ml-further','pt-found','hf-use','tr-loop','code-train','dp-torch','swe-ops','sec-ops','dp-mlops'] },
   { id:'cv',    name:'Computer Vision', goal:'Teach a machine to see', color:'#FF6FB3',
-    stops:['cv-found','code-data','pt-found','cv-tasks','cv-arch','od-found','met-vision','cv-train','tr-gpu','od-land','od-ship','code-deploy','q-cnn','cv-opt','cv-front'] },
+    stops:['cv-found','cp-cam','code-data','pt-found','cv-tasks','cv-arch','od-found','met-vision','cv-train','tr-gpu','od-land','od-ship','code-deploy','q-cnn','cv-opt','cp-learn','cv-front'] },
   { id:'train', name:'Model Training', goal:'Build and train language models', color:'#A08CFF',
-    stops:['math-la','math-ai','pt-found','tr-loop','pt-arch','tr-gpu','lm-found','lm-arch','models-fam','lm-train','tr-llm','rl-llm','evals-bench','pt-perf','lm-hw','pt-scale','tr-dist','lm-scale','lm-reason','tr-deploy','tr-practice','wip-hf','wip-jax'] },
+    stops:['math-la','math-ai','pt-found','tr-loop','pt-arch','tr-gpu','lm-found','lm-arch','models-fam','lm-train','hf-train','tr-llm','rl-llm','evals-bench','pt-perf','lm-hw','pt-scale','tr-dist','lm-scale','lm-reason','tr-deploy','tr-practice','jax-fn','jax-big'] },
   { id:'inf',   name:'Inference Engineering', goal:'Make models fast and cheap to run', color:'#FF8B3D',
-    stops:['lm-found','lm-inf','lm-prec','chips-dt','q-found','met-tensor','hw-exact','mo-found','q-methods','q-llm','mo-ptq','tr-deploy','mo-sparse','inf-run','inf-serve','nv-stack','q-kern','mo-comp','hw-system','lm-eco'] },
+    stops:['lm-found','lm-inf','lm-prec','chips-dt','q-found','met-tensor','hw-exact','mo-found','q-methods','q-llm','mo-ptq','tr-deploy','mo-sparse','inf-run','hf-ship','inf-serve','nv-stack','q-kern','mo-comp','ex-graph','ex-run','hw-system','lm-eco'] },
   { id:'hw',    name:'Hardware & Systems', goal:'Know the machine under the model', color:'#7CE27B',
     stops:['chips-found','chips-mem','vec-mental','vec-legal','chips-zoo','hw-switch','hw-chip','hw-room','hw-rtl','hw-budget','nv-found','vec-tools','vec-accel','chips-dt','hw-exact','lm-hw','nv-scale','chips-usage','vec-prac','hw-arch','chips-ind','hw-verify','hw-system','wip-net'] },
   { id:'ai',    name:'AI Engineering', goal:'Build products and agents on LLMs', color:'#5AB1FF',
-    stops:['prog-exec','lm-found','ag-found','ag-core','evals-bench','lm-reason','dp-agentic','ag-scale','met-rank','ag-prod'] },
+    stops:['prog-exec','lm-found','hf-use','ag-found','ag-core','evals-bench','lm-reason','dp-agentic','ag-scale','met-rank','ag-prod','sec-ai'] },
   { id:'job',   name:'Tech Interviews', goal:'Crack the coding, design and ML rounds', color:'#FF5466',
     stops:['prog-exec','code-patterns','dp-core','prog-algo','ml-found','code-ml','code-design','swe-ops','lm-found','lm-inf','code-loops','code-opt'] },
   { id:'rl',    name:'Reinforcement Learning', goal:'Teach a model with rewards', color:'#C9EB55',
@@ -3902,6 +4138,16 @@ const DRAWINGS = {
     '<path d="M4 32H74M18 32C26 32 24 12 34 12H46C56 12 54 32 62 32"/><circle class="s" cx="10" cy="32" r="4"/><circle class="s" cx="40" cy="32" r="4"/><circle class="o" cx="34" cy="12" r="4"/><circle class="o" cx="47" cy="12" r="4"/><circle class="s" cx="67" cy="32" r="4"/>',
   'design-patterns':
     '<path d="M30 4L22 7L8 28L16 33L23 24V41H55V24L62 33L70 28L56 7L48 4C45 10 33 10 30 4Z"/><path class="d" d="M39 9V41M23 24L25 10M55 24L53 10"/>',
+  'jax-essentials':
+    '<path d="M8 6H70M8 13H70M8 20H70M8 27H70M8 34H70M8 41H70"/><path class="d" d="M16 2V43M28 2V43M40 2V43M52 2V43M64 2V43"/><path class="s" d="M24 11H32V15H24ZM36 18H44V22H36ZM48 25H56V29H48ZM24 32H32V36H24Z"/>',
+  'export':
+    '<path d="M26 2H54V42H26Z"/><path d="M26 12H54M26 22H54M26 32H54"/><path class="s" d="M36 23.5H44V30.5H36Z"/><path d="M40 2V23M64 8V36M60 31L64 36L68 31"/><path class="d" d="M10 7H20M10 17H20M10 27H20M10 37H20"/>',
+  'security':
+    '<path d="M40 2L60 9V22C60 32 51 39 40 42C29 39 20 32 20 22V9Z"/><circle class="s" cx="40" cy="18" r="4.5"/><path d="M40 21V31"/><path class="d" d="M8 12H14M8 22H14M8 32H16M66 12H72M66 22H72M64 32H72"/>',
+  'computational-photography':
+    '<circle cx="40" cy="22" r="19"/><path d="M40 3L52 22M56.5 12.5L46 32M56.5 31.5L34 32M40 41L28 22M23.5 31.5L34 12M23.5 12.5L46 12"/><circle class="s" cx="40" cy="22" r="3"/>',
+  'huggingface':
+    '<path d="M40 3L64 14V31L40 42L16 31V14Z"/><path d="M16 14L40 25L64 14M40 25V42"/><path class="s" d="M27 8.5L51 19.5V27L55 25V17.5L31 6.6Z"/>',
   'pytorch-essentials':
     '<rect x="8" y="3" width="62" height="38" rx="4"/><rect x="18" y="11" width="42" height="15" rx="7.5"/><circle cx="27" cy="18.5" r="3.5"/><circle cx="51" cy="18.5" r="3.5"/><path d="M34 18.5H44M22 41L26 33H52L56 41"/>',
   'models':
