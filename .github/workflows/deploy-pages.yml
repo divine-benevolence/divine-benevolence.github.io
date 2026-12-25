@@ -54,6 +54,40 @@ jobs:
           GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
         run: node scripts/fetch-visitors.js
 
+      # A guide whose repository has no Pages site of its own (Settings → Pages) would be a
+      # dead link. It is built here and served from this site, at the same address. As soon
+      # as its own site is switched on, this step leaves it out.
+      - name: Find guides without a site of their own
+        id: unpublished
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          list=""
+          for r in $(node scripts/build-search-index.js --list); do
+            if [ -e "$r" ] || [ ! -f "$RUNNER_TEMP/kb/$r/_config.yml" ]; then continue; fi
+            if [ "$(gh api "repos/divine-benevolence/$r" --jq .has_pages)" = false ]; then list="$list $r"; fi
+          done
+          echo "Built here:${list:- none}"
+          echo "guides=$list" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Ruby for them
+        if: steps.unpublished.outputs.guides != ''
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+      - name: Build them
+        if: steps.unpublished.outputs.guides != ''
+        env:
+          GUIDES: ${{ steps.unpublished.outputs.guides }}
+          LC_ALL: C.UTF-8
+        run: |
+          for r in $GUIDES; do
+            export BUNDLE_GEMFILE="$RUNNER_TEMP/kb/$r/Gemfile"
+            bundle install --quiet --jobs 4
+            bundle exec jekyll build --quiet -s "$RUNNER_TEMP/kb/$r" -d "$PWD/$r" --baseurl "/$r"
+            test -s "$r/index.html"
+          done
+
       - name: Setup Pages
         uses: actions/configure-pages@v4
 

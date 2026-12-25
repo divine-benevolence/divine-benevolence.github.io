@@ -2095,8 +2095,10 @@ html[data-theme="dark"] .swatches label { background: var(--acc-d); }
      color  — palette token. Hues are spread so no two neighbours in a
               desktop row sit close on the wheel; `ink` is used once, as the
               single near-black anchor, in the second row.
-              Order: the five newest guides lead the grid (Language Modelling
-              is 6th); the fifth NEW guide, Machine Learning, keeps its place.
+              Order: Model Optimization, Quantization, Training and
+              Reinforcement Learning lead the grid. The guides outside the main
+              field (JAX, Export, Hugging Face, Computational Photography,
+              Security) close it. A new guide does not go to the front by itself.
      status — 'live' | 'wip'
      newUntil — optional 'YYYY-MM-DD'. Which guides wear a banner is decided by their
               latest commits (BANNERS, below). Until this date the banner says NEW,
@@ -2109,385 +2111,64 @@ html[data-theme="dark"] .swatches label { background: var(--acc-d); }
 
 const repos = [
   {
-    id:'computational-photography', label:'Computational Photography', color:'ink', status:'live', newUntil:'2027-01-25',
-    blurb:'A lens the size of a pea, and a great deal of arithmetic',
-    scope:'photons, sensors, demosaicing, colour and tone, then burst merging, HDR, night mode, multi-frame zoom, portrait blur and panoramas, denoising and deblurring, networks on eight bits, generated detail, image quality, gain maps and signatures',
-    url:'https://divine-benevolence.github.io/computational-photography/',
-    base:'https://divine-benevolence.github.io/computational-photography/',
+    id:'model-optimization', label:'Model Optimization', color:'salmon', status:'live', newUntil:'2027-01-01',
+    blurb:'Smaller, faster, cheaper, and hopefully still right',
+    scope:'quantization, distillation, LoRA, sparsity, pruning, low-rank factorization, architecture search, dynamic inference and graph compilers, with a table of 120 techniques and a finder to choose between them',
+    url:'https://divine-benevolence.github.io/model-optimization/',
+    base:'https://divine-benevolence.github.io/model-optimization/',
     groups:[
       {name:'Start here',chs:[
-        {n:'✦',t:'The Big Picture',u:'big_picture',d:'one press of the button, sixteen pictures, less than a second'},
-        {n:'▶',t:'The Film',u:'video',d:'a short film with a script of its own'},
-        {n:'⊞',t:'The Periodic Table',u:'table',d:'every idea, tool and format on one page'},
-      ]},
-      {name:'Light into numbers',chs:[
-        {n:'01',t:'What a camera measures',u:'01_light',d:'photons, counted. The noise comes free with the light'},
-        {n:'02',t:'The sensor',u:'02_sensor',d:'wells, read noise, ISO, and why small pixels are not so bad'},
-        {n:'03',t:'Colour from a mosaic',u:'03_demosaic',d:'two thirds of all colour values in a photo are invented'},
-        {n:'04',t:'The pipeline',u:'04_pipeline',d:'from raw numbers to a picture in eight steps'},
-        {n:'05',t:'White balance and colour',u:'05_color',d:'your eye corrects the light. The camera has to guess it'},
-        {n:'06',t:'Tone',u:'06_tone',d:'fourteen stops of light on a screen that shows eight'},
-      ]},
-      {name:'Many frames, one photo',chs:[
-        {n:'07',t:'Align and merge',u:'07_burst',d:'eight noisy frames are worth a lens twice as wide, and more'},
-        {n:'08',t:'High dynamic range',u:'08_hdr',d:'the window and the room, both'},
-        {n:'09',t:'Night',u:'09_night',d:'long exposures without a tripod'},
-        {n:'10',t:'Zoom and super-resolution',u:'10_superres',d:'a trembling hand carries information'},
-        {n:'11',t:'Depth and portrait blur',u:'11_depth',d:'a large lens, imitated with arithmetic'},
-        {n:'12',t:'Panoramas',u:'12_panorama',d:'find the same corner twice, then bend the plane'},
-      ]},
-      {name:'Repair and learn',chs:[
-        {n:'13',t:'Denoising',u:'13_denoise',d:'average what belongs together. The question is what does'},
-        {n:'14',t:'Sharpening and deblurring',u:'14_deblur',d:'undoing a blur, and why it amplifies everything else'},
-        {n:'15',t:'Networks in the camera',u:'15_learned',d:'what they do better, on 33 milliseconds and two watts'},
-        {n:'16',t:'When the camera imagines',u:'16_generative',d:'between restoring and inventing runs a line. Where?'},
-      ]},
-      {name:'Judge and deliver',chs:[
-        {n:'17',t:'Measuring quality',u:'17_quality',d:'numbers that agree with eyes, and numbers that do not'},
-        {n:'18',t:'Files and proof',u:'18_files',d:'JPEG to gain maps, and a signature for what is real'},
-      ]},
-      {name:'Reference',chs:[
-        {n:'A',t:'Numbers worth knowing',u:'a_numbers',d:'stops, f-numbers, pixel sizes, electrons, milliseconds'},
-        {n:'B',t:'The whole camera in one file',u:'b_camera',d:'seventy lines that turn light into a photograph'},
-      ]},
-    ]
-  },
-  {
-    id:'security', label:'Security', color:'pink', status:'live', newUntil:'2027-01-25',
-    blurb:'Six attacks, eight switches, and a checklist for this afternoon',
-    scope:'threat modelling, hashes, encryption, TLS, passkeys, permissions, networks, web and containers, secrets and the supply chain, then model files, attacks on models, prompt injection, privacy, detection and incident response',
-    url:'https://divine-benevolence.github.io/security/',
-    base:'https://divine-benevolence.github.io/security/',
-    groups:[
-      {name:'Start here',chs:[
-        {n:'✦',t:'The Big Picture',u:'big_picture',d:'one request to an assistant, and a dozen borders on the way'},
-        {n:'▶',t:'The Film',u:'video',d:'a short film with a script of its own'},
-        {n:'⊞',t:'The Periodic Table',u:'table',d:'every idea, tool and format on one page'},
-      ]},
-      {name:'Think first',chs:[
-        {n:'01',t:'What are you protecting?',u:'01_what_to_protect',d:'not computers. Three properties of the things on them'},
-        {n:'02',t:'Threat modelling',u:'02_threat_modelling',d:'four questions and one drawing, before the first line of code'},
-        {n:'03',t:'How attacks unfold',u:'03_how_attacks_unfold',d:'a chain of ordinary steps, and a chance to break it at each'},
-      ]},
-      {name:'Locks and keys',chs:[
-        {n:'04',t:'Hashes and randomness',u:'04_hashes',d:'fingerprints for data, and dice that nobody can predict'},
-        {n:'05',t:'Encryption',u:'05_encryption',d:'one key, one nonce, one tag. Never your own invention'},
-        {n:'06',t:'Public keys and signatures',u:'06_public_keys',d:'how strangers agree on a secret, also after quantum computers'},
-        {n:'07',t:'TLS',u:'07_tls',d:'what happens before the padlock appears'},
-        {n:'08',t:'Passwords and passkeys',u:'08_identity',d:'who are you? Three ways to prove it, and the one to prefer'},
-        {n:'09',t:'Permissions',u:'09_permissions',d:'what may you do? As little as possible, checked every time'},
-      ]},
-      {name:'The building',chs:[
-        {n:'10',t:'Networks',u:'10_networks',d:'fewer doors, and no trust in the corridor'},
-        {n:'11',t:'Web applications and APIs',u:'11_web',d:'data that turns into commands, and how to stop it'},
-        {n:'12',t:'Hosts and containers',u:'12_containers',d:'small images, no root, and nothing more than needed'},
-        {n:'13',t:'Secrets',u:'13_secrets',d:'where keys leak, and how not to have any'},
-        {n:'14',t:'The supply chain',u:'14_supply_chain',d:'you run thousands of lines from people you have never met'},
-      ]},
-      {name:'Machine learning',chs:[
-        {n:'15',t:'Model files',u:'15_model_files',d:'some of them are programs. Know which'},
-        {n:'16',t:'Attacks on models',u:'16_attacks_on_models',d:'fool it, poison it, copy it, question it. Measured on a small net'},
-        {n:'17',t:'Prompt injection and agents',u:'17_prompt_injection',d:'the model will be fooled. Build so that it does not matter'},
-        {n:'18',t:'Privacy',u:'18_privacy',d:'what a model remembers, and how to limit it with a proof'},
-      ]},
-      {name:'The bad day',chs:[
-        {n:'19',t:'Noticing',u:'19_noticing',d:'logs, rare events, and the arithmetic of false alarms'},
-        {n:'20',t:'Responding',u:'20_responding',d:'six phases, decided before you need them'},
-      ]},
-      {name:'Reference',chs:[
-        {n:'A',t:'Checklist for an ML service',u:'a_checklist',d:'forty points, sorted by what they cost and what they save'},
-        {n:'B',t:'Names, scores and laws',u:'b_names',d:'CVE, CVSS, KEV, OWASP, ATLAS, CRA. What each is for'},
-      ]},
-    ]
-  },
-  {
-    id:'export', label:'Export', color:'teal', status:'live', newUntil:'2027-01-25',
-    blurb:'Getting a model out of Python alive',
-    scope:'torch.export, operators and decompositions, dynamic shapes, MLIR and StableHLO, graph passes, quantized graphs and memory planning, then ONNX, TensorRT, OpenVINO, ExecuTorch, Core AI, LiteRT and AOTInductor, and proving that the result is still right',
-    url:'https://divine-benevolence.github.io/export/',
-    base:'https://divine-benevolence.github.io/export/',
-    groups:[
-      {name:'Start here',chs:[
-        {n:'✦',t:'The Big Picture',u:'big_picture',d:'from a Python program on the top floor down to machine code'},
-        {n:'▶',t:'The Film',u:'video',d:'a short film with a script of its own'},
-        {n:'⊞',t:'The Periodic Table',u:'table',d:'every idea, tool and format on one page'},
-      ]},
-      {name:'Getting in',chs:[
-        {n:'01',t:'Why lower a model',u:'01_why_lower',d:'Python is a fine place to design a model and a poor place to run it'},
-        {n:'02',t:'Capturing a graph',u:'02_capture',d:'trace, script, export: what each one saw, and which is left'},
-        {n:'03',t:'Reading an exported program',u:'03_exported_program',d:'graph, signature, constraints. Every line has a job'},
-        {n:'04',t:'When export fails',u:'04_when_it_fails',d:'six reasons, and the small rewrite for each'},
-        {n:'05',t:'Dynamic shapes',u:'05_dynamic_shapes',d:'which sizes may change, and who promises it'},
-      ]},
-      {name:'Going down',chs:[
-        {n:'06',t:'Operators and decompositions',u:'06_decompositions',d:'two thousand operators above, two hundred below'},
-        {n:'07',t:'MLIR and StableHLO',u:'07_mlir',d:'one infrastructure, many languages, one step at a time'},
-        {n:'08',t:'Rewriting the graph',u:'08_graph_passes',d:'fold, fuse, delete. Then write a pass of your own'},
-        {n:'09',t:'Quantized graphs',u:'09_quantized_graphs',d:'q and DQ are promises. The backend has to keep them'},
-        {n:'10',t:'Memory and layout',u:'10_memory',d:'every buffer gets an address before anything runs'},
-        {n:'11',t:'Down to machine code',u:'11_codegen',d:'loops, vectors, and the kernel library that beats both'},
-      ]},
-      {name:'Landing',chs:[
-        {n:'12',t:'ONNX and ONNX Runtime',u:'12_onnx',d:'the common file format, and the runtime that reads it'},
-        {n:'13',t:'TensorRT',u:'13_tensorrt',d:'the last bit of speed on an NVIDIA card'},
-        {n:'14',t:'ExecuTorch',u:'14_executorch',d:'PyTorch without PyTorch, on phones and smaller'},
-        {n:'15',t:'Core ML, OpenVINO, LiteRT',u:'15_vendor_runtimes',d:'three vendors, one net, three answers'},
-        {n:'16',t:'Language models',u:'16_llms',d:'why an LLM is rarely exported as one graph'},
-      ]},
-      {name:'Trust',chs:[
-        {n:'17',t:'Is it still the same model?',u:'17_parity',d:'compare numbers, then layers, then decisions'},
-        {n:'18',t:'Shipping it',u:'18_shipping',d:'versions, signatures, tests, and a way back'},
-      ]},
-      {name:'Reference',chs:[
-        {n:'A',t:'Which route?',u:'a_which_route',d:'from where you are to where it must run'},
-        {n:'B',t:'Error messages',u:'b_errors',d:'what they say and what they mean'},
-      ]},
-    ]
-  },
-  {
-    id:'huggingface', label:'Hugging Face', color:'butter', status:'live', newUntil:'2027-01-25',
-    blurb:'Where the models live, and how to take one home',
-    scope:'the Hub, safetensors, Xet, licences and trust, then tokenizers, chat templates, loading and generating, datasets, Trainer, LoRA, TRL with DPO and GRPO, Accelerate, quantization, serving, Spaces and Jobs',
-    url:'https://divine-benevolence.github.io/huggingface/',
-    base:'https://divine-benevolence.github.io/huggingface/',
-    groups:[
-      {name:'Start here',chs:[
-        {n:'✦',t:'The Big Picture',u:'big_picture',d:'a parcel arrives, is opened, taught, shrunk and sent on'},
-        {n:'▶',t:'The Film',u:'video',d:'a short film with a script of its own'},
-        {n:'⊞',t:'The Periodic Table',u:'table',d:'every idea, tool and format on one page'},
-      ]},
-      {name:'The Hub',chs:[
-        {n:'01',t:'What the Hub is',u:'01_hub',d:'three million folders with a history, and one address for each'},
-        {n:'02',t:'What is in the box',u:'02_files',d:'six files make a model. What each one decides'},
-        {n:'03',t:'safetensors',u:'03_safetensors',d:'eight bytes, a list, and then only numbers'},
-        {n:'04',t:'Moving large files',u:'04_moving',d:'cache, chunks, Xet and buckets. Why the second upload is so fast'},
-        {n:'05',t:'Choosing and trusting',u:'05_trust',d:'cards, licences, gates, and code that comes along'},
-      ]},
-      {name:'Using models',chs:[
-        {n:'06',t:'Tokenizers',u:'06_tokenizers',d:'train one in a second and see what it learns'},
-        {n:'07',t:'Chat templates',u:'07_chat',d:'a few lines of Jinja between you and a silent error'},
-        {n:'08',t:'Loading a model',u:'08_models',d:'auto classes, dtype, device_map, and the code you should read'},
-        {n:'09',t:'Generating',u:'09_generate',d:'pick, append, repeat. Temperature, cache, stopping, streaming'},
-        {n:'10',t:'Pipelines, embeddings and pictures',u:'10_pipelines',d:'the other tasks, in three lines each'},
-      ]},
-      {name:'Data and training',chs:[
-        {n:'11',t:'Datasets',u:'11_datasets',d:'Arrow, map, streaming: a terabyte on a laptop'},
-        {n:'12',t:'Trainer',u:'12_trainer',d:'from plain text to an assistant in seven seconds'},
-        {n:'13',t:'LoRA with PEFT',u:'13_peft',d:'train a tenth of the weights, ship a small file'},
-        {n:'14',t:'TRL: taste and reward',u:'14_trl',d:'SFT, DPO and GRPO on one model, and a run that fails'},
-        {n:'15',t:'Accelerate and many devices',u:'15_accelerate',d:'the same loop on one processor or a hundred GPUs'},
-      ]},
-      {name:'Smaller, faster, outside',chs:[
-        {n:'16',t:'Quantization',u:'16_quantize',d:'how far the depot shrinks before it gives wrong prices'},
-        {n:'17',t:'Serving',u:'17_serving',d:'your laptop, a rented GPU, or someone else’s API'},
-        {n:'18',t:'Spaces, Jobs and publishing',u:'18_publish',d:'a demo, a computer by the minute, and a card people can use'},
-      ]},
-      {name:'Reference',chs:[
-        {n:'A',t:'Which library for what',u:'a_which',d:'fourteen names and the question each one answers'},
-        {n:'B',t:'Version 5: what changed',u:'b_v5',d:'old tutorials, new names, and how to translate them'},
-      ]},
-    ]
-  },
-  {
-    id:'jax-essentials', label:'JAX Essentials', color:'periwinkle', status:'live', newUntil:'2027-01-25',
-    blurb:'Write the maths once and let the compiler sweat',
-    scope:'arrays, tracing, jit, grad, vmap, random keys, control flow and pytrees, then Flax NNX and Optax, debugging, XLA, precision, speed and memory, sharding, shard_map, your own kernels, and export',
-    url:'https://divine-benevolence.github.io/jax-essentials/',
-    base:'https://divine-benevolence.github.io/jax-essentials/',
-    groups:[
-      {name:'Start here',chs:[
-        {n:'✦',t:'The Big Picture',u:'big_picture',d:'one function in sixteen pictures'},
-        {n:'▶',t:'The Film',u:'video',d:'a short film with a script of its own'},
-        {n:'⊞',t:'The Periodic Table',u:'table',d:'every idea, tool and format on one page'},
-      ]},
-      {name:'One function',chs:[
-        {n:'01',t:'Arrays that never change',u:'01_arrays',d:'NumPy’s interface, with one rule that everything else rests on'},
-        {n:'02',t:'Tracing',u:'02_tracing',d:'JAX runs your function once, on shapes instead of numbers'},
-        {n:'03',t:'jit',u:'03_jit',d:'compile once per shape, then skip Python'},
-        {n:'04',t:'grad',u:'04_grad',d:'a function in, its derivative out, as another function'},
-        {n:'05',t:'vmap',u:'05_vmap',d:'write it for one example, run it on a batch'},
-        {n:'06',t:'Randomness',u:'06_random',d:'keys you hold in your hand, not a hidden state'},
-      ]},
-      {name:'A whole program',chs:[
-        {n:'07',t:'Control flow',u:'07_control_flow',d:'cond, scan and while_loop, and when plain Python is right'},
-        {n:'08',t:'Pytrees',u:'08_pytrees',d:'nested containers of arrays, treated as one value'},
-        {n:'09',t:'A training loop',u:'09_training',d:'one pure step function, from scratch'},
-        {n:'10',t:'Flax NNX and Optax',u:'10_flax',d:'modules, optimizers and checkpoints on top of the same idea'},
-        {n:'11',t:'Debugging',u:'11_debugging',d:'what the errors mean, and the switches that find NaNs'},
-      ]},
-      {name:'Down to the machine',chs:[
-        {n:'12',t:'XLA and StableHLO',u:'12_xla',d:'from jaxpr to fused machine code, one listing at a time'},
-        {n:'13',t:'Precision',u:'13_precision',d:'bfloat16, FP8 and FP4, and an int8 matmul by hand'},
-        {n:'14',t:'Speed and memory',u:'14_performance',d:'measure it properly, donate, rematerialize'},
-      ]},
-      {name:'Many devices',chs:[
-        {n:'15',t:'Sharding',u:'15_sharding',d:'say where an array lives. The compiler adds the messages'},
-        {n:'16',t:'shard_map and collectives',u:'16_shard_map',d:'write the program of one device yourself'},
-        {n:'17',t:'Your own kernels',u:'17_kernels',d:'Pallas and the foreign function interface'},
-        {n:'18',t:'Export and serving',u:'18_export',d:'a StableHLO file that outlives your Python'},
-      ]},
-      {name:'Reference',chs:[
-        {n:'A',t:'Coming from PyTorch',u:'a_from_pytorch',d:'the same twelve tasks, side by side'},
-        {n:'B',t:'What changed lately',u:'b_versions',d:'JAX 0.8 to 0.12, and which tutorials are out of date'},
-      ]},
-    ]
-  },
-  {
-    id:'reinforcement-learning', label:'Reinforcement Learning', color:'peach', status:'live', newUntil:'2027-01-20',
-    blurb:'Learning by treats, and what happens when the treat is all that matters',
-    scope:'the agent loop, Bellman equations, Q-learning and policy gradients, then DQN, PPO and SAC, sim-to-real robots, RLHF, DPO and GRPO for language models, and reinforcement learning for vision',
-    url:'https://divine-benevolence.github.io/reinforcement-learning/',
-    base:'https://divine-benevolence.github.io/reinforcement-learning/',
-    groups:[
-      {name:'Pathway · Start here',chs:[
-        {n:'S00',t:'The Big Picture',u:'big_picture',d:'twenty-five scroll-driven scenes, two of them live: the whole field before any of it'},
-        {n:'MAP',t:'The Pathway Map',u:'pathway',d:'twenty-one steps in six legs, and a concept map of all 171 ideas, filterable by world'},
-      ]},
-      {name:'Pathway A · The loop',chs:[
-        {n:'S01',t:'The Loop: Learning by Trial and Error',u:'p01_the_loop',d:'agent, environment, action, reward — and how a grade differs from a label'},
-        {n:'S02',t:'States, Steps & Episodes',u:'p02_states_and_episodes',d:'observations, transitions, episodes, the Markov property and the MDP'},
-        {n:'S03',t:'Return & Discount: What the Agent Wants',u:'p03_return',d:'the discounted sum of rewards, γ as a horizon, credit assignment'},
-        {n:'S04',t:'Policies & Value Functions',u:'p04_policies_and_values',d:'π, V(s), Q(s, a) and the advantage'},
-      ]},
-      {name:'Pathway B · Solving it with tables',chs:[
-        {n:'S05',t:'The Bellman Equation & Planning',u:'p05_bellman',d:'value flows backwards; policy and value iteration with a model'},
-        {n:'S06',t:'Exploration: Bandits',u:'p06_exploration',d:'ε-greedy, UCB and Thompson sampling on slot machines'},
-        {n:'S07',t:'Learning From Experience: Monte Carlo & TD',u:'p07_mc_and_td',d:'averaging returns versus bootstrapping from the next guess'},
-        {n:'S08',t:'Q-Learning & SARSA',u:'p08_q_learning',d:'TD on action values, on- and off-policy, a Q-table learned live'},
-      ]},
-      {name:'Pathway C · Going deep',chs:[
-        {n:'S09',t:'Function Approximation',u:'p09_function_approximation',d:'a network instead of a table, semi-gradient TD, the deadly triad'},
-        {n:'S10',t:'DQN: A CNN Learns Atari',u:'p10_dqn',d:'the Nature CNN, frame stacks, replay buffer and target network'},
-        {n:'S11',t:'Policy Gradients & REINFORCE',u:'p11_policy_gradients',d:'climb expected return directly; baselines cut the variance'},
-        {n:'S12',t:'Actor-Critic & GAE',u:'p12_actor_critic',d:'a critic as the baseline, advantages blended with λ'},
-        {n:'S13',t:'PPO: Small, Safe Policy Steps',u:'p13_ppo',d:'KL, trust regions, the clipped ratio — the workhorse of both worlds'},
-      ]},
-      {name:'Pathway D · Robots & control',chs:[
-        {n:'S14',t:'Continuous Control: DDPG, TD3, SAC',u:'p14_continuous_control',d:'Gaussian policies over joint torques, off-policy actor-critics'},
-        {n:'S15',t:'Sim-to-Real: Robots in the Real World',u:'p15_sim_to_real',d:'GPU simulation, domain randomisation, teacher–student policies'},
-        {n:'S16',t:'World Models, Demonstrations & Offline Data',u:'p16_models_and_demos',d:'planning in imagination, behaviour cloning, learning from logs'},
-      ]},
-      {name:'Pathway E · Training language models',chs:[
-        {n:'S17',t:'The LLM as a Policy',u:'p17_llms_as_policies',d:'pre-training, SFT, post-training, and the token-level MDP'},
-        {n:'S18',t:'Preferences: RLHF & DPO',u:'p18_preferences',d:'Bradley–Terry, reward models, PPO with a KL leash, DPO'},
-        {n:'S19',t:'GRPO, Verifiable Rewards & Reasoning',u:'p19_grpo_reasoning',d:'group-relative advantages, checkable rewards, how reasoning models emerged'},
-      ]},
-      {name:'Pathway F · Vision & the whole picture',chs:[
-        {n:'S20',t:'RL & Computer Vision',u:'p20_rl_and_vision',d:'RL that sees, RL that trains, shrinks and aligns vision models'},
-        {n:'S21',t:'Putting It to Work',u:'p21_putting_it_to_work',d:'wrappers, choosing an algorithm, honest seeds, and your two recipes'},
+        {n:'✦',t:'The Big Picture',u:'big_picture',d:'the whole field in 25 moving scenes'},
       ]},
       {name:'Foundations',chs:[
-        {n:'01',t:'What RL Is — and Isn’t',u:'01_what_rl_is',d:'sequential decisions from evaluative, delayed feedback'},
-        {n:'02',t:'MDPs, Returns & Value Functions',u:'02_mdps_and_values',d:'the formal language, reward design, Bellman equations'},
-        {n:'03',t:'Dynamic Programming: Planning With a Model',u:'03_dynamic_programming',d:'policy and value iteration, and why they converge'},
-        {n:'04',t:'Bandits & Exploration',u:'04_bandits_and_exploration',d:'ε-greedy, UCB from Hoeffding, Thompson sampling, regret'},
-        {n:'05',t:'Monte Carlo, TD & Eligibility Traces',u:'05_mc_and_td',d:'MC control, TD(0), n-step returns, TD(λ)'},
-        {n:'06',t:'Q-Learning, SARSA & Off-Policy Learning',u:'06_q_learning',d:'three targets for one update, cliff walking, double Q-learning'},
+        {n:'01',t:'The Optimization Landscape',u:'01_landscape',d:'which of memory, latency, throughput or energy binds'},
+        {n:'02',t:'Number Formats',u:'02_number_formats',d:'FP32 to FP4, block floating point, OCP MX, NVFP4'},
+        {n:'03',t:'Quantization Fundamentals',u:'03_quantization_fundamentals',d:'the affine map, 6 dB per bit, granularity, integer GEMM'},
+        {n:'04',t:'Calibration & Range Estimation',u:'04_calibration',d:'observers, percentile, KL, MSE search, ACIQ'},
+        {n:'05',t:'Arbitrary Bit-Width Quantization',u:'05_arbitrary_bitwidth',d:'3/5/6-bit packing, ExMy, bit-serial, Matryoshka'},
       ]},
-      {name:'Deep RL',chs:[
-        {n:'07',t:'Deep Q-Networks',u:'07_dqn',d:'the deadly triad, DQN line by line, Double, Dueling, PER, Rainbow'},
-        {n:'08',t:'Policy Gradients in Depth',u:'08_policy_gradients',d:'the log-derivative trick, the theorem, baselines, natural gradients'},
-        {n:'09',t:'Actor-Critic, A2C & GAE',u:'09_actor_critic',d:'vectorised environments, the combined loss, termination vs truncation'},
-        {n:'10',t:'PPO in Depth',u:'10_ppo',d:'TRPO, the clip, the 37 implementation details that matter'},
+      {name:'Post-Training Quantization',chs:[
+        {n:'06',t:'Classic PTQ',u:'06_classic_ptq',d:'equalize, correct, round — CLE, AdaRound, BRECQ'},
+        {n:'07',t:'LLM Weight-Only PTQ',u:'07_llm_weight_only',d:'GPTQ implemented, AWQ, QuIP#, QTIP, GGUF, EXL3'},
+        {n:'08',t:'Outliers, Rotations & W4A4',u:'08_outliers_and_w4a4',d:'SmoothQuant, SpinQuant, QuaRot, NVFP4 on Blackwell'},
+        {n:'09',t:'Mixed Precision & Sensitivity',u:'09_mixed_precision',d:'HAWQ, HAQ, bits as a knapsack'},
       ]},
-      {name:'Robots & Control',chs:[
-        {n:'11',t:'Continuous Control: DDPG, TD3 & SAC',u:'11_continuous_control',d:'tanh squashing, twin critics, maximum entropy'},
-        {n:'12',t:'World Models, Imitation & Offline RL',u:'12_models_imitation_offline',d:'Dyna, MPC, Dreamer; DAgger, diffusion policies; CQL and IQL'},
-        {n:'13',t:'Robot Learning & Sim-to-Real',u:'13_robot_learning',d:'the robot RL stack, locomotion rewards, GPU simulation, domain randomisation'},
+      {name:'Training-Aware Compression',chs:[
+        {n:'10',t:'Quantization-Aware Training',u:'10_qat',d:'STE, LSQ, PACT, ParetoQ, BitNet b1.58'},
+        {n:'11',t:'Knowledge Distillation & QAD',u:'11_distillation',d:'logit and feature KD, on-policy distillation, QAD'},
+        {n:'12',t:'LoRA, QLoRA & Variants',u:'12_lora_peft',d:'NF4 bases, DoRA, LoftQ, merging without breaking'},
       ]},
-      {name:'Training Language Models',chs:[
-        {n:'14',t:'How LLMs Are Trained — and Where RL Fits',u:'14_llm_training',d:'pre-training to RLVR and distillation, and what each stage buys'},
-        {n:'15',t:'Reward Models & RLHF',u:'15_rlhf',d:'preference data, Bradley–Terry, PPO for LLMs, reward hacking'},
-        {n:'16',t:'DPO & Direct Alignment',u:'16_dpo',d:'the derivation, the implicit reward, IPO, KTO, SimPO, ORPO'},
-        {n:'17',t:'GRPO, RLVR & Reasoning Models',u:'17_grpo_reasoning',d:'the objective term by term, Dr. GRPO, DAPO, R1 and its failure modes'},
-        {n:'18',t:'Hands-On: Post-Train a Small Language Model',u:'18_post_train_small_lm',d:'eval harness, rewards, SFT, DPO and GRPO with TRL on one GPU'},
+      {name:'Sparsity & Pruning',chs:[
+        {n:'13',t:'Sparsity Patterns',u:'13_sparsity',d:'2:4 sparse tensor cores, activation and contextual sparsity'},
+        {n:'14',t:'Pruning',u:'14_pruning',d:'SparseGPT implemented, Wanda, Minitron, MoE expert pruning'},
       ]},
-      {name:'Computer Vision',chs:[
-        {n:'19',t:'RL From Pixels: CNNs Inside Agents',u:'19_rl_from_pixels',d:'frame pipelines, the Nature and IMPALA encoders, DrQ, pretrained eyes'},
-        {n:'20',t:'RL for Vision Models: Train, Compress, Align',u:'20_rl_for_vision_models',d:'metric rewards, SCST, AMC and HAQ, DDPO, GRPO for VLMs'},
+      {name:'Architecture',chs:[
+        {n:'15',t:'Low-Rank, Clustering & Palettization',u:'15_low_rank_and_sharing',d:'SVD-LLM, SVDQuant, Deep Compression'},
+        {n:'16',t:'Reparameterization, Compact Blocks & NAS',u:'16_compact_architectures',d:'RepVGG, MobileOne, Once-for-All'},
+        {n:'17',t:'Dynamic Inference',u:'17_dynamic_inference',d:'early exit, token merging, EAGLE-3, KV eviction'},
       ]},
-      {name:'The Whole Picture',chs:[
-        {n:'21',t:'The Algorithm Atlas',u:'21_algorithm_atlas',d:'every algorithm as a fix for the last one, and how to choose'},
-        {n:'22',t:'Debugging RL & Reporting It Honestly',u:'22_debugging_rl',d:'probe environments, silent bugs, seeds, IQM and zero-signal prompts'},
-        {n:'K',t:'Reinforcement Learning, Told to a Child',u:'told_to_a_child',d:'the whole subject in two paragraphs, then mapped to the real names'},
+      {name:'Compilers & Hardware',chs:[
+        {n:'18',t:'Graph Optimization & Compilers',u:'18_graph_optimization',d:'fusion, layout, memory planning, a toy compiler'},
+        {n:'19',t:'Dataflow vs NPU Processing',u:'19_dataflow_vs_npu',d:'systolic overlays vs spatial dataflow, FPGAs, wafer-scale'},
+      ]},
+      {name:'Practice',chs:[
+        {n:'20',t:'Stacking Techniques',u:'20_stacking',d:'ordering rules, compatibility matrix, 16 recipes'},
+        {n:'21',t:'Toolkits & Workflows',u:'21_toolkits',d:'ModelOpt, llm-compressor, torchao, NNCF, AIMET'},
+        {n:'22',t:'Evaluating & Debugging',u:'22_evaluation_debugging',d:'KL and flip rates, honest comparisons, SQNR sweeps'},
+      ]},
+      {name:'Crossing Over',chs:[
+        {n:'23',t:'LLM Methods on CNNs and Back',u:'23_cross_over',d:'GPTQ, AWQ and SparseGPT measured on convolutions'},
+        {n:'24',t:'The CNN Playbook',u:'24_cnn_playbook',d:'read the network, choose the datatype, get INT8 right'},
       ]},
       {name:'Instruments',chs:[
-        {n:'P',t:'The Phrasebook',u:'phrasebook',d:'171 terms, each with how it is said, what it means and its ML twin'},
-        {n:'L',t:'The Bench',u:'labs',d:'all fifteen interactive labs'},
-        {n:'R',t:'Sources & Further Reading',u:'sources',d:'every repository, book, paper and tool behind the guide'},
+        {n:'T',t:'The Table of 120 Techniques',u:'atlas',d:'filter every technique by data, model, hardware, risk'},
+        {n:'F',t:'Technique Finder',u:'finder',d:'five questions in, an ordered recipe out'},
+        {n:'D',t:'The Datatype Map',u:'datatypes',d:'which datatype each technique was made for'},
+        {n:'L',t:'The Bench',u:'labs',d:'all 25 interactive labs'},
+        {n:'G',t:'Glossary',u:'glossary',d:'every term, linked to the chapter that develops it'},
+        {n:'S',t:'Sources & Further Reading',u:'sources',d:'291 papers, tools and documents'},
       ]},
     ]
-  },
-  {
-    id:'training', label:'Training', color:'periwinkle', status:'live', newUntil:'2027-01-08',
-    blurb:'What happens between random numbers and a model that answers back',
-    scope:'the training step, autograd, optimizers and mixed precision, then DDP, FSDP, tensor and pipeline parallelism, LLM pre-training, fine-tuning and RL, quantization-aware and FP8/FP4 training, multimodal models and agents',
-    url:'https://divine-benevolence.github.io/training/',
-    base:'https://divine-benevolence.github.io/training/',
-    groups:[
-      {name:'Start here',chs:[
-        {n:'✦',t:'The Big Picture',u:'big_picture',d:'one real training run, from the first guess to the last bit'},
-      ]},
-      {name:'Orientation',chs:[
-        {n:'00',t:'The Whole Run on One Page',u:'00_the_whole_run',d:'the five-line loop, the knobs that matter, one GPU to thousands'},
-      ]},
-      {name:'The Training Loop',chs:[
-        {n:'01',t:'Anatomy of a Training Step',u:'01_anatomy_of_a_training_step',d:'forward, loss, backward, step; train vs eval; accumulation'},
-        {n:'02',t:'Backpropagation & Autograd',u:'02_backpropagation_and_autograd',d:'the chain rule on a graph, reverse mode, a linear layer by hand'},
-        {n:'03',t:'Loss Functions',u:'03_loss_functions',d:'MSE, Huber, stable cross-entropy, label smoothing, focal, z-loss'},
-        {n:'04',t:'Optimizers',u:'04_optimizers',d:'SGD to Muon: momentum, Adam, AdamW, Lion, Shampoo and SOAP'},
-        {n:'05',t:'Learning-Rate Schedules',u:'05_learning_rate_schedules',d:'warmup, cosine, one-cycle, WSD and the LR range test'},
-        {n:'06',t:'Initialization & Normalization',u:'06_initialization_and_normalization',d:'variance through depth, Kaiming, BatchNorm, RMSNorm, pre-norm'},
-        {n:'07',t:'Regularization & Generalization',u:'07_regularization',d:'memorisation, weight decay, dropout, augmentation, Mixup'},
-        {n:'08',t:'Batch Size & Gradient Noise',u:'08_batch_size_and_gradient_noise',d:'the gradient noise scale, the critical batch, LR scaling rules'},
-      ]},
-      {name:'One GPU',chs:[
-        {n:'09',t:'Training a CNN, End to End',u:'09_cnn_end_to_end',d:'a complete CIFAR-10 ResNet recipe, run and explained'},
-        {n:'10',t:'The Input Pipeline',u:'10_input_pipeline',d:'DataLoader workers, pinned memory, finding the data stall'},
-        {n:'11',t:'Mixed Precision Training',u:'11_mixed_precision',d:'BF16 and FP16, FP32 master weights, loss scaling'},
-        {n:'12',t:'Memory: Where the Bytes Go',u:'12_memory',d:'16 bytes per parameter, activations, checkpointing'},
-        {n:'13',t:'Speed: Profiling, Compiling, MFU',u:'13_speed_and_profiling',d:'6N FLOPs per token, the roofline, torch.compile, MFU'},
-        {n:'14',t:'Debugging a Training Run',u:'14_debugging_training',d:'sanity checks, symptom to cause, loss spikes'},
-      ]},
-      {name:'Many GPUs',chs:[
-        {n:'15',t:'Collective Communication',u:'15_collective_communication',d:'all-reduce, all-gather, all-to-all; ring vs tree cost'},
-        {n:'16',t:'Data Parallelism & DDP',u:'16_data_parallelism',d:'replicate, split, average; gradient buckets and overlap'},
-        {n:'17',t:'ZeRO & FSDP',u:'17_zero_and_fsdp',d:'the three ZeRO stages and FSDP2, a sharded optimizer by hand'},
-        {n:'18',t:'Tensor, Sequence & Context Parallelism',u:'18_tensor_sequence_context_parallelism',d:'Megatron TP, sequence parallel, ring attention, Ulysses'},
-        {n:'19',t:'Pipeline Parallelism',u:'19_pipeline_parallelism',d:'the bubble, GPipe vs 1F1B, interleaved and zero-bubble'},
-        {n:'20',t:'Expert Parallelism & MoE Training',u:'20_expert_parallelism_and_moe',d:'routing, load balancing, all-to-all dispatch'},
-        {n:'21',t:'Composing N-D Parallelism',u:'21_composing_parallelism',d:'device meshes; how Llama 3 and DeepSeek-V3 were laid out'},
-        {n:'22',t:'Checkpointing & Fault Tolerance',u:'22_checkpointing_and_fault_tolerance',d:'bit-exact resume, distributed checkpoints, failures at scale'},
-      ]},
-      {name:'Training LLMs',chs:[
-        {n:'23',t:'The LLM Training Lifecycle',u:'23_llm_training_lifecycle',d:'from random weights to a deployed assistant, stage by stage'},
-        {n:'24',t:'Pre-Training at Scale',u:'24_pretraining_at_scale',d:'a tiny GPT trained with the real recipe; stability at scale'},
-        {n:'25',t:'Scaling Laws & Compute Planning',u:'25_scaling_laws_and_compute',d:'Kaplan, Chinchilla, over-training, a compute planner'},
-        {n:'26',t:'Mid-Training & Long Context',u:'26_mid_training_and_long_context',d:'annealing on curated data, RoPE scaling, YaRN'},
-        {n:'27',t:'Supervised Fine-Tuning',u:'27_supervised_fine_tuning',d:'chat templates, assistant-only loss, packing'},
-        {n:'28',t:'Parameter-Efficient Fine-Tuning',u:'28_peft',d:'LoRA from first principles, QLoRA and NF4, DoRA'},
-        {n:'29',t:'Preference Optimization',u:'29_preference_optimization',d:'reward models, RLHF with PPO, DPO and its family'},
-        {n:'30',t:'RL for Reasoning',u:'30_rl_for_reasoning',d:'verifiable rewards, GRPO, DAPO, Dr. GRPO, GSPO'},
-        {n:'31',t:'Distillation for LLMs',u:'31_distillation_for_llms',d:'soft targets and T², forward vs reverse KL, on-policy KD'},
-      ]},
-      {name:'Training for Deployment',chs:[
-        {n:'32',t:'Quantization-Aware Training',u:'32_quantization_aware_training',d:'fake quant and the STE, LSQ, BN folding, LLM QAT'},
-        {n:'33',t:'Quantization-Aware Distillation',u:'33_quantization_aware_distillation',d:'KL to the BF16 teacher recovers post-trained models'},
-        {n:'34',t:'Low-Precision Training: FP8 & FP4',u:'34_low_precision_training',d:'block scaling, MXFP8, NVFP4, stochastic rounding'},
-        {n:'35',t:'Sparsity- & Pruning-Aware Training',u:'35_sparsity_and_pruning_aware_training',d:'gradual magnitude pruning, 2:4 sparsity, RigL'},
-      ]},
-      {name:'Practice & Beyond',chs:[
-        {n:'36',t:'Hyperparameters, µP & Reproducibility',u:'36_hyperparameters_and_reproducibility',d:'search with ASHA, µP transfer, bit-exact resumes'},
-        {n:'37',t:'Frameworks & the Training Stack',u:'37_frameworks_and_the_stack',d:'NCCL to torchtitan, Megatron, DeepSpeed and verl'},
-        {n:'38',t:'Beyond Supervised Learning',u:'38_beyond_supervised',d:'self-supervised, diffusion and flow matching, federated'},
-        {n:'39',t:'The Frontier & What Comes Next',u:'39_frontier',d:'DiLoCo, fault-tolerant training, model merging'},
-      ]},
-      {name:'Multimodal & Agents',chs:[
-        {n:'40',t:'Training Multimodal Models',u:'40_multimodal_training',d:'encoder + projector + LLM, staged training, visual tokens, blind baselines'},
-        {n:'41',t:'Training & Evaluating Agents',u:'41_agentic_training',d:'trajectory SFT, multi-turn RL, SWE-bench and τ-bench, pass^k and error bars'},
-        {n:'§',t:'Sources & Further Reading',u:'sources',d:'381 sources, with the chapters that use them'},
-      ]},
-    ],
   },
   {
     id:'quantization', label:'Quantization', color:'mint', status:'live', newUntil:'2027-01-01',
@@ -2575,62 +2256,159 @@ const repos = [
     ]
   },
   {
-    id:'model-optimization', label:'Model Optimization', color:'salmon', status:'live', newUntil:'2027-01-01',
-    blurb:'Smaller, faster, cheaper, and hopefully still right',
-    scope:'quantization, distillation, LoRA, sparsity, pruning, low-rank factorization, architecture search, dynamic inference and graph compilers, with a table of 120 techniques and a finder to choose between them',
-    url:'https://divine-benevolence.github.io/model-optimization/',
-    base:'https://divine-benevolence.github.io/model-optimization/',
+    id:'training', label:'Training', color:'periwinkle', status:'live', newUntil:'2027-01-08',
+    blurb:'What happens between random numbers and a model that answers back',
+    scope:'the training step, autograd, optimizers and mixed precision, then DDP, FSDP, tensor and pipeline parallelism, LLM pre-training, fine-tuning and RL, quantization-aware and FP8/FP4 training, multimodal models and agents',
+    url:'https://divine-benevolence.github.io/training/',
+    base:'https://divine-benevolence.github.io/training/',
     groups:[
       {name:'Start here',chs:[
-        {n:'✦',t:'The Big Picture',u:'big_picture',d:'the whole field in 25 moving scenes'},
+        {n:'✦',t:'The Big Picture',u:'big_picture',d:'one real training run, from the first guess to the last bit'},
+      ]},
+      {name:'Orientation',chs:[
+        {n:'00',t:'The Whole Run on One Page',u:'00_the_whole_run',d:'the five-line loop, the knobs that matter, one GPU to thousands'},
+      ]},
+      {name:'The Training Loop',chs:[
+        {n:'01',t:'Anatomy of a Training Step',u:'01_anatomy_of_a_training_step',d:'forward, loss, backward, step; train vs eval; accumulation'},
+        {n:'02',t:'Backpropagation & Autograd',u:'02_backpropagation_and_autograd',d:'the chain rule on a graph, reverse mode, a linear layer by hand'},
+        {n:'03',t:'Loss Functions',u:'03_loss_functions',d:'MSE, Huber, stable cross-entropy, label smoothing, focal, z-loss'},
+        {n:'04',t:'Optimizers',u:'04_optimizers',d:'SGD to Muon: momentum, Adam, AdamW, Lion, Shampoo and SOAP'},
+        {n:'05',t:'Learning-Rate Schedules',u:'05_learning_rate_schedules',d:'warmup, cosine, one-cycle, WSD and the LR range test'},
+        {n:'06',t:'Initialization & Normalization',u:'06_initialization_and_normalization',d:'variance through depth, Kaiming, BatchNorm, RMSNorm, pre-norm'},
+        {n:'07',t:'Regularization & Generalization',u:'07_regularization',d:'memorisation, weight decay, dropout, augmentation, Mixup'},
+        {n:'08',t:'Batch Size & Gradient Noise',u:'08_batch_size_and_gradient_noise',d:'the gradient noise scale, the critical batch, LR scaling rules'},
+      ]},
+      {name:'One GPU',chs:[
+        {n:'09',t:'Training a CNN, End to End',u:'09_cnn_end_to_end',d:'a complete CIFAR-10 ResNet recipe, run and explained'},
+        {n:'10',t:'The Input Pipeline',u:'10_input_pipeline',d:'DataLoader workers, pinned memory, finding the data stall'},
+        {n:'11',t:'Mixed Precision Training',u:'11_mixed_precision',d:'BF16 and FP16, FP32 master weights, loss scaling'},
+        {n:'12',t:'Memory: Where the Bytes Go',u:'12_memory',d:'16 bytes per parameter, activations, checkpointing'},
+        {n:'13',t:'Speed: Profiling, Compiling, MFU',u:'13_speed_and_profiling',d:'6N FLOPs per token, the roofline, torch.compile, MFU'},
+        {n:'14',t:'Debugging a Training Run',u:'14_debugging_training',d:'sanity checks, symptom to cause, loss spikes'},
+      ]},
+      {name:'Many GPUs',chs:[
+        {n:'15',t:'Collective Communication',u:'15_collective_communication',d:'all-reduce, all-gather, all-to-all; ring vs tree cost'},
+        {n:'16',t:'Data Parallelism & DDP',u:'16_data_parallelism',d:'replicate, split, average; gradient buckets and overlap'},
+        {n:'17',t:'ZeRO & FSDP',u:'17_zero_and_fsdp',d:'the three ZeRO stages and FSDP2, a sharded optimizer by hand'},
+        {n:'18',t:'Tensor, Sequence & Context Parallelism',u:'18_tensor_sequence_context_parallelism',d:'Megatron TP, sequence parallel, ring attention, Ulysses'},
+        {n:'19',t:'Pipeline Parallelism',u:'19_pipeline_parallelism',d:'the bubble, GPipe vs 1F1B, interleaved and zero-bubble'},
+        {n:'20',t:'Expert Parallelism & MoE Training',u:'20_expert_parallelism_and_moe',d:'routing, load balancing, all-to-all dispatch'},
+        {n:'21',t:'Composing N-D Parallelism',u:'21_composing_parallelism',d:'device meshes; how Llama 3 and DeepSeek-V3 were laid out'},
+        {n:'22',t:'Checkpointing & Fault Tolerance',u:'22_checkpointing_and_fault_tolerance',d:'bit-exact resume, distributed checkpoints, failures at scale'},
+      ]},
+      {name:'Training LLMs',chs:[
+        {n:'23',t:'The LLM Training Lifecycle',u:'23_llm_training_lifecycle',d:'from random weights to a deployed assistant, stage by stage'},
+        {n:'24',t:'Pre-Training at Scale',u:'24_pretraining_at_scale',d:'a tiny GPT trained with the real recipe; stability at scale'},
+        {n:'25',t:'Scaling Laws & Compute Planning',u:'25_scaling_laws_and_compute',d:'Kaplan, Chinchilla, over-training, a compute planner'},
+        {n:'26',t:'Mid-Training & Long Context',u:'26_mid_training_and_long_context',d:'annealing on curated data, RoPE scaling, YaRN'},
+        {n:'27',t:'Supervised Fine-Tuning',u:'27_supervised_fine_tuning',d:'chat templates, assistant-only loss, packing'},
+        {n:'28',t:'Parameter-Efficient Fine-Tuning',u:'28_peft',d:'LoRA from first principles, QLoRA and NF4, DoRA'},
+        {n:'29',t:'Preference Optimization',u:'29_preference_optimization',d:'reward models, RLHF with PPO, DPO and its family'},
+        {n:'30',t:'RL for Reasoning',u:'30_rl_for_reasoning',d:'verifiable rewards, GRPO, DAPO, Dr. GRPO, GSPO'},
+        {n:'31',t:'Distillation for LLMs',u:'31_distillation_for_llms',d:'soft targets and T², forward vs reverse KL, on-policy KD'},
+      ]},
+      {name:'Training for Deployment',chs:[
+        {n:'32',t:'Quantization-Aware Training',u:'32_quantization_aware_training',d:'fake quant and the STE, LSQ, BN folding, LLM QAT'},
+        {n:'33',t:'Quantization-Aware Distillation',u:'33_quantization_aware_distillation',d:'KL to the BF16 teacher recovers post-trained models'},
+        {n:'34',t:'Low-Precision Training: FP8 & FP4',u:'34_low_precision_training',d:'block scaling, MXFP8, NVFP4, stochastic rounding'},
+        {n:'35',t:'Sparsity- & Pruning-Aware Training',u:'35_sparsity_and_pruning_aware_training',d:'gradual magnitude pruning, 2:4 sparsity, RigL'},
+      ]},
+      {name:'Practice & Beyond',chs:[
+        {n:'36',t:'Hyperparameters, µP & Reproducibility',u:'36_hyperparameters_and_reproducibility',d:'search with ASHA, µP transfer, bit-exact resumes'},
+        {n:'37',t:'Frameworks & the Training Stack',u:'37_frameworks_and_the_stack',d:'NCCL to torchtitan, Megatron, DeepSpeed and verl'},
+        {n:'38',t:'Beyond Supervised Learning',u:'38_beyond_supervised',d:'self-supervised, diffusion and flow matching, federated'},
+        {n:'39',t:'The Frontier & What Comes Next',u:'39_frontier',d:'DiLoCo, fault-tolerant training, model merging'},
+      ]},
+      {name:'Multimodal & Agents',chs:[
+        {n:'40',t:'Training Multimodal Models',u:'40_multimodal_training',d:'encoder + projector + LLM, staged training, visual tokens, blind baselines'},
+        {n:'41',t:'Training & Evaluating Agents',u:'41_agentic_training',d:'trajectory SFT, multi-turn RL, SWE-bench and τ-bench, pass^k and error bars'},
+        {n:'§',t:'Sources & Further Reading',u:'sources',d:'381 sources, with the chapters that use them'},
+      ]},
+    ],
+  },
+  {
+    id:'reinforcement-learning', label:'Reinforcement Learning', color:'peach', status:'live', newUntil:'2027-01-20',
+    blurb:'Learning by treats, and what happens when the treat is all that matters',
+    scope:'the agent loop, Bellman equations, Q-learning and policy gradients, then DQN, PPO and SAC, sim-to-real robots, RLHF, DPO and GRPO for language models, and reinforcement learning for vision',
+    url:'https://divine-benevolence.github.io/reinforcement-learning/',
+    base:'https://divine-benevolence.github.io/reinforcement-learning/',
+    groups:[
+      {name:'Pathway · Start here',chs:[
+        {n:'S00',t:'The Big Picture',u:'big_picture',d:'twenty-five scroll-driven scenes, two of them live: the whole field before any of it'},
+        {n:'MAP',t:'The Pathway Map',u:'pathway',d:'twenty-one steps in six legs, and a concept map of all 171 ideas, filterable by world'},
+      ]},
+      {name:'Pathway A · The loop',chs:[
+        {n:'S01',t:'The Loop: Learning by Trial and Error',u:'p01_the_loop',d:'agent, environment, action, reward — and how a grade differs from a label'},
+        {n:'S02',t:'States, Steps & Episodes',u:'p02_states_and_episodes',d:'observations, transitions, episodes, the Markov property and the MDP'},
+        {n:'S03',t:'Return & Discount: What the Agent Wants',u:'p03_return',d:'the discounted sum of rewards, γ as a horizon, credit assignment'},
+        {n:'S04',t:'Policies & Value Functions',u:'p04_policies_and_values',d:'π, V(s), Q(s, a) and the advantage'},
+      ]},
+      {name:'Pathway B · Solving it with tables',chs:[
+        {n:'S05',t:'The Bellman Equation & Planning',u:'p05_bellman',d:'value flows backwards; policy and value iteration with a model'},
+        {n:'S06',t:'Exploration: Bandits',u:'p06_exploration',d:'ε-greedy, UCB and Thompson sampling on slot machines'},
+        {n:'S07',t:'Learning From Experience: Monte Carlo & TD',u:'p07_mc_and_td',d:'averaging returns versus bootstrapping from the next guess'},
+        {n:'S08',t:'Q-Learning & SARSA',u:'p08_q_learning',d:'TD on action values, on- and off-policy, a Q-table learned live'},
+      ]},
+      {name:'Pathway C · Going deep',chs:[
+        {n:'S09',t:'Function Approximation',u:'p09_function_approximation',d:'a network instead of a table, semi-gradient TD, the deadly triad'},
+        {n:'S10',t:'DQN: A CNN Learns Atari',u:'p10_dqn',d:'the Nature CNN, frame stacks, replay buffer and target network'},
+        {n:'S11',t:'Policy Gradients & REINFORCE',u:'p11_policy_gradients',d:'climb expected return directly; baselines cut the variance'},
+        {n:'S12',t:'Actor-Critic & GAE',u:'p12_actor_critic',d:'a critic as the baseline, advantages blended with λ'},
+        {n:'S13',t:'PPO: Small, Safe Policy Steps',u:'p13_ppo',d:'KL, trust regions, the clipped ratio — the workhorse of both worlds'},
+      ]},
+      {name:'Pathway D · Robots & control',chs:[
+        {n:'S14',t:'Continuous Control: DDPG, TD3, SAC',u:'p14_continuous_control',d:'Gaussian policies over joint torques, off-policy actor-critics'},
+        {n:'S15',t:'Sim-to-Real: Robots in the Real World',u:'p15_sim_to_real',d:'GPU simulation, domain randomisation, teacher–student policies'},
+        {n:'S16',t:'World Models, Demonstrations & Offline Data',u:'p16_models_and_demos',d:'planning in imagination, behaviour cloning, learning from logs'},
+      ]},
+      {name:'Pathway E · Training language models',chs:[
+        {n:'S17',t:'The LLM as a Policy',u:'p17_llms_as_policies',d:'pre-training, SFT, post-training, and the token-level MDP'},
+        {n:'S18',t:'Preferences: RLHF & DPO',u:'p18_preferences',d:'Bradley–Terry, reward models, PPO with a KL leash, DPO'},
+        {n:'S19',t:'GRPO, Verifiable Rewards & Reasoning',u:'p19_grpo_reasoning',d:'group-relative advantages, checkable rewards, how reasoning models emerged'},
+      ]},
+      {name:'Pathway F · Vision & the whole picture',chs:[
+        {n:'S20',t:'RL & Computer Vision',u:'p20_rl_and_vision',d:'RL that sees, RL that trains, shrinks and aligns vision models'},
+        {n:'S21',t:'Putting It to Work',u:'p21_putting_it_to_work',d:'wrappers, choosing an algorithm, honest seeds, and your two recipes'},
       ]},
       {name:'Foundations',chs:[
-        {n:'01',t:'The Optimization Landscape',u:'01_landscape',d:'which of memory, latency, throughput or energy binds'},
-        {n:'02',t:'Number Formats',u:'02_number_formats',d:'FP32 to FP4, block floating point, OCP MX, NVFP4'},
-        {n:'03',t:'Quantization Fundamentals',u:'03_quantization_fundamentals',d:'the affine map, 6 dB per bit, granularity, integer GEMM'},
-        {n:'04',t:'Calibration & Range Estimation',u:'04_calibration',d:'observers, percentile, KL, MSE search, ACIQ'},
-        {n:'05',t:'Arbitrary Bit-Width Quantization',u:'05_arbitrary_bitwidth',d:'3/5/6-bit packing, ExMy, bit-serial, Matryoshka'},
+        {n:'01',t:'What RL Is — and Isn’t',u:'01_what_rl_is',d:'sequential decisions from evaluative, delayed feedback'},
+        {n:'02',t:'MDPs, Returns & Value Functions',u:'02_mdps_and_values',d:'the formal language, reward design, Bellman equations'},
+        {n:'03',t:'Dynamic Programming: Planning With a Model',u:'03_dynamic_programming',d:'policy and value iteration, and why they converge'},
+        {n:'04',t:'Bandits & Exploration',u:'04_bandits_and_exploration',d:'ε-greedy, UCB from Hoeffding, Thompson sampling, regret'},
+        {n:'05',t:'Monte Carlo, TD & Eligibility Traces',u:'05_mc_and_td',d:'MC control, TD(0), n-step returns, TD(λ)'},
+        {n:'06',t:'Q-Learning, SARSA & Off-Policy Learning',u:'06_q_learning',d:'three targets for one update, cliff walking, double Q-learning'},
       ]},
-      {name:'Post-Training Quantization',chs:[
-        {n:'06',t:'Classic PTQ',u:'06_classic_ptq',d:'equalize, correct, round — CLE, AdaRound, BRECQ'},
-        {n:'07',t:'LLM Weight-Only PTQ',u:'07_llm_weight_only',d:'GPTQ implemented, AWQ, QuIP#, QTIP, GGUF, EXL3'},
-        {n:'08',t:'Outliers, Rotations & W4A4',u:'08_outliers_and_w4a4',d:'SmoothQuant, SpinQuant, QuaRot, NVFP4 on Blackwell'},
-        {n:'09',t:'Mixed Precision & Sensitivity',u:'09_mixed_precision',d:'HAWQ, HAQ, bits as a knapsack'},
+      {name:'Deep RL',chs:[
+        {n:'07',t:'Deep Q-Networks',u:'07_dqn',d:'the deadly triad, DQN line by line, Double, Dueling, PER, Rainbow'},
+        {n:'08',t:'Policy Gradients in Depth',u:'08_policy_gradients',d:'the log-derivative trick, the theorem, baselines, natural gradients'},
+        {n:'09',t:'Actor-Critic, A2C & GAE',u:'09_actor_critic',d:'vectorised environments, the combined loss, termination vs truncation'},
+        {n:'10',t:'PPO in Depth',u:'10_ppo',d:'TRPO, the clip, the 37 implementation details that matter'},
       ]},
-      {name:'Training-Aware Compression',chs:[
-        {n:'10',t:'Quantization-Aware Training',u:'10_qat',d:'STE, LSQ, PACT, ParetoQ, BitNet b1.58'},
-        {n:'11',t:'Knowledge Distillation & QAD',u:'11_distillation',d:'logit and feature KD, on-policy distillation, QAD'},
-        {n:'12',t:'LoRA, QLoRA & Variants',u:'12_lora_peft',d:'NF4 bases, DoRA, LoftQ, merging without breaking'},
+      {name:'Robots & Control',chs:[
+        {n:'11',t:'Continuous Control: DDPG, TD3 & SAC',u:'11_continuous_control',d:'tanh squashing, twin critics, maximum entropy'},
+        {n:'12',t:'World Models, Imitation & Offline RL',u:'12_models_imitation_offline',d:'Dyna, MPC, Dreamer; DAgger, diffusion policies; CQL and IQL'},
+        {n:'13',t:'Robot Learning & Sim-to-Real',u:'13_robot_learning',d:'the robot RL stack, locomotion rewards, GPU simulation, domain randomisation'},
       ]},
-      {name:'Sparsity & Pruning',chs:[
-        {n:'13',t:'Sparsity Patterns',u:'13_sparsity',d:'2:4 sparse tensor cores, activation and contextual sparsity'},
-        {n:'14',t:'Pruning',u:'14_pruning',d:'SparseGPT implemented, Wanda, Minitron, MoE expert pruning'},
+      {name:'Training Language Models',chs:[
+        {n:'14',t:'How LLMs Are Trained — and Where RL Fits',u:'14_llm_training',d:'pre-training to RLVR and distillation, and what each stage buys'},
+        {n:'15',t:'Reward Models & RLHF',u:'15_rlhf',d:'preference data, Bradley–Terry, PPO for LLMs, reward hacking'},
+        {n:'16',t:'DPO & Direct Alignment',u:'16_dpo',d:'the derivation, the implicit reward, IPO, KTO, SimPO, ORPO'},
+        {n:'17',t:'GRPO, RLVR & Reasoning Models',u:'17_grpo_reasoning',d:'the objective term by term, Dr. GRPO, DAPO, R1 and its failure modes'},
+        {n:'18',t:'Hands-On: Post-Train a Small Language Model',u:'18_post_train_small_lm',d:'eval harness, rewards, SFT, DPO and GRPO with TRL on one GPU'},
       ]},
-      {name:'Architecture',chs:[
-        {n:'15',t:'Low-Rank, Clustering & Palettization',u:'15_low_rank_and_sharing',d:'SVD-LLM, SVDQuant, Deep Compression'},
-        {n:'16',t:'Reparameterization, Compact Blocks & NAS',u:'16_compact_architectures',d:'RepVGG, MobileOne, Once-for-All'},
-        {n:'17',t:'Dynamic Inference',u:'17_dynamic_inference',d:'early exit, token merging, EAGLE-3, KV eviction'},
+      {name:'Computer Vision',chs:[
+        {n:'19',t:'RL From Pixels: CNNs Inside Agents',u:'19_rl_from_pixels',d:'frame pipelines, the Nature and IMPALA encoders, DrQ, pretrained eyes'},
+        {n:'20',t:'RL for Vision Models: Train, Compress, Align',u:'20_rl_for_vision_models',d:'metric rewards, SCST, AMC and HAQ, DDPO, GRPO for VLMs'},
       ]},
-      {name:'Compilers & Hardware',chs:[
-        {n:'18',t:'Graph Optimization & Compilers',u:'18_graph_optimization',d:'fusion, layout, memory planning, a toy compiler'},
-        {n:'19',t:'Dataflow vs NPU Processing',u:'19_dataflow_vs_npu',d:'systolic overlays vs spatial dataflow, FPGAs, wafer-scale'},
-      ]},
-      {name:'Practice',chs:[
-        {n:'20',t:'Stacking Techniques',u:'20_stacking',d:'ordering rules, compatibility matrix, 16 recipes'},
-        {n:'21',t:'Toolkits & Workflows',u:'21_toolkits',d:'ModelOpt, llm-compressor, torchao, NNCF, AIMET'},
-        {n:'22',t:'Evaluating & Debugging',u:'22_evaluation_debugging',d:'KL and flip rates, honest comparisons, SQNR sweeps'},
-      ]},
-      {name:'Crossing Over',chs:[
-        {n:'23',t:'LLM Methods on CNNs and Back',u:'23_cross_over',d:'GPTQ, AWQ and SparseGPT measured on convolutions'},
-        {n:'24',t:'The CNN Playbook',u:'24_cnn_playbook',d:'read the network, choose the datatype, get INT8 right'},
+      {name:'The Whole Picture',chs:[
+        {n:'21',t:'The Algorithm Atlas',u:'21_algorithm_atlas',d:'every algorithm as a fix for the last one, and how to choose'},
+        {n:'22',t:'Debugging RL & Reporting It Honestly',u:'22_debugging_rl',d:'probe environments, silent bugs, seeds, IQM and zero-signal prompts'},
+        {n:'K',t:'Reinforcement Learning, Told to a Child',u:'told_to_a_child',d:'the whole subject in two paragraphs, then mapped to the real names'},
       ]},
       {name:'Instruments',chs:[
-        {n:'T',t:'The Table of 120 Techniques',u:'atlas',d:'filter every technique by data, model, hardware, risk'},
-        {n:'F',t:'Technique Finder',u:'finder',d:'five questions in, an ordered recipe out'},
-        {n:'D',t:'The Datatype Map',u:'datatypes',d:'which datatype each technique was made for'},
-        {n:'L',t:'The Bench',u:'labs',d:'all 25 interactive labs'},
-        {n:'G',t:'Glossary',u:'glossary',d:'every term, linked to the chapter that develops it'},
-        {n:'S',t:'Sources & Further Reading',u:'sources',d:'291 papers, tools and documents'},
+        {n:'P',t:'The Phrasebook',u:'phrasebook',d:'171 terms, each with how it is said, what it means and its ML twin'},
+        {n:'L',t:'The Bench',u:'labs',d:'all fifteen interactive labs'},
+        {n:'R',t:'Sources & Further Reading',u:'sources',d:'every repository, book, paper and tool behind the guide'},
       ]},
     ]
   },
@@ -3764,6 +3542,230 @@ const repos = [
       ]},
       {name:'Reference',chs:[
         {n:'A3',t:'Formula Sheet',u:'appendix/A3-auxiliary-formulas',d:'identities, series and coordinates'},
+      ]},
+    ]
+  },
+  {
+    id:'jax-essentials', label:'JAX Essentials', color:'periwinkle', status:'live', newUntil:'2027-01-25',
+    blurb:'Write the maths once and let the compiler sweat',
+    scope:'arrays, tracing, jit, grad, vmap, random keys, control flow and pytrees, then Flax NNX and Optax, debugging, XLA, precision, speed and memory, sharding, shard_map, your own kernels, and export',
+    url:'https://divine-benevolence.github.io/jax-essentials/',
+    base:'https://divine-benevolence.github.io/jax-essentials/',
+    groups:[
+      {name:'Start here',chs:[
+        {n:'✦',t:'The Big Picture',u:'big_picture',d:'one function in sixteen pictures'},
+        {n:'▶',t:'The Film',u:'video',d:'a short film with a script of its own'},
+        {n:'⊞',t:'The Periodic Table',u:'table',d:'every idea, tool and format on one page'},
+      ]},
+      {name:'One function',chs:[
+        {n:'01',t:'Arrays that never change',u:'01_arrays',d:'NumPy’s interface, with one rule that everything else rests on'},
+        {n:'02',t:'Tracing',u:'02_tracing',d:'JAX runs your function once, on shapes instead of numbers'},
+        {n:'03',t:'jit',u:'03_jit',d:'compile once per shape, then skip Python'},
+        {n:'04',t:'grad',u:'04_grad',d:'a function in, its derivative out, as another function'},
+        {n:'05',t:'vmap',u:'05_vmap',d:'write it for one example, run it on a batch'},
+        {n:'06',t:'Randomness',u:'06_random',d:'keys you hold in your hand, not a hidden state'},
+      ]},
+      {name:'A whole program',chs:[
+        {n:'07',t:'Control flow',u:'07_control_flow',d:'cond, scan and while_loop, and when plain Python is right'},
+        {n:'08',t:'Pytrees',u:'08_pytrees',d:'nested containers of arrays, treated as one value'},
+        {n:'09',t:'A training loop',u:'09_training',d:'one pure step function, from scratch'},
+        {n:'10',t:'Flax NNX and Optax',u:'10_flax',d:'modules, optimizers and checkpoints on top of the same idea'},
+        {n:'11',t:'Debugging',u:'11_debugging',d:'what the errors mean, and the switches that find NaNs'},
+      ]},
+      {name:'Down to the machine',chs:[
+        {n:'12',t:'XLA and StableHLO',u:'12_xla',d:'from jaxpr to fused machine code, one listing at a time'},
+        {n:'13',t:'Precision',u:'13_precision',d:'bfloat16, FP8 and FP4, and an int8 matmul by hand'},
+        {n:'14',t:'Speed and memory',u:'14_performance',d:'measure it properly, donate, rematerialize'},
+      ]},
+      {name:'Many devices',chs:[
+        {n:'15',t:'Sharding',u:'15_sharding',d:'say where an array lives. The compiler adds the messages'},
+        {n:'16',t:'shard_map and collectives',u:'16_shard_map',d:'write the program of one device yourself'},
+        {n:'17',t:'Your own kernels',u:'17_kernels',d:'Pallas and the foreign function interface'},
+        {n:'18',t:'Export and serving',u:'18_export',d:'a StableHLO file that outlives your Python'},
+      ]},
+      {name:'Reference',chs:[
+        {n:'A',t:'Coming from PyTorch',u:'a_from_pytorch',d:'the same twelve tasks, side by side'},
+        {n:'B',t:'What changed lately',u:'b_versions',d:'JAX 0.8 to 0.12, and which tutorials are out of date'},
+      ]},
+    ]
+  },
+  {
+    id:'export', label:'Export', color:'teal', status:'live', newUntil:'2027-01-25',
+    blurb:'Getting a model out of Python alive',
+    scope:'torch.export, operators and decompositions, dynamic shapes, MLIR and StableHLO, graph passes, quantized graphs and memory planning, then ONNX, TensorRT, OpenVINO, ExecuTorch, Core AI, LiteRT and AOTInductor, and proving that the result is still right',
+    url:'https://divine-benevolence.github.io/export/',
+    base:'https://divine-benevolence.github.io/export/',
+    groups:[
+      {name:'Start here',chs:[
+        {n:'✦',t:'The Big Picture',u:'big_picture',d:'from a Python program on the top floor down to machine code'},
+        {n:'▶',t:'The Film',u:'video',d:'a short film with a script of its own'},
+        {n:'⊞',t:'The Periodic Table',u:'table',d:'every idea, tool and format on one page'},
+      ]},
+      {name:'Getting in',chs:[
+        {n:'01',t:'Why lower a model',u:'01_why_lower',d:'Python is a fine place to design a model and a poor place to run it'},
+        {n:'02',t:'Capturing a graph',u:'02_capture',d:'trace, script, export: what each one saw, and which is left'},
+        {n:'03',t:'Reading an exported program',u:'03_exported_program',d:'graph, signature, constraints. Every line has a job'},
+        {n:'04',t:'When export fails',u:'04_when_it_fails',d:'six reasons, and the small rewrite for each'},
+        {n:'05',t:'Dynamic shapes',u:'05_dynamic_shapes',d:'which sizes may change, and who promises it'},
+      ]},
+      {name:'Going down',chs:[
+        {n:'06',t:'Operators and decompositions',u:'06_decompositions',d:'two thousand operators above, two hundred below'},
+        {n:'07',t:'MLIR and StableHLO',u:'07_mlir',d:'one infrastructure, many languages, one step at a time'},
+        {n:'08',t:'Rewriting the graph',u:'08_graph_passes',d:'fold, fuse, delete. Then write a pass of your own'},
+        {n:'09',t:'Quantized graphs',u:'09_quantized_graphs',d:'q and DQ are promises. The backend has to keep them'},
+        {n:'10',t:'Memory and layout',u:'10_memory',d:'every buffer gets an address before anything runs'},
+        {n:'11',t:'Down to machine code',u:'11_codegen',d:'loops, vectors, and the kernel library that beats both'},
+      ]},
+      {name:'Landing',chs:[
+        {n:'12',t:'ONNX and ONNX Runtime',u:'12_onnx',d:'the common file format, and the runtime that reads it'},
+        {n:'13',t:'TensorRT',u:'13_tensorrt',d:'the last bit of speed on an NVIDIA card'},
+        {n:'14',t:'ExecuTorch',u:'14_executorch',d:'PyTorch without PyTorch, on phones and smaller'},
+        {n:'15',t:'Core ML, OpenVINO, LiteRT',u:'15_vendor_runtimes',d:'three vendors, one net, three answers'},
+        {n:'16',t:'Language models',u:'16_llms',d:'why an LLM is rarely exported as one graph'},
+      ]},
+      {name:'Trust',chs:[
+        {n:'17',t:'Is it still the same model?',u:'17_parity',d:'compare numbers, then layers, then decisions'},
+        {n:'18',t:'Shipping it',u:'18_shipping',d:'versions, signatures, tests, and a way back'},
+      ]},
+      {name:'Reference',chs:[
+        {n:'A',t:'Which route?',u:'a_which_route',d:'from where you are to where it must run'},
+        {n:'B',t:'Error messages',u:'b_errors',d:'what they say and what they mean'},
+      ]},
+    ]
+  },
+  {
+    id:'huggingface', label:'Hugging Face', color:'butter', status:'live', newUntil:'2027-01-25',
+    blurb:'Where the models live, and how to take one home',
+    scope:'the Hub, safetensors, Xet, licences and trust, then tokenizers, chat templates, loading and generating, datasets, Trainer, LoRA, TRL with DPO and GRPO, Accelerate, quantization, serving, Spaces and Jobs',
+    url:'https://divine-benevolence.github.io/huggingface/',
+    base:'https://divine-benevolence.github.io/huggingface/',
+    groups:[
+      {name:'Start here',chs:[
+        {n:'✦',t:'The Big Picture',u:'big_picture',d:'a parcel arrives, is opened, taught, shrunk and sent on'},
+        {n:'▶',t:'The Film',u:'video',d:'a short film with a script of its own'},
+        {n:'⊞',t:'The Periodic Table',u:'table',d:'every idea, tool and format on one page'},
+      ]},
+      {name:'The Hub',chs:[
+        {n:'01',t:'What the Hub is',u:'01_hub',d:'three million folders with a history, and one address for each'},
+        {n:'02',t:'What is in the box',u:'02_files',d:'six files make a model. What each one decides'},
+        {n:'03',t:'safetensors',u:'03_safetensors',d:'eight bytes, a list, and then only numbers'},
+        {n:'04',t:'Moving large files',u:'04_moving',d:'cache, chunks, Xet and buckets. Why the second upload is so fast'},
+        {n:'05',t:'Choosing and trusting',u:'05_trust',d:'cards, licences, gates, and code that comes along'},
+      ]},
+      {name:'Using models',chs:[
+        {n:'06',t:'Tokenizers',u:'06_tokenizers',d:'train one in a second and see what it learns'},
+        {n:'07',t:'Chat templates',u:'07_chat',d:'a few lines of Jinja between you and a silent error'},
+        {n:'08',t:'Loading a model',u:'08_models',d:'auto classes, dtype, device_map, and the code you should read'},
+        {n:'09',t:'Generating',u:'09_generate',d:'pick, append, repeat. Temperature, cache, stopping, streaming'},
+        {n:'10',t:'Pipelines, embeddings and pictures',u:'10_pipelines',d:'the other tasks, in three lines each'},
+      ]},
+      {name:'Data and training',chs:[
+        {n:'11',t:'Datasets',u:'11_datasets',d:'Arrow, map, streaming: a terabyte on a laptop'},
+        {n:'12',t:'Trainer',u:'12_trainer',d:'from plain text to an assistant in seven seconds'},
+        {n:'13',t:'LoRA with PEFT',u:'13_peft',d:'train a tenth of the weights, ship a small file'},
+        {n:'14',t:'TRL: taste and reward',u:'14_trl',d:'SFT, DPO and GRPO on one model, and a run that fails'},
+        {n:'15',t:'Accelerate and many devices',u:'15_accelerate',d:'the same loop on one processor or a hundred GPUs'},
+      ]},
+      {name:'Smaller, faster, outside',chs:[
+        {n:'16',t:'Quantization',u:'16_quantize',d:'how far the depot shrinks before it gives wrong prices'},
+        {n:'17',t:'Serving',u:'17_serving',d:'your laptop, a rented GPU, or someone else’s API'},
+        {n:'18',t:'Spaces, Jobs and publishing',u:'18_publish',d:'a demo, a computer by the minute, and a card people can use'},
+      ]},
+      {name:'Reference',chs:[
+        {n:'A',t:'Which library for what',u:'a_which',d:'fourteen names and the question each one answers'},
+        {n:'B',t:'Version 5: what changed',u:'b_v5',d:'old tutorials, new names, and how to translate them'},
+      ]},
+    ]
+  },
+  {
+    id:'computational-photography', label:'Computational Photography', color:'ink', status:'live', newUntil:'2027-01-25',
+    blurb:'A lens the size of a pea, and a great deal of arithmetic',
+    scope:'photons, sensors, demosaicing, colour and tone, then burst merging, HDR, night mode, multi-frame zoom, portrait blur and panoramas, denoising and deblurring, networks on eight bits, generated detail, image quality, gain maps and signatures',
+    url:'https://divine-benevolence.github.io/computational-photography/',
+    base:'https://divine-benevolence.github.io/computational-photography/',
+    groups:[
+      {name:'Start here',chs:[
+        {n:'✦',t:'The Big Picture',u:'big_picture',d:'one press of the button, sixteen pictures, less than a second'},
+        {n:'▶',t:'The Film',u:'video',d:'a short film with a script of its own'},
+        {n:'⊞',t:'The Periodic Table',u:'table',d:'every idea, tool and format on one page'},
+      ]},
+      {name:'Light into numbers',chs:[
+        {n:'01',t:'What a camera measures',u:'01_light',d:'photons, counted. The noise comes free with the light'},
+        {n:'02',t:'The sensor',u:'02_sensor',d:'wells, read noise, ISO, and why small pixels are not so bad'},
+        {n:'03',t:'Colour from a mosaic',u:'03_demosaic',d:'two thirds of all colour values in a photo are invented'},
+        {n:'04',t:'The pipeline',u:'04_pipeline',d:'from raw numbers to a picture in eight steps'},
+        {n:'05',t:'White balance and colour',u:'05_color',d:'your eye corrects the light. The camera has to guess it'},
+        {n:'06',t:'Tone',u:'06_tone',d:'fourteen stops of light on a screen that shows eight'},
+      ]},
+      {name:'Many frames, one photo',chs:[
+        {n:'07',t:'Align and merge',u:'07_burst',d:'eight noisy frames are worth a lens twice as wide, and more'},
+        {n:'08',t:'High dynamic range',u:'08_hdr',d:'the window and the room, both'},
+        {n:'09',t:'Night',u:'09_night',d:'long exposures without a tripod'},
+        {n:'10',t:'Zoom and super-resolution',u:'10_superres',d:'a trembling hand carries information'},
+        {n:'11',t:'Depth and portrait blur',u:'11_depth',d:'a large lens, imitated with arithmetic'},
+        {n:'12',t:'Panoramas',u:'12_panorama',d:'find the same corner twice, then bend the plane'},
+      ]},
+      {name:'Repair and learn',chs:[
+        {n:'13',t:'Denoising',u:'13_denoise',d:'average what belongs together. The question is what does'},
+        {n:'14',t:'Sharpening and deblurring',u:'14_deblur',d:'undoing a blur, and why it amplifies everything else'},
+        {n:'15',t:'Networks in the camera',u:'15_learned',d:'what they do better, on 33 milliseconds and two watts'},
+        {n:'16',t:'When the camera imagines',u:'16_generative',d:'between restoring and inventing runs a line. Where?'},
+      ]},
+      {name:'Judge and deliver',chs:[
+        {n:'17',t:'Measuring quality',u:'17_quality',d:'numbers that agree with eyes, and numbers that do not'},
+        {n:'18',t:'Files and proof',u:'18_files',d:'JPEG to gain maps, and a signature for what is real'},
+      ]},
+      {name:'Reference',chs:[
+        {n:'A',t:'Numbers worth knowing',u:'a_numbers',d:'stops, f-numbers, pixel sizes, electrons, milliseconds'},
+        {n:'B',t:'The whole camera in one file',u:'b_camera',d:'seventy lines that turn light into a photograph'},
+      ]},
+    ]
+  },
+  {
+    id:'security', label:'Security', color:'pink', status:'live', newUntil:'2027-01-25',
+    blurb:'Six attacks, eight switches, and a checklist for this afternoon',
+    scope:'threat modelling, hashes, encryption, TLS, passkeys, permissions, networks, web and containers, secrets and the supply chain, then model files, attacks on models, prompt injection, privacy, detection and incident response',
+    url:'https://divine-benevolence.github.io/security/',
+    base:'https://divine-benevolence.github.io/security/',
+    groups:[
+      {name:'Start here',chs:[
+        {n:'✦',t:'The Big Picture',u:'big_picture',d:'one request to an assistant, and a dozen borders on the way'},
+        {n:'▶',t:'The Film',u:'video',d:'a short film with a script of its own'},
+        {n:'⊞',t:'The Periodic Table',u:'table',d:'every idea, tool and format on one page'},
+      ]},
+      {name:'Think first',chs:[
+        {n:'01',t:'What are you protecting?',u:'01_what_to_protect',d:'not computers. Three properties of the things on them'},
+        {n:'02',t:'Threat modelling',u:'02_threat_modelling',d:'four questions and one drawing, before the first line of code'},
+        {n:'03',t:'How attacks unfold',u:'03_how_attacks_unfold',d:'a chain of ordinary steps, and a chance to break it at each'},
+      ]},
+      {name:'Locks and keys',chs:[
+        {n:'04',t:'Hashes and randomness',u:'04_hashes',d:'fingerprints for data, and dice that nobody can predict'},
+        {n:'05',t:'Encryption',u:'05_encryption',d:'one key, one nonce, one tag. Never your own invention'},
+        {n:'06',t:'Public keys and signatures',u:'06_public_keys',d:'how strangers agree on a secret, also after quantum computers'},
+        {n:'07',t:'TLS',u:'07_tls',d:'what happens before the padlock appears'},
+        {n:'08',t:'Passwords and passkeys',u:'08_identity',d:'who are you? Three ways to prove it, and the one to prefer'},
+        {n:'09',t:'Permissions',u:'09_permissions',d:'what may you do? As little as possible, checked every time'},
+      ]},
+      {name:'The building',chs:[
+        {n:'10',t:'Networks',u:'10_networks',d:'fewer doors, and no trust in the corridor'},
+        {n:'11',t:'Web applications and APIs',u:'11_web',d:'data that turns into commands, and how to stop it'},
+        {n:'12',t:'Hosts and containers',u:'12_containers',d:'small images, no root, and nothing more than needed'},
+        {n:'13',t:'Secrets',u:'13_secrets',d:'where keys leak, and how not to have any'},
+        {n:'14',t:'The supply chain',u:'14_supply_chain',d:'you run thousands of lines from people you have never met'},
+      ]},
+      {name:'Machine learning',chs:[
+        {n:'15',t:'Model files',u:'15_model_files',d:'some of them are programs. Know which'},
+        {n:'16',t:'Attacks on models',u:'16_attacks_on_models',d:'fool it, poison it, copy it, question it. Measured on a small net'},
+        {n:'17',t:'Prompt injection and agents',u:'17_prompt_injection',d:'the model will be fooled. Build so that it does not matter'},
+        {n:'18',t:'Privacy',u:'18_privacy',d:'what a model remembers, and how to limit it with a proof'},
+      ]},
+      {name:'The bad day',chs:[
+        {n:'19',t:'Noticing',u:'19_noticing',d:'logs, rare events, and the arithmetic of false alarms'},
+        {n:'20',t:'Responding',u:'20_responding',d:'six phases, decided before you need them'},
+      ]},
+      {name:'Reference',chs:[
+        {n:'A',t:'Checklist for an ML service',u:'a_checklist',d:'forty points, sorted by what they cost and what they save'},
+        {n:'B',t:'Names, scores and laws',u:'b_names',d:'CVE, CVSS, KEV, OWASP, ATLAS, CRA. What each is for'},
       ]},
     ]
   },

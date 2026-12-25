@@ -23,270 +23,357 @@ Karamjot Singh · GitHub: **divine-benevolence** (previously karam-nus)
 ## Knowledge Base
 
 <details>
-<summary><kbd>HUGGING FACE</kbd> &nbsp;·&nbsp; 23 chapters &nbsp;<a href="https://divine-benevolence.github.io/huggingface/">↗</a></summary>
+<summary><kbd>MODEL OPTIMIZATION</kbd> &nbsp;·&nbsp; 31 chapters &nbsp;<a href="https://divine-benevolence.github.io/model-optimization/">↗</a></summary>
 <br>
 
-Where the models live, and how to take one home
+Smaller, faster, cheaper, and hopefully still right
 
-*This interactive book covers the Hub, safetensors, Xet, licences and trust, then tokenizers, chat templates, loading and generating, datasets, Trainer, LoRA, TRL with DPO and GRPO, Accelerate, quantization, serving, Spaces and Jobs.*
+*This interactive book covers quantization, distillation, LoRA, sparsity, pruning, low-rank factorization, architecture search, dynamic inference and graph compilers, with a table of 120 techniques and a finder to choose between them.*
 
 **Start here**
 
-`✦` [The Big Picture](https://divine-benevolence.github.io/huggingface/big_picture) · a parcel arrives, is opened, taught, shrunk and sent on  
-`▶` [The Film](https://divine-benevolence.github.io/huggingface/video) · a short film with a script of its own  
-`⊞` [The Periodic Table](https://divine-benevolence.github.io/huggingface/table) · every idea, tool and format on one page
+`✦` [The Big Picture](https://divine-benevolence.github.io/model-optimization/big_picture) · the whole field in 25 moving scenes
 
-**The Hub**
+**Foundations**
 
-`01` [What the Hub is](https://divine-benevolence.github.io/huggingface/01_hub) · three million folders with a history, and one address for each  
-`02` [What is in the box](https://divine-benevolence.github.io/huggingface/02_files) · six files make a model. What each one decides  
-`03` [safetensors](https://divine-benevolence.github.io/huggingface/03_safetensors) · eight bytes, a list, and then only numbers  
-`04` [Moving large files](https://divine-benevolence.github.io/huggingface/04_moving) · cache, chunks, Xet and buckets. Why the second upload is so fast  
-`05` [Choosing and trusting](https://divine-benevolence.github.io/huggingface/05_trust) · cards, licences, gates, and code that comes along
+`01` [The Optimization Landscape](https://divine-benevolence.github.io/model-optimization/01_landscape) · which of memory, latency, throughput or energy binds  
+`02` [Number Formats](https://divine-benevolence.github.io/model-optimization/02_number_formats) · FP32 to FP4, block floating point, OCP MX, NVFP4  
+`03` [Quantization Fundamentals](https://divine-benevolence.github.io/model-optimization/03_quantization_fundamentals) · the affine map, 6 dB per bit, granularity, integer GEMM  
+`04` [Calibration & Range Estimation](https://divine-benevolence.github.io/model-optimization/04_calibration) · observers, percentile, KL, MSE search, ACIQ  
+`05` [Arbitrary Bit-Width Quantization](https://divine-benevolence.github.io/model-optimization/05_arbitrary_bitwidth) · 3/5/6-bit packing, ExMy, bit-serial, Matryoshka
 
-**Using models**
+**Post-Training Quantization**
 
-`06` [Tokenizers](https://divine-benevolence.github.io/huggingface/06_tokenizers) · train one in a second and see what it learns  
-`07` [Chat templates](https://divine-benevolence.github.io/huggingface/07_chat) · a few lines of Jinja between you and a silent error  
-`08` [Loading a model](https://divine-benevolence.github.io/huggingface/08_models) · auto classes, dtype, device_map, and the code you should read  
-`09` [Generating](https://divine-benevolence.github.io/huggingface/09_generate) · pick, append, repeat. Temperature, cache, stopping, streaming  
-`10` [Pipelines, embeddings and pictures](https://divine-benevolence.github.io/huggingface/10_pipelines) · the other tasks, in three lines each
+`06` [Classic PTQ](https://divine-benevolence.github.io/model-optimization/06_classic_ptq) · equalize, correct, round — CLE, AdaRound, BRECQ  
+`07` [LLM Weight-Only PTQ](https://divine-benevolence.github.io/model-optimization/07_llm_weight_only) · GPTQ implemented, AWQ, QuIP#, QTIP, GGUF, EXL3  
+`08` [Outliers, Rotations & W4A4](https://divine-benevolence.github.io/model-optimization/08_outliers_and_w4a4) · SmoothQuant, SpinQuant, QuaRot, NVFP4 on Blackwell  
+`09` [Mixed Precision & Sensitivity](https://divine-benevolence.github.io/model-optimization/09_mixed_precision) · HAWQ, HAQ, bits as a knapsack
 
-**Data and training**
+**Training-Aware Compression**
 
-`11` [Datasets](https://divine-benevolence.github.io/huggingface/11_datasets) · Arrow, map, streaming: a terabyte on a laptop  
-`12` [Trainer](https://divine-benevolence.github.io/huggingface/12_trainer) · from plain text to an assistant in seven seconds  
-`13` [LoRA with PEFT](https://divine-benevolence.github.io/huggingface/13_peft) · train a tenth of the weights, ship a small file  
-`14` [TRL: taste and reward](https://divine-benevolence.github.io/huggingface/14_trl) · SFT, DPO and GRPO on one model, and a run that fails  
-`15` [Accelerate and many devices](https://divine-benevolence.github.io/huggingface/15_accelerate) · the same loop on one processor or a hundred GPUs
+`10` [Quantization-Aware Training](https://divine-benevolence.github.io/model-optimization/10_qat) · STE, LSQ, PACT, ParetoQ, BitNet b1.58  
+`11` [Knowledge Distillation & QAD](https://divine-benevolence.github.io/model-optimization/11_distillation) · logit and feature KD, on-policy distillation, QAD  
+`12` [LoRA, QLoRA & Variants](https://divine-benevolence.github.io/model-optimization/12_lora_peft) · NF4 bases, DoRA, LoftQ, merging without breaking
 
-**Smaller, faster, outside**
+**Sparsity & Pruning**
 
-`16` [Quantization](https://divine-benevolence.github.io/huggingface/16_quantize) · how far the depot shrinks before it gives wrong prices  
-`17` [Serving](https://divine-benevolence.github.io/huggingface/17_serving) · your laptop, a rented GPU, or someone else's API  
-`18` [Spaces, Jobs and publishing](https://divine-benevolence.github.io/huggingface/18_publish) · a demo, a computer by the minute, and a card people can use
+`13` [Sparsity Patterns](https://divine-benevolence.github.io/model-optimization/13_sparsity) · 2:4 sparse tensor cores, activation and contextual sparsity  
+`14` [Pruning](https://divine-benevolence.github.io/model-optimization/14_pruning) · SparseGPT implemented, Wanda, Minitron, MoE expert pruning
 
-**Reference**
+**Architecture**
 
-`A` [Which library for what](https://divine-benevolence.github.io/huggingface/a_which) · fourteen names and the question each one answers  
-`B` [Version 5: what changed](https://divine-benevolence.github.io/huggingface/b_v5) · old tutorials, new names, and how to translate them
+`15` [Low-Rank, Clustering & Palettization](https://divine-benevolence.github.io/model-optimization/15_low_rank_and_sharing) · SVD-LLM, SVDQuant, Deep Compression  
+`16` [Reparameterization, Compact Blocks & NAS](https://divine-benevolence.github.io/model-optimization/16_compact_architectures) · RepVGG, MobileOne, Once-for-All  
+`17` [Dynamic Inference](https://divine-benevolence.github.io/model-optimization/17_dynamic_inference) · early exit, token merging, EAGLE-3, KV eviction
+
+**Compilers & Hardware**
+
+`18` [Graph Optimization & Compilers](https://divine-benevolence.github.io/model-optimization/18_graph_optimization) · fusion, layout, memory planning, a toy compiler  
+`19` [Dataflow vs NPU Processing](https://divine-benevolence.github.io/model-optimization/19_dataflow_vs_npu) · systolic overlays vs spatial dataflow, FPGAs, wafer-scale
+
+**Practice**
+
+`20` [Stacking Techniques](https://divine-benevolence.github.io/model-optimization/20_stacking) · ordering rules, compatibility matrix, 16 recipes  
+`21` [Toolkits & Workflows](https://divine-benevolence.github.io/model-optimization/21_toolkits) · ModelOpt, llm-compressor, torchao, NNCF, AIMET  
+`22` [Evaluating & Debugging](https://divine-benevolence.github.io/model-optimization/22_evaluation_debugging) · KL and flip rates, honest comparisons, SQNR sweeps
+
+**Crossing Over**
+
+`23` [LLM Methods on CNNs and Back](https://divine-benevolence.github.io/model-optimization/23_cross_over) · GPTQ, AWQ and SparseGPT measured on convolutions  
+`24` [The CNN Playbook](https://divine-benevolence.github.io/model-optimization/24_cnn_playbook) · read the network, choose the datatype, get INT8 right
+
+**Instruments**
+
+`T` [The Table of 120 Techniques](https://divine-benevolence.github.io/model-optimization/atlas) · filter every technique by data, model, hardware, risk  
+`F` [Technique Finder](https://divine-benevolence.github.io/model-optimization/finder) · five questions in, an ordered recipe out  
+`D` [The Datatype Map](https://divine-benevolence.github.io/model-optimization/datatypes) · which datatype each technique was made for  
+`L` [The Bench](https://divine-benevolence.github.io/model-optimization/labs) · all 25 interactive labs  
+`G` [Glossary](https://divine-benevolence.github.io/model-optimization/glossary) · every term, linked to the chapter that develops it  
+`S` [Sources & Further Reading](https://divine-benevolence.github.io/model-optimization/sources) · 291 papers, tools and documents
 
 </details>
 
 ---
 
 <details>
-<summary><kbd>JAX ESSENTIALS</kbd> &nbsp;·&nbsp; 23 chapters &nbsp;<a href="https://divine-benevolence.github.io/jax-essentials/">↗</a></summary>
+<summary><kbd>QUANTIZATION</kbd> &nbsp;·&nbsp; 56 chapters &nbsp;<a href="https://divine-benevolence.github.io/quantization/">↗</a></summary>
 <br>
 
-Write the maths once and let the compiler sweat
+How many digits you can throw away before anybody notices
 
-*This interactive book covers arrays, tracing, jit, grad, vmap, random keys, control flow and pytrees, then Flax NNX and Optax, debugging, XLA, precision, speed and memory, sharding, shard_map, your own kernels, and export.*
+*This interactive book covers number formats, scales and zero-points, calibration, PTQ and QAT for CNNs, then GPTQ, AWQ, SmoothQuant, rotations and FP8/FP4 for language models, GGUF, kernels, toolchains and five hands-on projects.*
 
-**Start here**
+**Orientation**
 
-`✦` [The Big Picture](https://divine-benevolence.github.io/jax-essentials/big_picture) · one function in sixteen pictures  
-`▶` [The Film](https://divine-benevolence.github.io/jax-essentials/video) · a short film with a script of its own  
-`⊞` [The Periodic Table](https://divine-benevolence.github.io/jax-essentials/table) · every idea, tool and format on one page
+`00` [The Whole Field on One Page](https://divine-benevolence.github.io/quantization/00_grand_overview) · the six independent axes of every quantization decision
 
-**One function**
+**Foundations**
 
-`01` [Arrays that never change](https://divine-benevolence.github.io/jax-essentials/01_arrays) · NumPy's interface, with one rule that everything else rests on  
-`02` [Tracing](https://divine-benevolence.github.io/jax-essentials/02_tracing) · JAX runs your function once, on shapes instead of numbers  
-`03` [jit](https://divine-benevolence.github.io/jax-essentials/03_jit) · compile once per shape, then skip Python  
-`04` [grad](https://divine-benevolence.github.io/jax-essentials/04_grad) · a function in, its derivative out, as another function  
-`05` [vmap](https://divine-benevolence.github.io/jax-essentials/05_vmap) · write it for one example, run it on a batch  
-`06` [Randomness](https://divine-benevolence.github.io/jax-essentials/06_random) · keys you hold in your hand, not a hidden state
+`01` [Hardware & the Q/DQ Contract](https://divine-benevolence.github.io/quantization/01_hardware_and_the_qdq_contract) · what accelerators execute, when Q/DQ nodes are free, requantization  
+`02` [Number Formats & Bit Layouts](https://divine-benevolence.github.io/quantization/02_number_formats) · FP32 → FP4, INT8 → ternary, NF4, MXFP4, NVFP4  
+`03` [The Quantization Formula, Derived](https://divine-benevolence.github.io/quantization/03_the_quantization_formula) · affine vs symmetric, rounding vs clipping, SQNR, integer-only inference  
+`04` [Granularity](https://divine-benevolence.github.io/quantization/04_granularity) · per-tensor → channel → group → block → token, and what each costs  
+`05` [Q/DQ in the Graph](https://divine-benevolence.github.io/quantization/05_graph_representation) · fake vs real quant, ONNX QDQ, BN folding, residual scale sharing  
+`06` [Calibration](https://divine-benevolence.github.io/quantization/06_calibration) · min-max, percentile, KL, MSE, Hessian-weighted — and when each fails  
+`07` [Choosing the Targets](https://divine-benevolence.github.io/quantization/07_what_to_quantize) · weights, activations, KV cache, gradients — what each buys you
 
-**A whole program**
+**Methods & Regimes**
 
-`07` [Control flow](https://divine-benevolence.github.io/jax-essentials/07_control_flow) · cond, scan and while_loop, and when plain Python is right  
-`08` [Pytrees](https://divine-benevolence.github.io/jax-essentials/08_pytrees) · nested containers of arrays, treated as one value  
-`09` [A training loop](https://divine-benevolence.github.io/jax-essentials/09_training) · one pure step function, from scratch  
-`10` [Flax NNX and Optax](https://divine-benevolence.github.io/jax-essentials/10_flax) · modules, optimizers and checkpoints on top of the same idea  
-`11` [Debugging](https://divine-benevolence.github.io/jax-essentials/11_debugging) · what the errors mean, and the switches that find NaNs
+`08` [Beyond PTQ vs QAT](https://divine-benevolence.github.io/quantization/08_method_taxonomy) · the six axes people miss  
+`09` [Dynamic vs Static](https://divine-benevolence.github.io/quantization/09_dynamic_vs_static) · runtime ranges: cheap for LLM decode, costly for CNN latency  
+`10` [Data-Free & Zero-Shot](https://divine-benevolence.github.io/quantization/10_data_free_quantization) · cross-layer equalization, bias correction, ZeroQ, HQQ  
+`11` [Layer-wise Reconstruction PTQ](https://divine-benevolence.github.io/quantization/11_reconstruction_ptq) · AdaRound, BRECQ, QDrop, OBQ — learned rounding  
+`12` [QAT Foundations](https://divine-benevolence.github.io/quantization/12_qat_foundations) · STE and its bias, LSQ, PACT, BN handling, recipes that converge  
+`13` [Quantization-Aware Distillation](https://divine-benevolence.github.io/quantization/13_quantization_aware_distillation) · quantized student, full-precision teacher  
+`14` [Mixed Precision & Bit Allocation](https://divine-benevolence.github.io/quantization/14_mixed_precision_search) · sensitivity, HAWQ, HAQ, Pareto frontiers  
+`15` [The Outlier Problem](https://divine-benevolence.github.io/quantization/15_outliers) · why outliers exist and the four fixes: clip, isolate, equalize, rotate  
+`16` [Non-Uniform & Codebook](https://divine-benevolence.github.io/quantization/16_nonuniform_and_codebook) · k-means, VQ/PQ, AQLM, QuIP# lattices, NF4
 
-**Down to the machine**
+**CNNs & Vision**
 
-`12` [XLA and StableHLO](https://divine-benevolence.github.io/jax-essentials/12_xla) · from jaxpr to fused machine code, one listing at a time  
-`13` [Precision](https://divine-benevolence.github.io/jax-essentials/13_precision) · bfloat16, FP8 and FP4, and an int8 matmul by hand  
-`14` [Speed and memory](https://divine-benevolence.github.io/jax-essentials/14_performance) · measure it properly, donate, rematerialize
+`17` [What Breaks in a ConvNet](https://divine-benevolence.github.io/quantization/17_cnn_quantization_anatomy) · depthwise convs, SE blocks, residual requant, first/last layers  
+`18` [CNN PTQ Recipes](https://divine-benevolence.github.io/quantization/18_cnn_ptq_practice) · the canonical config and the escalation ladder  
+`19` [CNN QAT Recipes](https://divine-benevolence.github.io/quantization/19_cnn_qat_practice) · epoch budgets, observer/BN freezing, recovering MobileNetV3  
+`20` [Detection & Dense Prediction](https://divine-benevolence.github.io/quantization/20_detection_and_dense_prediction) · why detectors quantize worse than classifiers  
+`21` [Quantizing Vision Transformers](https://divine-benevolence.github.io/quantization/21_vision_transformers) · post-LayerNorm and post-Softmax distributions
 
-**Many devices**
+**LLM Quantization**
 
-`15` [Sharding](https://divine-benevolence.github.io/jax-essentials/15_sharding) · say where an array lives. The compiler adds the messages  
-`16` [shard_map and collectives](https://divine-benevolence.github.io/jax-essentials/16_shard_map) · write the program of one device yourself  
-`17` [Your own kernels](https://divine-benevolence.github.io/jax-essentials/17_kernels) · Pallas and the foreign function interface  
-`18` [Export and serving](https://divine-benevolence.github.io/jax-essentials/18_export) · a StableHLO file that outlives your Python
+`22` [Why LLMs Are Different](https://divine-benevolence.github.io/quantization/22_why_llms_differ) · memory-bound decode and the roofline argument  
+`23` [Weight-Only Baselines](https://divine-benevolence.github.io/quantization/23_weight_only_baselines) · LLM.int8(), NF4, HQQ, Quanto, TorchAO  
+`24` [GPTQ](https://divine-benevolence.github.io/quantization/24_gptq) · OBS → OBC → GPTQ derived, act-order, group size, damping  
+`25` [AWQ](https://divine-benevolence.github.io/quantization/25_awq) · activation-aware salience and the scale search  
+`26` [SmoothQuant](https://divine-benevolence.github.io/quantization/26_smoothquant) · the α migration rule, folding into LayerNorm  
+`27` [Rotation & Incoherence](https://divine-benevolence.github.io/quantization/27_rotation_methods) · QuaRot, SpinQuant, FlatQuant, DuQuant  
+`28` [W4A8 & Full-Stack Schemes](https://divine-benevolence.github.io/quantization/28_w4a8_and_fullstack) · QServe, Atom, OmniQuant — cheap dequantization  
+`29` [FP8 & FP4](https://divine-benevolence.github.io/quantization/29_fp8_and_fp4) · E4M3/E5M2 recipes, NVFP4 vs MXFP4  
+`30` [2-Bit and Below](https://divine-benevolence.github.io/quantization/30_extreme_low_bit) · QuIP#, AQLM, BitNet b1.58 — and where quality collapses  
+`31` [KV-Cache Quantization](https://divine-benevolence.github.io/quantization/31_kv_cache_quantization) · KIVI, KVQuant, FP8 KV, PagedAttention interaction  
+`32` [Fine-Tuning Quantized Models](https://divine-benevolence.github.io/quantization/32_quantized_finetuning) · QLoRA, LoftQ, QA-LoRA and the merge-time trap  
+`33` [MoE, SSMs & Multimodal](https://divine-benevolence.github.io/quantization/33_moe_ssm_multimodal) · per-expert scales, router precision, Mamba  
+`34` [Do LLM Methods Work on CNNs?](https://divine-benevolence.github.io/quantization/34_cross_pollination) · what transfers, what doesn’t, and the recipe
 
-**Reference**
+**Formats**
 
-`A` [Coming from PyTorch](https://divine-benevolence.github.io/jax-essentials/a_from_pytorch) · the same twelve tasks, side by side  
-`B` [What changed lately](https://divine-benevolence.github.io/jax-essentials/b_versions) · JAX 0.8 to 0.12, and which tutorials are out of date
+`35` [GGUF I — Container & Blocks](https://divine-benevolence.github.io/quantization/35_gguf_part1) · block-based layouts, Q4_0 … Q8_0 byte by byte  
+`36` [GGUF II — K-Quants & I-Quants](https://divine-benevolence.github.io/quantization/36_gguf_part2) · superblocks, IQ codebooks, imatrix, the selection table  
+`37` [Every Other Format](https://divine-benevolence.github.io/quantization/37_other_formats) · compressed-tensors, EXL2/3, ONNX, TFLite, MLX, CoreML
+
+**Frameworks & Kernels**
+
+`38` [PyTorch Quantization](https://divine-benevolence.github.io/quantization/38_pytorch_quantization) · eager → FX → PT2E, observers, TorchAO  
+`39` [Vendor & Edge Toolchains](https://divine-benevolence.github.io/quantization/39_deployment_toolchains) · TensorRT, ORT, OpenVINO, QNN, Hailo, CoreML  
+`40` [LLM Serving Stacks](https://divine-benevolence.github.io/quantization/40_llm_serving_stacks) · vLLM, SGLang, TensorRT-LLM, llama.cpp — which format runs where  
+`41` [How a Quantized Matmul Runs](https://divine-benevolence.github.io/quantization/41_quantized_kernels) · dp4a, Marlin/Machete, dequant-fused GEMV
+
+**Practice**
+
+`42` [Hands-On: Quantizing a CNN](https://divine-benevolence.github.io/quantization/42_handson_cnn_ptq) · calibrators from scratch, MobileNetV2 fails and recovers  
+`43` [Hands-On: Export & Deploy](https://divine-benevolence.github.io/quantization/43_handson_export_and_deploy) · PT2E → ONNX QDQ → ORT and TensorRT INT8  
+`44` [Hands-On: QAT From Scratch](https://divine-benevolence.github.io/quantization/44_handson_qat) · an STE function and LSQ quantizer by hand  
+`45` [Hands-On: Quantizing an LLM](https://divine-benevolence.github.io/quantization/45_handson_llm) · GPTQ, AWQ, SmoothQuant, FP8 served on vLLM  
+`46` [Hands-On: GGUF End to End](https://divine-benevolence.github.io/quantization/46_handson_gguf) · convert → imatrix → quantize → perplexity  
+`47` [The Debugging Playbook](https://divine-benevolence.github.io/quantization/47_debugging_playbook) · symptom → cause → diagnostic → fix  
+`48` [Evaluating Honestly](https://divine-benevolence.github.io/quantization/48_evaluating_quantized_models) · KL to the FP model, latency, energy, misleading comparisons  
+`49` [The Decision Guide](https://divine-benevolence.github.io/quantization/49_decision_guide) · flowcharts that end in a concrete recipe
+
+**Instruments**
+
+`L` [The Lab Bench](https://divine-benevolence.github.io/quantization/labs) · 57 configurable instruments, from a ruler with too few marks to a GGUF hex dump
+
+**Appendices**
+
+`A` [Glossary & Symbols](https://divine-benevolence.github.io/quantization/appendix_a_glossary) · every term and symbol, one definition each  
+`B` [Math Reference](https://divine-benevolence.github.io/quantization/appendix_b_math) · MSE-optimal scale, KL objective, OBS update, STE bias  
+`C` [Method Index](https://divine-benevolence.github.io/quantization/appendix_c_method_index) · every method × year × bits × granularity × tooling  
+`D` [Hardware Capability Matrix](https://divine-benevolence.github.io/quantization/appendix_d_hardware_matrix) · accelerator × precisions × accumulator × toolchain  
+`E` [Bibliography](https://divine-benevolence.github.io/quantization/appendix_e_bibliography) · the reading list by theme
 
 </details>
 
 ---
 
 <details>
-<summary><kbd>EXPORT</kbd> &nbsp;·&nbsp; 23 chapters &nbsp;<a href="https://divine-benevolence.github.io/export/">↗</a></summary>
+<summary><kbd>TRAINING</kbd> &nbsp;·&nbsp; 44 chapters &nbsp;<a href="https://divine-benevolence.github.io/training/">↗</a></summary>
 <br>
 
-Getting a model out of Python alive
+What happens between random numbers and a model that answers back
 
-*This interactive book covers torch.export, operators and decompositions, dynamic shapes, MLIR and StableHLO, graph passes, quantized graphs and memory planning, then ONNX, TensorRT, OpenVINO, ExecuTorch, Core AI, LiteRT and AOTInductor, and proving that the result is still right.*
+*This interactive book covers the training step, autograd, optimizers and mixed precision, then DDP, FSDP, tensor and pipeline parallelism, LLM pre-training, fine-tuning and RL, quantization-aware and FP8/FP4 training, multimodal models and agents.*
 
 **Start here**
 
-`✦` [The Big Picture](https://divine-benevolence.github.io/export/big_picture) · from a Python program on the top floor down to machine code  
-`▶` [The Film](https://divine-benevolence.github.io/export/video) · a short film with a script of its own  
-`⊞` [The Periodic Table](https://divine-benevolence.github.io/export/table) · every idea, tool and format on one page
+`✦` [The Big Picture](https://divine-benevolence.github.io/training/big_picture) · one real training run, from the first guess to the last bit
 
-**Getting in**
+**Orientation**
 
-`01` [Why lower a model](https://divine-benevolence.github.io/export/01_why_lower) · Python is a fine place to design a model and a poor place to run it  
-`02` [Capturing a graph](https://divine-benevolence.github.io/export/02_capture) · trace, script, export: what each one saw, and which is left  
-`03` [Reading an exported program](https://divine-benevolence.github.io/export/03_exported_program) · graph, signature, constraints. Every line has a job  
-`04` [When export fails](https://divine-benevolence.github.io/export/04_when_it_fails) · six reasons, and the small rewrite for each  
-`05` [Dynamic shapes](https://divine-benevolence.github.io/export/05_dynamic_shapes) · which sizes may change, and who promises it
+`00` [The Whole Run on One Page](https://divine-benevolence.github.io/training/00_the_whole_run) · the five-line loop, the knobs that matter, one GPU to thousands
 
-**Going down**
+**The Training Loop**
 
-`06` [Operators and decompositions](https://divine-benevolence.github.io/export/06_decompositions) · two thousand operators above, two hundred below  
-`07` [MLIR and StableHLO](https://divine-benevolence.github.io/export/07_mlir) · one infrastructure, many languages, one step at a time  
-`08` [Rewriting the graph](https://divine-benevolence.github.io/export/08_graph_passes) · fold, fuse, delete. Then write a pass of your own  
-`09` [Quantized graphs](https://divine-benevolence.github.io/export/09_quantized_graphs) · q and DQ are promises. The backend has to keep them  
-`10` [Memory and layout](https://divine-benevolence.github.io/export/10_memory) · every buffer gets an address before anything runs  
-`11` [Down to machine code](https://divine-benevolence.github.io/export/11_codegen) · loops, vectors, and the kernel library that beats both
+`01` [Anatomy of a Training Step](https://divine-benevolence.github.io/training/01_anatomy_of_a_training_step) · forward, loss, backward, step; train vs eval; accumulation  
+`02` [Backpropagation & Autograd](https://divine-benevolence.github.io/training/02_backpropagation_and_autograd) · the chain rule on a graph, reverse mode, a linear layer by hand  
+`03` [Loss Functions](https://divine-benevolence.github.io/training/03_loss_functions) · MSE, Huber, stable cross-entropy, label smoothing, focal, z-loss  
+`04` [Optimizers](https://divine-benevolence.github.io/training/04_optimizers) · SGD to Muon: momentum, Adam, AdamW, Lion, Shampoo and SOAP  
+`05` [Learning-Rate Schedules](https://divine-benevolence.github.io/training/05_learning_rate_schedules) · warmup, cosine, one-cycle, WSD and the LR range test  
+`06` [Initialization & Normalization](https://divine-benevolence.github.io/training/06_initialization_and_normalization) · variance through depth, Kaiming, BatchNorm, RMSNorm, pre-norm  
+`07` [Regularization & Generalization](https://divine-benevolence.github.io/training/07_regularization) · memorisation, weight decay, dropout, augmentation, Mixup  
+`08` [Batch Size & Gradient Noise](https://divine-benevolence.github.io/training/08_batch_size_and_gradient_noise) · the gradient noise scale, the critical batch, LR scaling rules
 
-**Landing**
+**One GPU**
 
-`12` [ONNX and ONNX Runtime](https://divine-benevolence.github.io/export/12_onnx) · the common file format, and the runtime that reads it  
-`13` [TensorRT](https://divine-benevolence.github.io/export/13_tensorrt) · the last bit of speed on an NVIDIA card  
-`14` [ExecuTorch](https://divine-benevolence.github.io/export/14_executorch) · PyTorch without PyTorch, on phones and smaller  
-`15` [Core ML, OpenVINO, LiteRT](https://divine-benevolence.github.io/export/15_vendor_runtimes) · three vendors, one net, three answers  
-`16` [Language models](https://divine-benevolence.github.io/export/16_llms) · why an LLM is rarely exported as one graph
+`09` [Training a CNN, End to End](https://divine-benevolence.github.io/training/09_cnn_end_to_end) · a complete CIFAR-10 ResNet recipe, run and explained  
+`10` [The Input Pipeline](https://divine-benevolence.github.io/training/10_input_pipeline) · DataLoader workers, pinned memory, finding the data stall  
+`11` [Mixed Precision Training](https://divine-benevolence.github.io/training/11_mixed_precision) · BF16 and FP16, FP32 master weights, loss scaling  
+`12` [Memory: Where the Bytes Go](https://divine-benevolence.github.io/training/12_memory) · 16 bytes per parameter, activations, checkpointing  
+`13` [Speed: Profiling, Compiling, MFU](https://divine-benevolence.github.io/training/13_speed_and_profiling) · 6N FLOPs per token, the roofline, torch.compile, MFU  
+`14` [Debugging a Training Run](https://divine-benevolence.github.io/training/14_debugging_training) · sanity checks, symptom to cause, loss spikes
 
-**Trust**
+**Many GPUs**
 
-`17` [Is it still the same model?](https://divine-benevolence.github.io/export/17_parity) · compare numbers, then layers, then decisions  
-`18` [Shipping it](https://divine-benevolence.github.io/export/18_shipping) · versions, signatures, tests, and a way back
+`15` [Collective Communication](https://divine-benevolence.github.io/training/15_collective_communication) · all-reduce, all-gather, all-to-all; ring vs tree cost  
+`16` [Data Parallelism & DDP](https://divine-benevolence.github.io/training/16_data_parallelism) · replicate, split, average; gradient buckets and overlap  
+`17` [ZeRO & FSDP](https://divine-benevolence.github.io/training/17_zero_and_fsdp) · the three ZeRO stages and FSDP2, a sharded optimizer by hand  
+`18` [Tensor, Sequence & Context Parallelism](https://divine-benevolence.github.io/training/18_tensor_sequence_context_parallelism) · Megatron TP, sequence parallel, ring attention, Ulysses  
+`19` [Pipeline Parallelism](https://divine-benevolence.github.io/training/19_pipeline_parallelism) · the bubble, GPipe vs 1F1B, interleaved and zero-bubble  
+`20` [Expert Parallelism & MoE Training](https://divine-benevolence.github.io/training/20_expert_parallelism_and_moe) · routing, load balancing, all-to-all dispatch  
+`21` [Composing N-D Parallelism](https://divine-benevolence.github.io/training/21_composing_parallelism) · device meshes; how Llama 3 and DeepSeek-V3 were laid out  
+`22` [Checkpointing & Fault Tolerance](https://divine-benevolence.github.io/training/22_checkpointing_and_fault_tolerance) · bit-exact resume, distributed checkpoints, failures at scale
 
-**Reference**
+**Training LLMs**
 
-`A` [Which route?](https://divine-benevolence.github.io/export/a_which_route) · from where you are to where it must run  
-`B` [Error messages](https://divine-benevolence.github.io/export/b_errors) · what they say and what they mean
+`23` [The LLM Training Lifecycle](https://divine-benevolence.github.io/training/23_llm_training_lifecycle) · from random weights to a deployed assistant, stage by stage  
+`24` [Pre-Training at Scale](https://divine-benevolence.github.io/training/24_pretraining_at_scale) · a tiny GPT trained with the real recipe; stability at scale  
+`25` [Scaling Laws & Compute Planning](https://divine-benevolence.github.io/training/25_scaling_laws_and_compute) · Kaplan, Chinchilla, over-training, a compute planner  
+`26` [Mid-Training & Long Context](https://divine-benevolence.github.io/training/26_mid_training_and_long_context) · annealing on curated data, RoPE scaling, YaRN  
+`27` [Supervised Fine-Tuning](https://divine-benevolence.github.io/training/27_supervised_fine_tuning) · chat templates, assistant-only loss, packing  
+`28` [Parameter-Efficient Fine-Tuning](https://divine-benevolence.github.io/training/28_peft) · LoRA from first principles, QLoRA and NF4, DoRA  
+`29` [Preference Optimization](https://divine-benevolence.github.io/training/29_preference_optimization) · reward models, RLHF with PPO, DPO and its family  
+`30` [RL for Reasoning](https://divine-benevolence.github.io/training/30_rl_for_reasoning) · verifiable rewards, GRPO, DAPO, Dr. GRPO, GSPO  
+`31` [Distillation for LLMs](https://divine-benevolence.github.io/training/31_distillation_for_llms) · soft targets and T², forward vs reverse KL, on-policy KD
+
+**Training for Deployment**
+
+`32` [Quantization-Aware Training](https://divine-benevolence.github.io/training/32_quantization_aware_training) · fake quant and the STE, LSQ, BN folding, LLM QAT  
+`33` [Quantization-Aware Distillation](https://divine-benevolence.github.io/training/33_quantization_aware_distillation) · KL to the BF16 teacher recovers post-trained models  
+`34` [Low-Precision Training: FP8 & FP4](https://divine-benevolence.github.io/training/34_low_precision_training) · block scaling, MXFP8, NVFP4, stochastic rounding  
+`35` [Sparsity- & Pruning-Aware Training](https://divine-benevolence.github.io/training/35_sparsity_and_pruning_aware_training) · gradual magnitude pruning, 2:4 sparsity, RigL
+
+**Practice & Beyond**
+
+`36` [Hyperparameters, µP & Reproducibility](https://divine-benevolence.github.io/training/36_hyperparameters_and_reproducibility) · search with ASHA, µP transfer, bit-exact resumes  
+`37` [Frameworks & the Training Stack](https://divine-benevolence.github.io/training/37_frameworks_and_the_stack) · NCCL to torchtitan, Megatron, DeepSpeed and verl  
+`38` [Beyond Supervised Learning](https://divine-benevolence.github.io/training/38_beyond_supervised) · self-supervised, diffusion and flow matching, federated  
+`39` [The Frontier & What Comes Next](https://divine-benevolence.github.io/training/39_frontier) · DiLoCo, fault-tolerant training, model merging
+
+**Multimodal & Agents**
+
+`40` [Training Multimodal Models](https://divine-benevolence.github.io/training/40_multimodal_training) · encoder + projector + LLM, staged training, visual tokens, blind baselines  
+`41` [Training & Evaluating Agents](https://divine-benevolence.github.io/training/41_agentic_training) · trajectory SFT, multi-turn RL, SWE-bench and τ-bench, pass^k and error bars  
+`§` [Sources & Further Reading](https://divine-benevolence.github.io/training/sources) · 381 sources, with the chapters that use them
 
 </details>
 
 ---
 
 <details>
-<summary><kbd>SECURITY</kbd> &nbsp;·&nbsp; 25 chapters &nbsp;<a href="https://divine-benevolence.github.io/security/">↗</a></summary>
+<summary><kbd>REINFORCEMENT LEARNING</kbd> &nbsp;·&nbsp; 49 chapters &nbsp;<a href="https://divine-benevolence.github.io/reinforcement-learning/">↗</a></summary>
 <br>
 
-Six attacks, eight switches, and a checklist for this afternoon
+Learning by treats, and what happens when the treat is all that matters
 
-*This interactive book covers threat modelling, hashes, encryption, TLS, passkeys, permissions, networks, web and containers, secrets and the supply chain, then model files, attacks on models, prompt injection, privacy, detection and incident response.*
+*This interactive book covers the agent loop, Bellman equations, Q-learning and policy gradients, then DQN, PPO and SAC, sim-to-real robots, RLHF, DPO and GRPO for language models, and reinforcement learning for vision.*
 
-**Start here**
+**Pathway · Start here**
 
-`✦` [The Big Picture](https://divine-benevolence.github.io/security/big_picture) · one request to an assistant, and a dozen borders on the way  
-`▶` [The Film](https://divine-benevolence.github.io/security/video) · a short film with a script of its own  
-`⊞` [The Periodic Table](https://divine-benevolence.github.io/security/table) · every idea, tool and format on one page
+`S00` [The Big Picture](https://divine-benevolence.github.io/reinforcement-learning/big_picture) · twenty-five scroll-driven scenes, two of them live: the whole field before any of it  
+`MAP` [The Pathway Map](https://divine-benevolence.github.io/reinforcement-learning/pathway) · twenty-one steps in six legs, and a concept map of all 171 ideas, filterable by world
 
-**Think first**
+**Pathway A · The loop**
 
-`01` [What are you protecting?](https://divine-benevolence.github.io/security/01_what_to_protect) · not computers. Three properties of the things on them  
-`02` [Threat modelling](https://divine-benevolence.github.io/security/02_threat_modelling) · four questions and one drawing, before the first line of code  
-`03` [How attacks unfold](https://divine-benevolence.github.io/security/03_how_attacks_unfold) · a chain of ordinary steps, and a chance to break it at each
+`S01` [The Loop: Learning by Trial and Error](https://divine-benevolence.github.io/reinforcement-learning/p01_the_loop) · agent, environment, action, reward — and how a grade differs from a label  
+`S02` [States, Steps & Episodes](https://divine-benevolence.github.io/reinforcement-learning/p02_states_and_episodes) · observations, transitions, episodes, the Markov property and the MDP  
+`S03` [Return & Discount: What the Agent Wants](https://divine-benevolence.github.io/reinforcement-learning/p03_return) · the discounted sum of rewards, γ as a horizon, credit assignment  
+`S04` [Policies & Value Functions](https://divine-benevolence.github.io/reinforcement-learning/p04_policies_and_values) · π, V(s), Q(s, a) and the advantage
 
-**Locks and keys**
+**Pathway B · Solving it with tables**
 
-`04` [Hashes and randomness](https://divine-benevolence.github.io/security/04_hashes) · fingerprints for data, and dice that nobody can predict  
-`05` [Encryption](https://divine-benevolence.github.io/security/05_encryption) · one key, one nonce, one tag. Never your own invention  
-`06` [Public keys and signatures](https://divine-benevolence.github.io/security/06_public_keys) · how strangers agree on a secret, also after quantum computers  
-`07` [TLS](https://divine-benevolence.github.io/security/07_tls) · what happens before the padlock appears  
-`08` [Passwords and passkeys](https://divine-benevolence.github.io/security/08_identity) · who are you? Three ways to prove it, and the one to prefer  
-`09` [Permissions](https://divine-benevolence.github.io/security/09_permissions) · what may you do? As little as possible, checked every time
+`S05` [The Bellman Equation & Planning](https://divine-benevolence.github.io/reinforcement-learning/p05_bellman) · value flows backwards; policy and value iteration with a model  
+`S06` [Exploration: Bandits](https://divine-benevolence.github.io/reinforcement-learning/p06_exploration) · ε-greedy, UCB and Thompson sampling on slot machines  
+`S07` [Learning From Experience: Monte Carlo & TD](https://divine-benevolence.github.io/reinforcement-learning/p07_mc_and_td) · averaging returns versus bootstrapping from the next guess  
+`S08` [Q-Learning & SARSA](https://divine-benevolence.github.io/reinforcement-learning/p08_q_learning) · TD on action values, on- and off-policy, a Q-table learned live
 
-**The building**
+**Pathway C · Going deep**
 
-`10` [Networks](https://divine-benevolence.github.io/security/10_networks) · fewer doors, and no trust in the corridor  
-`11` [Web applications and APIs](https://divine-benevolence.github.io/security/11_web) · data that turns into commands, and how to stop it  
-`12` [Hosts and containers](https://divine-benevolence.github.io/security/12_containers) · small images, no root, and nothing more than needed  
-`13` [Secrets](https://divine-benevolence.github.io/security/13_secrets) · where keys leak, and how not to have any  
-`14` [The supply chain](https://divine-benevolence.github.io/security/14_supply_chain) · you run thousands of lines from people you have never met
+`S09` [Function Approximation](https://divine-benevolence.github.io/reinforcement-learning/p09_function_approximation) · a network instead of a table, semi-gradient TD, the deadly triad  
+`S10` [DQN: A CNN Learns Atari](https://divine-benevolence.github.io/reinforcement-learning/p10_dqn) · the Nature CNN, frame stacks, replay buffer and target network  
+`S11` [Policy Gradients & REINFORCE](https://divine-benevolence.github.io/reinforcement-learning/p11_policy_gradients) · climb expected return directly; baselines cut the variance  
+`S12` [Actor-Critic & GAE](https://divine-benevolence.github.io/reinforcement-learning/p12_actor_critic) · a critic as the baseline, advantages blended with λ  
+`S13` [PPO: Small, Safe Policy Steps](https://divine-benevolence.github.io/reinforcement-learning/p13_ppo) · KL, trust regions, the clipped ratio — the workhorse of both worlds
 
-**Machine learning**
+**Pathway D · Robots & control**
 
-`15` [Model files](https://divine-benevolence.github.io/security/15_model_files) · some of them are programs. Know which  
-`16` [Attacks on models](https://divine-benevolence.github.io/security/16_attacks_on_models) · fool it, poison it, copy it, question it. Measured on a small net  
-`17` [Prompt injection and agents](https://divine-benevolence.github.io/security/17_prompt_injection) · the model will be fooled. Build so that it does not matter  
-`18` [Privacy](https://divine-benevolence.github.io/security/18_privacy) · what a model remembers, and how to limit it with a proof
+`S14` [Continuous Control: DDPG, TD3, SAC](https://divine-benevolence.github.io/reinforcement-learning/p14_continuous_control) · Gaussian policies over joint torques, off-policy actor-critics  
+`S15` [Sim-to-Real: Robots in the Real World](https://divine-benevolence.github.io/reinforcement-learning/p15_sim_to_real) · GPU simulation, domain randomisation, teacher–student policies  
+`S16` [World Models, Demonstrations & Offline Data](https://divine-benevolence.github.io/reinforcement-learning/p16_models_and_demos) · planning in imagination, behaviour cloning, learning from logs
 
-**The bad day**
+**Pathway E · Training language models**
 
-`19` [Noticing](https://divine-benevolence.github.io/security/19_noticing) · logs, rare events, and the arithmetic of false alarms  
-`20` [Responding](https://divine-benevolence.github.io/security/20_responding) · six phases, decided before you need them
+`S17` [The LLM as a Policy](https://divine-benevolence.github.io/reinforcement-learning/p17_llms_as_policies) · pre-training, SFT, post-training, and the token-level MDP  
+`S18` [Preferences: RLHF & DPO](https://divine-benevolence.github.io/reinforcement-learning/p18_preferences) · Bradley–Terry, reward models, PPO with a KL leash, DPO  
+`S19` [GRPO, Verifiable Rewards & Reasoning](https://divine-benevolence.github.io/reinforcement-learning/p19_grpo_reasoning) · group-relative advantages, checkable rewards, how reasoning models emerged
 
-**Reference**
+**Pathway F · Vision & the whole picture**
 
-`A` [Checklist for an ML service](https://divine-benevolence.github.io/security/a_checklist) · forty points, sorted by what they cost and what they save  
-`B` [Names, scores and laws](https://divine-benevolence.github.io/security/b_names) · CVE, CVSS, KEV, OWASP, ATLAS, CRA. What each is for
+`S20` [RL & Computer Vision](https://divine-benevolence.github.io/reinforcement-learning/p20_rl_and_vision) · RL that sees, RL that trains, shrinks and aligns vision models  
+`S21` [Putting It to Work](https://divine-benevolence.github.io/reinforcement-learning/p21_putting_it_to_work) · wrappers, choosing an algorithm, honest seeds, and your two recipes
 
-</details>
+**Foundations**
 
----
+`01` [What RL Is — and Isn’t](https://divine-benevolence.github.io/reinforcement-learning/01_what_rl_is) · sequential decisions from evaluative, delayed feedback  
+`02` [MDPs, Returns & Value Functions](https://divine-benevolence.github.io/reinforcement-learning/02_mdps_and_values) · the formal language, reward design, Bellman equations  
+`03` [Dynamic Programming: Planning With a Model](https://divine-benevolence.github.io/reinforcement-learning/03_dynamic_programming) · policy and value iteration, and why they converge  
+`04` [Bandits & Exploration](https://divine-benevolence.github.io/reinforcement-learning/04_bandits_and_exploration) · ε-greedy, UCB from Hoeffding, Thompson sampling, regret  
+`05` [Monte Carlo, TD & Eligibility Traces](https://divine-benevolence.github.io/reinforcement-learning/05_mc_and_td) · MC control, TD(0), n-step returns, TD(λ)  
+`06` [Q-Learning, SARSA & Off-Policy Learning](https://divine-benevolence.github.io/reinforcement-learning/06_q_learning) · three targets for one update, cliff walking, double Q-learning
 
-<details>
-<summary><kbd>COMPUTATIONAL PHOTOGRAPHY</kbd> &nbsp;·&nbsp; 23 chapters &nbsp;<a href="https://divine-benevolence.github.io/computational-photography/">↗</a></summary>
-<br>
+**Deep RL**
 
-A lens the size of a pea, and a great deal of arithmetic
+`07` [Deep Q-Networks](https://divine-benevolence.github.io/reinforcement-learning/07_dqn) · the deadly triad, DQN line by line, Double, Dueling, PER, Rainbow  
+`08` [Policy Gradients in Depth](https://divine-benevolence.github.io/reinforcement-learning/08_policy_gradients) · the log-derivative trick, the theorem, baselines, natural gradients  
+`09` [Actor-Critic, A2C & GAE](https://divine-benevolence.github.io/reinforcement-learning/09_actor_critic) · vectorised environments, the combined loss, termination vs truncation  
+`10` [PPO in Depth](https://divine-benevolence.github.io/reinforcement-learning/10_ppo) · TRPO, the clip, the 37 implementation details that matter
 
-*This interactive book covers photons, sensors, demosaicing, colour and tone, then burst merging, HDR, night mode, multi-frame zoom, portrait blur and panoramas, denoising and deblurring, networks on eight bits, generated detail, image quality, gain maps and signatures.*
+**Robots & Control**
 
-**Start here**
+`11` [Continuous Control: DDPG, TD3 & SAC](https://divine-benevolence.github.io/reinforcement-learning/11_continuous_control) · tanh squashing, twin critics, maximum entropy  
+`12` [World Models, Imitation & Offline RL](https://divine-benevolence.github.io/reinforcement-learning/12_models_imitation_offline) · Dyna, MPC, Dreamer; DAgger, diffusion policies; CQL and IQL  
+`13` [Robot Learning & Sim-to-Real](https://divine-benevolence.github.io/reinforcement-learning/13_robot_learning) · the robot RL stack, locomotion rewards, GPU simulation, domain randomisation
 
-`✦` [The Big Picture](https://divine-benevolence.github.io/computational-photography/big_picture) · one press of the button, sixteen pictures, less than a second  
-`▶` [The Film](https://divine-benevolence.github.io/computational-photography/video) · a short film with a script of its own  
-`⊞` [The Periodic Table](https://divine-benevolence.github.io/computational-photography/table) · every idea, tool and format on one page
+**Training Language Models**
 
-**Light into numbers**
+`14` [How LLMs Are Trained — and Where RL Fits](https://divine-benevolence.github.io/reinforcement-learning/14_llm_training) · pre-training to RLVR and distillation, and what each stage buys  
+`15` [Reward Models & RLHF](https://divine-benevolence.github.io/reinforcement-learning/15_rlhf) · preference data, Bradley–Terry, PPO for LLMs, reward hacking  
+`16` [DPO & Direct Alignment](https://divine-benevolence.github.io/reinforcement-learning/16_dpo) · the derivation, the implicit reward, IPO, KTO, SimPO, ORPO  
+`17` [GRPO, RLVR & Reasoning Models](https://divine-benevolence.github.io/reinforcement-learning/17_grpo_reasoning) · the objective term by term, Dr. GRPO, DAPO, R1 and its failure modes  
+`18` [Hands-On: Post-Train a Small Language Model](https://divine-benevolence.github.io/reinforcement-learning/18_post_train_small_lm) · eval harness, rewards, SFT, DPO and GRPO with TRL on one GPU
 
-`01` [What a camera measures](https://divine-benevolence.github.io/computational-photography/01_light) · photons, counted. The noise comes free with the light  
-`02` [The sensor](https://divine-benevolence.github.io/computational-photography/02_sensor) · wells, read noise, ISO, and why small pixels are not so bad  
-`03` [Colour from a mosaic](https://divine-benevolence.github.io/computational-photography/03_demosaic) · two thirds of all colour values in a photo are invented  
-`04` [The pipeline](https://divine-benevolence.github.io/computational-photography/04_pipeline) · from raw numbers to a picture in eight steps  
-`05` [White balance and colour](https://divine-benevolence.github.io/computational-photography/05_color) · your eye corrects the light. The camera has to guess it  
-`06` [Tone](https://divine-benevolence.github.io/computational-photography/06_tone) · fourteen stops of light on a screen that shows eight
+**Computer Vision**
 
-**Many frames, one photo**
+`19` [RL From Pixels: CNNs Inside Agents](https://divine-benevolence.github.io/reinforcement-learning/19_rl_from_pixels) · frame pipelines, the Nature and IMPALA encoders, DrQ, pretrained eyes  
+`20` [RL for Vision Models: Train, Compress, Align](https://divine-benevolence.github.io/reinforcement-learning/20_rl_for_vision_models) · metric rewards, SCST, AMC and HAQ, DDPO, GRPO for VLMs
 
-`07` [Align and merge](https://divine-benevolence.github.io/computational-photography/07_burst) · eight noisy frames are worth a lens twice as wide, and more  
-`08` [High dynamic range](https://divine-benevolence.github.io/computational-photography/08_hdr) · the window and the room, both  
-`09` [Night](https://divine-benevolence.github.io/computational-photography/09_night) · long exposures without a tripod  
-`10` [Zoom and super-resolution](https://divine-benevolence.github.io/computational-photography/10_superres) · a trembling hand carries information  
-`11` [Depth and portrait blur](https://divine-benevolence.github.io/computational-photography/11_depth) · a large lens, imitated with arithmetic  
-`12` [Panoramas](https://divine-benevolence.github.io/computational-photography/12_panorama) · find the same corner twice, then bend the plane
+**The Whole Picture**
 
-**Repair and learn**
+`21` [The Algorithm Atlas](https://divine-benevolence.github.io/reinforcement-learning/21_algorithm_atlas) · every algorithm as a fix for the last one, and how to choose  
+`22` [Debugging RL & Reporting It Honestly](https://divine-benevolence.github.io/reinforcement-learning/22_debugging_rl) · probe environments, silent bugs, seeds, IQM and zero-signal prompts  
+`K` [Reinforcement Learning, Told to a Child](https://divine-benevolence.github.io/reinforcement-learning/told_to_a_child) · the whole subject in two paragraphs, then mapped to the real names
 
-`13` [Denoising](https://divine-benevolence.github.io/computational-photography/13_denoise) · average what belongs together. The question is what does  
-`14` [Sharpening and deblurring](https://divine-benevolence.github.io/computational-photography/14_deblur) · undoing a blur, and why it amplifies everything else  
-`15` [Networks in the camera](https://divine-benevolence.github.io/computational-photography/15_learned) · what they do better, on 33 milliseconds and two watts  
-`16` [When the camera imagines](https://divine-benevolence.github.io/computational-photography/16_generative) · between restoring and inventing runs a line. Where?
+**Instruments**
 
-**Judge and deliver**
-
-`17` [Measuring quality](https://divine-benevolence.github.io/computational-photography/17_quality) · numbers that agree with eyes, and numbers that do not  
-`18` [Files and proof](https://divine-benevolence.github.io/computational-photography/18_files) · JPEG to gain maps, and a signature for what is real
-
-**Reference**
-
-`A` [Numbers worth knowing](https://divine-benevolence.github.io/computational-photography/a_numbers) · stops, f-numbers, pixel sizes, electrons, milliseconds  
-`B` [The whole camera in one file](https://divine-benevolence.github.io/computational-photography/b_camera) · seventy lines that turn light into a photograph
+`P` [The Phrasebook](https://divine-benevolence.github.io/reinforcement-learning/phrasebook) · 171 terms, each with how it is said, what it means and its ML twin  
+`L` [The Bench](https://divine-benevolence.github.io/reinforcement-learning/labs) · all fifteen interactive labs  
+`R` [Sources & Further Reading](https://divine-benevolence.github.io/reinforcement-learning/sources) · every repository, book, paper and tool behind the guide
 
 </details>
 
@@ -1400,177 +1487,6 @@ What Python is up to while you wait
 ---
 
 <details>
-<summary><kbd>QUANTIZATION</kbd> &nbsp;·&nbsp; 56 chapters &nbsp;<a href="https://divine-benevolence.github.io/quantization/">↗</a></summary>
-<br>
-
-How many digits you can throw away before anybody notices
-
-*This interactive book covers number formats, scales and zero-points, calibration, PTQ and QAT for CNNs, then GPTQ, AWQ, SmoothQuant, rotations and FP8/FP4 for language models, GGUF, kernels, toolchains and five hands-on projects.*
-
-**Orientation**
-
-`00` [The Whole Field on One Page](https://divine-benevolence.github.io/quantization/00_grand_overview) · the six independent axes of every quantization decision
-
-**Foundations**
-
-`01` [Hardware & the Q/DQ Contract](https://divine-benevolence.github.io/quantization/01_hardware_and_the_qdq_contract) · what accelerators execute, when Q/DQ nodes are free, requantization  
-`02` [Number Formats & Bit Layouts](https://divine-benevolence.github.io/quantization/02_number_formats) · FP32 → FP4, INT8 → ternary, NF4, MXFP4, NVFP4  
-`03` [The Quantization Formula, Derived](https://divine-benevolence.github.io/quantization/03_the_quantization_formula) · affine vs symmetric, rounding vs clipping, SQNR, integer-only inference  
-`04` [Granularity](https://divine-benevolence.github.io/quantization/04_granularity) · per-tensor → channel → group → block → token, and what each costs  
-`05` [Q/DQ in the Graph](https://divine-benevolence.github.io/quantization/05_graph_representation) · fake vs real quant, ONNX QDQ, BN folding, residual scale sharing  
-`06` [Calibration](https://divine-benevolence.github.io/quantization/06_calibration) · min-max, percentile, KL, MSE, Hessian-weighted — and when each fails  
-`07` [Choosing the Targets](https://divine-benevolence.github.io/quantization/07_what_to_quantize) · weights, activations, KV cache, gradients — what each buys you
-
-**Methods & Regimes**
-
-`08` [Beyond PTQ vs QAT](https://divine-benevolence.github.io/quantization/08_method_taxonomy) · the six axes people miss  
-`09` [Dynamic vs Static](https://divine-benevolence.github.io/quantization/09_dynamic_vs_static) · runtime ranges: cheap for LLM decode, costly for CNN latency  
-`10` [Data-Free & Zero-Shot](https://divine-benevolence.github.io/quantization/10_data_free_quantization) · cross-layer equalization, bias correction, ZeroQ, HQQ  
-`11` [Layer-wise Reconstruction PTQ](https://divine-benevolence.github.io/quantization/11_reconstruction_ptq) · AdaRound, BRECQ, QDrop, OBQ — learned rounding  
-`12` [QAT Foundations](https://divine-benevolence.github.io/quantization/12_qat_foundations) · STE and its bias, LSQ, PACT, BN handling, recipes that converge  
-`13` [Quantization-Aware Distillation](https://divine-benevolence.github.io/quantization/13_quantization_aware_distillation) · quantized student, full-precision teacher  
-`14` [Mixed Precision & Bit Allocation](https://divine-benevolence.github.io/quantization/14_mixed_precision_search) · sensitivity, HAWQ, HAQ, Pareto frontiers  
-`15` [The Outlier Problem](https://divine-benevolence.github.io/quantization/15_outliers) · why outliers exist and the four fixes: clip, isolate, equalize, rotate  
-`16` [Non-Uniform & Codebook](https://divine-benevolence.github.io/quantization/16_nonuniform_and_codebook) · k-means, VQ/PQ, AQLM, QuIP# lattices, NF4
-
-**CNNs & Vision**
-
-`17` [What Breaks in a ConvNet](https://divine-benevolence.github.io/quantization/17_cnn_quantization_anatomy) · depthwise convs, SE blocks, residual requant, first/last layers  
-`18` [CNN PTQ Recipes](https://divine-benevolence.github.io/quantization/18_cnn_ptq_practice) · the canonical config and the escalation ladder  
-`19` [CNN QAT Recipes](https://divine-benevolence.github.io/quantization/19_cnn_qat_practice) · epoch budgets, observer/BN freezing, recovering MobileNetV3  
-`20` [Detection & Dense Prediction](https://divine-benevolence.github.io/quantization/20_detection_and_dense_prediction) · why detectors quantize worse than classifiers  
-`21` [Quantizing Vision Transformers](https://divine-benevolence.github.io/quantization/21_vision_transformers) · post-LayerNorm and post-Softmax distributions
-
-**LLM Quantization**
-
-`22` [Why LLMs Are Different](https://divine-benevolence.github.io/quantization/22_why_llms_differ) · memory-bound decode and the roofline argument  
-`23` [Weight-Only Baselines](https://divine-benevolence.github.io/quantization/23_weight_only_baselines) · LLM.int8(), NF4, HQQ, Quanto, TorchAO  
-`24` [GPTQ](https://divine-benevolence.github.io/quantization/24_gptq) · OBS → OBC → GPTQ derived, act-order, group size, damping  
-`25` [AWQ](https://divine-benevolence.github.io/quantization/25_awq) · activation-aware salience and the scale search  
-`26` [SmoothQuant](https://divine-benevolence.github.io/quantization/26_smoothquant) · the α migration rule, folding into LayerNorm  
-`27` [Rotation & Incoherence](https://divine-benevolence.github.io/quantization/27_rotation_methods) · QuaRot, SpinQuant, FlatQuant, DuQuant  
-`28` [W4A8 & Full-Stack Schemes](https://divine-benevolence.github.io/quantization/28_w4a8_and_fullstack) · QServe, Atom, OmniQuant — cheap dequantization  
-`29` [FP8 & FP4](https://divine-benevolence.github.io/quantization/29_fp8_and_fp4) · E4M3/E5M2 recipes, NVFP4 vs MXFP4  
-`30` [2-Bit and Below](https://divine-benevolence.github.io/quantization/30_extreme_low_bit) · QuIP#, AQLM, BitNet b1.58 — and where quality collapses  
-`31` [KV-Cache Quantization](https://divine-benevolence.github.io/quantization/31_kv_cache_quantization) · KIVI, KVQuant, FP8 KV, PagedAttention interaction  
-`32` [Fine-Tuning Quantized Models](https://divine-benevolence.github.io/quantization/32_quantized_finetuning) · QLoRA, LoftQ, QA-LoRA and the merge-time trap  
-`33` [MoE, SSMs & Multimodal](https://divine-benevolence.github.io/quantization/33_moe_ssm_multimodal) · per-expert scales, router precision, Mamba  
-`34` [Do LLM Methods Work on CNNs?](https://divine-benevolence.github.io/quantization/34_cross_pollination) · what transfers, what doesn’t, and the recipe
-
-**Formats**
-
-`35` [GGUF I — Container & Blocks](https://divine-benevolence.github.io/quantization/35_gguf_part1) · block-based layouts, Q4_0 … Q8_0 byte by byte  
-`36` [GGUF II — K-Quants & I-Quants](https://divine-benevolence.github.io/quantization/36_gguf_part2) · superblocks, IQ codebooks, imatrix, the selection table  
-`37` [Every Other Format](https://divine-benevolence.github.io/quantization/37_other_formats) · compressed-tensors, EXL2/3, ONNX, TFLite, MLX, CoreML
-
-**Frameworks & Kernels**
-
-`38` [PyTorch Quantization](https://divine-benevolence.github.io/quantization/38_pytorch_quantization) · eager → FX → PT2E, observers, TorchAO  
-`39` [Vendor & Edge Toolchains](https://divine-benevolence.github.io/quantization/39_deployment_toolchains) · TensorRT, ORT, OpenVINO, QNN, Hailo, CoreML  
-`40` [LLM Serving Stacks](https://divine-benevolence.github.io/quantization/40_llm_serving_stacks) · vLLM, SGLang, TensorRT-LLM, llama.cpp — which format runs where  
-`41` [How a Quantized Matmul Runs](https://divine-benevolence.github.io/quantization/41_quantized_kernels) · dp4a, Marlin/Machete, dequant-fused GEMV
-
-**Practice**
-
-`42` [Hands-On: Quantizing a CNN](https://divine-benevolence.github.io/quantization/42_handson_cnn_ptq) · calibrators from scratch, MobileNetV2 fails and recovers  
-`43` [Hands-On: Export & Deploy](https://divine-benevolence.github.io/quantization/43_handson_export_and_deploy) · PT2E → ONNX QDQ → ORT and TensorRT INT8  
-`44` [Hands-On: QAT From Scratch](https://divine-benevolence.github.io/quantization/44_handson_qat) · an STE function and LSQ quantizer by hand  
-`45` [Hands-On: Quantizing an LLM](https://divine-benevolence.github.io/quantization/45_handson_llm) · GPTQ, AWQ, SmoothQuant, FP8 served on vLLM  
-`46` [Hands-On: GGUF End to End](https://divine-benevolence.github.io/quantization/46_handson_gguf) · convert → imatrix → quantize → perplexity  
-`47` [The Debugging Playbook](https://divine-benevolence.github.io/quantization/47_debugging_playbook) · symptom → cause → diagnostic → fix  
-`48` [Evaluating Honestly](https://divine-benevolence.github.io/quantization/48_evaluating_quantized_models) · KL to the FP model, latency, energy, misleading comparisons  
-`49` [The Decision Guide](https://divine-benevolence.github.io/quantization/49_decision_guide) · flowcharts that end in a concrete recipe
-
-**Instruments**
-
-`L` [The Lab Bench](https://divine-benevolence.github.io/quantization/labs) · 57 configurable instruments, from a ruler with too few marks to a GGUF hex dump
-
-**Appendices**
-
-`A` [Glossary & Symbols](https://divine-benevolence.github.io/quantization/appendix_a_glossary) · every term and symbol, one definition each  
-`B` [Math Reference](https://divine-benevolence.github.io/quantization/appendix_b_math) · MSE-optimal scale, KL objective, OBS update, STE bias  
-`C` [Method Index](https://divine-benevolence.github.io/quantization/appendix_c_method_index) · every method × year × bits × granularity × tooling  
-`D` [Hardware Capability Matrix](https://divine-benevolence.github.io/quantization/appendix_d_hardware_matrix) · accelerator × precisions × accumulator × toolchain  
-`E` [Bibliography](https://divine-benevolence.github.io/quantization/appendix_e_bibliography) · the reading list by theme
-
-</details>
-
----
-
-<details>
-<summary><kbd>MODEL OPTIMIZATION</kbd> &nbsp;·&nbsp; 31 chapters &nbsp;<a href="https://divine-benevolence.github.io/model-optimization/">↗</a></summary>
-<br>
-
-Smaller, faster, cheaper, and hopefully still right
-
-*This interactive book covers quantization, distillation, LoRA, sparsity, pruning, low-rank factorization, architecture search, dynamic inference and graph compilers, with a table of 120 techniques and a finder to choose between them.*
-
-**Start here**
-
-`✦` [The Big Picture](https://divine-benevolence.github.io/model-optimization/big_picture) · the whole field in 25 moving scenes
-
-**Foundations**
-
-`01` [The Optimization Landscape](https://divine-benevolence.github.io/model-optimization/01_landscape) · which of memory, latency, throughput or energy binds  
-`02` [Number Formats](https://divine-benevolence.github.io/model-optimization/02_number_formats) · FP32 to FP4, block floating point, OCP MX, NVFP4  
-`03` [Quantization Fundamentals](https://divine-benevolence.github.io/model-optimization/03_quantization_fundamentals) · the affine map, 6 dB per bit, granularity, integer GEMM  
-`04` [Calibration & Range Estimation](https://divine-benevolence.github.io/model-optimization/04_calibration) · observers, percentile, KL, MSE search, ACIQ  
-`05` [Arbitrary Bit-Width Quantization](https://divine-benevolence.github.io/model-optimization/05_arbitrary_bitwidth) · 3/5/6-bit packing, ExMy, bit-serial, Matryoshka
-
-**Post-Training Quantization**
-
-`06` [Classic PTQ](https://divine-benevolence.github.io/model-optimization/06_classic_ptq) · equalize, correct, round — CLE, AdaRound, BRECQ  
-`07` [LLM Weight-Only PTQ](https://divine-benevolence.github.io/model-optimization/07_llm_weight_only) · GPTQ implemented, AWQ, QuIP#, QTIP, GGUF, EXL3  
-`08` [Outliers, Rotations & W4A4](https://divine-benevolence.github.io/model-optimization/08_outliers_and_w4a4) · SmoothQuant, SpinQuant, QuaRot, NVFP4 on Blackwell  
-`09` [Mixed Precision & Sensitivity](https://divine-benevolence.github.io/model-optimization/09_mixed_precision) · HAWQ, HAQ, bits as a knapsack
-
-**Training-Aware Compression**
-
-`10` [Quantization-Aware Training](https://divine-benevolence.github.io/model-optimization/10_qat) · STE, LSQ, PACT, ParetoQ, BitNet b1.58  
-`11` [Knowledge Distillation & QAD](https://divine-benevolence.github.io/model-optimization/11_distillation) · logit and feature KD, on-policy distillation, QAD  
-`12` [LoRA, QLoRA & Variants](https://divine-benevolence.github.io/model-optimization/12_lora_peft) · NF4 bases, DoRA, LoftQ, merging without breaking
-
-**Sparsity & Pruning**
-
-`13` [Sparsity Patterns](https://divine-benevolence.github.io/model-optimization/13_sparsity) · 2:4 sparse tensor cores, activation and contextual sparsity  
-`14` [Pruning](https://divine-benevolence.github.io/model-optimization/14_pruning) · SparseGPT implemented, Wanda, Minitron, MoE expert pruning
-
-**Architecture**
-
-`15` [Low-Rank, Clustering & Palettization](https://divine-benevolence.github.io/model-optimization/15_low_rank_and_sharing) · SVD-LLM, SVDQuant, Deep Compression  
-`16` [Reparameterization, Compact Blocks & NAS](https://divine-benevolence.github.io/model-optimization/16_compact_architectures) · RepVGG, MobileOne, Once-for-All  
-`17` [Dynamic Inference](https://divine-benevolence.github.io/model-optimization/17_dynamic_inference) · early exit, token merging, EAGLE-3, KV eviction
-
-**Compilers & Hardware**
-
-`18` [Graph Optimization & Compilers](https://divine-benevolence.github.io/model-optimization/18_graph_optimization) · fusion, layout, memory planning, a toy compiler  
-`19` [Dataflow vs NPU Processing](https://divine-benevolence.github.io/model-optimization/19_dataflow_vs_npu) · systolic overlays vs spatial dataflow, FPGAs, wafer-scale
-
-**Practice**
-
-`20` [Stacking Techniques](https://divine-benevolence.github.io/model-optimization/20_stacking) · ordering rules, compatibility matrix, 16 recipes  
-`21` [Toolkits & Workflows](https://divine-benevolence.github.io/model-optimization/21_toolkits) · ModelOpt, llm-compressor, torchao, NNCF, AIMET  
-`22` [Evaluating & Debugging](https://divine-benevolence.github.io/model-optimization/22_evaluation_debugging) · KL and flip rates, honest comparisons, SQNR sweeps
-
-**Crossing Over**
-
-`23` [LLM Methods on CNNs and Back](https://divine-benevolence.github.io/model-optimization/23_cross_over) · GPTQ, AWQ and SparseGPT measured on convolutions  
-`24` [The CNN Playbook](https://divine-benevolence.github.io/model-optimization/24_cnn_playbook) · read the network, choose the datatype, get INT8 right
-
-**Instruments**
-
-`T` [The Table of 120 Techniques](https://divine-benevolence.github.io/model-optimization/atlas) · filter every technique by data, model, hardware, risk  
-`F` [Technique Finder](https://divine-benevolence.github.io/model-optimization/finder) · five questions in, an ordered recipe out  
-`D` [The Datatype Map](https://divine-benevolence.github.io/model-optimization/datatypes) · which datatype each technique was made for  
-`L` [The Bench](https://divine-benevolence.github.io/model-optimization/labs) · all 25 interactive labs  
-`G` [Glossary](https://divine-benevolence.github.io/model-optimization/glossary) · every term, linked to the chapter that develops it  
-`S` [Sources & Further Reading](https://divine-benevolence.github.io/model-optimization/sources) · 291 papers, tools and documents
-
-</details>
-
----
-
-<details>
 <summary><kbd>HARDWARE ENGINEERING</kbd> &nbsp;·&nbsp; 48 chapters &nbsp;<a href="https://divine-benevolence.github.io/hardware/">↗</a></summary>
 <br>
 
@@ -1802,186 +1718,270 @@ Everything one plucked string can teach you
 ---
 
 <details>
-<summary><kbd>TRAINING</kbd> &nbsp;·&nbsp; 44 chapters &nbsp;<a href="https://divine-benevolence.github.io/training/">↗</a></summary>
+<summary><kbd>JAX ESSENTIALS</kbd> &nbsp;·&nbsp; 23 chapters &nbsp;<a href="https://divine-benevolence.github.io/jax-essentials/">↗</a></summary>
 <br>
 
-What happens between random numbers and a model that answers back
+Write the maths once and let the compiler sweat
 
-*This interactive book covers the training step, autograd, optimizers and mixed precision, then DDP, FSDP, tensor and pipeline parallelism, LLM pre-training, fine-tuning and RL, quantization-aware and FP8/FP4 training, multimodal models and agents.*
+*This interactive book covers arrays, tracing, jit, grad, vmap, random keys, control flow and pytrees, then Flax NNX and Optax, debugging, XLA, precision, speed and memory, sharding, shard_map, your own kernels, and export.*
 
 **Start here**
 
-`✦` [The Big Picture](https://divine-benevolence.github.io/training/big_picture) · one real training run, from the first guess to the last bit
+`✦` [The Big Picture](https://divine-benevolence.github.io/jax-essentials/big_picture) · one function in sixteen pictures  
+`▶` [The Film](https://divine-benevolence.github.io/jax-essentials/video) · a short film with a script of its own  
+`⊞` [The Periodic Table](https://divine-benevolence.github.io/jax-essentials/table) · every idea, tool and format on one page
 
-**Orientation**
+**One function**
 
-`00` [The Whole Run on One Page](https://divine-benevolence.github.io/training/00_the_whole_run) · the five-line loop, the knobs that matter, one GPU to thousands
+`01` [Arrays that never change](https://divine-benevolence.github.io/jax-essentials/01_arrays) · NumPy's interface, with one rule that everything else rests on  
+`02` [Tracing](https://divine-benevolence.github.io/jax-essentials/02_tracing) · JAX runs your function once, on shapes instead of numbers  
+`03` [jit](https://divine-benevolence.github.io/jax-essentials/03_jit) · compile once per shape, then skip Python  
+`04` [grad](https://divine-benevolence.github.io/jax-essentials/04_grad) · a function in, its derivative out, as another function  
+`05` [vmap](https://divine-benevolence.github.io/jax-essentials/05_vmap) · write it for one example, run it on a batch  
+`06` [Randomness](https://divine-benevolence.github.io/jax-essentials/06_random) · keys you hold in your hand, not a hidden state
 
-**The Training Loop**
+**A whole program**
 
-`01` [Anatomy of a Training Step](https://divine-benevolence.github.io/training/01_anatomy_of_a_training_step) · forward, loss, backward, step; train vs eval; accumulation  
-`02` [Backpropagation & Autograd](https://divine-benevolence.github.io/training/02_backpropagation_and_autograd) · the chain rule on a graph, reverse mode, a linear layer by hand  
-`03` [Loss Functions](https://divine-benevolence.github.io/training/03_loss_functions) · MSE, Huber, stable cross-entropy, label smoothing, focal, z-loss  
-`04` [Optimizers](https://divine-benevolence.github.io/training/04_optimizers) · SGD to Muon: momentum, Adam, AdamW, Lion, Shampoo and SOAP  
-`05` [Learning-Rate Schedules](https://divine-benevolence.github.io/training/05_learning_rate_schedules) · warmup, cosine, one-cycle, WSD and the LR range test  
-`06` [Initialization & Normalization](https://divine-benevolence.github.io/training/06_initialization_and_normalization) · variance through depth, Kaiming, BatchNorm, RMSNorm, pre-norm  
-`07` [Regularization & Generalization](https://divine-benevolence.github.io/training/07_regularization) · memorisation, weight decay, dropout, augmentation, Mixup  
-`08` [Batch Size & Gradient Noise](https://divine-benevolence.github.io/training/08_batch_size_and_gradient_noise) · the gradient noise scale, the critical batch, LR scaling rules
+`07` [Control flow](https://divine-benevolence.github.io/jax-essentials/07_control_flow) · cond, scan and while_loop, and when plain Python is right  
+`08` [Pytrees](https://divine-benevolence.github.io/jax-essentials/08_pytrees) · nested containers of arrays, treated as one value  
+`09` [A training loop](https://divine-benevolence.github.io/jax-essentials/09_training) · one pure step function, from scratch  
+`10` [Flax NNX and Optax](https://divine-benevolence.github.io/jax-essentials/10_flax) · modules, optimizers and checkpoints on top of the same idea  
+`11` [Debugging](https://divine-benevolence.github.io/jax-essentials/11_debugging) · what the errors mean, and the switches that find NaNs
 
-**One GPU**
+**Down to the machine**
 
-`09` [Training a CNN, End to End](https://divine-benevolence.github.io/training/09_cnn_end_to_end) · a complete CIFAR-10 ResNet recipe, run and explained  
-`10` [The Input Pipeline](https://divine-benevolence.github.io/training/10_input_pipeline) · DataLoader workers, pinned memory, finding the data stall  
-`11` [Mixed Precision Training](https://divine-benevolence.github.io/training/11_mixed_precision) · BF16 and FP16, FP32 master weights, loss scaling  
-`12` [Memory: Where the Bytes Go](https://divine-benevolence.github.io/training/12_memory) · 16 bytes per parameter, activations, checkpointing  
-`13` [Speed: Profiling, Compiling, MFU](https://divine-benevolence.github.io/training/13_speed_and_profiling) · 6N FLOPs per token, the roofline, torch.compile, MFU  
-`14` [Debugging a Training Run](https://divine-benevolence.github.io/training/14_debugging_training) · sanity checks, symptom to cause, loss spikes
+`12` [XLA and StableHLO](https://divine-benevolence.github.io/jax-essentials/12_xla) · from jaxpr to fused machine code, one listing at a time  
+`13` [Precision](https://divine-benevolence.github.io/jax-essentials/13_precision) · bfloat16, FP8 and FP4, and an int8 matmul by hand  
+`14` [Speed and memory](https://divine-benevolence.github.io/jax-essentials/14_performance) · measure it properly, donate, rematerialize
 
-**Many GPUs**
+**Many devices**
 
-`15` [Collective Communication](https://divine-benevolence.github.io/training/15_collective_communication) · all-reduce, all-gather, all-to-all; ring vs tree cost  
-`16` [Data Parallelism & DDP](https://divine-benevolence.github.io/training/16_data_parallelism) · replicate, split, average; gradient buckets and overlap  
-`17` [ZeRO & FSDP](https://divine-benevolence.github.io/training/17_zero_and_fsdp) · the three ZeRO stages and FSDP2, a sharded optimizer by hand  
-`18` [Tensor, Sequence & Context Parallelism](https://divine-benevolence.github.io/training/18_tensor_sequence_context_parallelism) · Megatron TP, sequence parallel, ring attention, Ulysses  
-`19` [Pipeline Parallelism](https://divine-benevolence.github.io/training/19_pipeline_parallelism) · the bubble, GPipe vs 1F1B, interleaved and zero-bubble  
-`20` [Expert Parallelism & MoE Training](https://divine-benevolence.github.io/training/20_expert_parallelism_and_moe) · routing, load balancing, all-to-all dispatch  
-`21` [Composing N-D Parallelism](https://divine-benevolence.github.io/training/21_composing_parallelism) · device meshes; how Llama 3 and DeepSeek-V3 were laid out  
-`22` [Checkpointing & Fault Tolerance](https://divine-benevolence.github.io/training/22_checkpointing_and_fault_tolerance) · bit-exact resume, distributed checkpoints, failures at scale
+`15` [Sharding](https://divine-benevolence.github.io/jax-essentials/15_sharding) · say where an array lives. The compiler adds the messages  
+`16` [shard_map and collectives](https://divine-benevolence.github.io/jax-essentials/16_shard_map) · write the program of one device yourself  
+`17` [Your own kernels](https://divine-benevolence.github.io/jax-essentials/17_kernels) · Pallas and the foreign function interface  
+`18` [Export and serving](https://divine-benevolence.github.io/jax-essentials/18_export) · a StableHLO file that outlives your Python
 
-**Training LLMs**
+**Reference**
 
-`23` [The LLM Training Lifecycle](https://divine-benevolence.github.io/training/23_llm_training_lifecycle) · from random weights to a deployed assistant, stage by stage  
-`24` [Pre-Training at Scale](https://divine-benevolence.github.io/training/24_pretraining_at_scale) · a tiny GPT trained with the real recipe; stability at scale  
-`25` [Scaling Laws & Compute Planning](https://divine-benevolence.github.io/training/25_scaling_laws_and_compute) · Kaplan, Chinchilla, over-training, a compute planner  
-`26` [Mid-Training & Long Context](https://divine-benevolence.github.io/training/26_mid_training_and_long_context) · annealing on curated data, RoPE scaling, YaRN  
-`27` [Supervised Fine-Tuning](https://divine-benevolence.github.io/training/27_supervised_fine_tuning) · chat templates, assistant-only loss, packing  
-`28` [Parameter-Efficient Fine-Tuning](https://divine-benevolence.github.io/training/28_peft) · LoRA from first principles, QLoRA and NF4, DoRA  
-`29` [Preference Optimization](https://divine-benevolence.github.io/training/29_preference_optimization) · reward models, RLHF with PPO, DPO and its family  
-`30` [RL for Reasoning](https://divine-benevolence.github.io/training/30_rl_for_reasoning) · verifiable rewards, GRPO, DAPO, Dr. GRPO, GSPO  
-`31` [Distillation for LLMs](https://divine-benevolence.github.io/training/31_distillation_for_llms) · soft targets and T², forward vs reverse KL, on-policy KD
-
-**Training for Deployment**
-
-`32` [Quantization-Aware Training](https://divine-benevolence.github.io/training/32_quantization_aware_training) · fake quant and the STE, LSQ, BN folding, LLM QAT  
-`33` [Quantization-Aware Distillation](https://divine-benevolence.github.io/training/33_quantization_aware_distillation) · KL to the BF16 teacher recovers post-trained models  
-`34` [Low-Precision Training: FP8 & FP4](https://divine-benevolence.github.io/training/34_low_precision_training) · block scaling, MXFP8, NVFP4, stochastic rounding  
-`35` [Sparsity- & Pruning-Aware Training](https://divine-benevolence.github.io/training/35_sparsity_and_pruning_aware_training) · gradual magnitude pruning, 2:4 sparsity, RigL
-
-**Practice & Beyond**
-
-`36` [Hyperparameters, µP & Reproducibility](https://divine-benevolence.github.io/training/36_hyperparameters_and_reproducibility) · search with ASHA, µP transfer, bit-exact resumes  
-`37` [Frameworks & the Training Stack](https://divine-benevolence.github.io/training/37_frameworks_and_the_stack) · NCCL to torchtitan, Megatron, DeepSpeed and verl  
-`38` [Beyond Supervised Learning](https://divine-benevolence.github.io/training/38_beyond_supervised) · self-supervised, diffusion and flow matching, federated  
-`39` [The Frontier & What Comes Next](https://divine-benevolence.github.io/training/39_frontier) · DiLoCo, fault-tolerant training, model merging
-
-**Multimodal & Agents**
-
-`40` [Training Multimodal Models](https://divine-benevolence.github.io/training/40_multimodal_training) · encoder + projector + LLM, staged training, visual tokens, blind baselines  
-`41` [Training & Evaluating Agents](https://divine-benevolence.github.io/training/41_agentic_training) · trajectory SFT, multi-turn RL, SWE-bench and τ-bench, pass^k and error bars  
-`§` [Sources & Further Reading](https://divine-benevolence.github.io/training/sources) · 381 sources, with the chapters that use them
+`A` [Coming from PyTorch](https://divine-benevolence.github.io/jax-essentials/a_from_pytorch) · the same twelve tasks, side by side  
+`B` [What changed lately](https://divine-benevolence.github.io/jax-essentials/b_versions) · JAX 0.8 to 0.12, and which tutorials are out of date
 
 </details>
 
 ---
 
 <details>
-<summary><kbd>REINFORCEMENT LEARNING</kbd> &nbsp;·&nbsp; 49 chapters &nbsp;<a href="https://divine-benevolence.github.io/reinforcement-learning/">↗</a></summary>
+<summary><kbd>EXPORT</kbd> &nbsp;·&nbsp; 23 chapters &nbsp;<a href="https://divine-benevolence.github.io/export/">↗</a></summary>
 <br>
 
-Learning by treats, and what happens when the treat is all that matters
+Getting a model out of Python alive
 
-*This interactive book covers the agent loop, Bellman equations, Q-learning and policy gradients, then DQN, PPO and SAC, sim-to-real robots, RLHF, DPO and GRPO for language models, and reinforcement learning for vision.*
+*This interactive book covers torch.export, operators and decompositions, dynamic shapes, MLIR and StableHLO, graph passes, quantized graphs and memory planning, then ONNX, TensorRT, OpenVINO, ExecuTorch, Core AI, LiteRT and AOTInductor, and proving that the result is still right.*
 
-**Pathway · Start here**
+**Start here**
 
-`S00` [The Big Picture](https://divine-benevolence.github.io/reinforcement-learning/big_picture) · twenty-five scroll-driven scenes, two of them live: the whole field before any of it  
-`MAP` [The Pathway Map](https://divine-benevolence.github.io/reinforcement-learning/pathway) · twenty-one steps in six legs, and a concept map of all 171 ideas, filterable by world
+`✦` [The Big Picture](https://divine-benevolence.github.io/export/big_picture) · from a Python program on the top floor down to machine code  
+`▶` [The Film](https://divine-benevolence.github.io/export/video) · a short film with a script of its own  
+`⊞` [The Periodic Table](https://divine-benevolence.github.io/export/table) · every idea, tool and format on one page
 
-**Pathway A · The loop**
+**Getting in**
 
-`S01` [The Loop: Learning by Trial and Error](https://divine-benevolence.github.io/reinforcement-learning/p01_the_loop) · agent, environment, action, reward — and how a grade differs from a label  
-`S02` [States, Steps & Episodes](https://divine-benevolence.github.io/reinforcement-learning/p02_states_and_episodes) · observations, transitions, episodes, the Markov property and the MDP  
-`S03` [Return & Discount: What the Agent Wants](https://divine-benevolence.github.io/reinforcement-learning/p03_return) · the discounted sum of rewards, γ as a horizon, credit assignment  
-`S04` [Policies & Value Functions](https://divine-benevolence.github.io/reinforcement-learning/p04_policies_and_values) · π, V(s), Q(s, a) and the advantage
+`01` [Why lower a model](https://divine-benevolence.github.io/export/01_why_lower) · Python is a fine place to design a model and a poor place to run it  
+`02` [Capturing a graph](https://divine-benevolence.github.io/export/02_capture) · trace, script, export: what each one saw, and which is left  
+`03` [Reading an exported program](https://divine-benevolence.github.io/export/03_exported_program) · graph, signature, constraints. Every line has a job  
+`04` [When export fails](https://divine-benevolence.github.io/export/04_when_it_fails) · six reasons, and the small rewrite for each  
+`05` [Dynamic shapes](https://divine-benevolence.github.io/export/05_dynamic_shapes) · which sizes may change, and who promises it
 
-**Pathway B · Solving it with tables**
+**Going down**
 
-`S05` [The Bellman Equation & Planning](https://divine-benevolence.github.io/reinforcement-learning/p05_bellman) · value flows backwards; policy and value iteration with a model  
-`S06` [Exploration: Bandits](https://divine-benevolence.github.io/reinforcement-learning/p06_exploration) · ε-greedy, UCB and Thompson sampling on slot machines  
-`S07` [Learning From Experience: Monte Carlo & TD](https://divine-benevolence.github.io/reinforcement-learning/p07_mc_and_td) · averaging returns versus bootstrapping from the next guess  
-`S08` [Q-Learning & SARSA](https://divine-benevolence.github.io/reinforcement-learning/p08_q_learning) · TD on action values, on- and off-policy, a Q-table learned live
+`06` [Operators and decompositions](https://divine-benevolence.github.io/export/06_decompositions) · two thousand operators above, two hundred below  
+`07` [MLIR and StableHLO](https://divine-benevolence.github.io/export/07_mlir) · one infrastructure, many languages, one step at a time  
+`08` [Rewriting the graph](https://divine-benevolence.github.io/export/08_graph_passes) · fold, fuse, delete. Then write a pass of your own  
+`09` [Quantized graphs](https://divine-benevolence.github.io/export/09_quantized_graphs) · q and DQ are promises. The backend has to keep them  
+`10` [Memory and layout](https://divine-benevolence.github.io/export/10_memory) · every buffer gets an address before anything runs  
+`11` [Down to machine code](https://divine-benevolence.github.io/export/11_codegen) · loops, vectors, and the kernel library that beats both
 
-**Pathway C · Going deep**
+**Landing**
 
-`S09` [Function Approximation](https://divine-benevolence.github.io/reinforcement-learning/p09_function_approximation) · a network instead of a table, semi-gradient TD, the deadly triad  
-`S10` [DQN: A CNN Learns Atari](https://divine-benevolence.github.io/reinforcement-learning/p10_dqn) · the Nature CNN, frame stacks, replay buffer and target network  
-`S11` [Policy Gradients & REINFORCE](https://divine-benevolence.github.io/reinforcement-learning/p11_policy_gradients) · climb expected return directly; baselines cut the variance  
-`S12` [Actor-Critic & GAE](https://divine-benevolence.github.io/reinforcement-learning/p12_actor_critic) · a critic as the baseline, advantages blended with λ  
-`S13` [PPO: Small, Safe Policy Steps](https://divine-benevolence.github.io/reinforcement-learning/p13_ppo) · KL, trust regions, the clipped ratio — the workhorse of both worlds
+`12` [ONNX and ONNX Runtime](https://divine-benevolence.github.io/export/12_onnx) · the common file format, and the runtime that reads it  
+`13` [TensorRT](https://divine-benevolence.github.io/export/13_tensorrt) · the last bit of speed on an NVIDIA card  
+`14` [ExecuTorch](https://divine-benevolence.github.io/export/14_executorch) · PyTorch without PyTorch, on phones and smaller  
+`15` [Core ML, OpenVINO, LiteRT](https://divine-benevolence.github.io/export/15_vendor_runtimes) · three vendors, one net, three answers  
+`16` [Language models](https://divine-benevolence.github.io/export/16_llms) · why an LLM is rarely exported as one graph
 
-**Pathway D · Robots & control**
+**Trust**
 
-`S14` [Continuous Control: DDPG, TD3, SAC](https://divine-benevolence.github.io/reinforcement-learning/p14_continuous_control) · Gaussian policies over joint torques, off-policy actor-critics  
-`S15` [Sim-to-Real: Robots in the Real World](https://divine-benevolence.github.io/reinforcement-learning/p15_sim_to_real) · GPU simulation, domain randomisation, teacher–student policies  
-`S16` [World Models, Demonstrations & Offline Data](https://divine-benevolence.github.io/reinforcement-learning/p16_models_and_demos) · planning in imagination, behaviour cloning, learning from logs
+`17` [Is it still the same model?](https://divine-benevolence.github.io/export/17_parity) · compare numbers, then layers, then decisions  
+`18` [Shipping it](https://divine-benevolence.github.io/export/18_shipping) · versions, signatures, tests, and a way back
 
-**Pathway E · Training language models**
+**Reference**
 
-`S17` [The LLM as a Policy](https://divine-benevolence.github.io/reinforcement-learning/p17_llms_as_policies) · pre-training, SFT, post-training, and the token-level MDP  
-`S18` [Preferences: RLHF & DPO](https://divine-benevolence.github.io/reinforcement-learning/p18_preferences) · Bradley–Terry, reward models, PPO with a KL leash, DPO  
-`S19` [GRPO, Verifiable Rewards & Reasoning](https://divine-benevolence.github.io/reinforcement-learning/p19_grpo_reasoning) · group-relative advantages, checkable rewards, how reasoning models emerged
+`A` [Which route?](https://divine-benevolence.github.io/export/a_which_route) · from where you are to where it must run  
+`B` [Error messages](https://divine-benevolence.github.io/export/b_errors) · what they say and what they mean
 
-**Pathway F · Vision & the whole picture**
+</details>
 
-`S20` [RL & Computer Vision](https://divine-benevolence.github.io/reinforcement-learning/p20_rl_and_vision) · RL that sees, RL that trains, shrinks and aligns vision models  
-`S21` [Putting It to Work](https://divine-benevolence.github.io/reinforcement-learning/p21_putting_it_to_work) · wrappers, choosing an algorithm, honest seeds, and your two recipes
+---
 
-**Foundations**
+<details>
+<summary><kbd>HUGGING FACE</kbd> &nbsp;·&nbsp; 23 chapters &nbsp;<a href="https://divine-benevolence.github.io/huggingface/">↗</a></summary>
+<br>
 
-`01` [What RL Is — and Isn’t](https://divine-benevolence.github.io/reinforcement-learning/01_what_rl_is) · sequential decisions from evaluative, delayed feedback  
-`02` [MDPs, Returns & Value Functions](https://divine-benevolence.github.io/reinforcement-learning/02_mdps_and_values) · the formal language, reward design, Bellman equations  
-`03` [Dynamic Programming: Planning With a Model](https://divine-benevolence.github.io/reinforcement-learning/03_dynamic_programming) · policy and value iteration, and why they converge  
-`04` [Bandits & Exploration](https://divine-benevolence.github.io/reinforcement-learning/04_bandits_and_exploration) · ε-greedy, UCB from Hoeffding, Thompson sampling, regret  
-`05` [Monte Carlo, TD & Eligibility Traces](https://divine-benevolence.github.io/reinforcement-learning/05_mc_and_td) · MC control, TD(0), n-step returns, TD(λ)  
-`06` [Q-Learning, SARSA & Off-Policy Learning](https://divine-benevolence.github.io/reinforcement-learning/06_q_learning) · three targets for one update, cliff walking, double Q-learning
+Where the models live, and how to take one home
 
-**Deep RL**
+*This interactive book covers the Hub, safetensors, Xet, licences and trust, then tokenizers, chat templates, loading and generating, datasets, Trainer, LoRA, TRL with DPO and GRPO, Accelerate, quantization, serving, Spaces and Jobs.*
 
-`07` [Deep Q-Networks](https://divine-benevolence.github.io/reinforcement-learning/07_dqn) · the deadly triad, DQN line by line, Double, Dueling, PER, Rainbow  
-`08` [Policy Gradients in Depth](https://divine-benevolence.github.io/reinforcement-learning/08_policy_gradients) · the log-derivative trick, the theorem, baselines, natural gradients  
-`09` [Actor-Critic, A2C & GAE](https://divine-benevolence.github.io/reinforcement-learning/09_actor_critic) · vectorised environments, the combined loss, termination vs truncation  
-`10` [PPO in Depth](https://divine-benevolence.github.io/reinforcement-learning/10_ppo) · TRPO, the clip, the 37 implementation details that matter
+**Start here**
 
-**Robots & Control**
+`✦` [The Big Picture](https://divine-benevolence.github.io/huggingface/big_picture) · a parcel arrives, is opened, taught, shrunk and sent on  
+`▶` [The Film](https://divine-benevolence.github.io/huggingface/video) · a short film with a script of its own  
+`⊞` [The Periodic Table](https://divine-benevolence.github.io/huggingface/table) · every idea, tool and format on one page
 
-`11` [Continuous Control: DDPG, TD3 & SAC](https://divine-benevolence.github.io/reinforcement-learning/11_continuous_control) · tanh squashing, twin critics, maximum entropy  
-`12` [World Models, Imitation & Offline RL](https://divine-benevolence.github.io/reinforcement-learning/12_models_imitation_offline) · Dyna, MPC, Dreamer; DAgger, diffusion policies; CQL and IQL  
-`13` [Robot Learning & Sim-to-Real](https://divine-benevolence.github.io/reinforcement-learning/13_robot_learning) · the robot RL stack, locomotion rewards, GPU simulation, domain randomisation
+**The Hub**
 
-**Training Language Models**
+`01` [What the Hub is](https://divine-benevolence.github.io/huggingface/01_hub) · three million folders with a history, and one address for each  
+`02` [What is in the box](https://divine-benevolence.github.io/huggingface/02_files) · six files make a model. What each one decides  
+`03` [safetensors](https://divine-benevolence.github.io/huggingface/03_safetensors) · eight bytes, a list, and then only numbers  
+`04` [Moving large files](https://divine-benevolence.github.io/huggingface/04_moving) · cache, chunks, Xet and buckets. Why the second upload is so fast  
+`05` [Choosing and trusting](https://divine-benevolence.github.io/huggingface/05_trust) · cards, licences, gates, and code that comes along
 
-`14` [How LLMs Are Trained — and Where RL Fits](https://divine-benevolence.github.io/reinforcement-learning/14_llm_training) · pre-training to RLVR and distillation, and what each stage buys  
-`15` [Reward Models & RLHF](https://divine-benevolence.github.io/reinforcement-learning/15_rlhf) · preference data, Bradley–Terry, PPO for LLMs, reward hacking  
-`16` [DPO & Direct Alignment](https://divine-benevolence.github.io/reinforcement-learning/16_dpo) · the derivation, the implicit reward, IPO, KTO, SimPO, ORPO  
-`17` [GRPO, RLVR & Reasoning Models](https://divine-benevolence.github.io/reinforcement-learning/17_grpo_reasoning) · the objective term by term, Dr. GRPO, DAPO, R1 and its failure modes  
-`18` [Hands-On: Post-Train a Small Language Model](https://divine-benevolence.github.io/reinforcement-learning/18_post_train_small_lm) · eval harness, rewards, SFT, DPO and GRPO with TRL on one GPU
+**Using models**
 
-**Computer Vision**
+`06` [Tokenizers](https://divine-benevolence.github.io/huggingface/06_tokenizers) · train one in a second and see what it learns  
+`07` [Chat templates](https://divine-benevolence.github.io/huggingface/07_chat) · a few lines of Jinja between you and a silent error  
+`08` [Loading a model](https://divine-benevolence.github.io/huggingface/08_models) · auto classes, dtype, device_map, and the code you should read  
+`09` [Generating](https://divine-benevolence.github.io/huggingface/09_generate) · pick, append, repeat. Temperature, cache, stopping, streaming  
+`10` [Pipelines, embeddings and pictures](https://divine-benevolence.github.io/huggingface/10_pipelines) · the other tasks, in three lines each
 
-`19` [RL From Pixels: CNNs Inside Agents](https://divine-benevolence.github.io/reinforcement-learning/19_rl_from_pixels) · frame pipelines, the Nature and IMPALA encoders, DrQ, pretrained eyes  
-`20` [RL for Vision Models: Train, Compress, Align](https://divine-benevolence.github.io/reinforcement-learning/20_rl_for_vision_models) · metric rewards, SCST, AMC and HAQ, DDPO, GRPO for VLMs
+**Data and training**
 
-**The Whole Picture**
+`11` [Datasets](https://divine-benevolence.github.io/huggingface/11_datasets) · Arrow, map, streaming: a terabyte on a laptop  
+`12` [Trainer](https://divine-benevolence.github.io/huggingface/12_trainer) · from plain text to an assistant in seven seconds  
+`13` [LoRA with PEFT](https://divine-benevolence.github.io/huggingface/13_peft) · train a tenth of the weights, ship a small file  
+`14` [TRL: taste and reward](https://divine-benevolence.github.io/huggingface/14_trl) · SFT, DPO and GRPO on one model, and a run that fails  
+`15` [Accelerate and many devices](https://divine-benevolence.github.io/huggingface/15_accelerate) · the same loop on one processor or a hundred GPUs
 
-`21` [The Algorithm Atlas](https://divine-benevolence.github.io/reinforcement-learning/21_algorithm_atlas) · every algorithm as a fix for the last one, and how to choose  
-`22` [Debugging RL & Reporting It Honestly](https://divine-benevolence.github.io/reinforcement-learning/22_debugging_rl) · probe environments, silent bugs, seeds, IQM and zero-signal prompts  
-`K` [Reinforcement Learning, Told to a Child](https://divine-benevolence.github.io/reinforcement-learning/told_to_a_child) · the whole subject in two paragraphs, then mapped to the real names
+**Smaller, faster, outside**
 
-**Instruments**
+`16` [Quantization](https://divine-benevolence.github.io/huggingface/16_quantize) · how far the depot shrinks before it gives wrong prices  
+`17` [Serving](https://divine-benevolence.github.io/huggingface/17_serving) · your laptop, a rented GPU, or someone else's API  
+`18` [Spaces, Jobs and publishing](https://divine-benevolence.github.io/huggingface/18_publish) · a demo, a computer by the minute, and a card people can use
 
-`P` [The Phrasebook](https://divine-benevolence.github.io/reinforcement-learning/phrasebook) · 171 terms, each with how it is said, what it means and its ML twin  
-`L` [The Bench](https://divine-benevolence.github.io/reinforcement-learning/labs) · all fifteen interactive labs  
-`R` [Sources & Further Reading](https://divine-benevolence.github.io/reinforcement-learning/sources) · every repository, book, paper and tool behind the guide
+**Reference**
+
+`A` [Which library for what](https://divine-benevolence.github.io/huggingface/a_which) · fourteen names and the question each one answers  
+`B` [Version 5: what changed](https://divine-benevolence.github.io/huggingface/b_v5) · old tutorials, new names, and how to translate them
+
+</details>
+
+---
+
+<details>
+<summary><kbd>COMPUTATIONAL PHOTOGRAPHY</kbd> &nbsp;·&nbsp; 23 chapters &nbsp;<a href="https://divine-benevolence.github.io/computational-photography/">↗</a></summary>
+<br>
+
+A lens the size of a pea, and a great deal of arithmetic
+
+*This interactive book covers photons, sensors, demosaicing, colour and tone, then burst merging, HDR, night mode, multi-frame zoom, portrait blur and panoramas, denoising and deblurring, networks on eight bits, generated detail, image quality, gain maps and signatures.*
+
+**Start here**
+
+`✦` [The Big Picture](https://divine-benevolence.github.io/computational-photography/big_picture) · one press of the button, sixteen pictures, less than a second  
+`▶` [The Film](https://divine-benevolence.github.io/computational-photography/video) · a short film with a script of its own  
+`⊞` [The Periodic Table](https://divine-benevolence.github.io/computational-photography/table) · every idea, tool and format on one page
+
+**Light into numbers**
+
+`01` [What a camera measures](https://divine-benevolence.github.io/computational-photography/01_light) · photons, counted. The noise comes free with the light  
+`02` [The sensor](https://divine-benevolence.github.io/computational-photography/02_sensor) · wells, read noise, ISO, and why small pixels are not so bad  
+`03` [Colour from a mosaic](https://divine-benevolence.github.io/computational-photography/03_demosaic) · two thirds of all colour values in a photo are invented  
+`04` [The pipeline](https://divine-benevolence.github.io/computational-photography/04_pipeline) · from raw numbers to a picture in eight steps  
+`05` [White balance and colour](https://divine-benevolence.github.io/computational-photography/05_color) · your eye corrects the light. The camera has to guess it  
+`06` [Tone](https://divine-benevolence.github.io/computational-photography/06_tone) · fourteen stops of light on a screen that shows eight
+
+**Many frames, one photo**
+
+`07` [Align and merge](https://divine-benevolence.github.io/computational-photography/07_burst) · eight noisy frames are worth a lens twice as wide, and more  
+`08` [High dynamic range](https://divine-benevolence.github.io/computational-photography/08_hdr) · the window and the room, both  
+`09` [Night](https://divine-benevolence.github.io/computational-photography/09_night) · long exposures without a tripod  
+`10` [Zoom and super-resolution](https://divine-benevolence.github.io/computational-photography/10_superres) · a trembling hand carries information  
+`11` [Depth and portrait blur](https://divine-benevolence.github.io/computational-photography/11_depth) · a large lens, imitated with arithmetic  
+`12` [Panoramas](https://divine-benevolence.github.io/computational-photography/12_panorama) · find the same corner twice, then bend the plane
+
+**Repair and learn**
+
+`13` [Denoising](https://divine-benevolence.github.io/computational-photography/13_denoise) · average what belongs together. The question is what does  
+`14` [Sharpening and deblurring](https://divine-benevolence.github.io/computational-photography/14_deblur) · undoing a blur, and why it amplifies everything else  
+`15` [Networks in the camera](https://divine-benevolence.github.io/computational-photography/15_learned) · what they do better, on 33 milliseconds and two watts  
+`16` [When the camera imagines](https://divine-benevolence.github.io/computational-photography/16_generative) · between restoring and inventing runs a line. Where?
+
+**Judge and deliver**
+
+`17` [Measuring quality](https://divine-benevolence.github.io/computational-photography/17_quality) · numbers that agree with eyes, and numbers that do not  
+`18` [Files and proof](https://divine-benevolence.github.io/computational-photography/18_files) · JPEG to gain maps, and a signature for what is real
+
+**Reference**
+
+`A` [Numbers worth knowing](https://divine-benevolence.github.io/computational-photography/a_numbers) · stops, f-numbers, pixel sizes, electrons, milliseconds  
+`B` [The whole camera in one file](https://divine-benevolence.github.io/computational-photography/b_camera) · seventy lines that turn light into a photograph
+
+</details>
+
+---
+
+<details>
+<summary><kbd>SECURITY</kbd> &nbsp;·&nbsp; 25 chapters &nbsp;<a href="https://divine-benevolence.github.io/security/">↗</a></summary>
+<br>
+
+Six attacks, eight switches, and a checklist for this afternoon
+
+*This interactive book covers threat modelling, hashes, encryption, TLS, passkeys, permissions, networks, web and containers, secrets and the supply chain, then model files, attacks on models, prompt injection, privacy, detection and incident response.*
+
+**Start here**
+
+`✦` [The Big Picture](https://divine-benevolence.github.io/security/big_picture) · one request to an assistant, and a dozen borders on the way  
+`▶` [The Film](https://divine-benevolence.github.io/security/video) · a short film with a script of its own  
+`⊞` [The Periodic Table](https://divine-benevolence.github.io/security/table) · every idea, tool and format on one page
+
+**Think first**
+
+`01` [What are you protecting?](https://divine-benevolence.github.io/security/01_what_to_protect) · not computers. Three properties of the things on them  
+`02` [Threat modelling](https://divine-benevolence.github.io/security/02_threat_modelling) · four questions and one drawing, before the first line of code  
+`03` [How attacks unfold](https://divine-benevolence.github.io/security/03_how_attacks_unfold) · a chain of ordinary steps, and a chance to break it at each
+
+**Locks and keys**
+
+`04` [Hashes and randomness](https://divine-benevolence.github.io/security/04_hashes) · fingerprints for data, and dice that nobody can predict  
+`05` [Encryption](https://divine-benevolence.github.io/security/05_encryption) · one key, one nonce, one tag. Never your own invention  
+`06` [Public keys and signatures](https://divine-benevolence.github.io/security/06_public_keys) · how strangers agree on a secret, also after quantum computers  
+`07` [TLS](https://divine-benevolence.github.io/security/07_tls) · what happens before the padlock appears  
+`08` [Passwords and passkeys](https://divine-benevolence.github.io/security/08_identity) · who are you? Three ways to prove it, and the one to prefer  
+`09` [Permissions](https://divine-benevolence.github.io/security/09_permissions) · what may you do? As little as possible, checked every time
+
+**The building**
+
+`10` [Networks](https://divine-benevolence.github.io/security/10_networks) · fewer doors, and no trust in the corridor  
+`11` [Web applications and APIs](https://divine-benevolence.github.io/security/11_web) · data that turns into commands, and how to stop it  
+`12` [Hosts and containers](https://divine-benevolence.github.io/security/12_containers) · small images, no root, and nothing more than needed  
+`13` [Secrets](https://divine-benevolence.github.io/security/13_secrets) · where keys leak, and how not to have any  
+`14` [The supply chain](https://divine-benevolence.github.io/security/14_supply_chain) · you run thousands of lines from people you have never met
+
+**Machine learning**
+
+`15` [Model files](https://divine-benevolence.github.io/security/15_model_files) · some of them are programs. Know which  
+`16` [Attacks on models](https://divine-benevolence.github.io/security/16_attacks_on_models) · fool it, poison it, copy it, question it. Measured on a small net  
+`17` [Prompt injection and agents](https://divine-benevolence.github.io/security/17_prompt_injection) · the model will be fooled. Build so that it does not matter  
+`18` [Privacy](https://divine-benevolence.github.io/security/18_privacy) · what a model remembers, and how to limit it with a proof
+
+**The bad day**
+
+`19` [Noticing](https://divine-benevolence.github.io/security/19_noticing) · logs, rare events, and the arithmetic of false alarms  
+`20` [Responding](https://divine-benevolence.github.io/security/20_responding) · six phases, decided before you need them
+
+**Reference**
+
+`A` [Checklist for an ML service](https://divine-benevolence.github.io/security/a_checklist) · forty points, sorted by what they cost and what they save  
+`B` [Names, scores and laws](https://divine-benevolence.github.io/security/b_names) · CVE, CVSS, KEV, OWASP, ATLAS, CRA. What each is for
 
 </details>
 
