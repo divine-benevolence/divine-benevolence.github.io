@@ -835,7 +835,7 @@ np.einsum(<span class="s">"nchw,oc->nohw"</span>, qa, qw, dtype=np.int32).ravel(
 <span class="good">→ [17939   2317 -14703 -23989]   int32, correct</span></pre>
     <p>
       One <code>int8 × int8</code> product can reach 16,384 (2<sup>14</sup>), and a sum of <i>C</i> of them needs about
-      log<sub>2</sub><i>C</i> more bits. An <code>int32</code> accumulator holds 2<sup>31</sup>, enough for 131,072 channels of worst-case
+      log<sub>2</sub><i>C</i> more bits. An <code>int32</code> accumulator stops just short of 2<sup>31</sup>, enough for 131,071 channels of worst-case
       products, which is why int8 kernels and int8 tensor cores accumulate in <code>int32</code>. Pass <code>dtype=np.int32</code>
       (or cast first). PyTorch keeps the input dtype as well; dedicated int8 kernels such as <code>torch._int_mm</code> return <code>int32</code>.
     </p>

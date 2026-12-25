@@ -1067,7 +1067,7 @@ Interview questions, slowed down until they make sense
 `T3` [Matplotlib](https://divine-benevolence.github.io/code/toolbox/matplotlib) · figures, subplots, image display, annotations, styling  
 `T4` [tqdm](https://divine-benevolence.github.io/code/toolbox/tqdm) · progress bars, nested loops, pandas integration  
 `T5` [TorchVision](https://divine-benevolence.github.io/code/toolbox/torchvision) · transforms v2, datasets, pretrained models, detection  
-`T6` [TorchAO](https://divine-benevolence.github.io/code/toolbox/torchao) · quantization, sparsity, int8/int4, autoquant, kernel fusion  
+`T6` [TorchAO](https://divine-benevolence.github.io/code/toolbox/torchao) · quantization, sparsity, INT8 and INT4 configs, per-layer schemes, kernel fusion  
 `T7` [TorchMetrics](https://divine-benevolence.github.io/code/toolbox/torchmetrics) · classification, detection, segmentation metrics, DDP  
 `T8` [Weights & Biases](https://divine-benevolence.github.io/code/toolbox/wandb) · logging, sweeps, artifacts, tables, model registry, reports  
 `T9` [MLflow](https://divine-benevolence.github.io/code/toolbox/mlflow) · tracking, model registry, serving, projects, recipes  
