@@ -81,11 +81,13 @@ jobs:
           GUIDES: ${{ steps.unpublished.outputs.guides }}
           LC_ALL: C.UTF-8
         run: |
+          site="$PWD"
           for r in $GUIDES; do
-            export BUNDLE_GEMFILE="$RUNNER_TEMP/kb/$r/Gemfile"
+            cd "$RUNNER_TEMP/kb/$r"      # Jekyll reads the Gemfile, and with it the plugins, of the folder it is started in
             bundle install --quiet --jobs 4
-            bundle exec jekyll build --quiet -s "$RUNNER_TEMP/kb/$r" -d "$PWD/$r" --baseurl "/$r"
-            test -s "$r/index.html"
+            bundle exec jekyll build --quiet -d "$site/$r" --baseurl "/$r"
+            grep -q "<title>" "$site/$r/index.html"          # stop if the layout is missing
+            grep -q "assets/css/site.css" "$site/$r/index.html"
           done
 
       - name: Setup Pages
