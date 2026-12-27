@@ -16,12 +16,13 @@ Each language has six steps: Meet, Script, Sounds, Phrases, Signs, Test.
 
 1. Copy `lang/de.js` (Latin letters) or `lang/ko.js` (another script), keep the ids, and change the rest. In a phrase the order is: words, how to say it, Latin spelling, word by word, note.
 2. In the written questions the first answer is the right one. The app shuffles them.
-3. Give it an ink: `--xx` in each theme at the top of `app.css`.
-4. Load it in `index.html`.
-5. For a new script, add its font and stroke order to `scripts/nihao-assets.py` and run it.
-6. Run `node scripts/build-nihao.js`. It fails if a phrase, a sign or a stroke order is missing.
+3. If phones list its voice under another name, add `voice`, as in `lang/yue.js`.
+4. Give it an ink: `--xx` in each theme at the top of `app.css`.
+5. Load it in `index.html`.
+6. For a new script, add its font and stroke order to `scripts/nihao-assets.py` and run it.
+7. Run `node scripts/build-nihao.js`. It fails if a phrase, a sign or a stroke order is missing.
 
-Run step 6 after any other change here too. The deploy workflow runs it as well.
+Run step 7 after any other change here too. The deploy workflow runs it as well.
 
 ## Sound
 

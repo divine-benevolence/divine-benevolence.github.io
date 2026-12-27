@@ -279,9 +279,9 @@ I18N.add('pa', {
 "Fly": "ਉੱਡੋ",
 "in {s1}": "{s1} ਵਿੱਚੋਂ",
 "Ni Hao": "Ni Hao",
-"First words in six languages, for the day you land and cannot read a thing": "ਛੇ ਭਾਸ਼ਾਵਾਂ ਦੇ ਪਹਿਲੇ ਸ਼ਬਦ, ਉਸ ਦਿਨ ਲਈ ਜਦੋਂ ਤੁਸੀਂ ਪਹੁੰਚੋ ਤੇ ਕੁਝ ਵੀ ਪੜ੍ਹ ਨਾ ਸਕੋ",
+"First words in nine languages, for the day you land and cannot read a thing": "ਨੌਂ ਭਾਸ਼ਾਵਾਂ ਦੇ ਪਹਿਲੇ ਸ਼ਬਦ, ਉਸ ਦਿਨ ਲਈ ਜਦੋਂ ਤੁਸੀਂ ਪਹੁੰਚੋ ਤੇ ਕੁਝ ਵੀ ਪੜ੍ਹ ਨਾ ਸਕੋ",
 "Ni Hao, first words for your trip": "Ni Hao, ਤੁਹਾਡੇ ਸਫ਼ਰ ਲਈ ਪਹਿਲੇ ਸ਼ਬਦ",
-"Mandarin, Korean, Japanese, Dutch, German and Punjabi from zero: the writing, the sounds, the phrases and a test, all without internet.": "ਮੈਂਡਰਿਨ, ਕੋਰੀਆਈ, ਜਪਾਨੀ, ਡੱਚ, ਜਰਮਨ ਤੇ ਪੰਜਾਬੀ ਮੁੱਢ ਤੋਂ: ਲਿਖਤ, ਆਵਾਜ਼ਾਂ, ਵਾਕ ਤੇ ਇੱਕ ਟੈਸਟ, ਸਭ ਕੁਝ ਇੰਟਰਨੈੱਟ ਤੋਂ ਬਿਨਾਂ।",
+"Mandarin, Cantonese, Korean, Japanese, Vietnamese, Spanish, Dutch, German and Punjabi from zero: the writing, the sounds, the phrases and a test, all without internet.": "ਮੈਂਡਰਿਨ, ਕੈਂਟੋਨੀਜ਼, ਕੋਰੀਆਈ, ਜਪਾਨੀ, ਵੀਅਤਨਾਮੀ, ਸਪੇਨੀ, ਡੱਚ, ਜਰਮਨ ਤੇ ਪੰਜਾਬੀ ਮੁੱਢ ਤੋਂ: ਲਿਖਤ, ਆਵਾਜ਼ਾਂ, ਵਾਕ ਤੇ ਇੱਕ ਟੈਸਟ, ਸਭ ਕੁਝ ਇੰਟਰਨੈੱਟ ਤੋਂ ਬਿਨਾਂ।",
 "Ten ways to stay awake": "ਜਾਗਦੇ ਰਹਿਣ ਦੇ ਦਸ ਤਰੀਕੇ",
 "The app that keeps your screen on now has ten patterns, from falling snow to a slow lava lamp, each in dark and light. All of them keep moving and even out their light, to spare the screen from burn-in.": "ਤੁਹਾਡੀ ਸਕ੍ਰੀਨ ਨੂੰ ਚਾਲੂ ਰੱਖਣ ਵਾਲੀ ਐਪ ਵਿੱਚ ਹੁਣ ਦਸ ਪੈਟਰਨ ਹਨ, ਡਿੱਗਦੀ ਬਰਫ਼ ਤੋਂ ਲੈ ਕੇ ਹੌਲੀ ਲਾਵਾ ਲੈਂਪ ਤੱਕ, ਹਰ ਇੱਕ ਗੂੜ੍ਹੇ ਤੇ ਹਲਕੇ ਰੂਪ ਵਿੱਚ। ਸਾਰੇ ਚੱਲਦੇ ਰਹਿੰਦੇ ਹਨ ਤੇ ਆਪਣੀ ਰੌਸ਼ਨੀ ਬਰਾਬਰ ਵੰਡਦੇ ਹਨ, ਤਾਂ ਜੋ ਸਕ੍ਰੀਨ ਬਰਨ-ਇਨ ਤੋਂ ਬਚੀ ਰਹੇ।",
 /* guides: names */

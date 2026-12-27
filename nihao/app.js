@@ -7,6 +7,7 @@
   const app = document.getElementById('app'), big = document.getElementById('big');
   const STEPS = [['meet', 'Meet'], ['script', 'Script'], ['sounds', 'Sounds'], ['phrases', 'Phrases'], ['signs', 'Signs'], ['test', 'Test']];
   const NEXT = { meet: 'Next: how it is written', script: 'Next: how it sounds', sounds: 'Next: phrases for your trip', phrases: 'Next: signs you will see', signs: 'Next: take the test' };
+  const COUNT = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'][N.langs.length] || String(N.langs.length);
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
   /* ── small helpers ── */
@@ -34,7 +35,9 @@
   function voiceFor(L) {
     const want = L.bcp.toLowerCase(), base = want.slice(0, 2);
     const rank = v => (code(v) === want ? 8 : 0) + (v.localService ? 4 : 0) + (/premium|enhanced|natural|neural|siri/i.test(v.name) ? 2 : 0) + (v.default ? 1 : 0);
-    return voices.filter(v => code(v).slice(0, 2) === base && (base !== 'zh' || !/hk|yue|mo$/.test(code(v)))).sort((a, b) => rank(b) - rank(a))[0] || null;
+    /* Cantonese voices call themselves zh-HK, yue-HK or zh-Hant-HK. They never read Mandarin, nor the other way round. */
+    const canto = c => /^yue|^zh\b.*(hk|mo|yue)$/.test(c);
+    return voices.filter(v => L.id === 'yue' ? canto(code(v)) : code(v).slice(0, 2) === base && !canto(code(v))).sort((a, b) => rank(b) - rank(a))[0] || null;
   }
   function say(L, text, btn, slow) {
     const v = voiceFor(L);
@@ -55,8 +58,8 @@
   const playBtn = (text, label) => `<button type="button" class="play" data-say="${esc(text)}" aria-label="Hear ${esc(label || text)}">${ICON.play}</button>`;
   function voiceNote(L) {
     const v = voiceFor(L);
-    if (!v) return `<p class="note voice-note"><b>This device has no ${L.name} voice, so there is no sound.</b> The “say” lines still work. To add a voice, search your device’s settings for “text-to-speech” or “voices”, download ${L.name}, and open this page again.</p>`;
-    if (!v.localService) return `<p class="note voice-note">The ${L.name} voice on this device needs the internet. For the trip, search your device’s settings for “text-to-speech” and download ${L.name}.</p>`;
+    if (!v) return `<p class="note voice-note"><b>This device has no ${L.name} voice, so there is no sound.</b> The “say” lines still work. To add a voice, search your device’s settings for “text-to-speech” or “voices”, download ${L.voice || L.name}, and open this page again.</p>`;
+    if (!v.localService) return `<p class="note voice-note">The ${L.name} voice on this device needs the internet. For the trip, search your device’s settings for “text-to-speech” and download ${L.voice || L.name}.</p>`;
     return '';
   }
   function loadVoices() {
@@ -210,7 +213,7 @@
         <dl>${b.legend.map(([k, t, d]) => `<div><dt class="k-${k}">${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl></div>`);
     },
     tones(L, b) {
-      const el = h(`<div class="tones">${b.items.map(([s, r, e, how, d]) => `<button type="button" class="tone" data-say="${esc(s)}"><svg viewBox="0 0 100 76" aria-hidden="true"><path class="staff" d="M0 8H100M0 23H100M0 38H100M0 53H100M0 68H100"/><path class="curve" pathLength="1" d="${d}"/></svg><b>${esc(r)}</b><span lang="${L.bcp}">${esc(s)}</span><span>${esc(e)}</span><small>${esc(how)}</small></button>`).join('')}</div>`);
+      const el = h(`<div class="tones${b.items.length === 6 ? ' six' : ''}">${b.items.map(([s, r, e, how, d]) => `<button type="button" class="tone" data-say="${esc(s)}"><svg viewBox="0 0 100 76" aria-hidden="true"><path class="staff" d="M0 8H100M0 23H100M0 38H100M0 53H100M0 68H100"/><path class="curve" pathLength="1" d="${d}"/></svg><b>${esc(r)}</b><span lang="${L.bcp}">${esc(s)}</span><span>${esc(e)}</span><small>${esc(how)}</small></button>`).join('')}</div>`);
       el.addEventListener('click', e => {
         const t = e.target.closest('.tone');
         if (t && !calm.matches) t.querySelector('.curve').animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 650, easing: 'ease-in-out' });
@@ -403,7 +406,7 @@
     const zh = N.byId.zh, best = store.get('best', {});
     const el = h(`<div class="wrap">
       <section class="hero"><div class="hero-ink" aria-hidden="true">${['你', '好'].map(c => glyph(zh, c).html).join('')}</div>
-        <div><h1>Ni Hao</h1><p class="hero-say">“nee how”. That is hello in Mandarin, and you can already say it.</p><p>Six languages for people who have never seen them before: how the writing works, how to say it, and the phrases that get you to your hotel. It works without internet.</p></div></section>
+        <div><h1>Ni Hao</h1><p class="hero-say">“nee how”. That is hello in Mandarin, and you can already say it.</p><p>${COUNT[0].toUpperCase() + COUNT.slice(1)} languages for people who have never seen them before: how the writing works, how to say it, and the phrases that get you to your hotel. It works without internet.</p></div></section>
       <h2 class="home-h">Where are you going?</h2>
       <ul class="langs">${N.langs.map(L => `<li><a class="lang" href="#/${L.id}" style="--lang:var(--${L.id})">${paper(L, L.hello)}<span class="lang-say">${esc(L.helloSay)}</span><span class="lang-n"><b>${esc(L.name)}</b> <span lang="${L.bcp}">${esc(L.own)}</span></span><small>${esc(L.where)}</small>${best[L.id] === undefined ? '' : `<small class="lang-best">Best test: ${best[L.id]} out of 10</small>`}</a></li>`).join('')}</ul>
       <section class="keep"><h2>Take it on the plane</h2><p id="offline"></p><p>To keep it at hand, add it to your home screen: on an iPhone tap Share, then “Add to Home Screen”; on Android open the browser menu and choose “Install” or “Add to Home screen”.</p><p>The phrases are spoken by the voices on your phone. Open each language you need once before you leave and check that you can hear it.</p><button type="button" class="btn" id="install" hidden>Install Ni Hao</button></section></div>`);
@@ -455,7 +458,7 @@
   function offline() {
     const p = document.getElementById('offline');
     if (!p) return;
-    p.textContent = saved ? 'All six languages are saved on this device. You can open this page with no connection.' : 'serviceWorker' in navigator ? 'Saving all six languages on this device…' : 'This browser cannot save pages for offline use. Try Safari or Chrome.';
+    p.textContent = saved ? `All ${COUNT} languages are saved on this device. You can open this page with no connection.` : 'serviceWorker' in navigator ? `Saving all ${COUNT} languages on this device…` : 'This browser cannot save pages for offline use. Try Safari or Chrome.';
   }
   function armInstall() {
     const b = document.getElementById('install');
