@@ -84,7 +84,7 @@
 
   /* phrases that could also fit a situation, so the test never offers them side by side */
   N.near = {
-    hello: ['bye', 'excuse'], thanks: ['welcome', 'tasty'], welcome: ['thanks', 'please'], excuse: ['sorry', 'help', 'hello', 'please'], sorry: ['excuse'], bye: ['thanks', 'hello'],
+    hello: ['bye', 'excuse'], thanks: ['welcome', 'tasty', 'please', 'excuse'], welcome: ['thanks', 'please'], please: ['thanks', 'welcome', 'excuse'], excuse: ['sorry', 'help', 'hello', 'please', 'thanks'], sorry: ['excuse'], bye: ['thanks', 'hello'],
     nounder: ['slowly', 'write', 'english'], slowly: ['nounder', 'write', 'english'], english: ['nounder', 'slowly'], write: ['nounder', 'slowly'],
     hotel: ['lost', 'address'], lost: ['hotel', 'address', 'station'], address: ['hotel', 'lost', 'airport'], airport: ['address', 'station'], station: ['ticket', 'lost'], ticket: ['station'],
     menu: ['this', 'water'], this: ['menu'], water: ['menu', 'this'], bill: ['howmuch', 'card'], howmuch: ['costly', 'bill', 'card'], costly: ['howmuch', 'looking'], card: ['bill', 'howmuch'], looking: ['costly', 'thanks'],

@@ -1,5 +1,5 @@
 /* Written by scripts/build-nihao.js. Do not edit: run the script after any change in nihao/. */
-const CACHE = 'nihao-fc605cf446c9';
+const CACHE = 'nihao-4e0eaae042c1';
 const FILES = [
   "./",
   "app.css",
@@ -7,22 +7,27 @@ const FILES = [
   "data/ARPHICPL.TXT",
   "data/strokes-ja.js",
   "data/strokes-ko.js",
+  "data/strokes-yue.js",
   "data/strokes-zh.js",
   "fonts/OFL.txt",
   "fonts/ja.woff2",
   "fonts/ko.woff2",
   "fonts/pa.woff2",
   "fonts/space-grotesk.woff2",
+  "fonts/yue.woff2",
   "fonts/zh.woff2",
   "icons/icon-180.png",
   "icons/icon-192.png",
   "icons/icon-512.png",
   "lang/common.js",
   "lang/de.js",
+  "lang/es.js",
   "lang/ja.js",
   "lang/ko.js",
   "lang/nl.js",
   "lang/pa.js",
+  "lang/vi.js",
+  "lang/yue.js",
   "lang/zh.js",
   "manifest.webmanifest",
   "../assets/footbar.js"
