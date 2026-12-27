@@ -44,7 +44,7 @@ Each link opens a route through the guides, with the chapters in reading order.
 
 ## How it is built
 
-The home page is one hand-written HTML file, with no framework and no bundler. Each guide lives in its own repository and is published at `divine-benevolence.github.io/<guide>/`. This repository ties them together.
+The home page is one HTML file, with no framework and no bundler. Each guide lives in its own repository and is published at `divine-benevolence.github.io/<guide>/`. This repository ties them together.
 
 ```mermaid
 flowchart LR
