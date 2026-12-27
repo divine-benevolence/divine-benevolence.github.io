@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Battle of Chamkaur — Karamjot Singh</title>
-<meta name="description" content="Forty Sikhs, one mud house, one winter's day: the battle of Chamkaur hour by hour, and a card for every warrior whose name has come down to us, with parents, lineage, birth, death and how much of it is really recorded.">
+<meta name="description" content="Forty Sikhs against ten lakh: the battle of Chamkaur hour by hour, the Guru's own words about it from the Zafarnama, and a card for every warrior whose name has come down to us.">
 <meta name="author" content="Karamjot Singh">
 <meta name="theme-color" content="#12162F">
 <link rel="canonical" href="https://divine-benevolence.github.io/blog/battle-of-chamkaur/">
@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="The Battle of Chamkaur: the name Chamkaur embroidered in gold thread, with a wall of forty marigolds around it and an army of dull stitches pressing in from all four sides.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="The Battle of Chamkaur">
-<meta property="og:description" content="Forty Sikhs held a mud house for a day against an army that had come for their Guru. The day hour by hour, and who each of them was.">
+<meta property="og:description" content="Forty Sikhs held a mud house for a day against an army that had come for the Guru. The day hour by hour, and who each of them was.">
 <meta property="article:published_time" content="2026-12-27">
 <script>
   try {   /* the site's own theme chooses the cloth: white, unbleached or blue-black */
@@ -108,7 +108,6 @@ h2 { font-size: clamp(38px, 5.4vw, 66px); }
 .house h1 { font-size: clamp(38px, 6vw, 68px); letter-spacing: .003em; }
 .house .lede { font-size: clamp(18px, 1.7vw, 21px); line-height: 1.5; max-width: 30em; margin: 16px auto 0; text-wrap: balance; }
 .house .when { font-family: var(--show); font-weight: 600; font-size: 16px; color: var(--sun); margin-top: 18px; }
-.house .when a { color: inherit; }
 @media (max-width: 600px) { .hero { padding: 58px 0; } .house { padding: 40px 26px 44px; } .house .when { font-size: 15px; } }
 
 /* ════════════════════════════════════════════════════════════ IN SHORT ═ */
@@ -123,6 +122,29 @@ h2 { font-size: clamp(38px, 5.4vw, 66px); }
 .jump { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 22px; font-family: var(--show); font-weight: 600; font-size: 16.5px; }
 @media (max-width: 860px) { .short { grid-template-columns: minmax(0, 1fr); padding: 52px 0 58px; } }
 
+/* the letter: gold marks the same words in the Gurmukhi, in its sound and in English */
+.letter { background: var(--night); color: var(--bone); }
+.letter > .wrap { padding: 74px 0 66px; }
+.letter .say { max-width: 760px; margin-top: 16px; font-size: 19px; text-wrap: pretty; }
+.letter h3 { font-size: clamp(27px, 3vw, 36px); margin-top: 52px; padding-bottom: 14px; border-bottom: 3px solid var(--bone); }
+.duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 12px 60px; align-items: start; padding: 26px 0 25px; border-bottom: 1px solid rgba(245,239,224,.24); }
+.duo .orig span { display: block; font-size: clamp(21px, 2.05vw, 27px); line-height: 1.62; }
+.duo .roman { margin-top: 8px; font-size: 16.5px; line-height: 1.5; color: var(--bone-2); font-style: italic; }
+.duo .roman .hl { font-weight: 400; }
+.duo blockquote { font-size: clamp(21px, 2.1vw, 27px); line-height: 1.38; text-wrap: pretty; }
+.duo cite { display: block; margin-top: 10px; font-family: var(--show); font-style: normal; font-size: 16px; line-height: 1.45; color: var(--bone-2); }
+.duo .nw { font-weight: inherit; white-space: nowrap; }
+.letter .why { margin-top: 18px; font-size: 19px; text-wrap: pretty; }
+.duo.big { padding: 34px 0 32px; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); }
+.duo.big .orig span { font-size: clamp(28px, 2.75vw, 38px); line-height: 1.5; }
+.duo.big blockquote { font-size: clamp(27px, 3.2vw, 42px); line-height: 1.2; }
+.letter .hl { color: var(--sun); font-weight: inherit; }
+.letter .foot { margin-top: 24px; font-family: var(--show); font-size: 16px; line-height: 1.45; color: var(--bone-2); }
+.letter .foot a { color: var(--sun); font-weight: 600; }
+@media (max-width: 860px) { .letter > .wrap { padding: 50px 0 48px; } .letter h3 { margin-top: 40px; } .duo { grid-template-columns: minmax(0, 1fr); padding: 22px 0; } .duo.big { padding: 26px 0; grid-template-columns: minmax(0, 1fr); } .duo.big .orig span { font-size: clamp(20px, 6.1vw, 34px); } }
+/* his words in the story, lit from below */
+.his { background: linear-gradient(transparent 58%, var(--mark) 58% 94%, transparent 94%); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.vn { font-family: var(--show); font-size: 14.5px; color: var(--ink-2); white-space: nowrap; }
 /* the verse */
 .verse { background: var(--night); color: var(--bone); }
 .verse .wrap { padding: 62px 0 64px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 26px 64px; align-items: center; }
@@ -271,11 +293,6 @@ html[data-theme="dark"] .sq { --sq: #131735; }
 .in .say { max-width: 760px; font-size: 18.5px; text-wrap: pretty; }
 .in h4 { font-family: var(--show); font-stretch: 85%; font-weight: 700; font-size: 25px; line-height: 1.15; margin: 44px 0 18px; }
 .in .fine { margin-top: 18px; font-size: 16.5px; color: var(--ink-2); max-width: 760px; text-wrap: pretty; }
-.doubt dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 64px; margin-top: 26px; }
-.doubt dl > div { border-top: 1px solid var(--rule); padding: 15px 0 30px; }
-.doubt dt { font-family: var(--show); font-stretch: 85%; font-weight: 700; font-size: 24px; line-height: 1.14; margin-bottom: 9px; text-wrap: balance; }
-.doubt dd { font-size: 17.5px; line-height: 1.58; text-wrap: pretty; }
-.doubt dd p + p { margin-top: .7em; }
 .srcs ol { list-style: none; columns: 2; column-gap: 64px; }
 .srcs li { break-inside: avoid; font-size: 17px; line-height: 1.5; padding: 0 0 17px; }
 .srcs li b { font-family: var(--show); font-weight: 700; }
@@ -288,14 +305,16 @@ html[data-theme="dark"] .sq { --sq: #131735; }
 .whence div { break-inside: avoid; padding: 9px 0 8px; border-top: 1px solid var(--rule-2); }
 .whence dt { font-weight: 700; }
 .whence dd { color: var(--ink-2); }
-@media (max-width: 860px) { .doubt dl { grid-template-columns: 1fr; } .srcs ol, .whence { columns: 1; } .lic div { grid-template-columns: minmax(0, 1fr); } .more { padding-bottom: 62px; } }
+@media (max-width: 860px) { .srcs ol, .whence { columns: 1; } .lic div { grid-template-columns: minmax(0, 1fr); } .more { padding-bottom: 62px; } }
 
 /* ══════════════════════════════════════════════════════ LAST WORDS ═ */
-.close { position: relative; background: var(--night); color: var(--bone); padding: 92px 0; --turn: 0; }
+.close { position: relative; background: var(--night); color: var(--bone); padding: 92px 0 40px; --turn: 0; }
 .close .box { position: relative; z-index: 2; width: min(720px, 100vw - 84px); margin-inline: auto; padding: 66px 60px 62px; text-align: center; }
 .close p { font-size: clamp(21px, 2.3vw, 27px); line-height: 1.45; text-wrap: balance; }
-.close .own { font-family: var(--show); font-size: 16px; line-height: 1.4; color: var(--bone-2); margin-top: 20px; }
-@media (max-width: 600px) { .close { padding: 56px 0; } .close .box { padding: 44px 26px 42px; } }
+.close sup { line-height: 0; font-size: .8em; }
+/* a footnote, under the wall of flowers */
+.close .own { position: relative; z-index: 2; width: min(720px, 100vw - 60px); margin: 62px auto 0; text-align: center; font-family: var(--show); font-size: 15px; line-height: 1.4; color: var(--bone-2); }
+@media (max-width: 600px) { .close { padding: 56px 0 30px; } .close .own { margin-top: 44px; } .close .box { padding: 44px 26px 42px; } }
 
 footer { background: var(--night); color: var(--bone-2); }
 .foot-in { display: flex; justify-content: space-between; gap: 12px 26px; flex-wrap: wrap; padding: 22px 0 36px; border-top: 1px solid rgba(245,239,224,.2); font-family: var(--show); font-size: 16px; }
@@ -311,7 +330,7 @@ footer { background: var(--night); color: var(--bone-2); }
 }
 @media print {
   .bar, .veil, .entry::after, .tools, .key, .plan, .hero canvas, .close canvas { display: none; }
-  .hero, .verse, .close, footer { background: none; color: #000; }
+  .hero, .letter, .verse, .close, footer { background: none; color: #000; }
   .reel, .hours li { display: block; min-height: 0; }
 }
 </style>
@@ -339,8 +358,8 @@ footer { background: var(--night); color: var(--bone-2); }
     <div class="house" id="house">
       <div class="sewn" id="sewn" aria-hidden="true"></div>
       <h1><span class="sr" lang="pa">ਚਮਕੌਰ ਦੀ ਜੰਗ. </span>The Battle of Chamkaur</h1>
-      <p class="lede">On a winter’s day in 1705, forty Sikhs held a mud house against an army that had come for their Guru. It did not get him.</p>
-      <p class="when">8 Poh · 7 December 1705 · <a href="#year">or 1704?</a></p>
+      <p class="lede">On a winter’s day in 1705, forty Sikhs held a mud house against an army that had come for the Guru. It did not get him.</p>
+      <p class="when">8 Poh · 7 December 1705</p>
     </div>
   </header>
   </div>
@@ -358,10 +377,13 @@ footer { background: var(--night); color: var(--bone-2); }
     </div>
   </section>
 
-  <section class="verse" aria-label="From the Zafarnama">
+  <!-- the Guru's own account: ten lakh against forty, and why he won -->
+  <section class="letter" id="letter" aria-labelledby="letter-t">
     <div class="wrap">
-      <p class="orig" lang="fa-Guru" id="orig"></p>
-      <blockquote id="verse"></blockquote>
+      <h2 id="letter-t">The Letter of Victory</h2>
+      <p class="say" id="letter-in"></p>
+      <div id="couplets"></div>
+      <p class="foot" id="letter-by"></p>
     </div>
   </section>
 
@@ -409,13 +431,6 @@ footer { background: var(--night); color: var(--bone-2); }
         <p class="fine" id="place-by"></p>
       </div>
     </details>
-    <details id="doubt">
-      <summary><h3>Where the sources differ</h3><span>The year, the size of the army, who won, and five more questions</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary>
-      <div class="in doubt">
-        <p class="say" id="doubt-in"></p>
-        <dl id="doubts"></dl>
-      </div>
-    </details>
     <details id="sources">
       <summary><h3>Sources and licences</h3><span>Books and references, who made each picture, and where each hour comes from</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary>
       <div class="in srcs">
@@ -433,10 +448,8 @@ footer { background: var(--night); color: var(--bone-2); }
   </section>
 
   <section class="close" id="close" aria-label="Closing remark">
-    <div class="box" id="box">
-      <p id="last"></p>
-      <p class="own" id="own"></p>
-    </div>
+    <div class="box" id="box"><p id="last"></p></div>
+    <p class="own" id="own"></p>
   </section>
 </article>
 </main>

@@ -4,16 +4,20 @@
 const D = window.CHAMKAUR, S = window.SILK, $ = id => document.getElementById(id), root = document.documentElement;
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-/* the texts may carry [[card-id|a link to a card]], [words](https://…) and *italics* */
-const rich = s => esc(s).replace(/\[\[([\w-]+)\|([^\]]+)\]\]/g, '<a href="#$1">$2</a>').replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>').replace(/\*([^*]+)\*/g, '<i>$1</i>');
+/* the texts may carry [[card-id|a link to a card]], [words](https://…), *italics*, {a word to light up}
+   and {{“the Guru's own words”|the verse}} */
+const rich = s => esc(s).replace(/\{\{(.+?)\|(.+?)\}\}/g, '<span class="his">$1</span> <span class="vn">Zafarnama $2</span>').replace(/\{([^}]+)\}/g, '<b class="hl">$1</b>').replace(/\[\[([\w-]+)\|([^\]]+)\]\]/g, '<a href="#$1">$2</a>').replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>').replace(/\*([^*]+)\*/g, '<i>$1</i>');
 const paras = a => [].concat(a).map(p => `<p>${rich(p)}</p>`).join('');
 const TAU = Math.PI * 2;
 
 /* ═══════════════════════════════════════════════════════════ THE WORDS ═ */
 $('summary').innerHTML = paras(D.summary);
 $('glance').innerHTML = D.glance.map(([t, d]) => `<div><dt>${esc(t)}</dt><dd>${rich(d)}</dd></div>`).join('');
-$('orig').textContent = D.verse.orig;
-$('verse').innerHTML = `<p>${rich(D.verse.en)}</p><cite>${rich(D.verse.from)}</cite>`;
+$('letter-in').innerHTML = rich(D.letter.intro);
+$('couplets').innerHTML = D.letter.parts.map(([t, vs, why], k) => `<h3>${esc(t)}</h3>${why ? `<p class="why">${rich(why)}</p>` : ''}` + vs.map(([n, orig, roman, en, note], i) =>
+  `<div class="duo${k || i ? '' : ' big'}"><div><p class="orig" lang="fa-Guru">${orig.map(l => `<span>${rich(l).replace(/ (॥.*)$/, '\u00a0<b class="nw">$1</b>')}</span>`).join('')}</p><p class="roman">${rich(roman)}</p></div>` +
+  `<blockquote><p>${rich(en)}</p><cite>Zafarnama, verse${/and/.test(n) ? 's' : ''} ${n}.${note ? ' ' + rich(note) : ''}</cite></blockquote></div>`).join('')).join('');
+$('letter-by').innerHTML = rich(D.letter.foot);
 $('orig2').textContent = D.tulip.orig;
 $('verse2').innerHTML = `<p>${rich(D.tulip.en)}</p><cite>${rich(D.tulip.from)}</cite>`;
 $('day-in').innerHTML = rich(D.dayIntro);
@@ -30,14 +34,12 @@ $('place-by').innerHTML = rich(D.photosFrom);
 $('whence').innerHTML = D.day.map(h => `<div><dt>${esc(h.t)}</dt><dd>${rich(h.from)}</dd></div>`).join('');
 $('plan-by').innerHTML = rich(D.whence);
 $('men-in').innerHTML = paras(D.menIntro);
-$('doubt-in').innerHTML = rich(D.doubtIntro);
-$('doubts').innerHTML = D.doubts.map(([id, q, a]) => `<div id="${id}"><dt>${esc(q)}</dt><dd>${paras(a)}</dd></div>`).join('');
 $('srcs').innerHTML = D.sources.map(([t, u, d]) => `<li><b>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>` : esc(t)}</b> ${rich(d)}</li>`).join('');
 $('lic-in').innerHTML = rich(D.creditsIntro);
 $('lic').innerHTML = D.credits.map(([what, from, own]) => `<div><dt>${esc(what)}</dt><dd>${rich(from)}</dd><dd class="own">${rich(own)}</dd></div>`).join('');
 $('fine').innerHTML = rich(D.fine);
-$('last').innerHTML = rich(D.last[0]);
-$('own').innerHTML = rich(D.last[1]);
+$('last').innerHTML = rich(D.last[0]) + '<sup aria-hidden="true">*</sup>';
+$('own').innerHTML = '<span aria-hidden="true">* </span>' + rich(D.last[1]);
 
 /* ═══════════════════════════════════════════════════════════ THE CLOTH ═
    Handspun cotton: every thread a little darker or lighter than the next,

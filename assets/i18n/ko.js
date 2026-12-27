@@ -567,7 +567,7 @@ I18N.add('ko', {
 "A watchlist and notes that never leave your computer": "내 컴퓨터를 절대 떠나지 않는 관심 종목과 메모",
 /* blog and news */
 "The Battle of Chamkaur": "참카우르 전투",
-"Forty Sikhs held a mud house for a day against an army that had come for their Guru: the day hour by hour, and a card for every warrior whose name we have": "구루를 잡으러 온 군대에 맞서 흙집 하나를 하루 동안 지킨 시크교도 마흔 명: 그날의 시간별 기록과, 이름이 전해지는 모든 전사의 카드",
+"Forty Sikhs held a mud house for a day against an army that had come for the Guru: the day hour by hour, and a card for every warrior whose name we have": "구루를 잡으러 온 군대에 맞서 흙집 하나를 하루 동안 지킨 시크교도 마흔 명: 그날의 시간별 기록과, 이름이 전해지는 모든 전사의 카드",
 "Forty Sikhs, one mud house, one winter’s day: the battle hour by hour, and who each warrior was, with parents, lineage and dates wherever a source gives them.": "시크교도 마흔 명, 흙집 한 채, 어느 겨울날. 전투를 시간 순으로 따라가며 전사 한 사람 한 사람이 누구였는지 살핀다. 사료가 있으면 부모, 가계, 생몰 날짜도 함께 실었다.",
 "Superpowers: How To": "슈퍼파워 사용 설명서",
 "A safety card for nineteen things AI models have learned to do, from reading postcodes to Skydive: what goes in, what comes out, and the tensor shapes in between, in figures you can play with": "우편번호 읽기부터 Skydive까지, AI 모델이 배운 열아홉 가지를 담은 안전 카드: 무엇이 들어가고 무엇이 나오며 그 사이 텐서 모양은 어떤지, 직접 만져 볼 수 있는 그림으로",

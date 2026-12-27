@@ -567,7 +567,7 @@ I18N.add('pa', {
 "A watchlist and notes that never leave your computer": "ਵਾਚਲਿਸਟ ਅਤੇ ਨੋਟਸ ਜੋ ਕਦੇ ਤੁਹਾਡੇ ਕੰਪਿਊਟਰ ਤੋਂ ਬਾਹਰ ਨਹੀਂ ਜਾਂਦੇ",
 /* blog and news */
 "The Battle of Chamkaur": "ਚਮਕੌਰ ਦੀ ਜੰਗ",
-"Forty Sikhs held a mud house for a day against an army that had come for their Guru: the day hour by hour, and a card for every warrior whose name we have": "ਚਾਲੀ ਸਿੰਘਾਂ ਨੇ ਇੱਕ ਕੱਚੀ ਗੜ੍ਹੀ ਵਿੱਚੋਂ ਸਾਰਾ ਦਿਨ ਉਸ ਫ਼ੌਜ ਦਾ ਟਾਕਰਾ ਕੀਤਾ ਜੋ ਗੁਰੂ ਸਾਹਿਬ ਨੂੰ ਫੜਨ ਆਈ ਸੀ: ਉਸ ਦਿਨ ਦਾ ਪਹਿਰ-ਦਰ-ਪਹਿਰ ਹਾਲ, ਤੇ ਹਰ ਉਸ ਯੋਧੇ ਦਾ ਕਾਰਡ ਜਿਸ ਦਾ ਨਾਂ ਸਾਡੇ ਤੱਕ ਪਹੁੰਚਿਆ ਹੈ",
+"Forty Sikhs held a mud house for a day against an army that had come for the Guru: the day hour by hour, and a card for every warrior whose name we have": "ਚਾਲੀ ਸਿੰਘਾਂ ਨੇ ਇੱਕ ਕੱਚੀ ਗੜ੍ਹੀ ਵਿੱਚੋਂ ਸਾਰਾ ਦਿਨ ਉਸ ਫ਼ੌਜ ਦਾ ਟਾਕਰਾ ਕੀਤਾ ਜੋ ਗੁਰੂ ਸਾਹਿਬ ਨੂੰ ਫੜਨ ਆਈ ਸੀ: ਉਸ ਦਿਨ ਦਾ ਪਹਿਰ-ਦਰ-ਪਹਿਰ ਹਾਲ, ਤੇ ਹਰ ਉਸ ਯੋਧੇ ਦਾ ਕਾਰਡ ਜਿਸ ਦਾ ਨਾਂ ਸਾਡੇ ਤੱਕ ਪਹੁੰਚਿਆ ਹੈ",
 "Forty Sikhs, one mud house, one winter’s day: the battle hour by hour, and who each warrior was, with parents, lineage and dates wherever a source gives them.": "ਚਾਲੀ ਸਿੰਘ, ਇੱਕ ਕੱਚੀ ਗੜ੍ਹੀ, ਸਿਆਲ ਦਾ ਇੱਕ ਦਿਨ: ਜੰਗ ਦਾ ਪਹਿਰ-ਦਰ-ਪਹਿਰ ਹਾਲ, ਤੇ ਹਰ ਯੋਧਾ ਕੌਣ ਸੀ, ਮਾਪਿਆਂ, ਵੰਸ਼ ਤੇ ਤਾਰੀਖ਼ਾਂ ਸਮੇਤ, ਜਿੱਥੇ ਕੋਈ ਸਰੋਤ ਦੱਸਦਾ ਹੈ।",
 "Superpowers: How To": "ਸੁਪਰਪਾਵਰਾਂ: ਵਰਤੋਂ ਦਾ ਢੰਗ",
 "A safety card for nineteen things AI models have learned to do, from reading postcodes to Skydive: what goes in, what comes out, and the tensor shapes in between, in figures you can play with": "AI ਮਾਡਲਾਂ ਦੇ ਸਿੱਖੇ ਉੱਨੀ ਕੰਮਾਂ ਦਾ ਸੁਰੱਖਿਆ ਕਾਰਡ, ਪਿੰਨ ਕੋਡ ਪੜ੍ਹਨ ਤੋਂ Skydive ਤੱਕ: ਕੀ ਅੰਦਰ ਜਾਂਦਾ ਹੈ, ਕੀ ਬਾਹਰ ਆਉਂਦਾ ਹੈ, ਅਤੇ ਵਿਚਕਾਰ ਟੈਂਸਰਾਂ ਦੇ ਆਕਾਰ, ਅਜਿਹੇ ਚਿੱਤਰਾਂ ਵਿੱਚ ਜਿਨ੍ਹਾਂ ਨਾਲ ਤੁਸੀਂ ਖੇਡ ਸਕਦੇ ਹੋ",

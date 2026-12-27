@@ -567,7 +567,7 @@ I18N.add('ja', {
 "A watchlist and notes that never leave your computer": "あなたのパソコンから出ることのないウォッチリストとメモ",
 /* blog and news */
 "The Battle of Chamkaur": "チャムカウルの戦い",
-"Forty Sikhs held a mud house for a day against an army that had come for their Guru: the day hour by hour, and a card for every warrior whose name we have": "グルを捕らえに来た軍勢を相手に、四十人のシク教徒が土壁の家を一日守り抜いた。その一日を時を追ってたどり、名の伝わる戦士一人ひとりにカードを添えて",
+"Forty Sikhs held a mud house for a day against an army that had come for the Guru: the day hour by hour, and a card for every warrior whose name we have": "グルを捕らえに来た軍勢を相手に、四十人のシク教徒が土壁の家を一日守り抜いた。その一日を時を追ってたどり、名の伝わる戦士一人ひとりにカードを添えて",
 "Forty Sikhs, one mud house, one winter’s day: the battle hour by hour, and who each warrior was, with parents, lineage and dates wherever a source gives them.": "四十人のシク教徒、一軒の土壁の家、冬の一日。戦いを時を追ってたどり、戦士一人ひとりが誰だったのかを記す。史料のあるかぎり、両親、家系、生没の日付も添えた。",
 "Superpowers: How To": "スーパーパワーの使い方",
 "A safety card for nineteen things AI models have learned to do, from reading postcodes to Skydive: what goes in, what comes out, and the tensor shapes in between, in figures you can play with": "AI モデルが身につけた 19 の技を紹介する安全のしおり。郵便番号の読み取りから Skydive まで、何が入り、何が出て、その間のテンソルの形はどうなるのかを、触って遊べる図で",
