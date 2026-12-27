@@ -2008,6 +2008,7 @@ Six attacks, eight switches, and a checklist for this afternoon
 - **[Mojo](https://divine-benevolence.github.io/fitness/)** · Short workouts with a coach who never gets tired
 - **[AI Timeline](https://divine-benevolence.github.io/timeline/)** · 370 moments, from a dead clergyman’s theorem to agent swarms
 - **[No Sleep](https://divine-benevolence.github.io/nosleep/)** · Keeps your screen awake so that you do not have to be
+- **[Ni Hao](https://divine-benevolence.github.io/nihao/)** · First words in six languages, for the day you land and cannot read a thing
 - **[Daybreak](https://github.com/divine-benevolence/daybreak)** · Tells you when your Claude limit resets, so you can stop checking
 
 *In development*

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ni Hao: first words for your trip</title>
+<meta name="description" content="First steps in Mandarin, Korean, Japanese, Dutch, German and Punjabi for travellers: how the writing works, how to say it, the phrases that get you to your hotel, and a test. Works without internet.">
+<link rel="canonical" href="https://divine-benevolence.github.io/nihao/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Karamjot Singh">
+<meta property="og:url" content="https://divine-benevolence.github.io/nihao/">
+<meta property="og:title" content="Ni Hao: first words for your trip">
+<meta property="og:description" content="Six languages for people who have never seen them before: the writing, the sounds, the phrases, the signs, and a test. Works without internet.">
+<meta property="og:image" content="https://divine-benevolence.github.io/nihao/icons/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Karamjot Singh">
+<meta name="theme-color" content="#FAF8F5">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ni Hao">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+
+<!-- The theme is chosen on the home page (its Appearance panel); applied before first paint. -->
+<script>
+  (function () {
+    var D = document.documentElement, t = 'light';
+    try {
+      var s = localStorage.getItem('theme'), w = JSON.parse(localStorage.getItem('warmth') || 'null');
+      if (s === 'dark' || s === 'sepia') t = s;
+      if (t === 'sepia' && w && w.v) for (var p in w.v) D.style.setProperty(p, w.v[p]);
+    } catch (e) { /* no storage: light */ }
+    D.dataset.theme = t;
+    document.querySelector('meta[name="theme-color"]').content = { light: '#FAF8F5', sepia: '#F9EBBE', dark: '#0C0C0E' }[t];
+  }());
+</script>
+<link rel="preload" href="fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="skip" href="#app">Skip to the content</a>
+<header class="bar">
+  <a class="brand" href="../" aria-label="Karamjot Singh, home page">
+    <span class="brand-mark"><svg viewBox="0 0 64 64" fill="none" stroke-width="4.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M33 5Q30 31.500 15.700 54Q40.700 43.700 58.200 23Q32 17 6.300 25Q29.700 35.200 45.800 55"/></svg></span>
+  </a>
+  <a class="bar-name" href="#/">Ni Hao</a>
+  <nav class="bar-langs" id="langs" aria-label="Languages"></nav>
+</header>
+
+<main id="app" tabindex="-1"><noscript><p class="wrap">Ni Hao needs JavaScript to run.</p></noscript></main>
+
+<dialog class="big" id="big" aria-label="Show this phrase to someone"></dialog>
+
+<footer class="foot wrap">
+  <p>&copy; Karamjot Singh &middot; 2026. Chinese stroke order from <a href="data/ARPHICPL.TXT">Make Me a Hanzi</a>, Japanese from <a href="https://kanjivg.tagaini.net" rel="noopener">KanjiVG</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener">CC BY-SA 3.0</a>). Fonts under the <a href="fonts/OFL.txt">Open Font License</a>.</p>
+  <p class="foot-links"><a href="../">Home</a> <a href="https://github.com/divine-benevolence/divine-benevolence.github.io/issues/new?title=Feedback%3A%20Ni%20Hao&amp;body=Page%3A%20https%3A//divine-benevolence.github.io/nihao/%0A%0AWhat%20is%20wrong%2C%20unclear%20or%20missing%3F%0A%0A" target="_blank" rel="noopener">Feedback</a></p>
+</footer>
+
+<script src="lang/common.js"></script>
+<script src="lang/zh.js"></script>
+<script src="lang/ko.js"></script>
+<script src="lang/ja.js"></script>
+<script src="lang/nl.js"></script>
+<script src="lang/de.js"></script>
+<script src="lang/pa.js"></script>
+<script src="data/strokes-zh.js"></script>
+<script src="data/strokes-ja.js"></script>
+<script src="data/strokes-ko.js"></script>
+<script src="app.js"></script>
+<script src="../assets/footbar.js" data-hash="title" defer></script>
+</body>
+</html>

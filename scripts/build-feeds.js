@@ -47,7 +47,7 @@ ${updates.map(u => `<item><title>${esc(u.title)}</title><link>${SITE}${esc(u.url
 
 /* sitemap.xml and robots.txt */
 const posts = list('posts').map(p => [`/${p.url}`, p.date]);
-const pages = [['/', updates[0].date], ['/evolution.html'], ...posts, ['/books/'], ['/fitness/'], ['/timeline/'], ['/timeline/sources.html']];
+const pages = [['/', updates[0].date], ['/evolution.html'], ...posts, ['/books/'], ['/fitness/'], ['/nihao/'], ['/timeline/'], ['/timeline/sources.html']];
 out['sitemap-home.xml'] = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${pages.map(([u, d]) => `<url><loc>${SITE}${u}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`).join('\n')}

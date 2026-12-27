@@ -1282,6 +1282,7 @@ html[data-theme="dark"] .card.has-art.is-open { box-shadow: none; }
 #app-library     { --edge-from: 180deg; }
 #app-nosleep     { --edge-from: 270deg; }
 #app-daybreak    { --edge-from: 45deg; }
+#app-nihao       { --edge-from: 135deg; }
 .app-spark .dot  { fill: var(--glyph, var(--text)); }
 .app-spark .dim  { fill: var(--glyph, var(--text)); opacity: .32; }
 
@@ -1304,6 +1305,10 @@ html[data-theme="dark"] .card.has-art.is-open { box-shadow: none; }
 @keyframes g-rise { 0%, 100% { transform: translateY(13px); } 35%, 75% { transform: translateY(0); } }
 .g-sunrise .rays { animation: g-rays 6s var(--ease) infinite; }
 @keyframes g-rays { 0%, 28%, 88%, 100% { opacity: 0; } 42%, 72% { opacity: 1; } }
+.g-brush .line { stroke-width: 1.8; }
+.g-brush .grid { fill: none; stroke: var(--glyph, var(--text)); stroke-width: 1; opacity: .38; }
+.g-brush .pen { stroke-dasharray: 100 100; animation: g-write 10s linear infinite backwards; }
+@keyframes g-write { 0% { stroke-dashoffset: 100; opacity: 0; } .5% { opacity: 1; } 4%, 62% { stroke-dashoffset: 0; opacity: 1; } 68%, 100% { stroke-dashoffset: 0; opacity: 0; } }
 .g-dots .dim { animation: g-twinkle 4s ease-in-out infinite; }
 @keyframes g-twinkle { 0%, 100% { opacity: .32; } 50% { opacity: .1; } }
 .g-dots .drift { animation: g-drift 9s ease-in-out infinite; }
@@ -1315,7 +1320,7 @@ html[data-theme="dark"] .card.has-art.is-open { box-shadow: none; }
   80% { transform: translate(24px, -10px); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .app-spark .run, .app-spark .beat, .g-shelf .pull, .g-shelf .lean, .g-dots .dim, .g-dots .drift, .g-sunrise .rise, .g-sunrise .rays { animation: none; }
+  .app-spark .run, .app-spark .beat, .g-shelf .pull, .g-shelf .lean, .g-dots .dim, .g-dots .drift, .g-sunrise .rise, .g-sunrise .rays, .g-brush .pen { animation: none; }
   .app-spark .run { stroke-dasharray: none; }
 }
 
@@ -1986,9 +1991,9 @@ html[data-theme="dark"] .swatches label { background: var(--acc-d); }
     </div>
     <!-- updates:start (written by scripts/build-feeds.js from assets/updates.json) -->
     <ol class="new-list">
+      <li><time datetime="2026-12-27">27 December</time><a href="/nihao/"><span class="new-dot" style="background:var(--c-salmon)"></span><b>Ni Hao, first words for your trip</b><span class="new-text">Mandarin, Korean, Japanese, Dutch, German and Punjabi from zero: the writing, the sounds, the phrases and a test, all without internet.</span></a></li>
       <li><time datetime="2026-12-25">25 December</time><a href="/computational-photography/"><span class="new-dot" style="background:var(--c-ink)"></span><b>A small lens, and a great deal of arithmetic</b><span class="new-text">How a phone makes a photo from a handful of photons. One still life was rendered as pure light, so every algorithm in 18 chapters gets a true score: bursts, night, HDR, zoom, portrait blur, networks and forged detail.</span></a></li>
       <li><time datetime="2026-12-25">25 December</time><a href="/huggingface/"><span class="new-dot" style="background:var(--c-butter)"></span><b>Open the box</b><span class="new-text">A model of one megabyte that works at a parcel depot is opened, trained, taught by reward, shrunk and served. 18 chapters, every example run, and one training run that fails on purpose.</span></a></li>
-      <li><time datetime="2026-12-25">25 December</time><a href="/security/"><span class="new-dot" style="background:var(--c-pink)"></span><b>Six attacks, eight switches</b><span class="new-text">Cybersecurity from the ground up for people who build with models: 20 chapters from threat models and passkeys to prompt injection and the bad day, and a checklist for this afternoon.</span></a></li>
     </ol>
     <!-- updates:end -->
   </section>
@@ -3788,7 +3793,7 @@ const repos = [
 /* ── apps: things to use rather than read. `stage: 'dev'` renders an inert
    "in development" card; give an app a `url` once it ships and it becomes a
    solid card that opens the app. `glyph` picks the foot sketch
-   (spark|pulse|weave|dots|shelf|sunrise); `color` tints its sketch and heading (hues lifted from a pastel
+   (spark|pulse|weave|dots|shelf|sunrise|brush); `color` tints its sketch and heading (hues lifted from a pastel
    iridescent palette that also runs round every live card's edge). `local: true` marks an app that lives inside this
    site: it opens in the same tab, after the page's UI has dissolved and only
    the dotted background is left (see LAUNCH, below). ── */
@@ -3801,6 +3806,8 @@ const apps = [
     blurb:'The books I have read, on a wall you can walk along' },
   { id:'nosleep', keys:'OLED burn-in protection screensaver', color:'#3A9BE0', label:'No Sleep', url:'nosleep/', local:true, glyph:'dots',
     blurb:'Keeps your screen awake so that you do not have to be' },
+  { id:'nihao', keys:'language languages travel phrasebook mandarin chinese korean japanese dutch german punjabi hangul kanji kana gurmukhi pinyin', color:'#D0353F', label:'Ni Hao', url:'nihao/', local:true, glyph:'brush',
+    blurb:'First words in six languages, for the day you land and cannot read a thing' },
   { id:'daybreak', color:'#D9860B', label:'Daybreak', url:'https://github.com/divine-benevolence/daybreak', glyph:'sunrise',
     blurb:'Tells you when your Claude limit resets, so you can stop checking' },
   { id:'stock-notes', color:'#1FB39A', label:'Stock Notes', stage:'dev',
@@ -4444,7 +4451,23 @@ const SUNRISE = '<svg class="app-spark g-sunrise" viewBox="0 0 112 40" aria-hidd
   '<circle class="area" cx="80" cy="32" r="12"/><circle class="line" cx="80" cy="32" r="12"/></g></g>' +
   '<path class="line rays" d="M60.700 26.800 L56.800 25.800 M65.900 17.900 L63 15 M74.800 12.700 L73.800 8.800 M85.200 12.700 L86.200 8.800 M94.100 17.900 L97 15 M99.300 26.800 L103.200 25.800"/>' +
   '<path class="line" d="M50 33 H110"/><path class="line track" d="M62 38.500 H98"/></svg>';
-const GLYPHS = { spark: SPARK, pulse: PULSE, weave: WEAVE, dots: DOTS, shelf: SHELF, sunrise: SUNRISE };
+/* Ni Hao: 你好 written stroke by stroke on squared practice paper */
+const BRUSH = '<svg class="app-spark g-brush" viewBox="0 0 112 40" aria-hidden="true">' +
+  '<path class="grid" d="M34 2H110V38H34Z M72 2V38"/>' +
+  ['M45.1 5.1 L46.0 6.0 L46.4 7.0 L44.7 10.3 L42.8 13.4 L40.4 16.6 L37.3 20.1 L36.4 20.7',
+   'M43.6 14.0 L43.6 15.2 L44.0 16.2 L44.0 18.1 L43.6 25.1 L43.0 29.3 L43.1 32.2',
+   'M53.5 4.5 L54.2 4.9 L54.9 6.1 L54.5 7.4 L52.9 11.1 L50.9 15.0 L49.0 17.7 L48.3 18.5',
+   'M52.0 14.9 L58.8 13.1 L62.0 12.7 L62.6 13.1 L63.1 13.8 L62.1 15.4 L60.2 17.5',
+   'M54.6 17.4 L55.6 18.2 L56.2 19.2 L56.0 31.1 L55.7 32.2 L55.2 32.6 L53.6 32.0 L51.2 30.7',
+   'M50.0 22.5 L49.4 25.1 L48.0 28.3',
+   'M60.1 22.2 L62.5 24.3 L64.1 26.0 L64.6 27.0 L64.9 28.2',
+   'M81.9 5.9 L82.8 6.6 L83.5 7.9 L81.3 17.3 L79.6 22.4 L80.3 23.2 L85.6 26.8 L86.4 27.8 L86.9 29.0',
+   'M85.7 14.1 L86.7 15.0 L86.9 15.5 L86.8 15.9 L85.6 20.9 L83.9 24.7 L82.7 26.4 L81.1 27.8 L79.2 29.2 L76.8 30.2',
+   'M74.1 17.6 L75.8 18.4 L85.1 16.4 L85.4 16.0',
+   'M89.3 10.6 L90.2 10.9 L91.3 11.0 L95.9 9.3 L96.8 9.1 L98.1 9.2 L99.1 10.1 L98.9 10.5 L95.8 14.4 L95.7 14.8 L95.3 14.8',
+   'M93.6 15.0 L94.4 15.4 L95.2 16.1 L95.7 17.0 L96.2 18.5 L97.0 23.5 L96.9 27.8 L96.3 30.4 L95.6 31.6 L94.8 32.2 L91.4 30.7',
+   'M87.8 20.1 L89.7 20.4 L102.2 18.6 L103.9 18.7 L105.8 19.2'].map((d, i) => '<path class="line pen" pathLength="100" style="animation-delay:' + (i * .25).toFixed(2) + 's" d="' + d + '"/>').join('') + '</svg>';
+const GLYPHS = { spark: SPARK, pulse: PULSE, weave: WEAVE, dots: DOTS, shelf: SHELF, sunrise: SUNRISE, brush: BRUSH };
 
 apps.forEach(a => {
   const live = Boolean(a.url);
