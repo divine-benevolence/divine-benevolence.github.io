@@ -25,6 +25,7 @@
     if (t === 'dark' || t === 'sepia') document.documentElement.dataset.theme = t;
   } catch (e) { /* localStorage unavailable: white cloth */ }
 </script>
+<!--i18n-head-->
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cstyle%3Epath%7Bstroke:%230E0E0E%7D@media(prefers-color-scheme:dark)%7Bpath%7Bstroke:%23F5F5F5%7D%7D%3C/style%3E%3Cpath d='M33 5Q30 31.5 15.7 54Q40.7 43.7 58.2 23Q32 17 6.3 25Q29.7 35.2 45.8 55' fill='none' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -49,6 +50,7 @@
   --show: 'Anek Gurmukhi', 'Noto Sans Gurmukhi', 'Arial Narrow', sans-serif;
   --read: 'Tiro Gurmukhi', 'Noto Serif Gurmukhi', Georgia, serif;
   --ease: cubic-bezier(.2, .7, .2, 1);
+  --bg: var(--card); --text: var(--ink); --text-2: var(--ink-2); --focus: var(--gold);   /* the names assets/lang-menu.js knows */
 }
 html[data-theme="sepia"] { --cloth: #EADFC8; --card: #F6EEDC; --ink: #2A1C14; --ink-2: #6B5646; --rule: rgba(42,28,20,.2); --rule-2: rgba(42,28,20,.1); --link: #8C1D3F; --mark: #F3D48A; }
 html[data-theme="dark"] { --cloth: #0F1228; --card: #181C3B; --ink: #F1ECDE; --ink-2: #B0B4CF; --rule: rgba(241,236,222,.2); --rule-2: rgba(241,236,222,.1); --link: #FF8DB5; --mark: #5B4312; }
@@ -67,6 +69,17 @@ canvas.silk { position: absolute; inset: 0; width: 100%; height: 100%; pointer-e
 h1, h2, h3 { font-family: var(--show); font-stretch: 75%; font-weight: 800; line-height: 1.02; text-wrap: balance; }
 h2 { font-size: clamp(38px, 5.4vw, 66px); }
 .pa { font-family: var(--show); }
+/* ── other scripts ── Chinese, Japanese and Korean come from the reader's own system */
+html[lang="zh-Hans"] { --cjk: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', 'Noto Sans CJK SC'; }
+html[lang="ja"] { --cjk: 'Hiragino Sans', 'Yu Gothic UI', Meiryo, 'Noto Sans JP', 'Noto Sans CJK JP'; }
+html[lang="ko"] { --cjk: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', 'Noto Sans CJK KR'; word-break: keep-all; }
+html:is([lang="zh-Hans"], [lang="ja"], [lang="ko"]) { --show: 'Anek Gurmukhi', var(--cjk), sans-serif; --read: 'Anek Gurmukhi', var(--cjk), sans-serif; }
+html:is([lang="zh-Hans"], [lang="ja"], [lang="ko"]) i:not(.knot) { font-style: normal; }
+html:is([lang="zh-Hans"], [lang="ja"], [lang="ko"]) :is(h1, h2, h3, h4, .veil-t, .frames b) { font-weight: 700; line-height: 1.28 !important; }
+html:is([lang="zh-Hans"], [lang="ja"], [lang="ko"]) :is(h2) { font-size: clamp(29px, 4vw, 48px); }
+html:is([lang="zh-Hans"], [lang="ja"], [lang="ko"]) :is(.w h3) { font-size: 22px; }
+html[lang="pa"] :is(h1, h2, h3, h4, .veil-t, .frames b) { line-height: 1.24 !important; }
+html[lang="pa"] .duo .roman { display: none; }
 
 /* ═══════════════════════════════════════════════════════════ TOP BAR ═ */
 .bar { position: sticky; top: 0; z-index: 40; background: var(--night); color: var(--bone); border-bottom: 1px solid rgba(245,239,224,.16); }
@@ -78,6 +91,22 @@ h2 { font-size: clamp(38px, 5.4vw, 66px); }
 .brand svg { width: 18px; height: 18px; }
 .brand path { stroke: var(--night); }
 .bar nav { display: flex; gap: 18px; }
+.tools-bar { display: flex; align-items: center; gap: 10px; }
+.tools-bar nav { margin-right: 8px; }
+.tool { display: inline-flex; align-items: center; gap: 6px; min-width: 38px; height: 38px; justify-content: center; padding: 0 10px; border: 1px solid rgba(245,239,224,.3); background: none; color: inherit; font: 600 15px/1 var(--show); white-space: nowrap; cursor: pointer; }
+.tool:hover, .tool[aria-expanded="true"] { background: rgba(245,239,224,.12); border-color: var(--bone); }
+.tool svg { width: 18px; height: 18px; flex: none; }
+.lang-menu, .lang-offer { font-family: var(--show); }
+/* the theme menu, cut like assets/lang-menu.js */
+.pop { position: fixed; z-index: 60; width: 178px; padding: 6px; background: var(--card); color: var(--ink); border: 1px solid var(--rule); border-radius: 16px; box-shadow: 0 18px 50px -18px rgba(0,0,0,.35), 0 2px 6px rgba(0,0,0,.06); font: 15px/1.4 var(--show); }
+.pop[hidden] { display: none; }
+.pop-item { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 8px 12px; border: 0; border-radius: 11px; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; }
+.pop-item:hover { background: color-mix(in srgb, currentColor 7%, transparent); }
+.pop-item[aria-checked="true"] { font-weight: 600; }
+.pop-item .tick { width: 14px; height: 14px; flex: none; visibility: hidden; }
+.pop-item[aria-checked="true"] .tick { visibility: visible; }
+.swatch { width: 18px; height: 18px; margin-left: auto; border: 1px solid var(--rule); }
+@media (max-width: 420px) { .bar nav { gap: 13px; } .tools-bar { gap: 7px; } .tools-bar nav { margin-right: 4px; } .tool { padding: 0 8px; } .tool[data-lang-open] svg { display: none; } }
 @media (max-width: 420px) { .brand span { display: none; } }
 
 /* ═════════════════════════════════════════════════════════════ ENTRY ═
@@ -126,6 +155,7 @@ h2 { font-size: clamp(38px, 5.4vw, 66px); }
 .letter { background: var(--night); color: var(--bone); }
 .letter > .wrap { padding: 74px 0 66px; }
 .letter .say { max-width: 760px; margin-top: 16px; font-size: 19px; text-wrap: pretty; }
+.letter .note { max-width: 760px; margin-top: 14px; padding-left: 14px; border-left: 3px solid var(--sun); font-size: 17px; line-height: 1.5; color: var(--bone-2); }
 .letter h3 { font-size: clamp(27px, 3vw, 36px); margin-top: 52px; padding-bottom: 14px; border-bottom: 3px solid var(--bone); }
 .duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 12px 60px; align-items: start; padding: 26px 0 25px; border-bottom: 1px solid rgba(245,239,224,.24); }
 .duo .orig span { display: block; font-size: clamp(21px, 2.05vw, 27px); line-height: 1.62; }
@@ -140,7 +170,9 @@ h2 { font-size: clamp(38px, 5.4vw, 66px); }
 .duo.big blockquote { font-size: clamp(27px, 3.2vw, 42px); line-height: 1.2; }
 .letter .hl { color: var(--sun); font-weight: inherit; }
 .letter .foot { margin-top: 24px; font-family: var(--show); font-size: 16px; line-height: 1.45; color: var(--bone-2); }
-.letter .foot a { color: var(--sun); font-weight: 600; }
+.ways { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; font-family: var(--show); font-weight: 600; font-size: 17px; line-height: 1.3; }
+.ways a { display: inline-block; padding: 11px 16px 10px; border: 1.5px solid var(--sun); color: var(--sun); text-decoration: none; }
+.ways a:hover { background: var(--sun); color: #171B3A; }
 @media (max-width: 860px) { .letter > .wrap { padding: 50px 0 48px; } .letter h3 { margin-top: 40px; } .duo { grid-template-columns: minmax(0, 1fr); padding: 22px 0; } .duo.big { padding: 26px 0; grid-template-columns: minmax(0, 1fr); } .duo.big .orig span { font-size: clamp(20px, 6.1vw, 34px); } }
 /* his words in the story, lit from below */
 .his { background: linear-gradient(transparent 58%, var(--mark) 58% 94%, transparent 94%); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
@@ -232,6 +264,7 @@ h2 { font-size: clamp(38px, 5.4vw, 66px); }
 .key { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin-bottom: 30px; }
 .key button { display: flex; align-items: center; gap: 8px; padding: 4px 13px 4px 5px; border: 1px solid var(--rule); background: var(--card); color: var(--ink); font: 500 16px/1.25 var(--show); cursor: pointer; text-align: left; }
 .key button i { position: relative; width: 34px; height: 34px; flex: none; }
+.key button b { font-weight: inherit; }
 .key button span { color: var(--ink-2); }
 .key button:hover { border-color: var(--ink); }
 .key button[aria-pressed="true"] { background: var(--ink); color: var(--cloth); border-color: var(--ink); }
@@ -308,18 +341,18 @@ html[data-theme="dark"] .sq { --sq: #131735; }
 @media (max-width: 860px) { .srcs ol, .whence { columns: 1; } .lic div { grid-template-columns: minmax(0, 1fr); } .more { padding-bottom: 62px; } }
 
 /* ══════════════════════════════════════════════════════ LAST WORDS ═ */
-.close { position: relative; background: var(--night); color: var(--bone); padding: 92px 0 40px; --turn: 0; }
+.close { position: relative; background: var(--night); color: var(--bone); padding: 92px 0; --turn: 0; }
 .close .box { position: relative; z-index: 2; width: min(720px, 100vw - 84px); margin-inline: auto; padding: 66px 60px 62px; text-align: center; }
 .close p { font-size: clamp(21px, 2.3vw, 27px); line-height: 1.45; text-wrap: balance; }
-.close sup { line-height: 0; font-size: .8em; }
-/* a footnote, under the wall of flowers */
-.close .own { position: relative; z-index: 2; width: min(720px, 100vw - 60px); margin: 62px auto 0; text-align: center; font-family: var(--show); font-size: 15px; line-height: 1.4; color: var(--bone-2); }
-@media (max-width: 600px) { .close { padding: 56px 0 30px; } .close .own { margin-top: 44px; } .close .box { padding: 44px 26px 42px; } }
+@media (max-width: 600px) { .close { padding: 56px 0; } .close .box { padding: 44px 26px 42px; } }
 
 footer { background: var(--night); color: var(--bone-2); }
 .foot-in { display: flex; justify-content: space-between; gap: 12px 26px; flex-wrap: wrap; padding: 22px 0 36px; border-top: 1px solid rgba(245,239,224,.2); font-family: var(--show); font-size: 16px; }
 .foot-in a { color: inherit; margin-left: 20px; }
 .foot-in span:first-child a, .foot-in a:first-child { margin-left: 0; }
+
+/* running text is set to both edges; headings, facts in rows and centred words are not */
+.prose p, .head p, .say, .letter .why, .hours p:not(.hr, .see), .w .did, .srcs li, .in .fine, .lic dd:not(.own), .place figcaption { text-align: justify; -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 6 2 3; text-wrap: wrap; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -341,7 +374,11 @@ footer { background: var(--night); color: var(--bone-2); }
 <header class="bar">
   <div class="bar-in">
     <a class="brand" href="../../" aria-label="Back to the home page"><i><svg viewBox="0 0 64 64" fill="none" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M33 5Q30 31.5 15.7 54Q40.7 43.7 58.2 23Q32 17 6.3 25Q29.7 35.2 45.8 55"/></svg></i><span>Karamjot Singh</span></a>
-    <nav aria-label="Site"><a href="../../#blogs">Blogs</a><a href="../../">Home</a></nav>
+    <div class="tools-bar">
+      <nav aria-label="Site"><a href="../../#blogs">Blogs</a><a href="../../">Home</a></nav>
+<!--i18n-button-->
+      <button class="tool" id="theme-open" type="button" title="Theme" aria-haspopup="menu" aria-expanded="false" aria-controls="theme-menu"><span class="sr">Theme</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".6"/><circle cx="17.5" cy="10.5" r=".6"/><circle cx="8.5" cy="7.5" r=".6"/><circle cx="6.5" cy="12.5" r=".6"/><path d="M12 2C6.5 2 2 6.5 2 12s4.500 10 10 10c.93 0 1.650-.75 1.650-1.690 0-.44-.18-.83-.44-1.120-.29-.29-.44-.65-.44-1.120a1.640 1.640 0 0 1 1.670-1.670h2c3.050 0 5.550-2.500 5.550-5.550C21.970 6.010 17.460 2 12 2z"/></svg></button>
+    </div>
   </div>
 </header>
 
@@ -382,8 +419,10 @@ footer { background: var(--night); color: var(--bone-2); }
     <div class="wrap">
       <h2 id="letter-t">The Letter of Victory</h2>
       <p class="say" id="letter-in"></p>
+      <p class="note" id="letter-note"></p>
       <div id="couplets"></div>
       <p class="foot" id="letter-by"></p>
+      <p class="ways" id="letter-ways"></p>
     </div>
   </section>
 
@@ -449,7 +488,6 @@ footer { background: var(--night); color: var(--bone-2); }
 
   <section class="close" id="close" aria-label="Closing remark">
     <div class="box" id="box"><p id="last"></p></div>
-    <p class="own" id="own"></p>
   </section>
 </article>
 </main>
@@ -464,6 +502,7 @@ footer { background: var(--night); color: var(--bone-2); }
 <script src="silk.js"></script>
 <script src="warriors.js"></script>
 <script src="page.js"></script>
+<!--i18n-menu-->
 <script src="../../assets/footbar.js" defer></script>
 </body>
 </html>

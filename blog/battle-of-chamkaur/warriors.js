@@ -52,6 +52,7 @@ glance: [
    [heading, the verses, a line under the heading]; a verse is [number, the couplet, how it sounds, in English, a note] */
 letter: {
   intro: 'Guru Gobind Singh Ji told the story of this battle himself, in a letter in Persian verse to the emperor Aurangzeb. It is called the *Zafarnama*, the Letter of Victory. These are his words.',
+  note: 'The first twelve of its 111 stanzas are praise of the Lord. Only then does the Guru turn to the emperor.',
   parts: [
     ['Forty men against ten lakh', [
       ['19', ["ਗਰਸਨਹ ਚਿ ਕਾਰਿ ਕੁਨਦ {ਚਿਹਲ ਨਰ} ॥", "ਕਿ {ਦਹ ਲਖ} ਬਰਾਯਦ ਬਰੋ ਬੇਖ਼ਬਰ ॥੧੯॥"], 'garsanah chi kar-i kunad {chihal nar}, ki {dah lakh} barayad baro bekhabar', '“What could {forty} hungry {men} do, when {ten lakh} fell on them without warning?”', 'Ten lakh is a million.'],
@@ -63,7 +64,8 @@ letter: {
       ['110 and 111', ["ਚੂੰ {ਹੱਕ ਯਾਰ} ਬਾਸ਼ਦ ਚਿ ਦੁਸ਼ਮਨ ਕੁਨਦ ॥", "ਅਗਰ ਦੁਸ਼ਮਨੀ ਰਾ ਬਸਦ ਤਨ ਕੁਨਦ ॥੧੧੦॥", "ਖ਼ਸਮ ਦੁਸ਼ਮਨੀ ਗਰ ਹਜ਼ਾਰ ਆਵੁਰਦ ॥", "ਨ {ਯਕ ਮੂਇ} ਓ ਰਾ ਆਜ਼ਾਰ ਆਵੁਰਦ ॥੧੧੧॥੧॥"], 'chun {hakk yar} bashad chi dushman kunad, agar dushmani ra basad tan kunad; khasam dushmani gar hazar avurad, na {yak mui} o ra azar avurad', '“When {God is your friend}, what can an enemy do, though he come a hundredfold? If he brings thousands, he cannot harm {a single hair}.”', 'The last lines of the letter.']
     ], 'The army had come for one purpose, to take the Guru, and it failed.']
   ],
-  foot: 'The text is the one printed by the SGPC at Amritsar. [Read the whole letter](https://www.sikhiwiki.org/index.php/Full_Zafarnama)'
+  foot: 'The text is the one printed by the SGPC at Amritsar.',
+  ways: [['https://www.sikhiwiki.org/index.php/Full_Zafarnama', 'Read the whole letter'], ['https://www.youtube.com/watch?v=dSzFLZwEwF4&list=RDdSzFLZwEwF4&start_radio=1', '▶ Hear Satinder Sartaaj sing it in Persian, on YouTube']]
 },
 tulip: {
   orig: 'ਬਸੇ ਬਾਰ ਬਾਰੀਦ ਤੀਰੋ ਤੁਫ਼ੰਗ ॥ ਜ਼ਿਮੀਂ ਗਸ਼ਤ ਹਮਚੂੰ ਗੁਲੇ ਲਾਲਹ ਰੰਗ ॥੩੭॥',
@@ -135,11 +137,12 @@ photos: [
 ],
 photosFrom: 'Both were printed in the *Mahan Kosh* of Bhai Kahn Singh Nabha in 1930 and are in the public domain. Every picture on this page is listed, with its maker and its licence, under [[licences|Pictures and licences]].',
 
-menIntro: ['These are the names that have come down to us: the 42 on the roll of martyrs, three more Sikhs whom other sources place here, and the three who walked out undefeated with the Guru. *Bhai*, brother, is a title of honour.',
+menIntro: ['The Guru himself comes first. After him come the names that have reached us: the 42 on the roll of martyrs, three more Sikhs whom other sources place here, and the three who walked out undefeated with him. *Bhai*, brother, is a title of honour.',
   'Men of one family, or one brotherhood, carry the same flower. The small flower at the foot of a card shows how much is recorded about him: open, half open, or still a bud when only the name is known.'],
 record: { 3: 'Well recorded', 2: 'Partly recorded', 1: 'Name only' },
 
 families: {
+  guru: { name: 'Guru Gobind Singh Ji', kind: 'kanval', pal: ['#F7B500', '#FFD766', '#D9480F'] },
   sons: { name: 'The Sahibzadas, the Guru’s sons', kind: 'gulab', pal: ['#C2185B', '#F7B500', '#2E7D4F'] },
   panj: { name: 'Panj Piare, the first five', kind: 'genda', pal: ['#F7A600', '#F26A1B', '#B3122F'] },
   mukte: { name: 'Panj Mukte, the next five', kind: 'sarson', pal: ['#F9C22E', '#E8890C', '#2E7D4F'] },
@@ -154,6 +157,11 @@ families: {
 },
 
 men: [
+  /* ── the Guru himself ── */
+  { id: 'guru-gobind-singh', n: 'Guru Gobind Singh Ji', pa: 'ਗੁਰੂ ਗੋਬਿੰਦ ਸਿੰਘ ਜੀ', ini: 'ਗ', fam: 'guru', role: 'The tenth Guru', rec: 3,
+    did: 'He founded the Khalsa in 1699. At Chamkaur he placed his Sikhs round the walls, fought with his bow and stood with forty against ten lakh. He left undefeated, at the word of five Sikhs, and told the story himself in the [[letter|Zafarnama]].',
+    parents: 'Guru Tegh Bahadur Ji and Mata Gujri Ji', line: 'Sodhi Khatris; grandson of Guru Hargobind Ji', kin: 'Father of the four Sahibzadas: [[ajit-singh|Ajit Singh]], [[jujhar-singh|Jujhar Singh]], Zorawar Singh and Fateh Singh',
+    born: '22 December 1666, Patna', past: 'Joti Jot', died: '7 October 1708, Nanded. Joti Jot is light merging into Light', age: '38 at Chamkaur', from: EOS },
   /* ── the Guru's sons ── */
   { id: 'ajit-singh', n: 'Sahibzada Ajit Singh', pa: 'ਸਾਹਿਬਜ਼ਾਦਾ ਅਜੀਤ ਸਿੰਘ', ini: 'ਅ', fam: 'sons', role: 'The Guru’s eldest son', rec: 3, roll: 1,
     did: 'At twelve he rode out with a hundred Sikhs to recover what robbers had taken from pilgrims. At Chamkaur he led one of the parties out of the gate and attained martyrdom in the thick of the fighting.',
@@ -312,6 +320,7 @@ men: [
 /* books and references: [title, address, the full entry and what it is used for] */
 sources: [
   ['Zafarnama, by Guru Gobind Singh Ji', 'https://www.sikhiwiki.org/index.php/Full_Zafarnama', 'The Guru’s letter to Aurangzeb, in Persian verse, kept in the Dasam Granth. Verses 19 to 45 are about this battle. The text is that of *Das Granthi* (SGPC, Amritsar, 2014), taken from the open [Shabad OS database](https://github.com/shabados/database) (MIT licence). The English was made for this page, close to the words, and checked against Dr. Surinder Singh Kohli, *Sri Dasam Granth Sahib* (Sikh National Heritage Trust, 2003), Dr. Rattan Singh Jaggi, *Sri Dasam Granth* (Gobind Sadan, New Delhi, 2007), and the translation at this link.'],
+  ['Zafarnamah, sung by Satinder Sartaaj', 'https://www.youtube.com/watch?v=dSzFLZwEwF4&list=RDdSzFLZwEwF4&start_radio=1', 'The letter in its original Persian: the official video on YouTube, released in April 2020. It is linked here and not embedded; all rights belong to its makers.'],
   ['The Encyclopaedia of Sikhism', 'https://www.thesikhencyclopedia.com/chamkaur-sahib/', 'Harbans Singh, editor-in-chief. Four volumes, Punjabi University, Patiala, from 1992. The backbone of this page: the articles on Chamkaur Sahib, on both sons and on most of the men with a story. Where books differ, this page follows it. Read online, at this link, at [eos.learnpunjabi.org](https://eos.learnpunjabi.org/) and in the copies on SikhiWiki.'],
   ['The roll of 42 names', 'https://www.sikhiwiki.org/index.php/Second_battle_of_Chamkaur_Sahib', 'SikhiWiki, “Second battle of Chamkaur Sahib”. It lists four books, without saying which name comes from which: Dalip Singh, *Life of Sri Guru Gobind Singh Ji* (B. Chattar Singh Jiwan Singh, Amritsar); Kuir Singh, *Gurbilas Patshahi 10* (Patiala, 1968); Kesar Singh Chhibbar, *Bansavalinama Dasan Patshahian Ka* (Chandigarh, 1972); Giani Gian Singh, *Sri Guru Panth Prakash* (Patiala, 1970). The first six to go out come from there too.'],
   ['Ahkam-i-Alamgiri', 'https://www.sikhiwiki.org/index.php/Sahibzada_Ajit_Singh', 'Letters of Inayatullah Khan, secretary to Aurangzeb. The lines on Chamkaur are quoted in the Encyclopaedia’s article on Ajit Singh. Full translation in J. S. Grewal and Irfan Habib, *Sikh History from Persian Sources: Translations of Major Texts* (Tulika, 2001), pages 97 and 98.'],
@@ -341,6 +350,6 @@ credits: [
 whence: 'On the plan, the posts of the first night, the five at nightfall and the two in the morning are recorded. The numbers in between are not; it shows only that they grew fewer.',
 fine: 'Where a card says “Of Alipur”, that was the man’s home; where he was born is not recorded. This page was put together from reference works, not from manuscripts. It retells them in its own words and quotes the older books through them. Purewal’s article, the SikhNet page and a few of the Encyclopaedia’s shorter entries were read only in extracts. If you know a name, a village or a date that is missing, please send it in with [[correct|Correct a fact]], at the foot of the page.',
 
-last: ['The Guru who could obliterate empires as easily as one pulls out a weed fought this battle to leave the rest of us an example: never turn from the path of truth, at all costs!', 'My own small understanding, not a quotation.']
+last: 'The Guru who could obliterate empires as easily as one pulls out a weed fought this battle to leave the rest of us an example: never turn from the path of truth, at all costs!'
 };
 })();
