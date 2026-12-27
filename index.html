@@ -66,7 +66,7 @@
   } catch (e) { /* no-op */ }
 </script>
 <!-- Languages: the saved one is applied before first paint too (assets/i18n.js). -->
-<script src="assets/i18n.js?v=1"></script>
+<script src="assets/i18n.js?v=2"></script>
 
 <!-- Tab icon: the bare signature mark on a transparent ground. A disc would
      leave the square's four corners transparent, which browsers paint white —
@@ -1362,7 +1362,7 @@ html.is-arriving main, html.is-arriving .topbar, html.is-arriving footer.wrap { 
 
 /* A record shelf. Each post has an album cover drawn by the page (see
    COVERS in the script), shelved newest first. Two ways to narrow it down
-   beside the search box: the shelf (technical or leisure) and the archive
+   beside the search box: the shelf (technical, history, leisure) and the archive
    rail on the left, by year and then month, which is what keeps a weekly
    habit browsable once there are a few hundred of them. Eight show at
    first; "Show more" brings the rest. */
@@ -1552,7 +1552,10 @@ html.is-arriving main, html.is-arriving .topbar, html.is-arriving footer.wrap { 
   .blog-search { width: 100%; }
   .blog-search kbd { display: none; }
   .shelf { grid-template-columns: 1fr 1fr; gap: 26px 14px; }
-  .shelf-btn { padding: 7px 12px 6px; }
+  .blog-shelves { max-width: 100%; overflow-x: auto; scrollbar-width: none; }   /* long shelf names scroll inside the bar */
+  .blog-shelves::-webkit-scrollbar { display: none; }
+  .shelf-btn { padding: 7px 10px 6px; }
+  .shelf-btn span { margin-left: 4px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .cover, .cover::after { transition: none; }
@@ -2039,9 +2042,9 @@ html[lang="en"] .panel-english { display: none; }
     </div>
     <!-- updates:start (written by scripts/build-feeds.js from assets/updates.json) -->
     <ol class="new-list">
+      <li><time datetime="2026-12-27">27 December</time><a href="/blog/battle-of-chamkaur/"><span class="new-dot" style="background:var(--c-butter)"></span><b>The Battle of Chamkaur</b><span class="new-text">Forty Sikhs, one mud house, one winter’s day: the battle hour by hour, and who each warrior was, with parents, lineage and dates wherever a source gives them.</span></a></li>
       <li><time datetime="2026-12-27">27 December</time><a href="/nosleep/"><span class="new-dot" style="background:var(--c-sky)"></span><b>Ten ways to stay awake</b><span class="new-text">The app that keeps your screen on now has ten patterns, from falling snow to a slow lava lamp, each in dark and light. All of them keep moving and even out their light, to spare the screen from burn-in.</span></a></li>
       <li><time datetime="2026-12-27">27 December</time><a href="/nihao/"><span class="new-dot" style="background:var(--c-salmon)"></span><b>Ni Hao, first words for your trip</b><span class="new-text">Mandarin, Korean, Japanese, Dutch, German and Punjabi from zero: the writing, the sounds, the phrases and a test, all without internet.</span></a></li>
-      <li><time datetime="2026-12-25">25 December</time><a href="/computational-photography/"><span class="new-dot" style="background:var(--c-ink)"></span><b>A small lens, and a great deal of arithmetic</b><span class="new-text">How a phone makes a photo from a handful of photons. One still life was rendered as pure light, so every algorithm in 18 chapters gets a true score: bursts, night, HDR, zoom, portrait blur, networks and forged detail.</span></a></li>
     </ol>
     <!-- updates:end -->
   </section>
@@ -3864,9 +3867,13 @@ const apps = [
 
 /* ── blog: one page per post under blog/. `date` is 'YYYY-MM-DD', `mins`
    the reading time, `no` the catalogue number (KS-001 is the first post),
-   `shelf` technical or leisure, `cover` which album cover the page draws
+   `shelf` technical, history or leisure, `cover` which album cover the page draws
    (see COVERS), `keys` extra words for the search box. ── */
 const posts = [
+  { id:'chamkaur', no:6, title:'The Battle of Chamkaur', date:'2026-12-27', mins:25, shelf:'history',
+    url:'blog/battle-of-chamkaur/', cover:'phulkari',
+    keys:'sikh sikhs sikhism punjab khalsa guru gobind singh sahibzada sahibzade ajit jujhar garhi zafarnama mughal wazir khan sirhind warriors martyrs shaheed panj piare chali mukte phulkari 1704 1705 ਚਮਕੌਰ ਜੰਗ ਸਾਹਿਬਜ਼ਾਦੇ',
+    blurb:'Forty Sikhs held a mud house for a day against an army that had come for their Guru: the day hour by hour, and a card for every warrior whose name we have' },
   { id:'superpowers', no:5, title:'Superpowers: How To', date:'2026-12-22', mins:16, shelf:'technical',
     url:'blog/superpowers-how-to/', cover:'jumprun',
     keys:'skydive computer use agents tensor shapes attention diffusion tools reasoning vision voice robots world models convolution memory alphafold gpt whisper',
@@ -4571,7 +4578,7 @@ apps.forEach(a => {
    Every post is an album on a shelf, newest first, its cover drawn here
    (COVERS, keyed by `cover`) so a new post needs no image. The cover is all
    that shows: `blurb`, `mins` and `date` feed the search and the archive. Three filters
-   combine: the shelf (technical, leisure), the archive rail (a year, or a
+   combine: the shelf (technical, history, leisure), the archive rail (a year, or a
    month of it) and the search box; the counts beside each choice follow
    the other two, so a choice that would show nothing says so first. */
 const COVERS = (() => {
@@ -4596,6 +4603,19 @@ const COVERS = (() => {
         `<path d="M133 42C142 36 152 37 210 37V62H164C150 62 138 53 133 42Z" fill="#fff" stroke="${ink}" stroke-width="1.8"/><path d="M137 47C146 54 156 57 166 57H210" fill="none" stroke="#DE2F1B" stroke-width="2.6"/>` +
         `<rect x="150" y="40" width="10" height="19" rx="1.5" fill="${ink}"/>` + [170, 182, 194].map(x => `<rect x="${x - 4}" y="42" width="8" height="10" rx="3.4" fill="#DDF0F5" stroke="${ink}" stroke-width="1.4"/>`).join('') +
         chutes + man(135, 73, .62, true) + corner(p, ink) + title(['Superpowers:', 'How To'], ink, 21);
+    },
+    /* a phulkari: sixteen marigolds are the wall of a house, dull stitches press in from four sides */
+    phulkari: p => {
+      const x0 = 56, y0 = 38, d = 22, at = [];
+      for (let i = 0; i < 4; i++) at.push([x0 + i * d, y0], [x0 + 4 * d, y0 + i * d], [x0 + (4 - i) * d, y0 + 4 * d], [x0, y0 + (4 - i) * d]);
+      const ring = (r, w, c, n) => `<circle r="${r}" fill="none" stroke="${c}" stroke-width="${w}" stroke-dasharray="${(r * Math.PI * 2 / n * .78).toFixed(2)} ${(r * Math.PI * 2 / n * .22).toFixed(2)}"/>`;
+      const flower = `${ring(8.2, 4, '#F7A600', 12)}${ring(4.9, 2.8, '#F26A1B', 10)}<circle r="3.4" fill="#B3122F"/><circle r="1.7" fill="#FFD766"/>`;
+      const petals = Array.from({ length: 16 }, (_, i) => `<path d="M0 -8L${i & 1 ? 4.4 : 5.2} ${i & 1 ? -17 : -19}L0 ${i & 1 ? -25 : -31}L${i & 1 ? -4.4 : -5.2} ${i & 1 ? -17 : -19}Z" fill="${i & 1 ? '#FFC53D' : '#FFF3D1'}" transform="rotate(${i * 22.5})"/>`).join('');
+      return `<defs><pattern id="cv-silk" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M5 .600L9.400 5H.600Z" fill="#fff" fill-opacity=".17"/><path d="M5 9.400L9.400 5H.600Z" fill="#000" fill-opacity=".2"/><path d="M0 5L5 0L10 5L5 10Z" fill="none" stroke="#12162F" stroke-width="1.5"/></pattern></defs>` +
+        `<rect width="200" height="200" fill="#12162F"/><path d="M0 0H200L100 82Z" fill="#6A3853"/><path d="M200 0V164L100 82Z" fill="#30616D"/><path d="M200 164H0L100 82Z" fill="#3A5192"/><path d="M0 164V0L100 82Z" fill="#5B4C8A"/><rect width="200" height="164" fill="url(#cv-silk)"/>` +
+        `<rect x="${x0 - 15}" y="${y0 - 15}" width="118" height="118" fill="#12162F"/><rect y="144" width="200" height="56" fill="#12162F"/>` +
+        at.map(([x, y]) => `<g transform="translate(${x} ${y})">${flower}</g>`).join('') + `<g transform="translate(100 82)">${petals}<circle r="8" fill="#F7A600"/><circle r="4" fill="#FFF3D1"/></g>` +
+        `<g stroke="#12162F" stroke-width="7" paint-order="stroke" stroke-linejoin="round">${corner(p, '#F5EFE0').replace(/opacity=".8"/g, '')}</g>` + title(['The Battle', 'of Chamkaur'], '#FFC53D', 19);
     },
     /* the equations' timeline: one stem out at 530 BC, sixteen crowded into the last four centuries */
     eras: p => {
@@ -4669,7 +4689,7 @@ const COVERS = (() => {
 
 const blog = { shelf: 'all', period: 'all', q: '', limit: 8 };
 const BLOG_PAGE = 8;
-const SHELF_NAMES = { all: 'All', technical: 'Technical', leisure: 'Leisure' };
+const SHELF_NAMES = { all: 'All', technical: 'Technical', history: 'History', leisure: 'Leisure' };
 const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const fmtDate = d => new Date(d + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 const fold = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’'‘]/g, '');
@@ -4778,11 +4798,8 @@ document.getElementById('blog-clear').addEventListener('click', () => {
 });
 document.getElementById('blog-more').addEventListener('click', () => { blog.limit += BLOG_PAGE; renderBlog(); });
 renderBlog();
-{
-  const nT = posts.filter(p => p.shelf === 'technical').length;
-  document.getElementById('blog-stage').textContent = posts.length + (posts.length === 1 ? ' post' : ' posts') +
-    ' · ' + nT + ' technical · ' + (posts.length - nT) + ' leisure';
-}
+document.getElementById('blog-stage').textContent = posts.length + (posts.length === 1 ? ' post' : ' posts') +
+  Object.keys(SHELF_NAMES).slice(1).map(k => ' · ' + posts.filter(p => p.shelf === k).length + ' ' + k).join('');
 
 /* ── site directory (footer): built from the same data as the cards, so it
    lists exactly what the page shows. Plain headed lists, never folded. ── */

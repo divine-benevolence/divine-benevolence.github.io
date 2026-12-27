@@ -109,6 +109,7 @@ Some of my work knowledge is available at **[divine-benevolence.github.io](https
 - 🪂 **[Superpowers: How To](https://divine-benevolence.github.io/blog/superpowers-how-to/)** — a safety card for nineteen things AI models have learned to do, from reading postcodes to Skydive: what goes in, what comes out, and the tensor shapes in between
 - ⊗ **[Einsum, Visualized](https://divine-benevolence.github.io/blog/einsum-visualized/)** — one string for a dot product, a 1×1 convolution or a whole attention layer: einsum in 3D, from Einstein’s 1916 shorthand to the GEMM it becomes under the hood
 - ∑ **[Equations That Changed the World](https://divine-benevolence.github.io/blog/equations-that-changed-the-world/)** — seventeen lines of maths, from Pythagoras to chaos theory: what each one says, and what it set in motion
+- 🌼 **[The Battle of Chamkaur](https://divine-benevolence.github.io/blog/battle-of-chamkaur/)** — forty Sikhs in a mud house against an army that had come for their Guru: the day hour by hour, and a card for every warrior whose name we have
 - 💥 **[The Road to Doomsday](https://divine-benevolence.github.io/blog/road-to-doomsday/)** — every Marvel film from Iron Man to Avengers: Doomsday, in order, retold as one long comic book
 - ⚡ **[Harry Potter, Year by Year](https://divine-benevolence.github.io/blog/harry-potter-year-by-year/)** — all eight films as front pages of the Daily Prophet, before HBO starts again on Christmas Day
 
