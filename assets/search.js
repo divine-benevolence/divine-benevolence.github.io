@@ -16,6 +16,9 @@
 
    A result opens the chapter with a text fragment (#:~:text=…), so browsers
    that support it scroll to the match and highlight it.
+
+   The chapters are in English. On a page in another language (assets/i18n.js)
+   the translated titles and subjects of the chapters are searched as well.
    ═══════════════════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
@@ -156,6 +159,33 @@
     return { terms, best, suggestion, hits: hits.filter(h => h.tier === best || best === 3 && h.tier >= 2) };
   }
 
+  /* ── the page's language ───────────────────────────────────────────── */
+
+  const L10N = window.I18N;
+  const t = s => L10N ? L10N.t(s) : s;
+  /* a sentence with {0}, {1}… filled in after it was translated */
+  const say = (s, ...v) => t(s).replace(/\{(\d)\}/g, (_, i) => v[i]);
+
+  function searchTranslated(q) {
+    const want = q.trim().replace(/^"|"$/g, '').toLowerCase();
+    if (!want || !L10N || L10N.lang === 'en' || !window.KB) return [];
+    const hits = [];
+    window.KB.live.forEach(repo => {
+      const r = data.repos.findIndex(x => x.id === repo.id);
+      if (r < 0 || !repo.groups) return;
+      const guide = t(repo.label).toLowerCase().includes(want);
+      repo.groups.forEach(g => g.chs.forEach(c => {
+        if (!c.u) return;
+        const x = t(c.d || ''), at = x.toLowerCase().indexOf(want), inTitle = t(c.t).toLowerCase().includes(want);
+        if (!inTitle && at < 0 && !guide) return;
+        const ms = at < 0 ? [] : [Object.assign([x.substr(at, want.length)], { index: at + 1 })];
+        hits.push({ d: { r, u: repo.base + c.u, n: c.n, t: c.t }, count: 1, score: inTitle ? 2 : at < 0 ? 0 : 1,
+          secs: x ? [{ s: { h: '', x }, ms, own: true }] : [] });
+      }));
+    });
+    return hits.sort((a, b) => b.score - a.score);
+  }
+
   /* ── panel ─────────────────────────────────────────────────────────── */
 
   const dlg = document.getElementById('search');
@@ -163,6 +193,9 @@
   const input = dlg.querySelector('#search-q');
   const status = dlg.querySelector('#search-status');
   const list = dlg.querySelector('#search-results');
+  /* both are written in the page's language here, piece by piece */
+  status.setAttribute('translate', 'no');
+  list.setAttribute('translate', 'no');
   const openers = document.querySelectorAll('[data-search-open]');
   let timer = 0, lastFocus = null;
 
@@ -177,7 +210,7 @@
     const src = sec.s.h + '\n' + sec.s.x;
     const start = sec.s.h.length + 1;
     let ms = sec.ms.filter(m => m.index >= start);
-    if (!ms.length) {                                    // match is in the heading only
+    if (!ms.length) {                                    // match is in the heading or the title only
       const t = sec.s.x.slice(0, 180);
       return html(t) + (sec.s.x.length > 180 ? '…' : '');
     }
@@ -199,15 +232,16 @@
   function render(res, q) {
     list.innerHTML = '';
     if (!res) { status.textContent = blurb(); return; }
+    const Q = '<b>' + html(q.trim()) + '</b>';
     const n = res.hits.length;
     if (!n) {
-      status.innerHTML = 'Nothing found for <b>' + html(q.trim()) + '</b>. Try fewer or shorter words.';
+      status.innerHTML = say('Nothing found for {0}. Try fewer or shorter words.', Q);
       return;
     }
-    const pages = n === 1 ? '1 chapter' : n + ' chapters';
-    if (res.best === 2) status.innerHTML = 'No exact match for <b>' + html(q.trim()) + '</b> — showing <b>' + html(res.suggestion) + '</b> in ' + pages + '.';
-    else if (res.best === 1) status.innerHTML = 'No chapter has <b>' + html(q.trim()) + '</b> as a phrase — ' + pages + ' with every word in one section.';
-    else status.innerHTML = '<b>' + html(q.trim()) + '</b> appears in ' + pages + '.';
+    const pages = t(n === 1 ? '1 chapter' : n + ' chapters');
+    if (res.best === 2) status.innerHTML = say('No exact match for {0} — showing {1} in {2}.', Q, '<b>' + html(res.suggestion) + '</b>', pages);
+    else if (res.best === 1) status.innerHTML = say('No chapter has {0} as a phrase — {1} with every word in one section.', Q, pages);
+    else status.innerHTML = say('{0} appears in {1}.', Q, pages);
 
     const frag = document.createDocumentFragment();
     res.hits.slice(0, MAX_DOCS).forEach(h => {
@@ -219,24 +253,25 @@
       const more = h.secs.length - MAX_SECTIONS;
       li.innerHTML =
         '<a class="sr-head" href="' + html(h.d.u) + '">' +
-          '<span class="sr-repo">' + html(repo.label) + '</span>' +
-          '<span class="sr-title">' + (h.d.n ? '<span class="sr-n">' + html(h.d.n) + '</span>' : '') + html(h.d.t) + '</span>' +
-          '<span class="sr-count">' + h.count + (h.count === 1 ? ' match' : ' matches') + '</span>' +
+          '<span class="sr-repo">' + html(t(repo.label)) + '</span>' +
+          '<span class="sr-title">' + (h.d.n ? '<span class="sr-n">' + html(h.d.n) + '</span>' : '') + html(t(h.d.t)) + '</span>' +
+          '<span class="sr-count">' + t(h.count + (h.count === 1 ? ' match' : ' matches')) + '</span>' +
         '</a>' +
         '<ul class="sr-secs">' + h.secs.slice(0, MAX_SECTIONS).map(sec => {
+          if (sec.own) return '<li><a class="sr-sec" href="' + html(h.d.u) + '"><span class="sr-snip">' + snippet(sec) + '</span></a></li>';
           const m = sec.ms.find(x => x.index > sec.s.h.length) || sec.ms[0];
           const raw = (sec.s.h + '\n' + sec.s.x).slice(m.index, m.index + m[0].length);
           return '<li><a class="sr-sec" href="' + html(h.d.u + fragment(raw)) + '">' +
             (sec.s.h ? '<span class="sr-h">' + html(sec.s.h) + '</span>' : '') +
             '<span class="sr-snip">' + snippet(sec) + '</span></a></li>';
         }).join('') + '</ul>' +
-        (more > 0 ? '<p class="sr-more">+ ' + more + ' more section' + (more === 1 ? '' : 's') + ' in this chapter</p>' : '');
+        (more > 0 ? '<p class="sr-more">' + t('+ ' + more + ' more section' + (more === 1 ? '' : 's') + ' in this chapter') + '</p>' : '');
       frag.appendChild(li);
     });
     if (n > MAX_DOCS) {
       const li = document.createElement('li');
       li.className = 'sr-more sr-cap';
-      li.textContent = 'Showing the top ' + MAX_DOCS + ' of ' + n + ' chapters — add a word to narrow it down.';
+      li.textContent = t('Showing the top ' + MAX_DOCS + ' of ' + n + ' chapters — add a word to narrow it down.');
       frag.appendChild(li);
     }
     list.appendChild(frag);
@@ -244,9 +279,9 @@
   }
 
   function blurb() {
-    if (!data) return 'Loading the index…';
+    if (!data) return t('Loading the index…');
     const guides = data.repos.filter(r => r.kind !== 'apps').length;
-    return 'Search ' + data.docs.length + ' pages across ' + guides + ' guides and the apps — a word, a phrase, or a "quoted phrase" for exact matches only.';
+    return t('Search ' + data.docs.length + ' pages across ' + guides + ' guides and the apps — a word, a phrase, or a "quoted phrase" for exact matches only.');
   }
 
   function run() {
@@ -255,7 +290,13 @@
     if (q.trim()) url.searchParams.set('q', q.trim()); else url.searchParams.delete('q');
     history.replaceState(history.state, '', url);
     if (!data) return;
-    render(q.trim() ? search(q) : null, q);
+    let res = q.trim() ? search(q) : null;
+    const own = q.trim() ? searchTranslated(q) : [];
+    if (own.length) {
+      const rest = res && res.best === 3 ? res.hits : [], seen = new Set(own.map(h => h.d.u));
+      res = { best: 3, hits: own.concat(rest.filter(h => !seen.has(h.d.u))) };
+    }
+    render(res, q);
   }
 
   function open(q) {
@@ -268,7 +309,7 @@
     input.select();
     status.textContent = blurb();
     load().then(() => run(), () => {
-      status.textContent = 'The search index could not be loaded. It is built when the site deploys — try again shortly.';
+      status.textContent = t('The search index could not be loaded. It is built when the site deploys — try again shortly.');
     });
   }
 

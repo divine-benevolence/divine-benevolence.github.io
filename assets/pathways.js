@@ -48,6 +48,7 @@
    ═══════════════════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
+  const say = s => window.I18N ? window.I18N.t(s) : s;   /* text drawn on the canvas, in the page's language */
 
   const KB = window.KB;
   if (!KB || !KB.tracks || !KB.stops) return;
@@ -682,16 +683,16 @@
       ctx.beginPath(); ctx.moveTo(a0[0], a0[1]); ctx.lineTo(a1[0], a1[1]); ctx.stroke();
       ctx.setLineDash([]);
       ctx.fillStyle = 'rgba(160,175,220,' + (.55 * k).toFixed(3) + ')';
-      ctx.fillText('DEEPER', a1[0], a1[1] - 8);
-      ctx.fillText('FOUNDATIONS', a0[0], a0[1] + 16);
+      ctx.fillText(say('DEEPER'), a1[0], a1[1] - 8);
+      ctx.fillText(say('FOUNDATIONS'), a0[0], a0[1] + 16);
     } else {
       const k = (fl - .8) / .2;
       ctx.fillStyle = 'rgba(160,175,220,' + (.6 * k).toFixed(3) + ')';
-      ctx.fillText('FOUNDATIONS', a0[0], a0[1] + 4);
+      ctx.fillText(say('FOUNDATIONS'), a0[0], a0[1] + 4);
       /* the rim label sits where ring 5 is highest on screen */
       let best = null;
       for (let i = 0; i < 72; i++) { const a = i / 72 * TAU, q = project([Math.cos(a) * 5, y0, Math.sin(a) * 5]); if (!best || q[1] < best[1]) best = q; }
-      ctx.fillText('THE DEEP END', best[0], best[1] - 7);
+      ctx.fillText(say('THE DEEP END'), best[0], best[1] - 7);
     }
 
     const focus = state.track ? trackById[state.track] : null;
@@ -827,8 +828,8 @@
     cands.forEach(c => {
       if (c.pri < 0) return;
       const strong = c.pri >= 9000;
-      const name = c.s.name;
-      const sub = strong || (c.onFocus && focus) ? c.s.guide : (c.start && !focus ? 'start' : '');
+      const name = say(c.s.name), start = !(strong || (c.onFocus && focus));
+      const sub = start ? (c.start && !focus ? say('START') : '') : say(c.s.guide);
       ctx.font = (strong ? '600 14px' : '500 12px') + ' "Space Grotesk", sans-serif';
       const w1 = ctx.measureText(name).width;
       ctx.font = '500 10px "JetBrains Mono", monospace';
@@ -851,7 +852,7 @@
         ctx.font = '500 10px "JetBrains Mono", monospace';
         ctx.strokeText(sub.toUpperCase(), x, y + 9);
         const tr = (focus && c.s.memberships.find(m => m.track === focus) || c.s.memberships[0]).track;
-        ctx.fillStyle = sub === 'start' ? rgba(tr.rgb, a) : 'rgba(163,168,184,' + a + ')';
+        ctx.fillStyle = start ? rgba(tr.rgb, a) : 'rgba(163,168,184,' + a + ')';
         ctx.fillText(sub.toUpperCase(), x, y + 9);
       }
     });

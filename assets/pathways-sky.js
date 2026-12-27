@@ -40,6 +40,7 @@
    ═══════════════════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
+  const say = s => window.I18N ? window.I18N.t(s) : s;   /* text drawn on the canvas, in the page's language */
 
   const TAU = Math.PI * 2, RAD = Math.PI / 180;
 
@@ -1215,7 +1216,7 @@
         placed.push(box);
         const al = a * (anchor === 'center' ? .85 : 1);
         text(nm, x, y, '500 10px "JetBrains Mono", monospace', 'rgba(170,178,200,' + al.toFixed(3) + ')', 'center');
-        text(C.t.name, x, y + 15, '600 13px "Space Grotesk", sans-serif', rgba(C.rgb, al), 'center');
+        text(say(C.t.name), x, y + 15, '600 13px "Space Grotesk", sans-serif', rgba(C.rgb, al), 'center');
       });
 
       /* stop names: on the chosen track, the shared stops of a pair, the hovered one */
@@ -1237,7 +1238,7 @@
         const s = c.s, stop = stops[s.stop];
         const gold = c.pri === 300;
         const num = (c.C.t.stops.indexOf(s.stop) + 1) + '  ';
-        const main = num + stop.name;
+        const main = num + say(stop.name);
         const sub = s.name ? '★ ' + s.name.toUpperCase() : '';
         ctx.font = '500 12px "Space Grotesk", sans-serif';
         const w1 = ctx.measureText(main).width;
@@ -1294,7 +1295,7 @@
         lines = [[hv.C.fig.name + ', ' + hv.C.fig.nick, '600 13px "Space Grotesk", sans-serif', '#fff'], [hv.C.t.name + ' · ' + hv.C.t.stops.length + ' stops', '500 11px "Space Grotesk", sans-serif', rgba(hv.C.rgb, 1)]];
       } else return;
       let w = 0;
-      lines.forEach(l => { ctx.font = l[1]; w = Math.max(w, ctx.measureText(l[0]).width); });
+      lines.forEach(l => { l[0] = say(l[0]); ctx.font = l[1]; w = Math.max(w, ctx.measureText(l[0]).width); });
       const hh = lines.length * 17 + 14;
       let x = ptr.x + 16, y = ptr.y + 16;
       if (x + w + 24 > W) x = ptr.x - w - 34;
