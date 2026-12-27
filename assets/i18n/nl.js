@@ -273,6 +273,10 @@ I18N.add('nl', {
 "Pause": "Pauze",
 "Fly": "Vlieg",
 "in {s1}": "in {s1}",
+"Ni Hao": "Ni Hao",
+"First words in six languages, for the day you land and cannot read a thing": "De eerste woorden in zes talen, voor de dag dat je landt en niets kunt lezen",
+"Ni Hao, first words for your trip": "Ni Hao, de eerste woorden voor je reis",
+"Mandarin, Korean, Japanese, Dutch, German and Punjabi from zero: the writing, the sounds, the phrases and a test, all without internet.": "Mandarijn, Koreaans, Japans, Nederlands, Duits en Punjabi vanaf nul: het schrift, de klanken, de zinnen en een toets, allemaal zonder internet.",
 /* guides: names */
 "Model Optimization": "Model\u00adoptimalisatie",
 "Quantization": "Kwantisatie",

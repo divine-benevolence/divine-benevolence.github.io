@@ -273,6 +273,10 @@ I18N.add('pa', {
 "Pause": "ਰੋਕੋ",
 "Fly": "ਉੱਡੋ",
 "in {s1}": "{s1} ਵਿੱਚੋਂ",
+"Ni Hao": "Ni Hao",
+"First words in six languages, for the day you land and cannot read a thing": "ਛੇ ਭਾਸ਼ਾਵਾਂ ਦੇ ਪਹਿਲੇ ਸ਼ਬਦ, ਉਸ ਦਿਨ ਲਈ ਜਦੋਂ ਤੁਸੀਂ ਪਹੁੰਚੋ ਤੇ ਕੁਝ ਵੀ ਪੜ੍ਹ ਨਾ ਸਕੋ",
+"Ni Hao, first words for your trip": "Ni Hao, ਤੁਹਾਡੇ ਸਫ਼ਰ ਲਈ ਪਹਿਲੇ ਸ਼ਬਦ",
+"Mandarin, Korean, Japanese, Dutch, German and Punjabi from zero: the writing, the sounds, the phrases and a test, all without internet.": "ਮੈਂਡਰਿਨ, ਕੋਰੀਆਈ, ਜਪਾਨੀ, ਡੱਚ, ਜਰਮਨ ਤੇ ਪੰਜਾਬੀ ਮੁੱਢ ਤੋਂ: ਲਿਖਤ, ਆਵਾਜ਼ਾਂ, ਵਾਕ ਤੇ ਇੱਕ ਟੈਸਟ, ਸਭ ਕੁਝ ਇੰਟਰਨੈੱਟ ਤੋਂ ਬਿਨਾਂ।",
 /* guides: names */
 "Model Optimization": "ਮਾਡਲ ਔਪਟੀਮਾਈਜ਼ੇਸ਼ਨ",
 "Quantization": "ਕੁਆਂਟਾਈਜ਼ੇਸ਼ਨ",

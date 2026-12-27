@@ -273,6 +273,10 @@ I18N.add('de', {
 "Pause": "Pause",
 "Fly": "Fliegen",
 "in {s1}": "in {s1}",
+"Ni Hao": "Ni Hao",
+"First words in six languages, for the day you land and cannot read a thing": "Erste Worte in sechs Sprachen, für den Tag, an dem du landest und nichts lesen kannst",
+"Ni Hao, first words for your trip": "Ni Hao, erste Worte für deine Reise",
+"Mandarin, Korean, Japanese, Dutch, German and Punjabi from zero: the writing, the sounds, the phrases and a test, all without internet.": "Mandarin, Koreanisch, Japanisch, Niederländisch, Deutsch und Punjabi von null an: die Schrift, die Laute, die Sätze und ein Test, alles ohne Internet.",
 /* guides: names */
 "Model Optimization": "Modell\u00adoptimierung",
 "Quantization": "Quantisierung",

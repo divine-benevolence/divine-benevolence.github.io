@@ -273,6 +273,10 @@ I18N.add('ja', {
 "Pause": "一時停止",
 "Fly": "飛ぶ",
 "in {s1}": "「{s1}」より",
+"Ni Hao": "Ni Hao",
+"First words in six languages, for the day you land and cannot read a thing": "6 つの言語の最初のことば。着いた日、何も読めないあなたに",
+"Ni Hao, first words for your trip": "Ni Hao、旅のための最初のことば",
+"Mandarin, Korean, Japanese, Dutch, German and Punjabi from zero: the writing, the sounds, the phrases and a test, all without internet.": "中国語、韓国語、日本語、オランダ語、ドイツ語、パンジャブ語をゼロから。文字、音、フレーズ、そしてテストまで、すべてインターネットなしで。",
 /* guides: names */
 "Model Optimization": "モデル\u200b最適化",
 "Quantization": "量子化",

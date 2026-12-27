@@ -273,6 +273,10 @@ I18N.add('ko', {
 "Pause": "일시정지",
 "Fly": "비행",
 "in {s1}": "{s1} 가이드",
+"Ni Hao": "Ni Hao",
+"First words in six languages, for the day you land and cannot read a thing": "여섯 언어의 첫마디, 도착했는데 아무것도 읽을 수 없는 날을 위해",
+"Ni Hao, first words for your trip": "Ni Hao, 여행을 위한 첫마디",
+"Mandarin, Korean, Japanese, Dutch, German and Punjabi from zero: the writing, the sounds, the phrases and a test, all without internet.": "중국어, 한국어, 일본어, 네덜란드어, 독일어, 펀자브어를 처음부터: 글자, 소리, 표현, 시험까지 모두 인터넷 없이.",
 /* guides: names */
 "Model Optimization": "모델 최적화",
 "Quantization": "양자화",
