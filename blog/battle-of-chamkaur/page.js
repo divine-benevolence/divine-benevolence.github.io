@@ -6,7 +6,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 /* the texts may carry [[card-id|a link to a card]], [words](https://…), *italics*, {a word to light up}
    and {{“the Guru's own words”|the verse}} */
-const rich = s => esc(s).replace(/\{\{(.+?)\|(.+?)\}\}/g, '<span class="his">$1</span> <span class="vn">Zafarnama $2</span>').replace(/\{([^}]+)\}/g, '<b class="hl">$1</b>').replace(/\[\[([\w-]+)\|([^\]]+)\]\]/g, '<a href="#$1">$2</a>').replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>').replace(/\*([^*]+)\*/g, '<i>$1</i>');
+const rich = s => esc(s).replace(/ Ji\b/g, '\u00a0Ji').replace(/\{\{(.+?)\|(.+?)\}\}/g, '<span class="his">$1</span> <span class="vn">Zafarnama $2</span>').replace(/\{([^}]+)\}/g, '<b class="hl">$1</b>').replace(/\[\[([\w-]+)\|([^\]]+)\]\]/g, '<a href="#$1">$2</a>').replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>').replace(/\*([^*]+)\*/g, '<i>$1</i>');
 const paras = a => [].concat(a).map(p => `<p>${rich(p)}</p>`).join('');
 const TAU = Math.PI * 2;
 
@@ -236,7 +236,7 @@ const REC = {
   1: '<svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 31V19" stroke="#2E7D4F" stroke-width="2.4" stroke-linecap="round"/><path d="M17 21C11.500 18 12 9 17 4C22 9 22.500 18 17 21Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M17 21C13.500 19.500 12.500 16.500 12.700 14M17 21C20.500 19.500 21.500 16.500 21.300 14" fill="none" stroke="#2E7D4F" stroke-width="2.2" stroke-linecap="round"/></svg>'
 };
 
-const ROWS = [['parents', 'Parents'], ['line', 'Lineage'], ['kin', 'Family'], ['born', 'Born'], ['died', 'Died'], ['age', 'Age']];
+const ROWS = [['parents', 'Parents'], ['line', 'Lineage'], ['kin', 'Family'], ['born', 'Born'], ['died', 'Martyred'], ['age', 'Age']];
 const fell = m => /1705/.test(m.died);
 const cell = v => v ? `<dd>${rich(v)}</dd>` : '<dd class="no">Not recorded</dd>';
 $('cards').innerHTML = D.men.map(m => {
@@ -245,7 +245,7 @@ $('cards').innerHTML = D.men.map(m => {
     `<div class="sq"><div class="fl"></div><div class="hem"></div><div class="face">${m.img ? `<img src="${esc(m.img.src)}" alt="${esc(m.img.alt)}" loading="lazy" width="156" height="156">` : `<span lang="pa" aria-hidden="true">${esc(m.ini)}</span>`}</div>` +
     `<span class="role">${esc(m.role)}</span>${m.img ? `<span class="pic">${rich(m.img.credit)}</span>` : ''}</div>` +
     `<h3 id="n-${m.id}">${esc(m.n)}</h3><p class="pa" lang="pa">${esc(m.pa)}</p><p class="did">${rich(m.did)}</p>` +
-    ROWS.map(([k, t]) => `<dl class="row"><dt>${t}</dt>${cell(m[k])}</dl>`).join('') +
+    ROWS.map(([k, t]) => `<dl class="row"><dt>${k === 'died' && m.past || t}</dt>${cell(m[k])}</dl>`).join('') +
     `<div class="foot">${REC[m.rec]}<span><b>${esc(D.record[m.rec])}.</b> ${rich(m.from)}${/[.!?]$/.test(m.from) ? '' : '.'} ${m.roll ? 'No. ' + m.roll + ' on the roll.' : fell(m) ? 'Not on the roll.' : ''}</span></div></article>`;
 }).join('');
 const cards = [...document.querySelectorAll('.w')];
