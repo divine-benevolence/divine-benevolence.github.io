@@ -1537,7 +1537,7 @@ html.is-arriving main, html.is-arriving .topbar, html.is-arriving footer.wrap { 
 .blog-empty button:hover, .blog-more:hover { background: var(--text); color: var(--bg); }
 
 @media (max-width: 900px) {
-  .blog-layout { grid-template-columns: 1fr; gap: 18px; }
+  .blog-layout { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   /* the rail turns into one scrolling row of chips */
   .blog-rail { position: static; }
   .rail-h { display: none; }
@@ -1849,7 +1849,7 @@ html:lang(ja) :is(.hero-sub, .card-desc, .dyk-text) { word-break: auto-phrase; }
 .card-badge { white-space: nowrap; }
 /* the guides themselves are still in English, and a reader of another language is told so */
 html[lang="en"] .panel-english { display: none; }
-.panel-english { margin-top: 6px; font-size: 14px; color: var(--text-2); }
+.panel-english { margin: 6px 0 16px; font-size: 14px; color: var(--text-2); }
 
 /* ══════════════════════════════════════ narrow screens ══════════════ */
 
@@ -1869,10 +1869,12 @@ html[lang="en"] .panel-english { display: none; }
                   padding-right: max(20px, env(safe-area-inset-right)); }
   .topbar-links { gap: 14px; }
   .topbar-links a { font-size: 13px; }
-  /* The link group wraps to its own line here; stretch it so the palette
-     button stays pinned to the right edge instead of trailing the links. */
-  .topbar-right { width: 100%; }
-  .topbar-links + .topbar-tools { margin-left: auto; }   /* the buttons stay together, even on a third line at 320px */
+  /* Two rows here: the name with the buttons at the right edge, then the links. */
+  .topbar-right { display: contents; }
+  .topbar-tools { margin-left: auto; gap: 8px; }
+  .topbar-links { order: 1; width: 100%; }
+  .topbar-inner { column-gap: 10px; }
+  .brand-intro .topbar-right > * { animation: brand-fade 500ms linear 620ms both; }
   .hero-sub { font-size: 17px; }
   .section-gap { height: 56px; }
   .about { margin: 52px 0; }
@@ -1888,6 +1890,10 @@ html[lang="en"] .panel-english { display: none; }
   .topbar-links { gap: 12px; }
   .topbar-links a { font-size: 12px; }
   .pf-k { width: 58px; }
+  .lang-btn { padding: 0 10px; }
+  .lang-btn svg { display: none; }        /* the language's own name says it */
+  html:is(:lang(zh), :lang(ko), :lang(pa)) .hero-title { font-size: 14vw; }
+  html:lang(ja) .hero-title { font-size: 10.5vw; }
   .seg label { padding: 6px 8px; }
 }
 
@@ -4338,14 +4344,14 @@ fetch('assets/latest.json').then(r => r.ok ? r.json() : {}).then(latest => {
    its text contrast (the text has moved).
    ═══════════════════════════════════════════════════════════════════════ */
 const fitTitles = (function () {
-  const SIZE = { max: 36, floor: 27, maxNarrow: 32, floorNarrow: 25, signRoom: 28 };
+  const SIZE = { max: 36, floor: 27, maxNarrow: 32, floorNarrow: 25, signRoom: 12 };   /* signRoom: up to the symbols in the corner */
   const narrow = window.matchMedia('(max-width: 600px)');
 
   /* Widths per pixel of font size: the title's longest word, and the whole
      title on one line. */
   function measure(title) {
     const probe = document.createElement('span');
-    probe.style.cssText = 'position:absolute;left:0;top:0;visibility:hidden;white-space:nowrap;font-size:100px;line-height:1';
+    probe.style.cssText = 'position:absolute;left:0;top:0;visibility:hidden;white-space:nowrap;font-size:100px;line-height:1;writing-mode:horizontal-tb';   /* also when the title stands on its side */
     title.appendChild(probe);
     const width = s => { probe.textContent = s; return probe.getBoundingClientRect().width / 100; };
     /* in the language on screen, whose dictionary may allow breaks inside a word:

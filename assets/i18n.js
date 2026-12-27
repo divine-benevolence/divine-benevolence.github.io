@@ -87,7 +87,7 @@
   }
   function work(d, l, s) {
     if (!/\p{L}/u.test(s)) return null;
-    let m = /^([·▶←★+\s]*)([\s\S]*?)([\s↗→]*)$/.exec(s);
+    let m = /^([·▶←★+\s]*)([\s\S]*?)([\s↗→·]*)$/.exec(s);
     if (m[1] || m[3]) { const r = look(d, l, m[2]); return r === null ? null : m[1] + r + m[3]; }
     if (s.includes(' · ')) {
       const parts = s.split(' · '), to = parts.map(p => look(d, l, p));
@@ -95,7 +95,7 @@
     }
     m = /^([A-Z][a-z]+)(?: (\d{4}))?$/.exec(s);
     const mon = m ? MONTHS.indexOf(m[1]) : -1;
-    if (mon > -1) return date(l, new Date(+m[2] || 2000, mon, 1), m[2] ? { month: 'long', year: 'numeric' } : { month: 'long' });
+    if (mon > -1) return date(l, new Date(+m[2] || 2000, mon, 1), m[2] ? { month: 'long', year: 'numeric' } : { month: l === 'zh' ? 'short' : 'long' });   /* 12月, not 十二月 */
     for (const p of d.patterns) {
       const hit = p.re.exec(s);
       if (!hit) continue;
@@ -220,7 +220,7 @@
       root.style.setProperty('--i18n-r', Math.ceil(Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))) + 'px');
       root.classList.add('i18n-swap');
       const v = D.startViewTransition(() => use(l));
-      const done = () => root.classList.remove('i18n-swap');
+      const done = () => { if (mine === turn) root.classList.remove('i18n-swap'); };
       v.finished.then(done, done);
       return v.updateCallbackDone;
     });
