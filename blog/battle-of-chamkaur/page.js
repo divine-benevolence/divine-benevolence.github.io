@@ -254,16 +254,15 @@ const cell = v => v ? `<dd>${rich(v)}</dd>` : `<dd class="no">${txt('Not recorde
 /* everything below the flower; in Punjabi the name needs no second line */
 const own = m => I.lang === 'pa' ? m.pa : T(m.n);
 const about = m => `<h3 id="n-${m.id}">${esc(own(m))}</h3><p class="pa" lang="pa">${I.lang === 'pa' ? '' : esc(m.pa)}</p><p class="did">${rich(m.did)}</p>` +
-  ROWS.map(([k, t]) => `<dl class="row"><dt>${txt(k === 'died' && m.past || t)}</dt>${cell(m[k])}</dl>`).join('') +
+  ROWS.map(([k, t]) => `<dl class="row${k === 'age' && m.young ? ' young' : ''}"><dt>${txt(k === 'died' && m.past || t)}</dt>${cell(m[k])}</dl>`).join('') +
   `<div class="foot">${REC[m.rec]}<span><b>${txt(D.record[m.rec] + '.')}</b> ${rich(m.from + (/[.!?]$/.test(m.from) ? '' : '.'))} ${m.roll ? txt(`No. ${m.roll} on the roll.`) : fell(m) ? txt('Not on the roll.') : ''}</span></div>`;
+document.body.insertAdjacentHTML('beforeend', `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${Object.entries(window.WEAPONS).map(([k, g]) => `<g id="arm-${k}">${g}</g>`).join('')}</defs></svg>`);
 $('cards').innerHTML = D.men.map(m => `<article class="w" id="${m.id}" data-fam="${m.fam}" aria-labelledby="n-${m.id}">` +
-  `<div class="sq"><div class="fl"></div><div class="hem"></div><div class="face">${m.img ? `<img src="${esc(m.img.src)}" alt="${txt(m.img.alt)}" loading="lazy" width="156" height="156">` : `<span lang="pa" aria-hidden="true">${esc(m.ini)}</span>`}</div>` +
-  `<span class="role">${txt(m.role)}</span>${m.img ? `<span class="pic">${rich(m.img.credit)}</span>` : ''}</div>${about(m)}</article>`).join('');
+  `<div class="sq"><div class="fl"></div><div class="hem"></div><svg class="face" viewBox="-54 -54 108 108" aria-hidden="true"><use href="#arm-${m.arm}"/></svg>` +
+  `<span class="role">${txt(m.role)}</span><span class="arm">${txt(D.arms[m.arm])}</span></div>${about(m)}</article>`).join('');
 const cards = [...document.querySelectorAll('.w')];
-/* a picture that does not load leaves the letter in its place */
-document.querySelectorAll('.face img').forEach(i => i.addEventListener('error', () => { const m = D.men.find(q => q.id === i.closest('.w').id), s = document.createElement('span'); s.lang = 'pa'; s.setAttribute('aria-hidden', 'true'); s.textContent = m.ini; i.closest('.sq').querySelector('.pic').remove(); i.replaceWith(s); }));
 function reword() {
-  cards.forEach((c, k) => { const m = D.men[k], q = s => c.querySelector(s); after(q('.sq'), about(m)); q('.role').textContent = T(m.role); if (q('.pic')) q('.pic').innerHTML = rich(m.img.credit); if (q('.face img')) q('.face img').alt = T(m.img.alt); });
+  cards.forEach((c, k) => { const m = D.men[k], q = s => c.querySelector(s); after(q('.sq'), about(m)); q('.role').textContent = T(m.role); q('.arm').textContent = T(D.arms[m.arm]); });
 }
 
 /* sewn when they come near, unpicked when they are far away: canvases are heavy on a phone */
