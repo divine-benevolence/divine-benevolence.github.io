@@ -190,15 +190,16 @@ grep -o "https://divine-benevolence.github.io/quantization/[a-z0-9_]*" index.htm
 
 Anything that isn't `200` is either a wrong slug or a chapter that should be `u: null`.
 
-### Step 7 — keep `README.md` in step
+### Step 7 — leave the chapter list out of `README.md`
 
-The repo README mirrors the same index as a `<details>` block. Add or update the matching section
-so GitHub and the Pages site don't drift apart.
+The README sends readers to the site and explains how it is built. It lists no guides or chapters, so a
+promotion does not touch it. Edit it only if a track is added, renamed or removed: its table of goals
+links to every entry of `tracks`.
 
 ### Step 8 — ship
 
 ```bash
-git add index.html README.md
+git add index.html
 git commit -m "promote quantization from WIP to live knowledge base"
 git push -u origin promote-<repo>
 ```
@@ -275,7 +276,7 @@ a README stub, `status: 'live'` with a full `groups` array if it shipped complet
 
 The Apps section sits below In Progress and is driven by its own small array, `apps`, next to
 `repos`. An app with `stage: 'dev'` renders as an inert dashed card marked "Coming soon". When one
-ships, give it a `url` and render it as a link; keep the README's `## Apps` list in step.
+ships, give it a `url` and render it as a link.
 
 ---
 
