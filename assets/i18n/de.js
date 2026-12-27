@@ -279,9 +279,9 @@ I18N.add('de', {
 "Fly": "Fliegen",
 "in {s1}": "in {s1}",
 "Ni Hao": "Ni Hao",
-"First words in six languages, for the day you land and cannot read a thing": "Erste Worte in sechs Sprachen, für den Tag, an dem du landest und nichts lesen kannst",
+"First words in nine languages, for the day you land and cannot read a thing": "Erste Worte in neun Sprachen, für den Tag, an dem du landest und nichts lesen kannst",
 "Ni Hao, first words for your trip": "Ni Hao, erste Worte für deine Reise",
-"Mandarin, Korean, Japanese, Dutch, German and Punjabi from zero: the writing, the sounds, the phrases and a test, all without internet.": "Mandarin, Koreanisch, Japanisch, Niederländisch, Deutsch und Punjabi von null an: die Schrift, die Laute, die Sätze und ein Test, alles ohne Internet.",
+"Mandarin, Cantonese, Korean, Japanese, Vietnamese, Spanish, Dutch, German and Punjabi from zero: the writing, the sounds, the phrases and a test, all without internet.": "Mandarin, Kantonesisch, Koreanisch, Japanisch, Vietnamesisch, Spanisch, Niederländisch, Deutsch und Punjabi von null an: die Schrift, die Laute, die Sätze und ein Test, alles ohne Internet.",
 "Ten ways to stay awake": "Zehn Arten, wach zu bleiben",
 "The app that keeps your screen on now has ten patterns, from falling snow to a slow lava lamp, each in dark and light. All of them keep moving and even out their light, to spare the screen from burn-in.": "Die App, die deinen Bildschirm wach hält, hat jetzt zehn Muster, von fallendem Schnee bis zur trägen Lavalampe, jedes in Dunkel und Hell. Alle bleiben in Bewegung und verteilen ihr Licht gleichmäßig, um den Bildschirm vor dem Einbrennen zu schützen.",
 /* guides: names */

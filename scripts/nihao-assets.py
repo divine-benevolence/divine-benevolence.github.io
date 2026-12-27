@@ -5,7 +5,7 @@ Usage: python3 scripts/nihao-assets.py <sources>
 Needs fonttools and brotli, and node. <sources> holds
   hanzi-writer-data/   npm pack hanzi-writer-data, unpacked           (Arphic Public License)
   kanjivg/             github.com/KanjiVG/kanjivg                     (CC BY-SA 3.0)
-  fonts/               SpaceGrotesk, NotoSansSC, NotoSansJP, NotoSansKR and NotoSansGurmukhi .ttf,
+  fonts/               SpaceGrotesk, NotoSansSC, NotoSansHK, NotoSansJP, NotoSansKR and NotoSansGurmukhi .ttf,
                        the variable fonts from github.com/google/fonts (OFL)
 Run it again after adding characters to a language file: the fonts hold only the
 characters that the lessons use."""
@@ -27,17 +27,18 @@ def written(lang):
 
 def save(name, note, data):
     body = ',\n'.join(f'  {json.dumps(k, ensure_ascii=False)}: {json.dumps(v, ensure_ascii=False, separators=(",", ":"))}' for k, v in data.items())
-    (APP / 'data' / name).write_text(f'/* {note}\n   Written by scripts/nihao-assets.py. */\n(window.NIHAO_STROKES = window.NIHAO_STROKES || {{}}).{name[8:10]} = {{\n{body}\n}};\n')
+    (APP / 'data' / name).write_text(f'/* {note}\n   Written by scripts/nihao-assets.py. */\n(window.NIHAO_STROKES = window.NIHAO_STROKES || {{}}).{name[8:-3]} = {{\n{body}\n}};\n')
     print(name, len(data), 'characters')
 
 (APP / 'data').mkdir(exist_ok=True); (APP / 'fonts').mkdir(exist_ok=True)
 
-# Chinese: an outline for every stroke, and the line the pen takes through it (1024 units, y upwards from -124)
-zh = {}
-for c in written('zh'):
-    d = json.loads((SRC / 'hanzi-writer-data' / f'{c}.json').read_text())
-    zh[c] = {'o': d['strokes'], 'm': ['M' + 'L'.join(f'{x} {y}' for x, y in m) for m in d['medians']]}
-save('strokes-zh.js', 'Stroke order from Make Me a Hanzi, through hanzi-writer-data. Copyright Arphic Technology, licensed under ARPHICPL.TXT beside this file.', zh)
+# Mandarin and Cantonese: an outline for every stroke, and the line the pen takes through it (1024 units, y upwards from -124)
+for lang in ('zh', 'yue'):
+    zh = {}
+    for c in written(lang):
+        d = json.loads((SRC / 'hanzi-writer-data' / f'{c}.json').read_text())
+        zh[c] = {'o': d['strokes'], 'm': ['M' + 'L'.join(f'{x} {y}' for x, y in m) for m in d['medians']]}
+    save(f'strokes-{lang}.js', 'Stroke order from Make Me a Hanzi, through hanzi-writer-data. Copyright Arphic Technology, licensed under ARPHICPL.TXT beside this file.', zh)
 
 # Japanese: the pen line only (109 units)
 ja = {c: re.findall(r'<path[^>]*? d="([^"]+)"', (SRC / 'kanjivg' / 'kanji' / f'{ord(c):05x}.svg').read_text()) for c in written('ja')}
@@ -54,8 +55,9 @@ def shrink(src, out, text='', ranges=(), wght=None):
 
 chars = lambda l: ''.join(sorted({c for c in (APP / 'lang' / f'{l}.js').read_text() if ord(c) > 0x2E7F or 0x1100 <= ord(c) < 0x1200}))
 blocks = ''.join(chr(0xAC00 + (a * 21 + b) * 28 + c) for a in (0, 2, 3, 5, 6, 7, 9, 11, 12, 18) for b in (0, 4, 8, 13, 18, 20) for c in (0, 1, 4, 8, 16, 17, 21))
-shrink('SpaceGrotesk.ttf', 'space-grotesk.woff2', ranges=[(0x20, 0x17F), (0x1CD, 0x1DC), (0x1E00, 0x1EFF), (0x2010, 0x2026), (0x2190, 0x2193)])
+shrink('SpaceGrotesk.ttf', 'space-grotesk.woff2', ranges=[(0x20, 0x17F), (0x1A0, 0x1A1), (0x1AF, 0x1B0), (0x1CD, 0x1DC), (0x1E00, 0x1EFF), (0x2010, 0x2026), (0x2190, 0x2193)])
 shrink('NotoSansSC.ttf', 'zh.woff2', chars('zh'), wght=500)
+shrink('NotoSansHK.ttf', 'yue.woff2', chars('yue'), wght=500)
 shrink('NotoSansJP.ttf', 'ja.woff2', chars('ja'), wght=500)
 shrink('NotoSansKR.ttf', 'ko.woff2', chars('ko') + blocks, wght=500)
 shrink('NotoSansGurmukhi.ttf', 'pa.woff2', ranges=[(0x0A00, 0x0A7F), (0x200C, 0x200D), (0x25CC, 0x25CC), (0x20, 0x7E)], wght=500)

@@ -2,7 +2,7 @@
   "id": "/nihao/",
   "name": "Ni Hao: first words for your trip",
   "short_name": "Ni Hao",
-  "description": "First steps in six languages for travellers. Works without internet.",
+  "description": "First steps in nine languages for travellers. Works without internet.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
