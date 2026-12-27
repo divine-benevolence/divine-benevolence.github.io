@@ -65,6 +65,8 @@
       document.documentElement.classList.add('brand-intro');
   } catch (e) { /* no-op */ }
 </script>
+<!-- Languages: the saved one is applied before first paint too (assets/i18n.js). -->
+<script src="assets/i18n.js?v=1"></script>
 
 <!-- Tab icon: the bare signature mark on a transparent ground. A disc would
      leave the square's four corners transparent, which browsers paint white —
@@ -91,7 +93,7 @@
                         font-size to match Dancing Script's optical weight.
        'Caveat'       — looser, more handwritten, reads younger.
      Always keep `cursive` as the terminal fallback. */
-  --font-script: 'Dancing Script', cursive;
+  --font-script: 'Dancing Script', var(--font-script-local, cursive), cursive;   /* the second one: see LANGUAGES, below */
   --font-sans:   'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono:   'JetBrains Mono', 'SF Mono', ui-monospace, monospace;
 
@@ -1818,6 +1820,37 @@ html[data-theme="dark"] .swatches label { background: var(--acc-d); }
 }
 .flip[aria-checked="true"]::after { transform: translateX(18px); }
 
+/* ══════════════════════════════════════ languages ═══════════════════
+   The language button and what a script other than Latin needs. The menu
+   itself is styled in assets/lang-menu.js, the text is assets/i18n.js.
+   Han, kana, Hangul and Gurmukhi come from the reader's own system fonts; only the
+   few letters of the headline are fetched, in a hand of their own. */
+.topbar-tools { display: flex; align-items: center; gap: 10px; }
+.lang-btn { display: inline-flex; align-items: center; gap: 6px; width: auto; padding: 0 12px 0 9px; border-radius: 999px; font: 500 13px/1 var(--font-sans); white-space: nowrap; }
+
+html:lang(zh) { --font-sans: 'Space Grotesk', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', 'Noto Sans CJK SC', sans-serif; --font-mono: 'JetBrains Mono', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', 'Noto Sans CJK SC', monospace; }
+html:lang(ja) { --font-sans: 'Space Grotesk', 'Hiragino Sans', 'Yu Gothic UI', 'Meiryo', 'Noto Sans JP', 'Noto Sans CJK JP', sans-serif; --font-mono: 'JetBrains Mono', 'Hiragino Sans', 'Yu Gothic UI', 'Meiryo', 'Noto Sans JP', 'Noto Sans CJK JP', monospace; }
+html:lang(ko) { --font-sans: 'Space Grotesk', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', 'Noto Sans CJK KR', sans-serif; --font-mono: 'JetBrains Mono', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', 'Noto Sans CJK KR', monospace; }
+html:lang(pa) { --font-sans: 'Space Grotesk', 'Gurmukhi Sangam MN', 'Nirmala UI', 'Raavi', 'Noto Sans Gurmukhi', sans-serif; --font-mono: 'JetBrains Mono', 'Gurmukhi Sangam MN', 'Nirmala UI', 'Raavi', 'Noto Sans Gurmukhi', monospace; }
+html:lang(ko) body { word-break: keep-all; overflow-wrap: break-word; }
+html:lang(ja) body { line-break: strict; }
+/* a title breaks only where its dictionary allows it (a zero-width space there) */
+html:is(:lang(zh), :lang(ja)) .card-title { word-break: keep-all; line-height: 1.2; }
+html:is(:lang(zh), :lang(ja), :lang(ko), :lang(pa)) .hero-title { line-height: 1.2; font-size: clamp(54px, 10vw, 124px); }
+html:is(:lang(zh), :lang(ja), :lang(ko)) :is(.pf-k, .group-label, .panel-paths-label, .ch-planned-mark, .rail-h, .dir-h) { letter-spacing: .02em; }
+/* Gurmukhi hangs from one unbroken line, which letter-spacing would cut */
+html:lang(pa) * { letter-spacing: 0 !important; }
+html:lang(pa) :is(.card-title, .section-title) { line-height: 1.3; }
+/* these scripts have no italic: a browser would only slant them */
+html:is(:lang(zh), :lang(ja), :lang(ko), :lang(pa)) * { font-style: normal !important; }
+html:not([lang="en"]) .hero-sub { text-wrap: balance; }
+html:not([lang="en"]) :is(.card-desc, .dyk-text) { text-wrap: pretty; }
+html:lang(ja) :is(.hero-sub, .card-desc, .dyk-text) { word-break: auto-phrase; }
+.card-badge { white-space: nowrap; }
+/* the guides themselves are still in English, and a reader of another language is told so */
+html[lang="en"] .panel-english { display: none; }
+.panel-english { margin-top: 6px; font-size: 14px; color: var(--text-2); }
+
 /* ══════════════════════════════════════ narrow screens ══════════════ */
 
 /* ── tablet ── iPad portrait lands on the 2-column grid above; just tighten
@@ -1839,7 +1872,7 @@ html[data-theme="dark"] .swatches label { background: var(--acc-d); }
   /* The link group wraps to its own line here; stretch it so the palette
      button stays pinned to the right edge instead of trailing the links. */
   .topbar-right { width: 100%; }
-  .topbar-links + .prefs-btn { margin-left: auto; }   /* search and palette stay together, even on a third line at 320px */
+  .topbar-links + .topbar-tools { margin-left: auto; }   /* the buttons stay together, even on a third line at 320px */
   .hero-sub { font-size: 17px; }
   .section-gap { height: 56px; }
   .about { margin: 52px 0; }
@@ -1907,11 +1940,19 @@ html[data-theme="dark"] .swatches label { background: var(--acc-d); }
         <a href="https://huggingface.co/karamjotsingh" target="_blank" rel="noopener">HuggingFace ↗</a>
         <a href="https://www.linkedin.com/in/karamjotsinghmalik/" target="_blank" rel="noopener">LinkedIn ↗</a>
       </nav>
+      <div class="topbar-tools">
       <button class="prefs-btn" type="button" title="Search every chapter (/)" data-search-open
               aria-haspopup="dialog" aria-controls="search">
         <span class="sr-only">Search every chapter</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
              stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.4-4.4"/></svg>
+      </button>
+      <button class="prefs-btn lang-btn" type="button" title="Language" data-lang-open
+              aria-haspopup="menu" aria-expanded="false">
+        <span class="sr-only">Language</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.500H14M8.500 3V5.500M11.500 5.500C10.500 9.500 7.500 13 3.500 15M5.500 8.500C6.700 11 9 13.300 12 14.500M11.500 21 16.500 10 21.500 21M13.200 17.500H19.800"/></svg>
+        <span class="lang-now" translate="no">EN</span>
       </button>
       <button class="prefs-btn" id="prefs-open" type="button" title="Appearance"
               aria-haspopup="dialog" aria-expanded="false" aria-controls="prefs">
@@ -1920,6 +1961,7 @@ html[data-theme="dark"] .swatches label { background: var(--acc-d); }
              stroke-linecap="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".6"/><circle cx="17.5" cy="10.5" r=".6"/><circle cx="8.5" cy="7.5" r=".6"/><circle cx="6.5" cy="12.5" r=".6"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.83-.44-1.12-.29-.29-.44-.65-.44-1.12a1.64 1.64 0 0 1 1.67-1.67h2c3.05 0 5.55-2.5 5.55-5.55C21.97 6.01 17.46 2 12 2z"/>
         </svg>
       </button>
+      </div>
       <div class="prefs" id="prefs" role="dialog" aria-label="Appearance" hidden>
         <div class="pf-row">
           <span class="pf-k" id="pf-theme">Theme</span>
@@ -4306,8 +4348,11 @@ const fitTitles = (function () {
     probe.style.cssText = 'position:absolute;left:0;top:0;visibility:hidden;white-space:nowrap;font-size:100px;line-height:1';
     title.appendChild(probe);
     const width = s => { probe.textContent = s; return probe.getBoundingClientRect().width / 100; };
-    const word = Math.max(...title.dataset.text.split(/\s+/).map(width));
-    const whole = width(title.dataset.text);
+    /* in the language on screen, whose dictionary may allow breaks inside a word:
+       a soft hyphen (which then shows) or a zero-width space */
+    const text = I18N.raw(title.dataset.text);
+    const word = Math.max(...text.replace(/\u00AD/g, '-\u200B').split(/[\s\u200B]+/).map(width));
+    const whole = width(text);
     probe.remove();
     return { word, whole };
   }
@@ -4315,6 +4360,7 @@ const fitTitles = (function () {
   const px = (el, prop) => parseFloat(getComputedStyle(el)[prop]) || 0;
 
   function fit(remeasure) {
+    I18N.flush();              /* the titles as they will be read */
     const max = narrow.matches ? SIZE.maxNarrow : SIZE.max;
     const floor = narrow.matches ? SIZE.floorNarrow : SIZE.floor;
     const items = Array.from(gridLive.querySelectorAll(':scope > .card')).map(card => {
@@ -4621,7 +4667,12 @@ const SHELF_NAMES = { all: 'All', technical: 'Technical', leisure: 'Leisure' };
 const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const fmtDate = d => new Date(d + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 const fold = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’'‘]/g, '');
-posts.forEach(p => { p.hay = fold([p.title, p.blurb, p.keys, p.shelf, fmtDate(p.date), MONTH_NAMES[+p.date.slice(5, 7) - 1]].join(' ')); });
+/* searchable in English and in the language on screen */
+const buildHay = () => posts.forEach(p => {
+  const say = [p.title, p.blurb, SHELF_NAMES[p.shelf], MONTH_NAMES[+p.date.slice(5, 7) - 1]];
+  p.hay = fold([...say, ...say.map(I18N.t), p.keys, fmtDate(p.date)].join(' '));
+});
+buildHay();
 
 const gridBlog = document.getElementById('grid-blog');
 const qInput = document.getElementById('blog-q');
@@ -4830,6 +4881,8 @@ function buildPanel(r) {
       .filter(x => stops[x.sid] && stops[x.sid].repo === r.id) }))
     .filter(x => x.at.length);
   if (r.scope) inner.appendChild(el('p', 'panel-scope', 'This interactive book covers ' + r.scope + '.'));
+
+  inner.appendChild(el('p', 'panel-english', 'The guide itself is in English for now.'));
 
   if (onTracks.length) {
     const row = el('div', 'panel-paths');
@@ -5044,6 +5097,13 @@ function openFromHash() {
 }
 window.addEventListener('hashchange', openFromHash);
 openFromHash();
+
+/* ── a new language: titles have other widths, the blog other words to find ── */
+document.addEventListener('i18n:change', () => {
+  fitTitles(true);
+  buildHay();
+  renderBlog();
+});
 
 /* ── hero entrance: once, on load, never on scroll ── */
 requestAnimationFrame(() => {
@@ -5309,7 +5369,8 @@ const arrival = (() => {
 </script>
 <script src="assets/card-art.js?v=6" defer></script>
 <script src="assets/facts.js?v=4" defer></script>
-<script src="assets/search.js?v=2" defer></script>
+<script src="assets/search.js?v=3" defer></script>
+<script src="assets/lang-menu.js?v=1" defer></script>
 <script src="assets/warmth.js" defer></script>
 <script src="assets/footbar.js" defer></script>
 </body>
