@@ -567,7 +567,7 @@ I18N.add('zh', {
 "A watchlist and notes that never leave your computer": "自选股与笔记，永不离开你的电脑",
 /* blog and news */
 "The Battle of Chamkaur": "查姆考尔之战",
-"Forty Sikhs held a mud house for a day against an army that had come for the Guru: the day hour by hour, and a card for every warrior whose name we have": "四十名锡克教徒守着一座土屋，整整一天抵挡前来捉拿古鲁的大军：逐时讲述那一天，并为每一位留下姓名的战士制作一张卡片",
+"Forty Sikhs held a mud house for a day against an army of a million that had come for the Guru: the day hour by hour, and a card for every warrior whose name we have": "四十名锡克教徒守着一座土屋，整整一天抵挡前来捉拿古鲁的百万大军：逐时讲述那一天，并为每一位留下姓名的战士制作一张卡片",
 "Forty Sikhs, one mud house, one winter’s day: the battle hour by hour, and who each warrior was, with parents, lineage and dates wherever a source gives them.": "四十名锡克教徒，一座土屋，一个冬日：逐时讲述这场战斗，并介绍每一位战士是谁；凡有史料可考，均注明父母、家世与生卒日期。",
 "Superpowers: How To": "超能力使用说明",
 "A safety card for nineteen things AI models have learned to do, from reading postcodes to Skydive: what goes in, what comes out, and the tensor shapes in between, in figures you can play with": "一张安全须知卡，讲述 AI 模型学会的十九件事，从识别邮政编码到 Skydive：输入什么、输出什么，以及中间的张量形状，配有可以动手玩的图",
