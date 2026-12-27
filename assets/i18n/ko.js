@@ -277,6 +277,8 @@ I18N.add('ko', {
 "First words in six languages, for the day you land and cannot read a thing": "여섯 언어의 첫마디, 도착했는데 아무것도 읽을 수 없는 날을 위해",
 "Ni Hao, first words for your trip": "Ni Hao, 여행을 위한 첫마디",
 "Mandarin, Korean, Japanese, Dutch, German and Punjabi from zero: the writing, the sounds, the phrases and a test, all without internet.": "중국어, 한국어, 일본어, 네덜란드어, 독일어, 펀자브어를 처음부터: 글자, 소리, 표현, 시험까지 모두 인터넷 없이.",
+"Ten ways to stay awake": "깨어 있는 열 가지 방법",
+"The app that keeps your screen on now has ten patterns, from falling snow to a slow lava lamp, each in dark and light. All of them keep moving and even out their light, to spare the screen from burn-in.": "화면을 켜 두는 앱에 이제 내리는 눈부터 느릿한 라바 램프까지 열 가지 패턴이 있고, 저마다 어두운 버전과 밝은 버전이 있다. 모두 계속 움직이며 빛을 고르게 나누어 화면을 번인에서 지켜 준다.",
 /* guides: names */
 "Model Optimization": "모델 최적화",
 "Quantization": "양자화",

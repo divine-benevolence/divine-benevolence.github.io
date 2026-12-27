@@ -277,6 +277,8 @@ I18N.add('zh', {
 "First words in six languages, for the day you land and cannot read a thing": "六种语言的第一句话，留给你落地后一个字也看不懂的那天",
 "Ni Hao, first words for your trip": "Ni Hao，旅途中的第一句话",
 "Mandarin, Korean, Japanese, Dutch, German and Punjabi from zero: the writing, the sounds, the phrases and a test, all without internet.": "从零开始学普通话、韩语、日语、荷兰语、德语和旁遮普语：文字、发音、常用句，还有一次测验，全程无需联网。",
+"Ten ways to stay awake": "保持清醒的十种方式",
+"The app that keeps your screen on now has ten patterns, from falling snow to a slow lava lamp, each in dark and light. All of them keep moving and even out their light, to spare the screen from burn-in.": "让屏幕保持常亮的应用现在有十种图案，从飘落的雪花到缓缓流动的熔岩灯，每种都有深色和浅色版本。所有图案都不停移动，并让光线分布均匀，以免屏幕烧屏。",
 /* guides: names */
 "Model Optimization": "模型\u200b优化",
 "Quantization": "量化",
