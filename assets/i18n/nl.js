@@ -567,7 +567,7 @@ I18N.add('nl', {
 "A watchlist and notes that never leave your computer": "Een volglijst en notities die je computer nooit verlaten",
 /* blog and news */
 "The Battle of Chamkaur": "De slag bij Chamkaur",
-"Forty Sikhs held a mud house for a day against an army of a million that had come for the Guru: the day hour by hour, and a card for every warrior whose name we have": "Veertig sikhs hielden een dag lang stand in een lemen huis tegen een leger van een miljoen man dat voor de goeroe kwam: de dag van uur tot uur, en een kaart voor elke strijder van wie we de naam kennen",
+"Forty Sikhs held a mud house for a day against an army of a million that had come for the Guru: the day hour by hour, and a card for every warrior whose name we have": "Veertig sikhs hielden een dag lang stand in een lemen huis tegen een leger van een miljoen man dat voor de Guru kwam: de dag van uur tot uur, en een kaart voor elke strijder van wie we de naam kennen",
 "Forty Sikhs, one mud house, one winter’s day: the battle hour by hour, and who each warrior was, with parents, lineage and dates wherever a source gives them.": "Veertig sikhs, één lemen huis, één winterdag: de slag van uur tot uur, en wie elke strijder was, met ouders, afkomst en data waar een bron die geeft.",
 "Superpowers: How To": "Superkrachten: zo werkt het",
 "A safety card for nineteen things AI models have learned to do, from reading postcodes to Skydive: what goes in, what comes out, and the tensor shapes in between, in figures you can play with": "Een veiligheidskaart voor negentien dingen die AI-modellen hebben geleerd, van postcodes lezen tot Skydive: wat erin gaat, wat eruit komt en de tensorvormen ertussen, in figuren waarmee je kunt spelen",

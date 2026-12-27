@@ -352,10 +352,13 @@ function hold() {
   const line = 130, e = [...document.querySelectorAll(PARTS)].filter(x => { const r = x.getBoundingClientRect(); return r.top <= line && r.bottom > line; }).pop();
   if (!e || scrollY < 40) return () => {};
   const r = e.getBoundingClientRect(), k = (line - r.top) / r.height;
-  return () => { const q = e.getBoundingClientRect(); scrollBy({ top: q.top + k * q.height - line, behavior: 'instant' }); };
+  return () => { const go = () => { const q = e.getBoundingClientRect(); scrollBy({ top: q.top + k * q.height - line, behavior: 'instant' }); }; go(); requestAnimationFrame(go); };
 }
+/* taken at the click: when i18n:change comes, the fixed texts of the page have changed already */
+let mark = null;
+document.addEventListener('click', e => { if (e.target.closest('.lang-item, .lang-offer button')) mark = hold(); }, true);
 document.addEventListener('i18n:change', () => {
-  const back = hold();
+  const back = mark || hold(); mark = null;
   words(); reword(); till(); LABS.forEach(([e, , , t]) => { e.textContent = T(t); });
   document.querySelectorAll('.key button').forEach(b => { b.querySelector('b').textContent = T(b.dataset.f === 'all' ? 'Everyone' : FAM[b.dataset.f].name); });
   sift(); back();
