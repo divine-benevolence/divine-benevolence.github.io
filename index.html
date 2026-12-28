@@ -2044,9 +2044,9 @@ html[lang="en"] .panel-english { display: none; }
     </div>
     <!-- updates:start (written by scripts/build-feeds.js from assets/updates.json) -->
     <ol class="new-list">
+      <li><time datetime="2026-12-28">28 December</time><a href="/blog/rust-for-python-devs/"><span class="new-dot" style="background:var(--c-salmon)"></span><b>Python Said Yes</b><span class="new-text">Rust for Python developers. Python runs twelve small programs without an error and gets every one wrong; Rust refuses to build them. Guess the output, change the code, and meet the thirteenth, where Rust is the one that gets it wrong.</span></a></li>
       <li><time datetime="2026-12-28">28 December</time><a href="/blog/hutchinson-visualized/"><span class="new-dot" style="background:var(--c-teal)"></span><b>Hutchinson’s Method, Visualized</b><span class="new-text">How do you add up the diagonal of a matrix you can never write down? Toss coins. The algorithm in six figures you can play with, a small network where HAWQ-V2 is held against the truth, and sixteen places that run on it.</span></a></li>
       <li><time datetime="2026-12-27">27 December</time><a href="/blog/battle-of-chamkaur/"><span class="new-dot" style="background:var(--c-butter)"></span><b>The Battle of Chamkaur</b><span class="new-text">Forty Sikhs, one mud house, one winter’s day: the battle hour by hour, and who each warrior was, with parents, lineage and dates wherever a source gives them.</span></a></li>
-      <li><time datetime="2026-12-27">27 December</time><a href="/nosleep/"><span class="new-dot" style="background:var(--c-sky)"></span><b>Twelve ways to stay awake</b><span class="new-text">The app that keeps your screen on now has twelve patterns, from a snowy evening to shapes that change their three colours every few seconds, each in dark and light. All of them keep moving and even out their light, to spare the screen from burn-in.</span></a></li>
     </ol>
     <!-- updates:end -->
   </section>
@@ -3876,6 +3876,10 @@ const apps = [
    `shelf` technical, history or leisure, `cover` which album cover the page draws
    (see COVERS), `keys` extra words for the search box. ── */
 const posts = [
+  { id:'python-said-yes', no:8, title:'Python Said Yes', date:'2026-12-28', mins:20, shelf:'technical',
+    url:'blog/rust-for-python-devs/', cover:'stamps',
+    keys:'rust for python developers devs rustc cargo compiler borrow checker ownership move lifetimes clone mut option result match threads gil free-threaded pyo3 maturin bugs programming',
+    blurb:'Rust for Python developers: twelve small programs that Python runs and gets wrong, and Rust refuses to build. Guess what they print, change the code, and read what the real compiler said' },
   { id:'hutchinson', no:7, title:'Hutchinson’s Method, Visualized', date:'2026-12-28', mins:25, shelf:'technical',
     url:'blog/hutchinson-visualized/', cover:'trace',
     keys:'hutchinsons method trace estimator stochastic hessian hawq hawq-v2 mixed precision quantization rademacher random signs probe hutch++ lanczos log determinant diffusion ffjord gaussian process maths math',
@@ -4599,6 +4603,15 @@ const COVERS = (() => {
   const title = (lines, ink, size = 17, extra = '') => lines.map((l, i) =>
     `<text x="14" y="${186 - (lines.length - 1 - i) * size * 1.08}" ${SG} font-size="${size}" font-weight="600" letter-spacing="-.4" fill="${ink}" ${extra}>${l}</text>`).join('');
   return {
+    /* security paper: one program, stamped yes in blue by Python and no in red by Rust */
+    stamps: p => {
+      const ink = '#17211F', blue = '#1F4E8C', red = '#A8361A', FORM = SG + ' font-weight="700"';
+      const ring = (R, A, k, m, n, c) => Array.from({ length: n }, (_, j) => { let d = ''; for (let i = 0; i < 300; i++) { const t = i / 300 * Math.PI * 2, r = R + A * Math.sin(k * t + j / n * Math.PI * 2) * Math.cos(m * t); d += (i ? 'L' : 'M') + (104 + r * Math.cos(t)).toFixed(1) + ' ' + (88 + r * Math.sin(t)).toFixed(1); } return `<path d="${d}Z" fill="none" stroke="${c}" stroke-width=".45"/>`; }).join('');
+      return `<rect width="200" height="200" fill="#EDF2EF"/>` + ring(62, 15, 24, 6, 5, '#5FA79A') + ring(40, 15, 15, 5, 5, '#D58A9B') + ring(20, 12, 9, 3, 5, '#8E95CF') +
+        `<g transform="rotate(-11 66 72)" fill="none" stroke="${blue}"><circle cx="66" cy="72" r="32" stroke-width="2.6"/><circle cx="66" cy="72" r="27.5" stroke-width="1"/><text x="66" y="80.5" text-anchor="middle" ${FORM} font-size="23.5" fill="${blue}" stroke="none">YES</text></g>` +
+        `<g transform="rotate(-8 142 106)" fill="none" stroke="${red}"><rect x="103" y="81" width="78" height="49" rx="1.5" stroke-width="2.6"/><rect x="107" y="85" width="70" height="41" stroke-width="1"/><text x="142" y="111" text-anchor="middle" ${FORM} font-size="29" fill="${red}" stroke="none">NO</text><text x="142" y="122" text-anchor="middle" ${FORM} font-size="9" letter-spacing=".6" fill="${red}" stroke="none">E0382</text></g>` +
+        corner(p, ink) + title(['Python', 'said yes'], ink, 21);
+    },
     /* a safety card's jump run: canopies in the order they left the plane, and one still falling */
     jumprun: p => {
       const ink = '#10243E', hues = ['#FFC700', '#1160BD', '#00805A', '#DE2F1B'];

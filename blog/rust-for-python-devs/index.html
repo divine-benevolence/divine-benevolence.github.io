@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python Said Yes: Rust for Python Developers — Karamjot Singh</title>
+<meta name="description" content="Rust for Python developers in twelve small programs. Python runs them all without an error and gets every one wrong; Rust refuses to build them. Guess the output, edit the Rust, and read what the real compiler said.">
+<meta name="author" content="Karamjot Singh">
+<link rel="canonical" href="https://divine-benevolence.github.io/blog/rust-for-python-devs/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Karamjot Singh">
+<meta property="og:url" content="https://divine-benevolence.github.io/blog/rust-for-python-devs/">
+<meta property="og:image" content="https://divine-benevolence.github.io/blog/rust-for-python-devs/cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The words Python Said Yes on security paper, with a round blue stamp that says yes and an oxide red one that says no, E0382.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Python Said Yes: Rust for Python Developers">
+<meta property="og:description" content="Twelve small programs that Python runs and gets wrong, and Rust refuses to build. Guess the output, then argue with the compiler.">
+<meta property="article:published_time" content="2026-12-28">
+<script>
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'dark' || t === 'sepia') document.documentElement.dataset.theme = t;
+    /* Sepia warmth (Night Shift-style slider, assets/warmth.js): cached colours, applied before paint */
+    (function () { var w = JSON.parse(localStorage.getItem('warmth') || 'null'), D = document.documentElement; if (w && w.v && D.dataset.theme === 'sepia') for (var p in w.v) D.style.setProperty(p, w.v[p]); })();
+  } catch (e) { /* localStorage unavailable: default to light */ }
+</script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cstyle%3Epath%7Bstroke:%230E0E0E%7D@media(prefers-color-scheme:dark)%7Bpath%7Bstroke:%23F5F5F5%7D%7D%3C/style%3E%3Cpath d='M33 5Q30 31.5 15.7 54Q40.7 43.7 58.2 23Q32 17 6.3 25Q29.7 35.2 45.8 55' fill='none' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Public+Sans:ital,wght@0,400;0,600;1,400&family=Sofia+Sans+Extra+Condensed:wght@700;900&family=Space+Grotesk:wght@400;500;600&display=swap">
+<style>
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+/* Security paper. Two inks: Python stamps in blue, Rust in oxide red. The dark theme is the same
+   page under an ultraviolet lamp, where the line-work glows and the hidden crab shows up. */
+:root {
+  --font-form: 'Sofia Sans Extra Condensed', 'Arial Narrow', sans-serif;
+  --font-sans: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', ui-monospace, monospace;
+  --bg:#EDF2EF; --paper:#FBFDFB; --text:#17211F; --text-2:#4C5B57; --rule:#C3D0CB; --focus:#17211F;
+  --bar-bg:rgba(237,242,239,.84); --accent:#A8361A; --hole:#17211F;
+  --blue:#1F4E8C; --blue-bg:#E9F1F9; --blue-line:#7FA6D3;
+  --rust:#A8361A; --rust-bg:#FBEFEA; --rust-line:#DD9A83;
+  --green:#17683F; --amber:#855400; --crash:#5A2A82;
+  --g1:#5FA79A; --g2:#D58A9B; --g3:#8E95CF;
+  --s-str:#17683F; --s-num:#8A3F8F; --s-kw:#1F4E8C; --s-com:#5C6A66;
+  --glow:none; --ease:cubic-bezier(.4,0,.2,1);
+}
+html[data-theme="sepia"] {
+  --bg:#F6E9C4; --paper:#FFF8E2; --text:#33281A; --text-2:#665330; --rule:#DFCB92; --focus:#33281A;
+  --bar-bg:rgba(246,233,196,.84); --hole:#33281A; --blue-bg:#F1F0DC; --rust-bg:#FCEBD6; --s-com:#6E5C38;
+  --g1:#8FA36A; --g2:#D3895F; --g3:#A98BB0;
+}
+html[data-theme="dark"] {
+  --bg:#0A0A18; --paper:#101024; --text:#E6E8F5; --text-2:#A6A9C6; --rule:#2C2D4C; --focus:#F5F5F5;
+  --bar-bg:rgba(10,10,24,.82); --accent:#FF8A5C; --hole:#7DF9C8;
+  --blue:#7DB8FF; --blue-bg:#0F1732; --blue-line:#2F6CFF;
+  --rust:#FF8A5C; --rust-bg:#1E1024; --rust-line:#FF4F7B;
+  --green:#6BF0A6; --amber:#FFD15C; --crash:#D7A6FF;
+  --g1:#29F0B4; --g2:#FF4FA0; --g3:#5B7CFF;
+  --s-str:#7CEBA9; --s-num:#F29BE0; --s-kw:#8FC0FF; --s-com:#9094B8;
+  --glow:drop-shadow(0 0 3px color-mix(in srgb, currentColor 70%, transparent));
+}
+
+html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+body { background:var(--bg); color:var(--text); font-family:var(--font-sans); font-size:17px; line-height:1.65; min-height:100vh; overflow-x:hidden; -webkit-font-smoothing:antialiased; }
+.wrap { max-width:1200px; margin:0 auto; padding-left:max(24px, env(safe-area-inset-left)); padding-right:max(24px, env(safe-area-inset-right)); }
+.sr-only { position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+:focus-visible { outline:3px solid var(--focus); outline-offset:2px; border-radius:3px; }
+[hidden] { display:none !important; }
+
+/* top bar — same structure as the home page */
+.topbar { position: sticky; top: 0; z-index: 50; background: var(--bar-bg); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.topbar-inner { max-width: 1200px; margin: 0 auto; padding: 12px max(24px, env(safe-area-inset-right)) 12px max(24px, env(safe-area-inset-left)); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 16px; }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; text-decoration: none; color: inherit; }
+.brand-mark { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--text); display: grid; place-items: center; }
+.brand-mark svg { width: 19px; height: 19px; display: block; }
+.brand-mark path { stroke: var(--bg); }
+.topbar-name { font-size: 15px; font-weight: 500; color: var(--text); white-space: nowrap; }
+.topbar-right { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+.topbar-links { display: flex; gap: 20px; flex-wrap: wrap; }
+.topbar-links a { font-size: 14px; color: var(--text-2); text-decoration: none; transition: color .18s var(--ease); white-space: nowrap; }
+.topbar-links a:hover { color: var(--text); }
+.prefs-btn { display: grid; place-items: center; width: 36px; height: 36px; flex-shrink: 0; border: 1px solid var(--rule); border-radius: 50%; background: transparent; color: var(--text); cursor: pointer; transition: background .2s var(--ease), border-color .2s var(--ease); }
+.prefs-btn:hover, .prefs-btn[aria-expanded="true"] { background: color-mix(in srgb, var(--text) 7%, transparent); border-color: var(--text-2); }
+.prefs-btn svg { width: 18px; height: 18px; display: block; }
+.prefs { position: fixed; z-index: 60; width: min(340px, calc(100vw - 32px)); padding: 14px 16px 10px; background: var(--bg); border: 1px solid var(--rule); border-radius: 16px; box-shadow: 0 18px 50px -18px rgba(0,0,0,.35), 0 2px 6px rgba(0,0,0,.06); font-size: 13px; color: var(--text-2); }
+.prefs[hidden] { display: none; }
+.pf-row { display: flex; align-items: center; gap: 12px; padding: 10px 0; }
+.pf-k { width: 68px; flex: none; font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-2); }
+.pf-note { margin: 6px 0 2px; font-size: 12px; color: var(--text-2); }
+.seg { display: inline-flex; gap: 2px; padding: 2px; border-radius: 10px; background: color-mix(in srgb, var(--text) 6%, transparent); }
+.seg input { position: absolute; opacity: 0; width: 0; height: 0; }
+.seg label { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 8px; cursor: pointer; font-size: 13px; color: var(--text-2); white-space: nowrap; }
+.seg label:hover { color: var(--text); }
+.seg input:checked + label { background: var(--bg); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.14); }
+.seg input:focus-visible + label { outline: 3px solid var(--focus); outline-offset: 1px; }
+.sw { width: 11px; height: 11px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--text) 30%, transparent); }
+.sw-light { background: #FAF8F5; } .sw-sepia { background: #F2DFA4; } .sw-dark { background: #1A1A1E; }
+
+.topbar, .prefs { font-family:'Space Grotesk', var(--font-sans); line-height:1.5; }
+
+/* ── the first page ── */
+.hero { position:relative; padding-top:clamp(36px, 6vh, 72px); }
+.hero-in { display:grid; grid-template-columns:minmax(0, 1.12fr) minmax(0, .88fr); gap:24px 48px; align-items:center; }
+.kicker { font-family:var(--font-mono); font-size:12.5px; color:var(--text-2); }
+.kicker a { color:inherit; text-underline-offset:3px; }
+h1 { font-family:var(--font-form); font-weight:900; font-size:clamp(84px, 14.5vw, 196px); line-height:.8; letter-spacing:-.012em; margin:26px 0 30px -.03em; color:var(--blue); }
+h1 span { display:block; }
+.dek { font-size:20px; line-height:1.55; max-width:56ch; }
+.rosette { position:relative; aspect-ratio:1; max-width:520px; width:100%; justify-self:center; }
+.rosette > svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+.rosette path { fill:none; stroke-width:.55; }
+.rosette .turn { transform-origin:50% 50%; animation:turn 260s linear infinite; }
+.rosette .turn.back { animation-duration:340s; animation-direction:reverse; }
+@keyframes turn { to { transform:rotate(360deg); } }
+html[data-theme="dark"] .rosette path { stroke-width:.7; }
+html[data-theme="dark"] .rosette > svg { filter:drop-shadow(0 0 5px rgba(70,120,255,.55)); }
+.crab { opacity:0; transition:opacity .9s var(--ease); }
+.crab path { stroke:#FFB24D !important; stroke-width:2.4 !important; stroke-linecap:round; stroke-linejoin:round; }
+.crab .in { fill:#0A0A18; }
+html[data-theme="dark"] .crab { opacity:1; }
+.rosette .stamp { position:absolute; margin:0; top:auto; right:auto; }
+main { overflow-x:clip; }
+.rosette .s-yes { left:-3%; top:7%; width:47%; }
+.rosette .s-no { right:-4%; bottom:9%; width:54%; }
+html[data-theme="dark"] .rosette .s-yes { left:-9%; top:-3%; width:40%; } html[data-theme="dark"] .rosette .s-no { bottom:-3%; width:44%; }
+.lamp { margin-top:26px; display:inline-flex; align-items:center; gap:10px; padding:9px 16px 9px 12px; border:1.5px solid var(--text); border-radius:4px; background:transparent; color:var(--text); font:600 14.5px var(--font-sans); cursor:pointer; }
+.lamp:hover { background:var(--text); color:var(--bg); }
+.lamp i { width:10px; height:10px; border-radius:50%; background:#7B3FF2; }
+html[data-theme="dark"] .lamp i { background:#B79BFF; box-shadow:0 0 10px 3px #7B3FF2; }
+.mrz { margin-top:44px; padding:14px 0 13px; border-top:1.5px solid var(--text); border-bottom:1.5px solid var(--text); font-family:var(--font-mono); font-size:clamp(9px, 1.62vw, 19.5px); line-height:1.6; letter-spacing:.06em; white-space:pre; overflow:hidden; color:var(--text); }
+
+/* ── reading column: numbers hang in the margin on wide screens ── */
+.row { display:grid; grid-template-columns:148px minmax(0, 720px); }
+.row > * { grid-column:2; }
+.prose p, .prose li { text-align:justify; -webkit-hyphens:auto; hyphens:auto; hyphenate-limit-chars:6 3 2; text-wrap:pretty; }
+.prose p { margin:0 0 16px; }
+.prose a, .hist a { color:inherit; text-decoration-color:var(--rust); text-underline-offset:3px; }
+.prose ul, .prose ol { margin:0 0 18px 22px; } .prose li { margin:0 0 9px; } .prose li::marker { color:var(--rust); }
+.prose b, .prose strong { font-weight:600; }
+code { font-family:var(--font-mono); font-size:.86em; font-variant-ligatures:none; background:color-mix(in srgb, var(--text) 7%, transparent); padding:.07em .34em; border-radius:3px; white-space:nowrap; }
+pre, .src, .list, .mrz, .opt, .out, .says, .doc-head, code { font-variant-ligatures:none !important; font-feature-settings:"calt" 0, "liga" 0 !important; }
+
+.how { margin:56px 0 0; }
+.how ol { list-style:none; margin:0; counter-reset:h; }
+.how ol li { counter-increment:h; position:relative; padding-left:34px; }
+.how ol li::before { content:counter(h); position:absolute; left:0; top:-.13em; font:900 27px/1.2 var(--font-form); color:var(--rust); }
+
+h2 { font-family:var(--font-form); font-weight:900; font-size:clamp(46px, 6.4vw, 78px); line-height:.92; letter-spacing:-.005em; scroll-margin-top:84px; }
+.part { margin-top:104px; padding-top:20px; border-top:1.5px solid var(--text); }
+.part h2 { margin-bottom:22px; color:var(--rust); }
+.part .lead { font-size:19px; line-height:1.6; }
+h3 { font-family:var(--font-form); font-weight:700; font-size:clamp(31px, 3.6vw, 42px); line-height:1; margin-bottom:10px; scroll-margin-top:84px; }
+.case { margin-top:68px; }
+.no { grid-column:1; grid-row:1 / span 2; align-self:start; padding-top:3px; }
+.no svg { display:block; height:62px; width:auto; }
+.no circle { fill:var(--hole); }
+.no circle.off { opacity:.07; }
+html[data-theme="dark"] .no circle:not(.off) { filter:drop-shadow(0 0 1.5px var(--hole)); }
+.after { margin-top:26px; }
+
+/* ── the two documents ── */
+.desk { display:grid; grid-template-columns:minmax(0, .9fr) minmax(0, 1.1fr); gap:18px; margin-top:20px; align-items:stretch; }
+.doc { position:relative; display:flex; flex-direction:column; background:var(--paper); border:1px solid var(--ln); border-radius:5px; min-width:0; }
+.doc.py { --ink:var(--blue); --tint:var(--blue-bg); --ln:var(--blue-line); }
+.doc.rs { --ink:var(--rust); --tint:var(--rust-bg); --ln:var(--rust-line); }
+.doc-head { position:relative; display:flex; align-items:baseline; justify-content:space-between; gap:12px; padding:9px 16px 8px; background:var(--tint); border-bottom:1px solid var(--ln); border-radius:4px 4px 0 0; font:500 13px var(--font-mono); color:var(--ink); }
+.doc-head span:last-child { font-size:12px; color:var(--text-2); }
+.src { position:relative; flex:1; display:grid; grid-template-columns:auto minmax(0, 1fr); font:400 13.5px/1.68 var(--font-mono); overflow:hidden; }
+.guilloche { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; color:var(--ln); opacity:.3; }
+.guilloche path { fill:none; stroke:currentColor; stroke-width:.6; vector-effect:non-scaling-stroke; }
+html[data-theme="dark"] .guilloche { opacity:.26; }
+.src pre { position:relative; font:inherit; padding:16px 0 20px; }
+.src .gut { padding-left:14px; text-align:right; color:var(--text-2); opacity:.75; user-select:none; min-width:46px; }
+.gut .bad { color:var(--rust); font-weight:700; }
+.src .body { padding-left:14px; padding-right:16px; overflow-x:auto; scrollbar-width:thin; tab-size:4; }
+.c { color:var(--s-com); } .s { color:var(--s-str); } .n { color:var(--s-num); } .k { color:var(--s-kw); }
+.slot { cursor:pointer; background:color-mix(in srgb, var(--rust) 11%, var(--paper)); box-shadow:inset 0 -2px 0 var(--rust); padding:2px 3px 3px; border-radius:2px 2px 0 0; -webkit-box-decoration-break:clone; box-decoration-break:clone; transition:background .15s; }
+.slot:hover { background:color-mix(in srgb, var(--rust) 24%, var(--paper)); }
+.slot.void { color:var(--rust); font-weight:700; padding:2px 5px 3px; }
+
+.doc-foot { position:relative; border-top:1px dashed var(--ln); padding:14px 16px 16px; min-height:148px; }
+.q { font-weight:600; font-size:15px; line-height:1.4; margin-bottom:10px; }
+.opts { display:flex; flex-wrap:wrap; gap:8px; }
+.opt { font:500 13px/1.35 var(--font-mono); font-variant-ligatures:none; color:var(--text); background:var(--paper); border:1.5px solid var(--ln); border-radius:4px; padding:8px 11px; cursor:pointer; text-align:left; }
+.opt:hover { border-color:var(--ink); background:var(--tint); }
+.out { font:500 13.5px/1.55 var(--font-mono); white-space:pre-wrap; overflow-wrap:anywhere; }
+.lab { font-size:13.5px; line-height:1.45; color:var(--text-2); margin-bottom:5px; }
+.foot-in { padding-right:138px; }
+.says { font:500 13.5px/1.5 var(--font-mono); font-variant-ligatures:none; overflow-wrap:anywhere; }
+.says a { color:var(--rust); text-underline-offset:3px; font-weight:700; }
+.guess { margin-top:8px; font-size:13.5px; color:var(--text-2); }
+.full { margin-top:10px; }
+.full summary { cursor:pointer; font-size:13.5px; color:var(--text-2); text-decoration:underline; text-underline-offset:3px; list-style:none; width:max-content; }
+.full summary::-webkit-details-marker { display:none; }
+.full pre { margin:10px -122px 0 0; position:relative; z-index:3; padding:12px 14px; background:var(--bg); border:1px solid var(--rule); border-radius:4px; font:400 12px/1.55 var(--font-mono); overflow:auto; max-height:380px; }
+
+/* ── stamps ── */
+.stamp { position:absolute; right:10px; top:6px; width:126px; color:var(--st); transform:rotate(var(--tilt, -9deg)); pointer-events:none; mix-blend-mode:multiply; z-index:2; }
+.stamp svg { display:block; width:100%; height:auto; overflow:visible; }
+html[data-theme="dark"] .stamp { mix-blend-mode:screen; filter:var(--glow); }
+.stamp.hit { animation:hit .34s cubic-bezier(.2,1.1,.4,1) both; }
+@keyframes hit { from { opacity:0; transform:rotate(calc(var(--tilt, -9deg) + 7deg)) scale(1.85); } 55% { opacity:1; transform:rotate(var(--tilt, -9deg)) scale(.95); } to { transform:rotate(var(--tilt, -9deg)) scale(1); } }
+.st-yes { --st:var(--blue); } .st-no { --st:var(--rust); } .st-right { --st:var(--green); } .st-wrong { --st:var(--amber); } .st-crash { --st:var(--crash); }
+.stamp text { fill:currentColor; font-family:var(--font-form); font-weight:900; }
+
+/* ── one square for every version of a file ── */
+.map { display:flex; flex-wrap:wrap; align-items:center; gap:5px; padding:10px 16px 12px; border-top:1px solid var(--ln); background:var(--tint); border-radius:0 0 4px 4px; }
+.map-l { font-size:13px; color:var(--text-2); margin-right:6px; }
+.sq { width:24px; height:24px; border:0; border-radius:3px; display:inline-grid; place-items:center; background:var(--sc); color:var(--paper); font:700 13px/1 var(--font-mono); }
+button.sq { cursor:pointer; }
+button.sq:hover { filter:brightness(1.12); }
+button.sq[aria-pressed="true"] { box-shadow:0 0 0 2px var(--tint), 0 0 0 4px var(--text); }
+.sq.no_ { --sc:var(--rust); } .sq.right { --sc:var(--green); } .sq.wrong { --sc:var(--amber); } .sq.crash { --sc:var(--crash); }
+html[data-theme="dark"] .sq { color:#0A0A18; }
+.key { list-style:none !important; margin:0 0 18px !important; display:grid; gap:7px; }
+.key li { display:flex; gap:11px; align-items:center; margin:0; text-align:left; } .key .sq { flex:none; }
+
+/* what is in memory */
+.mem { grid-column:1 / -1; display:grid; grid-template-columns:subgrid; }
+.mem figure { background:var(--paper); border:1px solid var(--rule); border-radius:5px; padding:12px 16px 10px; min-width:0; }
+.mem figcaption { font-size:13.5px; line-height:1.45; color:var(--text-2); min-height:2.9em; }
+.mem svg { display:block; width:100%; max-width:430px; height:auto; margin:2px auto 0; }
+.mem text { font:500 13px var(--font-mono); fill:var(--text); }
+.mem .tag { fill:var(--tg); stroke:var(--ti); stroke-width:1.3; } .mem .box { fill:var(--tg); stroke:var(--ti); stroke-width:1.6; }
+.mem .own { stroke:var(--ti); stroke-width:2; fill:none; } .mem .loan { stroke:var(--ti); stroke-width:2; stroke-dasharray:2 5; stroke-linecap:round; fill:none; }
+.mem .gone { opacity:.42; } .mem .x { stroke:var(--rust); stroke-width:2.6; stroke-linecap:round; fill:none; }
+.mem .mpy { --ti:var(--blue); --tg:var(--blue-bg); } .mem .mrs { --ti:var(--rust); --tg:var(--rust-bg); }
+
+/* tables and plain listings */
+.tbl { overflow-x:auto; margin:20px 0 22px; }
+table { width:100%; border-collapse:collapse; font-size:15.5px; line-height:1.45; }
+th { text-align:left; font-weight:600; font-size:14px; padding:8px 14px 8px 0; border-bottom:1.5px solid var(--text); vertical-align:bottom; }
+td { padding:9px 14px 9px 0; border-bottom:1px solid var(--rule); vertical-align:top; }
+td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; padding-right:0; padding-left:14px; }
+td code { background:none; padding:0; font-size:13.5px; }
+.list { background:var(--paper); border:1px solid var(--rule); border-radius:5px; padding:15px 18px; margin:0 0 20px; font:400 13.5px/1.66 var(--font-mono); overflow-x:auto; }
+
+.tally { margin:22px 0 26px; padding:20px 22px; background:var(--paper); border:1.5px solid var(--text); border-radius:5px; display:flex; flex-wrap:wrap; gap:14px 46px; align-items:baseline; }
+.tally div { font-size:15px; color:var(--text-2); } .tally b { display:block; font:900 62px/.95 var(--font-form); color:var(--blue); } .tally div + div b { color:var(--rust); }
+.tally p { flex-basis:100%; margin:0; font-size:15.5px; text-align:left; }
+.all { display:flex; flex-wrap:wrap; gap:10px 14px; margin:20px 0 22px; } .all span.g { display:flex; flex-wrap:wrap; gap:3px; } .all .sq { width:19px; height:19px; font-size:11px; }
+.skip { background:none; border:0; font:inherit; color:inherit; text-decoration:underline; text-decoration-color:var(--rust); text-underline-offset:3px; cursor:pointer; }
+.note { margin:0 0 20px; padding:16px 18px; border:1px solid var(--rule); background:var(--paper); border-radius:5px; } .note p:last-child { margin:0; }
+
+.foot { margin-top:96px; } .footer { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px 24px; padding:28px 0 44px; border-top:1px solid var(--rule); font-size:14px; color:var(--text-2); }
+.footer-links { display:flex; gap:20px; flex-wrap:wrap; } .footer-links a { color:inherit; text-decoration:none; } .footer-links a:hover { color:var(--text); }
+
+@media (max-width:1000px) { .row { grid-template-columns:104px minmax(0, 1fr); } .no svg { height:48px; } }
+@media (max-width:820px) {
+  .hero-in { grid-template-columns:minmax(0, 1fr); } .rosette { max-width:380px; }
+  .desk, .mem { grid-template-columns:minmax(0, 1fr); } .mem { gap:12px; }
+  .row { grid-template-columns:minmax(0, 1fr); } .row > *, .no { grid-column:1; grid-row:auto; } .no { margin-bottom:14px; }
+  .part { margin-top:76px; }
+}
+@media (max-width:480px) {
+  .crib thead { display:none; } .crib tr { display:grid; grid-template-columns:1fr 1fr; gap:3px 10px; padding:10px 0; border-bottom:1px solid var(--rule); } .crib td { border:0; padding:0; } .crib td:nth-child(3) { grid-column:1 / -1; color:var(--text-2); font-size:14.5px; } .crib td code { font-size:12px; }
+  body { font-size:16.5px; } .prose p, .prose li { text-align:left; } .dek { font-size:18.5px; }
+  .src { font-size:12px; } .src .gut { padding-left:6px; min-width:34px; } .src .body { padding-left:10px; }
+  .stamp { width:104px; } .rosette .stamp { width:46%; } .foot-in { padding-right:112px; } .full pre { margin-right:-96px; font-size:11px; } .sq { width:27px; height:27px; } .all .sq { width:17px; height:17px; }
+}
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } * { animation:none !important; transition:none !important; } }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../" aria-label="Back to the home page">
+      <span class="brand-mark">
+        <svg viewBox="0 0 64 64" fill="none" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M33 5Q30 31.5 15.7 54Q40.7 43.7 58.2 23Q32 17 6.3 25Q29.7 35.2 45.8 55"/>
+        </svg>
+      </span>
+      <span class="topbar-name">Karamjot Singh</span>
+    </a>
+    <div class="topbar-right">
+      <nav class="topbar-links" aria-label="Site">
+        <a href="../../#blogs">Blogs</a>
+        <a href="../../">All guides</a>
+      </nav>
+      <button class="prefs-btn" id="prefs-open" type="button" title="Appearance" aria-haspopup="dialog" aria-expanded="false" aria-controls="prefs">
+        <span class="sr-only">Appearance: theme</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".6"/><circle cx="17.5" cy="10.5" r=".6"/><circle cx="8.5" cy="7.5" r=".6"/><circle cx="6.5" cy="12.5" r=".6"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.83-.44-1.12-.29-.29-.44-.65-.44-1.12a1.64 1.64 0 0 1 1.67-1.67h2c3.05 0 5.55-2.5 5.55-5.55C21.97 6.01 17.46 2 12 2z"/></svg>
+      </button>
+      <div class="prefs" id="prefs" role="dialog" aria-label="Appearance" hidden>
+        <div class="pf-row">
+          <span class="pf-k" id="pf-theme">Theme</span>
+          <div class="seg" role="radiogroup" aria-labelledby="pf-theme">
+            <input type="radio" name="theme" id="th-light" value="light"><label for="th-light"><i class="sw sw-light"></i>Light</label>
+            <input type="radio" name="theme" id="th-sepia" value="sepia"><label for="th-sepia"><i class="sw sw-sepia"></i>Sepia</label>
+            <input type="radio" name="theme" id="th-dark" value="dark"><label for="th-dark"><i class="sw sw-dark"></i>Dark</label>
+          </div>
+        </div>
+        <div class="pf-row" data-warmth="warmth" hidden>
+          <span class="pf-k">Warmth</span>
+        </div>
+        <p class="pf-note">Dark is the page under an ultraviolet lamp. Saved in this browser only.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<article class="wrap">
+
+  <header class="hero">
+    <div class="hero-in">
+      <div>
+        <p class="kicker"><a href="../../#blogs">Blogs</a> · Rust for Python developers · <time datetime="2026-12-28">28 Dec 2026</time> · 20 min read</p>
+        <h1><span>Python</span><span>said yes</span></h1>
+        <p class="dek">Here are twelve small programs. Python runs all of them without an error, and all of them are wrong. Rust refuses to build them. By the time you see why, you will know the part of Rust that people find hard.</p>
+        <button class="lamp" id="lamp" type="button" aria-pressed="false"><i aria-hidden="true"></i><span>Look under ultraviolet</span></button>
+      </div>
+      <div class="rosette" id="rosette"></div>
+    </div>
+    <div class="mrz" aria-hidden="true">P&lt;PYTHON&lt;&lt;SAID&lt;YES&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;
+E0382&lt;E0502&lt;E0596&lt;E0499&lt;E0597&lt;E0106&lt;E0515&lt;E0277&lt;E0308&lt;E0004&lt;RUST&lt;1100&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;12</div>
+  </header>
+
+  <noscript><div class="row" style="margin-top:32px"><div class="note prose"><p>The programs on this page are shown with JavaScript. You can read them, in both languages, <a href="https://github.com/divine-benevolence/divine-benevolence.github.io/tree/main/blog/rust-for-python-devs/programs">in the repository</a>.</p></div></div></noscript>
+
+  <section class="how row">
+    <div class="prose">
+      <ol>
+        <li><b>Guess.</b> Under each Python program is a question about what it does. (No time for games? <button class="skip" id="show" type="button">Show all the answers</button>.)</li>
+        <li><b>Change the Rust.</b> Underlined code changes when you press it. The squares below are all the versions of that file:</li>
+      </ol>
+      <ul class="key">
+        <li><span class="sq no_" aria-hidden="true">×</span>the compiler refuses to build it</li>
+        <li><span class="sq right" aria-hidden="true">✓</span>it builds, and gives the right answer</li>
+        <li><span class="sq wrong" aria-hidden="true">~</span>it builds, and gives a wrong answer</li>
+        <li><span class="sq crash" aria-hidden="true">!</span>it builds, then crashes when it runs</li>
+      </ul>
+      <p>The answers are recordings. Every version of every program was compiled with rustc 1.100.1 in release mode and run, and what you read is what came out. <a href="https://github.com/divine-benevolence/divine-benevolence.github.io/tree/main/blog/rust-for-python-devs/programs" target="_blank" rel="noopener">The programs and the script</a> are there if you want to check.</p>
+    </div>
+  </section>
+
+  <section class="part row" id="read">
+    <div class="prose"><h2>Enough Rust to read on</h2>
+      <div class="tbl"><table class="crib">
+        <thead><tr><th>Python</th><th>Rust</th><th>What to know</th></tr></thead>
+        <tbody>
+          <tr><td><code>x = 5</code></td><td><code>let x = 5;</code></td><td>Fixed, unless you say otherwise</td></tr>
+          <tr><td><code>x = 5</code></td><td><code>let mut x = 5;</code></td><td>May change</td></tr>
+          <tr><td><code>[1, 2, 3]</code></td><td><code>vec![1, 2, 3]</code></td><td>The type is <code>Vec&lt;i32&gt;</code>, a list of 32-bit integers</td></tr>
+          <tr><td><code>def f(a: int) -&gt; int:</code></td><td><code>fn f(a: i32) -&gt; i32 { … }</code></td><td>The last line, without a semicolon, is what it returns</td></tr>
+          <tr><td><code>lambda x: x + 1</code></td><td><code>|x| x + 1</code></td><td>Called a closure</td></tr>
+          <tr><td><code>print(f"{x}")</code></td><td><code>println!("{x}")</code></td><td><code>{x:?}</code> is like Python’s <code>{x!r}</code>. The <code>!</code> marks a macro</td></tr>
+        </tbody>
+      </table></div>
+      <p>A Rust program starts at <code>main</code>. That is enough. The rest of the language, for our purposes, is six questions it asks about your values and Python does not.</p>
+    </div>
+  </section>
+
+  <section class="part row" id="whose">
+    <div class="prose"><h2>Whose is it?</h2>
+      <p>In Python, a value belongs to everybody who has a name for it, and it lives until the last of those names lets go. In Rust, a value has one owner. When the owner goes out of scope, the value is freed, there and then. That is how Rust manages without a garbage collector, and the first two refusals come straight out of it.</p>
+    </div>
+  </section>
+
+  <section class="case" id="checkpoint">
+    <div class="row">
+      <div class="no"></div>
+      <div class="prose"><h3>The best checkpoint</h3>
+        <p>A training loop keeps the best weights it has seen. Then the next epoch goes badly.</p>
+      </div>
+    </div>
+    <div class="desk" data-program="checkpoint"></div>
+    <div class="row after"><div class="prose">
+      <p><code>best = weights</code> copies nothing. It puts a second name on the same list, so when training ruins the list, it ruins the best one too. People lose real models this way. The PyTorch tutorial on saving models <a href="https://docs.pytorch.org/tutorials/beginner/saving_loading_models.html" target="_blank" rel="noopener">warns about it</a>: <code>model.state_dict()</code>, it says, “returns a reference to the state and not its copy!”</p>
+      <p>In Rust the same line hands the list over. The word for this is a <em>move</em>. <code>best</code> is the owner now, <code>weights</code> is a name with nothing behind it, and using it is an error. (Plain numbers are copied instead of moved, because copying them costs nothing.)</p>
+      <p>Now press the underlined code. <code>&amp;weights</code> lends the list out instead of giving it away, and a different rule objects: a thing may not change while it is on loan. Press again and you get <code>weights.clone()</code>, the copy you wanted from the start. Copying a real model takes time and memory, so Rust does not do it behind your back. You have to write it down.</p>
+    </div></div>
+  </section>
+
+  <section class="case" id="average">
+    <div class="row">
+      <div class="no"></div>
+      <div class="prose"><h3>The average of nothing</h3>
+        <p>Three temperatures arrive as text. Add them up and count them.</p>
+      </div>
+    </div>
+    <div class="desk" data-program="average"></div>
+    <div class="row after"><div class="prose">
+      <p>A <code>map</code> object can be walked through once. <code>sum</code> walked it to the end, so <code>list</code> found nothing, and Python does not tell a finished iterator from an empty one.</p>
+      <p>Rust has no special rule about iterators here. <code>sum</code> takes the iterator itself, so the iterator moves in and does not come out again, and the next line gets E0382, the same error as the checkpoint. “Used up” and “given away” turn out to be one idea.</p>
+      <p>Python’s behaviour is still there if you want it. <code>.by_ref()</code> lends the iterator to <code>sum</code> and gets it back empty. Make it <code>mut</code> as well, and Rust prints 66 over 0, because this time you asked.</p>
+    </div></div>
+  </section>
+
+  <section class="part row" id="who">
+    <div class="prose"><h2>Who may change it?</h2>
+      <p>You can lend a value without giving it away. <code>&amp;x</code> is a loan for reading, and any number of those can be out at once. <code>&amp;mut x</code> is a loan for writing, and while it is out there can be no other loan of any kind. Many readers, or one writer. The part of the compiler that keeps count is the famous <em>borrow checker</em>.</p>
+    </div>
+  </section>
+
+  <section class="case" id="median">
+    <div class="row">
+      <div class="no"></div>
+      <div class="prose"><h3>The median that moved the laps</h3>
+        <p>Three lap times go in and their median comes out. Then the program prints the first lap.</p>
+      </div>
+    </div>
+    <div class="desk" data-program="median"></div>
+    <div class="row after"><div class="prose">
+      <p>The first lap was 71 seconds and is now 64. <code>xs.sort()</code> sorted the caller’s own list, and nothing about <code>median(laps)</code> let the caller know.</p>
+      <p>A Rust function has to say in its first line what it will do to its arguments. <code>&amp;Vec&lt;i32&gt;</code> promises to look and not touch, so the sort is refused.</p>
+      <p>This file has 18 versions. Exactly one of them has Python’s bug, and to get there you must write <code>mut</code> three times: where the list is made, where it is passed, and where it is received. Try to find it. Whoever reads <code>median(&amp;mut laps)</code> has been told.</p>
+    </div></div>
+  </section>
+
+  <section class="case" id="queue">
+    <div class="row">
+      <div class="no"></div>
+      <div class="prose"><h3>The job that would not leave</h3>
+        <p>Take the bad jobs out of a queue.</p>
+      </div>
+    </div>
+    <div class="desk" data-program="queue"></div>
+    <div class="row after"><div class="prose">
+      <p>Behind the <code>for</code> loop is a counter. Removing job 1 slides the second <code>bad</code> into its place, the counter goes on to 2, and that job is never looked at.</p>
+      <p>For Rust this is a conflict between two loans. The loop is reading the queue, so nobody may write to it until the loop is over.</p>
+      <p>Open the whole message and read the last line, where the compiler suggests an index-based loop. Take the advice (it is the second square). It builds. Then it crashes, because the queue got shorter and the range did not. The compiler knows what is allowed. It does not know what you were trying to do, and its suggestions are the smallest change that might build. The third version says what was meant: keep every job that is not bad.</p>
+    </div></div>
+  </section>
+
+  <section class="case" id="grid">
+    <div class="row">
+      <div class="no"></div>
+      <div class="prose"><h3>One row, three times</h3>
+        <p>A grid of zeros, three by three, with a 1 in the corner.</p>
+      </div>
+    </div>
+    <div class="desk" data-program="grid"></div>
+    <div class="row after"><div class="prose">
+      <p>There is one row in memory and the grid holds it three times. <code>[[0] * 3] * 3</code> does the same, which is where most people meet this bug.</p>
+      <p>Go through the versions and watch the drawing. Handing the row over three times is two moves too many. Three loans for writing are two writers too many. Three loans for reading are fine, right up to the line that writes. Between them, the two rules close every road to a thing that is both shared and changing, and that is what four of the five bugs so far have been.</p>
+      <p>Sometimes you do want exactly that. Then you say so with a type, usually <code>Rc&lt;RefCell&lt;…&gt;&gt;</code>, which allows the sharing and checks for a second writer while the program runs.</p>
+    </div></div>
+  </section>
+
+  <section class="part row" id="long">
+    <div class="prose"><h2>How long does it last?</h2>
+      <p>A loan has to end before the thing on loan disappears. The stretch of code in which a loan is good is its <em>lifetime</em>. The compiler works out most lifetimes by itself, and you hear about them only when one does not fit.</p>
+    </div>
+  </section>
+
+  <section class="case" id="lift">
+    <div class="row">
+      <div class="no"></div>
+      <div class="prose"><h3>The lift with one floor</h3>
+        <p>Three buttons, one for each floor. Press them all.</p>
+      </div>
+    </div>
+    <div class="desk" data-program="lift"></div>
+    <div class="row after"><div class="prose">
+      <p>The lambda does not remember 3. It remembers the name <code>n</code> and looks it up when the button is pressed, long after the loop has ended.</p>
+      <p>A Rust closure borrows <code>n</code> in the same way. But each turn of the loop has its own <code>n</code>, which is gone when the turn ends, while the button stays. The loan would outlast the thing. <code>move</code> puts a copy of <code>n</code> inside each closure. The Python repair does the same job: <code>lambda n=n: print("floor", n)</code>, a trick that somebody has to tell you about.</p>
+    </div></div>
+  </section>
+
+  <section class="case" id="header">
+    <div class="row">
+      <div class="no"></div>
+      <div class="prose"><h3>Four bytes, a hundred megabytes</h3>
+        <p>Read an image and keep the four bytes of its header.</p>
+      </div>
+    </div>
+    <div class="desk" data-program="header"></div>
+    <div class="row after"><div class="prose">
+      <p>The four bytes are correct, and the bill is hidden. A view into the image keeps the whole image alive, so a cache of a thousand headers is a cache of a thousand images. A NumPy slice does the same.</p>
+      <p>In Rust the image belongs to the function <code>header</code>, so it is freed when the function returns, and a slice of it would point at nothing. The first error asks for a <em>lifetime specifier</em>: the compiler wants to know what the result is borrowed from. No answer would help, because the thing it is borrowed from is about to go. Return something you own. <code>to_vec()</code> copies the four bytes out, and the return type becomes <code>Vec&lt;u8&gt;</code>. That pair is the only one of the six that builds.</p>
+    </div></div>
+  </section>
+
+  <section class="part row" id="nothing">
+    <div class="prose"><h2>Could there be nothing here?</h2>
+      <p>Python has many ways of saying nothing: <code>None</code>, <code>-1</code>, <code>0</code>, an empty string. Rust has <code>Option</code>. It is either <code>Some(value)</code> or <code>None</code>, and you cannot get at the value without saying what should happen when there is none.</p>
+    </div>
+  </section>
+
+  <section class="case" id="path">
+    <div class="row">
+      <div class="no"></div>
+      <div class="prose"><h3>The missing last letter</h3>
+        <p>Cut the query string off a web address.</p>
+      </div>
+    </div>
+    <div class="desk" data-program="path"></div>
+    <div class="row after"><div class="prose">
+      <p>When there is no question mark, <code>find</code> returns −1, and −1 is a perfectly good index. It means “stop one short of the end”, so <code>/index.html</code> loses its <code>l</code>.</p>
+      <p>Rust’s <code>find</code> returns <code>Option&lt;usize&gt;</code>, which is no index at all. <code>.unwrap()</code> says “there is always one here, stop the program if I am wrong”, and the program stops. <code>.unwrap_or(url.len())</code> says what the author meant: if there is no question mark, keep everything.</p>
+    </div></div>
+  </section>
+
+  <section class="case" id="retries">
+    <div class="row">
+      <div class="no"></div>
+      <div class="prose"><h3>Zero is a number</h3>
+        <p>Try again as often as you are told, or three times if nobody says. Zero means never.</p>
+      </div>
+    </div>
+    <div class="desk" data-program="retries"></div>
+    <div class="row after"><div class="prose">
+      <p><code>or</code> asks whether the left side is truthy, and 0 is not. The caller who asked for no retries gets three. If the call was a payment, that matters.</p>
+      <p>In Rust only a <code>bool</code> is true or false. <code>Some(0)</code> is something, <code>None</code> is nothing, and <code>unwrap_or(3)</code> steps in only for the second.</p>
+      <p>Failure works the same way as absence. A function that can fail returns a <code>Result</code>, either <code>Ok(value)</code> or <code>Err(error)</code>, so you can see it in the signature. A <code>?</code> after a call means “if this failed, return the error to my caller”. A Python exception does that too, but not where you can see it:</p>
+      <pre class="list" data-lang="rs">fn load(path: &amp;str) -&gt; Result&lt;f64, Box&lt;dyn Error&gt;&gt; {
+    let text = fs::read_to_string(path)?;   // may leave here
+    let rate = text.trim().parse()?;        // or here
+    Ok(rate)
+}</pre>
+    </div></div>
+  </section>
+
+  <section class="part row" id="what">
+    <div class="prose"><h2>What exactly is it?</h2>
+      <p>The types in Rust are checked before the program exists. You already know half of this if you use mypy or Pyright. The difference is that you cannot run the program first and look at the types later.</p>
+    </div>
+  </section>
+
+  <section class="case" id="banned">
+    <div class="row">
+      <div class="no"></div>
+      <div class="prose"><h3>The name on the list</h3>
+        <p>Two users are banned. One of them has just logged in.</p>
+      </div>
+    </div>
+    <div class="desk" data-program="banned"></div>
+    <div class="row after"><div class="prose">
+      <p><code>1042 in {"1042", "2071"}</code> is <code>False</code>. It was a strange question, and Python gave it a polite answer.</p>
+      <p>Rust will not compare a number with a piece of text, so there is no answer to be wrong. You can mend the list or mend the number. Mend both and it stops building again, which is the fourth square. In Python, <code>mypy --strict</code> catches this one too.</p>
+    </div></div>
+  </section>
+
+  <section class="case" id="order">
+    <div class="row">
+      <div class="no"></div>
+      <div class="prose"><h3>The status from last week</h3>
+        <p>A shop starts giving refunds. Somebody adds a status, and one function does not hear about it.</p>
+      </div>
+    </div>
+    <div class="desk" data-program="order"></div>
+    <div class="row after"><div class="prose">
+      <p>The new status matched nothing, the function ended without a <code>return</code>, and the customer’s order is None.</p>
+      <p>A <code>match</code> in Rust has to cover every case. Add one to the enum and the compiler hands you a list of every place that has to change. For a large program that may be the best thing in the language.</p>
+      <p><code>_</code> means “anything else”. It builds, it tells the customer their order is somewhere, and it also switches the list off: the next new status will be somewhere too. Write the cases out while you can.</p>
+    </div></div>
+  </section>
+
+  <section class="part row" id="together">
+    <div class="prose"><h2>Who else is here?</h2>
+      <p>Everything so far happened in one thread. The last program has eight, and no new rule is needed to refuse it.</p>
+    </div>
+  </section>
+
+  <section class="case" id="hits">
+    <div class="row">
+      <div class="no"></div>
+      <div class="prose"><h3>Eight visitors at once</h3>
+        <p>Eight threads count 100,000 visits each.</p>
+      </div>
+    </div>
+    <div class="desk" data-program="hits"></div>
+    <div class="row after"><div class="prose">
+      <p>On ordinary Python 3.13 this file printed 800,000 every time, because the global interpreter lock lets one thread run at a time. That lock is now optional. On free-threaded 3.14 the same file lost about four visits in every five on the four-core machine used here, never raised an error, and gave a new number on every run. <code>hits += 1</code> reads, adds and writes. When two threads read the same number, one of the additions is lost.</p>
+      <p>You have already met the rule that stops it: one writer. Eight closures that change <code>hits</code> are eight loans for writing, so this is E0499, the error you got for lending one row to the grid three times. A loop that skips a job and a counter that loses visits look like different bugs, and to the borrow checker they are the same one.</p>
+      <p>To share it you need a type made for sharing. An atomic number is one. A <code>Mutex</code> is the other, and it differs from Python’s <code>Lock</code> in a way worth stealing: the number lives inside the lock. You cannot reach it without locking, so you cannot forget to. Of the nine versions here, the two that build are the two where the type and the operation belong together.</p>
+    </div></div>
+  </section>
+
+  <section class="part row" id="score">
+    <div class="prose"><h2>The score</h2>
+      <div class="tally"><div><b id="t-you">–</b>your guesses</div><div><b>12 of 12</b>Rust</div><p id="t-note"></p></div>
+      <p>Rust’s score is not a fair one. These twelve were chosen because it catches them. So here is one more, chosen because it does not.</p>
+    </div>
+  </section>
+
+  <section class="case" id="brightness">
+    <div class="row">
+      <div class="no"></div>
+      <div class="prose"><h3>Rust says yes</h3>
+        <p>The average brightness of two pixels, 200 and 100.</p>
+      </div>
+    </div>
+    <div class="desk" data-program="brightness"></div>
+    <div class="row after"><div class="prose">
+      <p>Python is right. Rust builds the program without a word and prints 22.</p>
+      <p>A <code>u8</code> holds the numbers from 0 to 255. The sum is 300, which wraps round to 44, and half of that is 22. In a debug build Rust checks for this and stops with the message “attempt to add with overflow”. In a release build, the one you ship, the check is off unless you turn it on (<code>overflow-checks = true</code>). Python’s own integers grow as large as they need to, so there is nothing to wrap. Two <code>uint8</code> arrays added in NumPy do wrap, as anyone who works with images finds out.</p>
+      <p>Here are all 68 versions of the thirteen programs, each as one square:</p>
+      <div class="all" id="all" aria-hidden="true"></div>
+      <p>The compiler refused 45. Of the 23 it let through, 17 are right, 4 give a wrong answer and 2 crash. That is a fair picture of the deal. Rust rules out whole kinds of mistake, and has nothing to say about a wrong formula, a swapped width and height, or a <code>.unwrap()</code> that was too sure of itself. You still have to write tests.</p>
+    </div></div>
+  </section>
+
+  <section class="part row" id="yours">
+    <div class="prose"><h2>Move one function</h2>
+      <p>You do not have to leave Python for any of this, and you may have been running Rust for years: Polars, Hugging Face’s tokenizers, the core of Pydantic, Ruff and uv are all written in it. They are Python packages like any other, and you can make one before lunch.</p>
+      <p>A good candidate is a slow loop where every step needs the one before, which leaves NumPy little to do. Edit distance is one: how many letters must change to turn one string into another. This makes a project with <a href="https://pyo3.rs" target="_blank" rel="noopener">PyO3</a>, the bridge between the two languages:</p>
+      <pre class="list">uv venv &amp;&amp; source .venv/bin/activate
+uv pip install maturin
+maturin new --bindings pyo3 editdist
+cd editdist</pre>
+      <p>Put this in <code>src/lib.rs</code>. The two lines that begin with <code>#</code> tell PyO3 what to show to Python, and most of the rest you have met:</p>
+      <pre class="list" data-lang="rs">use pyo3::prelude::*;
+
+#[pymodule]
+mod editdist {
+    use pyo3::prelude::*;
+
+    /// How many insertions, deletions and swaps turn `a` into `b`.
+    #[pyfunction]
+    fn distance(py: Python&lt;'_&gt;, a: &amp;str, b: &amp;str) -&gt; usize {
+        py.detach(|| {
+            let b: Vec&lt;char&gt; = b.chars().collect();
+            let mut row: Vec&lt;usize&gt; = (0..=b.len()).collect();
+            for (i, x) in a.chars().enumerate() {
+                let mut diagonal = i;
+                row[0] = i + 1;
+                for (j, y) in b.iter().enumerate() {
+                    let swap = diagonal + (x != *y) as usize;
+                    diagonal = row[j + 1];
+                    row[j + 1] = swap.min(row[j] + 1).min(diagonal + 1);
+                }
+            }
+            row[b.len()]
+        })
+    }
+}</pre>
+      <p>Build it, and import it:</p>
+      <pre class="list">maturin develop --release
+python -c "import editdist; print(editdist.distance('kitten', 'sitting'))"   # 3</pre>
+      <p>Here it is against the same algorithm, line for line, in Python:</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Letters in each string</th><th class="num">Python</th><th class="num">Rust, called from Python</th><th class="num">Faster by</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td class="num">0.4 µs</td><td class="num">0.13 µs</td><td class="num">3×</td></tr>
+          <tr><td>10</td><td class="num">10 µs</td><td class="num">0.28 µs</td><td class="num">36×</td></tr>
+          <tr><td>100</td><td class="num">0.85 ms</td><td class="num">0.011 ms</td><td class="num">79×</td></tr>
+          <tr><td>1,000</td><td class="num">120 ms</td><td class="num">1.2 ms</td><td class="num">98×</td></tr>
+          <tr><td>3,000</td><td class="num">1.3 s</td><td class="num">11 ms</td><td class="num">113×</td></tr>
+        </tbody>
+      </table></div>
+      <p>The first row is the one to remember. Going from Python to Rust and back costs about a tenth of a microsecond, so move the whole loop across and not its body.</p>
+      <p><code>py.detach</code> lets go of Python’s lock while the loop runs. With it, 32 pairs of long strings took 0.35 seconds on one thread and 0.09 on four. Four threads of the Python version were no faster than one. PyO3 asks the compiler to check that nothing inside <code>detach</code> touches a Python object.</p>
+      <p>Times are the best of five on a four-core 2.1 GHz Xeon in the cloud, with CPython 3.13 and PyO3 0.29.</p>
+    </div>
+  </section>
+
+  <section class="part row" id="week">
+    <div class="prose"><h2>Your first week</h2>
+      <p>The rules above are the difficult part, and arguing with them is how everyone starts. Some advice that makes it shorter:</p>
+      <ul>
+        <li><b>Clone without shame.</b> <code>.clone()</code> ends most early arguments, and a Rust program full of copies is usually still quicker than the Python one. Take them out later, where a profiler says it matters.</li>
+        <li><b>Borrow on the way in, own on the way out.</b> Let functions take <code>&amp;str</code> and <code>&amp;[T]</code>, and return <code>String</code> and <code>Vec&lt;T&gt;</code>. (The median above would really take <code>&amp;[i32]</code>.) That avoids nearly all lifetime errors.</li>
+        <li><b>Do not put references in a struct yet.</b> Let your structs own what they hold.</li>
+        <li><b>Do not start with a linked list or a graph.</b> Things that point at each other are the hardest case there is under one owner. Keep the nodes in a <code>Vec</code> and refer to them by number.</li>
+        <li><b>Use <code>unwrap()</code> while you explore</b>, then search for it before anyone depends on the program. Each one is a place where it can stop.</li>
+        <li><b>Run <code>cargo clippy</code>.</b> It is Ruff with the patience of a teacher.</li>
+      </ul>
+      <p>Stay with Python for notebooks, for glue, and for anything that spends its time waiting for a GPU or a database, since Rust will wait just as long. Go to Rust for a hot loop over things NumPy cannot hold, for work that needs many threads, and for a tool you want to hand to someone as a single file. <a href="https://doc.rust-lang.org/book/" target="_blank" rel="noopener">The Rust Programming Language</a> is free and good, and <a href="https://rustlings.rust-lang.org" target="_blank" rel="noopener">Rustlings</a> is this page’s game at full length: small programs that do not build, for you to mend.</p>
+      <p>And whether or not you ever write any, go and look for the line in your own code that says <code>best = weights</code>.</p>
+    </div>
+  </section>
+
+</article>
+</main>
+
+<footer class="wrap foot">
+  <div class="footer">
+    <span class="footer-note">&copy; Karamjot Singh &middot; 2026</span>
+    <span class="footer-note footer-links"><a href="../../#blogs">&larr; All posts</a><a href="../../">Home</a><a href="https://github.com/divine-benevolence/divine-benevolence.github.io/issues/new?title=Feedback%3A%20Python%20Said%20Yes&amp;body=Page%3A%20https%3A//divine-benevolence.github.io/blog/rust-for-python-devs/%0A%0AWhat%20is%20wrong%2C%20unclear%20or%20missing%3F%0A%0A" target="_blank" rel="noopener">Give feedback</a></span>
+  </div>
+</footer>
+
+<script>
+/* ══════════════════════════════════════════════════════ theme switch ══
+   Same storage key and values as the home page, so the choice carries over. */
+(function () {
+  const html = document.documentElement;
+  const apply = theme => { if (theme === 'light') delete html.dataset.theme; else html.dataset.theme = theme; };
+  let stored = 'light';
+  try { stored = localStorage.getItem('theme') || 'light'; } catch (e) { /* no-op */ }
+  document.querySelectorAll('.prefs input[name="theme"]').forEach(i => {
+    if (i.value === stored) i.checked = true;
+    i.addEventListener('change', () => { apply(i.value); try { localStorage.setItem('theme', i.value); } catch (e) { /* no-op */ } });
+  });
+  const btn = document.getElementById('prefs-open'), box = document.getElementById('prefs');
+  const place = () => {
+    const r = btn.getBoundingClientRect();
+    box.style.left = Math.max(16, Math.min(r.right - box.offsetWidth, window.innerWidth - box.offsetWidth - 16)) + 'px';
+    box.style.top = (r.bottom + 10) + 'px';
+  };
+  const open = show => {
+    box.hidden = !show;
+    btn.setAttribute('aria-expanded', String(show));
+    if (show) { place(); const c = box.querySelector('input:checked'); if (c) c.focus({ preventScroll: true }); }
+  };
+  btn.addEventListener('click', e => { e.stopPropagation(); open(box.hidden); });
+  document.addEventListener('click', e => { if (!box.hidden && !box.contains(e.target) && !btn.contains(e.target)) open(false); });
+  document.addEventListener('focusin', e => { if (!box.hidden && !box.contains(e.target) && e.target !== btn) open(false); });
+  box.addEventListener('keydown', e => { if (e.key === 'Escape') { open(false); btn.focus(); } });
+  window.addEventListener('resize', () => { if (!box.hidden) place(); });
+})();
+</script>
+<script src="verdicts.js"></script>
+<script src="page.js"></script>
+<script src="../../assets/warmth.js" defer></script>
+<script src="../../assets/footbar.js" defer></script>
+</body>
+</html>
