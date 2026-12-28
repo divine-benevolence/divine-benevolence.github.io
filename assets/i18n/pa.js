@@ -287,8 +287,8 @@ I18N.add('pa', {
 "First words in nine languages, for the day you land and cannot read a thing": "ਨੌਂ ਭਾਸ਼ਾਵਾਂ ਦੇ ਪਹਿਲੇ ਸ਼ਬਦ, ਉਸ ਦਿਨ ਲਈ ਜਦੋਂ ਤੁਸੀਂ ਪਹੁੰਚੋ ਤੇ ਕੁਝ ਵੀ ਪੜ੍ਹ ਨਾ ਸਕੋ",
 "Ni Hao, first words for your trip": "Ni Hao, ਤੁਹਾਡੇ ਸਫ਼ਰ ਲਈ ਪਹਿਲੇ ਸ਼ਬਦ",
 "Mandarin, Cantonese, Korean, Japanese, Vietnamese, Spanish, Dutch, German and Punjabi from zero: the writing, the sounds, the phrases and a test, all without internet.": "ਮੈਂਡਰਿਨ, ਕੈਂਟੋਨੀਜ਼, ਕੋਰੀਆਈ, ਜਪਾਨੀ, ਵੀਅਤਨਾਮੀ, ਸਪੇਨੀ, ਡੱਚ, ਜਰਮਨ ਤੇ ਪੰਜਾਬੀ ਮੁੱਢ ਤੋਂ: ਲਿਖਤ, ਆਵਾਜ਼ਾਂ, ਵਾਕ ਤੇ ਇੱਕ ਟੈਸਟ, ਸਭ ਕੁਝ ਇੰਟਰਨੈੱਟ ਤੋਂ ਬਿਨਾਂ।",
-"Eleven ways to stay awake": "ਜਾਗਦੇ ਰਹਿਣ ਦੇ ਗਿਆਰਾਂ ਤਰੀਕੇ",
-"The app that keeps your screen on now has eleven patterns, from a snowy evening to folds of coloured silk, each in dark and light. All of them keep moving and even out their light, to spare the screen from burn-in.": "ਤੁਹਾਡੀ ਸਕ੍ਰੀਨ ਨੂੰ ਚਾਲੂ ਰੱਖਣ ਵਾਲੀ ਐਪ ਵਿੱਚ ਹੁਣ ਗਿਆਰਾਂ ਪੈਟਰਨ ਹਨ, ਬਰਫ਼ੀਲੀ ਸ਼ਾਮ ਤੋਂ ਲੈ ਕੇ ਰੰਗੀਨ ਰੇਸ਼ਮ ਦੀਆਂ ਤਹਿਆਂ ਤੱਕ, ਹਰ ਇੱਕ ਗੂੜ੍ਹੇ ਤੇ ਹਲਕੇ ਰੂਪ ਵਿੱਚ। ਸਾਰੇ ਚੱਲਦੇ ਰਹਿੰਦੇ ਹਨ ਤੇ ਆਪਣੀ ਰੌਸ਼ਨੀ ਬਰਾਬਰ ਵੰਡਦੇ ਹਨ, ਤਾਂ ਜੋ ਸਕ੍ਰੀਨ ਬਰਨ-ਇਨ ਤੋਂ ਬਚੀ ਰਹੇ।",
+"Twelve ways to stay awake": "ਜਾਗਦੇ ਰਹਿਣ ਦੇ ਬਾਰਾਂ ਤਰੀਕੇ",
+"The app that keeps your screen on now has twelve patterns, from a snowy evening to shapes that change their three colours every few seconds, each in dark and light. All of them keep moving and even out their light, to spare the screen from burn-in.": "ਤੁਹਾਡੀ ਸਕ੍ਰੀਨ ਨੂੰ ਚਾਲੂ ਰੱਖਣ ਵਾਲੀ ਐਪ ਵਿੱਚ ਹੁਣ ਬਾਰਾਂ ਪੈਟਰਨ ਹਨ, ਬਰਫ਼ੀਲੀ ਸ਼ਾਮ ਤੋਂ ਲੈ ਕੇ ਹਰ ਕੁਝ ਸਕਿੰਟਾਂ ਬਾਅਦ ਆਪਣੇ ਤਿੰਨ ਰੰਗ ਬਦਲਦੀਆਂ ਸ਼ਕਲਾਂ ਤੱਕ, ਹਰ ਇੱਕ ਗੂੜ੍ਹੇ ਤੇ ਹਲਕੇ ਰੂਪ ਵਿੱਚ। ਸਾਰੇ ਚੱਲਦੇ ਰਹਿੰਦੇ ਹਨ ਤੇ ਆਪਣੀ ਰੌਸ਼ਨੀ ਬਰਾਬਰ ਵੰਡਦੇ ਹਨ, ਤਾਂ ਜੋ ਸਕ੍ਰੀਨ ਬਰਨ-ਇਨ ਤੋਂ ਬਚੀ ਰਹੇ।",
 /* guides: names */
 "Model Optimization": "ਮਾਡਲ ਔਪਟੀਮਾਈਜ਼ੇਸ਼ਨ",
 "Quantization": "ਕੁਆਂਟਾਈਜ਼ੇਸ਼ਨ",

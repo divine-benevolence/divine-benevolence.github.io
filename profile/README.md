@@ -101,7 +101,7 @@ Some of my work knowledge is available at **[divine-benevolence.github.io](https
 - 👋 **[Ni Hao](https://divine-benevolence.github.io/nihao/)** — new: Mandarin, Cantonese, Korean, Japanese, Vietnamese, Spanish, Dutch, German and Punjabi for travellers who know none of them: the writing, the sounds, the phrases, the signs and a test, all offline ([source](https://github.com/divine-benevolence/divine-benevolence.github.io/tree/main/nihao))
 - 🕰️ **[AI Timeline](https://divine-benevolence.github.io/timeline/)** — every thread that led here: 370 moments across nine dimensions, from Bayes to agent swarms, in five ways to read ([source](https://github.com/divine-benevolence/timeline))
 - 💪 **[Mojo](https://divine-benevolence.github.io/fitness/)** — follow-along 10 and 20 minute workouts led by a live 3D coach, plus vegetarian nutrition, breathing and sleep ([source](https://github.com/divine-benevolence/fitness))
-- 🌙 **[No Sleep](https://divine-benevolence.github.io/nosleep/)** — keeps a screen or laptop awake behind one of eleven slow patterns, from drifting dots to a snowy evening, in dark and light: burn-in protection for OLED and LCD, bookmarkable ([source](https://github.com/divine-benevolence/divine-benevolence.github.io/tree/main/nosleep))
+- 🌙 **[No Sleep](https://divine-benevolence.github.io/nosleep/)** — keeps a screen or laptop awake behind one of twelve slow patterns, from drifting dots to a snowy evening, in dark and light: burn-in protection for OLED and LCD, bookmarkable ([source](https://github.com/divine-benevolence/divine-benevolence.github.io/tree/main/nosleep))
 - 📉 **Stock Notes** — a local, personal stock tracker: your watchlist, your notes, your layout (coming soon)
 
 ## Blogs

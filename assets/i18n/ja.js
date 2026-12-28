@@ -287,8 +287,8 @@ I18N.add('ja', {
 "First words in nine languages, for the day you land and cannot read a thing": "9 つの言語の最初のことば。着いた日、何も読めないあなたに",
 "Ni Hao, first words for your trip": "Ni Hao、旅のための最初のことば",
 "Mandarin, Cantonese, Korean, Japanese, Vietnamese, Spanish, Dutch, German and Punjabi from zero: the writing, the sounds, the phrases and a test, all without internet.": "中国語、広東語、韓国語、日本語、ベトナム語、スペイン語、オランダ語、ドイツ語、パンジャブ語をゼロから。文字、音、フレーズ、そしてテストまで、すべてインターネットなしで。",
-"Eleven ways to stay awake": "起きているための11の方法",
-"The app that keeps your screen on now has eleven patterns, from a snowy evening to folds of coloured silk, each in dark and light. All of them keep moving and even out their light, to spare the screen from burn-in.": "画面をつけたままにするアプリに、雪の降る夕べから色とりどりの絹のひだまで、11種類のパターンがそろった。どれもダークとライトがある。すべて動き続け、光を均等に散らして、画面を焼き付きから守る。",
+"Twelve ways to stay awake": "起きているための12の方法",
+"The app that keeps your screen on now has twelve patterns, from a snowy evening to shapes that change their three colours every few seconds, each in dark and light. All of them keep moving and even out their light, to spare the screen from burn-in.": "画面をつけたままにするアプリに、雪の降る夕べから数秒ごとに三つの色を変える形まで、12種類のパターンがそろった。どれもダークとライトがある。すべて動き続け、光を均等に散らして、画面を焼き付きから守る。",
 /* guides: names */
 "Model Optimization": "モデル\u200b最適化",
 "Quantization": "量子化",
