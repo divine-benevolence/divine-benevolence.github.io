@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>No Sleep — Karamjot Singh</title>
-<meta name="description" content="Keep a screen or laptop awake behind one of ten slow patterns, from drifting dots to falling snow, each in dark and light. Burn-in protection for OLED and LCD, works in any modern browser.">
+<meta name="description" content="Keep a screen or laptop awake behind one of eleven slow patterns, from drifting dots to a snowy evening, each in dark and light. Burn-in protection for OLED and LCD, works in any modern browser.">
 <meta name="theme-color" content="#0C0C0E">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -154,7 +154,7 @@ html:not(.chrome-on) body { cursor: none; }
 }
 .spot-in { background-image: radial-gradient(circle at center, var(--dot-hi) 2.1px, transparent 2.2px); }
 
-/* ═════════════════════════════ the other nine patterns ═══════════════════
+/* ═════════════════════════════ the other ten patterns ════════════════════
    One canvas over the dots (assets/nosleep/patterns.js draws into it). With
    Dots chosen it is transparent and nothing is drawn. */
 .scene {
@@ -314,7 +314,7 @@ html.chrome-on .chrome { opacity: 1; visibility: visible; transform: none; trans
   transition: opacity .18s var(--ease), transform .18s var(--ease), visibility 0s linear .18s;
 }
 .panel.is-open { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
-.tiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px 10px; }
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px 10px; }
 .tile { display: block; width: 100%; min-width: 0; border: 0; background: none; color: var(--text-2); font: 500 13.5px/1.3 var(--font-sans); text-align: left; cursor: pointer; touch-action: manipulation; }
 .tile-pic {
   display: block; position: relative; overflow: hidden; aspect-ratio: 16 / 10; margin-bottom: 6px;
@@ -435,7 +435,7 @@ html.chrome-on .chrome { opacity: 1; visibility: visible; transform: none; trans
         <span class="tip" id="tip" role="tooltip">
           <p>Keeps this screen awake while the page is open.</p>
           <p>Scroll or press <kbd>↓</kbd> for the menu, <kbd>↑</kbd> to hide it.</p>
-          <p><kbd>←</kbd> <kbd>→</kbd> change the pattern, <kbd>P</kbd> shows all ten, <kbd>D</kbd> swaps dark and light.</p>
+          <p><kbd>←</kbd> <kbd>→</kbd> change the pattern, <kbd>P</kbd> shows all of them, <kbd>D</kbd> swaps dark and light.</p>
           <p><span id="tip-full"><kbd>F</kbd> full screen · </span><kbd>Esc</kbd> home</p>
           <p>Every pattern keeps moving and evens out its light, to spare OLED and LCD screens from burn-in.</p>
         </span>
@@ -523,7 +523,7 @@ html.chrome-on .chrome { opacity: 1; visibility: visible; transform: none; trans
   let shaded = false;
 
   /* ═══════════════════════════════════════════════════════════════════════
-     THE PATTERNS — Dots is the field above; the other nine are drawn by
+     THE PATTERNS — Dots is the field above; the other ten are drawn by
      assets/nosleep/patterns.js into the canvas that lies over it. The dots
      stay underneath as the start, the way home and the fallback.
      ═══════════════════════════════════════════════════════════════════════ */

@@ -287,8 +287,8 @@ I18N.add('nl', {
 "First words in nine languages, for the day you land and cannot read a thing": "De eerste woorden in negen talen, voor de dag dat je landt en niets kunt lezen",
 "Ni Hao, first words for your trip": "Ni Hao, de eerste woorden voor je reis",
 "Mandarin, Cantonese, Korean, Japanese, Vietnamese, Spanish, Dutch, German and Punjabi from zero: the writing, the sounds, the phrases and a test, all without internet.": "Mandarijn, Kantonees, Koreaans, Japans, Vietnamees, Spaans, Nederlands, Duits en Punjabi vanaf nul: het schrift, de klanken, de zinnen en een toets, allemaal zonder internet.",
-"Ten ways to stay awake": "Tien manieren om wakker te blijven",
-"The app that keeps your screen on now has ten patterns, from falling snow to a slow lava lamp, each in dark and light. All of them keep moving and even out their light, to spare the screen from burn-in.": "De app die je scherm aan houdt, heeft nu tien patronen, van vallende sneeuw tot een trage lavalamp, elk in donker en licht. Ze blijven allemaal bewegen en verdelen hun licht gelijkmatig, om het scherm tegen inbranden te beschermen.",
+"Eleven ways to stay awake": "Elf manieren om wakker te blijven",
+"The app that keeps your screen on now has eleven patterns, from a snowy evening to folds of coloured silk, each in dark and light. All of them keep moving and even out their light, to spare the screen from burn-in.": "De app die je scherm aan houdt, heeft nu elf patronen, van een besneeuwde avond tot plooien van gekleurde zijde, elk in donker en licht. Ze blijven allemaal bewegen en verdelen hun licht gelijkmatig, om het scherm tegen inbranden te beschermen.",
 /* guides: names */
 "Model Optimization": "Model\u00adoptimalisatie",
 "Quantization": "Kwantisatie",

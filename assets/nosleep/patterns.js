@@ -1,6 +1,6 @@
 /* ==========================================================================
    No Sleep: the patterns behind the picker.
-   Nine WebGL2 patterns; the tenth, the drifting dots, is plain CSS in
+   Ten WebGL2 patterns; the eleventh, the drifting dots, is plain CSS in
    nosleep/index.html and stays the default (and the fallback without WebGL2).
 
    What every pattern here does about burn-in, whatever it draws:
@@ -13,7 +13,7 @@
         real wear of a panel. See Ledger below.
      3. The colours keep turning, so red, green and blue subpixels take turns:
         through the whole wheel, or part of it where only some colours look
-        right (Aurora, Fireflies). Blue ages fastest, so it is held 10% lower.
+        right (Snow, Aurora, Fireflies). Blue ages fastest, so it is held 10% lower.
      4. Dark versions sit on true black, where an OLED pixel is off.
      5. Brightness swells slowly and drops when nobody has touched anything
         for a minute (u_dim, decided by the page).
@@ -28,7 +28,8 @@
      resolution, and this runs for hours on batteries. */
   const LIST = [
     { id: 'dots',      name: 'Dots' },
-    { id: 'snow',      name: 'Snow',      mp: 2.4 },
+    { id: 'snow',      name: 'Snow',      mp: 1.4 },
+    { id: 'silk',      name: 'Silk',      mp: 1.0 },
     { id: 'shimmer',   name: 'Shimmer',   mp: 3.2 },
     { id: 'plume',     name: 'Plume',     mp: 0.9 },
     { id: 'aurora',    name: 'Aurora',    mp: 0.6 },
@@ -103,37 +104,167 @@ vec2 corner() { return vec2(gl_VertexID & 1, gl_VertexID >> 1) * 2. - 1.; }
   const GROUND = { fs: `void main() { done(ground()); }` };
 
   const SRC = {
-    /* six depths of falling flakes that sway in one wind; the odd one is a real crystal */
+    /* a winter evening seen from a slow sledge: hills, firs and the odd snowman slide past, the
+       horizon rises and sinks, and snow falls at every depth, sharp only where the eye is focused */
     snow: { fs: `
+float U; vec3 hazeC, snowHi, snowLo, darkC; vec2 swirl;
+const vec2 SUN = vec2(-.62, .60);
+float cover(float d) { return smoothstep(.75, -.75, d * min(u_s, 1.5)); }            // a soft edge one pixel wide
 float seg(vec2 p, vec2 a, vec2 b) { vec2 d = b - a; return length(p - a - d * clamp(dot(p - a, d) / dot(d, d), 0., 1.)); }
-float crystal(vec2 q, float R) {
-  float a = mod(atan(q.y, q.x) + TAU / 12., TAU / 6.) - TAU / 12.;
-  q = length(q) * vec2(cos(a), abs(sin(a)));
-  float d = seg(q, vec2(0), vec2(R, 0));
-  d = min(d, seg(q, vec2(.42 * R, 0), vec2(.62 * R, .30 * R)));
-  d = min(d, seg(q, vec2(.68 * R, 0), vec2(.82 * R, .21 * R)));
-  return d;
-}
-void main() {
-  float wind = 120. * sin(u_t * .043) + 60. * sin(u_t * .019 + 1.3) + u_t * 5.;
-  vec3 c = ground();
-  for (int i = 0; i < 6; i++) {
-    float fi = float(i), near = fi / 5., S = mix(36., 200., near * near);
-    vec2 p = here() + u_orb + vec2(fi * 371.3 - wind * mix(.35, 1.3, near), fi * 173.1);
+void over(inout vec3 c, vec3 k, float a) { c = mix(c, k, clamp(a, 0., 1.)); }
+
+// flakes from depth a to b (0 far, 9 near): size, speed, sway and blur all follow from the depth
+void flakes(int a, int b, inout vec3 c) {
+  float gust = 150. * sin(u_t * .043) + 70. * sin(u_t * .11 + 1.3) + 26. * sin(u_t * .31) + u_t * 9.;
+  for (int i = a; i <= b; i++) {
+    float fi = float(i), z = fi / 9., S = mix(17., 250., z * z);
+    vec2 p = here() + u_orb + swirl * mix(.25, 1., z) + vec2(fi * 371.3 - gust * mix(.22, 1.5, z), fi * 173.1);
     float ix = floor(p.x / S), hx = h11(ix * 1.7 + fi * 57. + u_seed);
-    p.y += u_t * mix(13., 58., near) * (.8 + .4 * hx) + hx * 977.;       // each column falls at its own speed
+    p.y += u_t * mix(15., 104., z * z) * (.75 + .5 * hx) + hx * 977.;                 // each column falls at its own speed
     vec2 id = vec2(ix, floor(p.y / S)), f = (fract(p / S) - .5) * S;
     vec2 h = h22(id + fi * 31.7 + u_seed), g = h22(id.yx + fi * 11.3 + 90. + u_seed);
-    if (g.x > .86) continue;
-    float cry = (i == 3 || i == 4) && h.x + h.y > 1.25 ? 1. : 0.;
-    float r = mix(1.1, 6.5, near * near) * (.7 + .6 * g.y), R = cry > .5 ? r * 1.6 + 6. : r;
-    float sway = sin(u_t * (.35 + .5 * h.x) + h.y * TAU) * S * .07;
-    vec2 q = f - (h - .5) * max(0., S * .8 - 2. * R) - vec2(sway, 0);
-    float aa = .7 / min(u_s, 1.5), a;
-    if (cry > .5) a = smoothstep(.55 + aa, .55 - aa * .5, crystal(rot(u_t * (g.y - .5) * .7 + h.x * TAU) * q, R)) * .85;
-    else { float soft = i == 5 ? r * .8 : aa + r * .3; a = smoothstep(r + soft, r - soft, length(q)) * (i == 5 ? .38 : mix(.45, .95, near)); }
-    vec3 white = vec3(.85, .90, 1.) + .05 * sin(u_hue + fi + vec3(0, 2, 4));          // after the blue cut: a cool white
-    c = mix(c, u_lit > .5 ? lch(.64, .075, 4.75 + .5 * sin(u_hue + fi)) : white, a * (u_lit > .5 ? .8 : 1.));
+    if (g.x > .88) continue;
+    float r = mix(.75, 5.6, z * z) * (.55 + .85 * g.y * g.y), blur = .55 + 13. * pow(max(0., z - .62), 1.6);
+    float R = r + blur, sway = sin(u_t * (.5 + .9 * h.x) + h.y * TAU);
+    vec2 q = f - (h - .5) * max(0., S * .84 - 2. * R) - vec2(sway * S * .07, 0);
+    q = rot(u_t * (g.y - .5) * 1.6 + h.x * TAU) * q; q.y *= 1. + .35 * h.y;           // a tumbling clump, never a perfect disc
+    float an = atan(q.y, q.x), d = length(q) * (1. + smoothstep(1., 0., z) * (.13 * sin(an * 3. + h.y * 9.) + .08 * sin(an * 5. + h.x * 9.)));
+    float al = smoothstep(R, max(0., r - blur), d) * mix(.42, .95, smoothstep(0., .5, z)) * mix(1., .30, smoothstep(.66, 1., z));
+    over(c, mix(mix(hazeC, snowHi, .55), u_lit > .5 ? vec3(1) : vec3(.86, .92, 1.), smoothstep(0., .45, z)), al);
+  }
+}
+
+// the ground of layer i at world position x
+float hill(float x, float i) { return (gn(vec2(x / (640. - 90. * i), i * 7.3 + u_seed)) * (120. - 16. * i) + gn(vec2(x / 150., i * 3.1)) * 9.) * U; }
+
+// a fir, its drooping branches loaded with snow; q from the foot of the trunk, H its height
+void fir(inout vec3 c, vec2 q, float H, float k, float fog) {
+  float y = q.y / H, x = q.x / H; if (y < -.04 || y > 1.02 || abs(x) > .27) return;
+  float rows = clamp(H / 8.5, 6., 19.), grit = gn(vec2(x * 38. + k * 50., y * 46.)), side = x + .035 * grit < 0. ? 0. : 3.;
+  float e = (y + abs(x) * .62) * rows + side * .17 + .55 * gn(vec2(x * 9. + k * 31., y * 13.)) + .22 * grit, row = floor(e), at = e - row;
+  float w = .205 * pow(clamp(1. - y, 0., 1.), .88) * (.74 + .42 * h11(row + side + k * 70.)) * (.80 + .30 * sin(at * 3.1416)) + .012 * grit * step(y, .97) + .002;
+  over(c, mix(darkC * .8, hazeC, fog), cover(max(abs(x) - .013, abs(y - .02) - .05) * H));
+  float a = cover((abs(x) - w) * H * .8) * smoothstep(.03, .06, y + abs(x) * .35);
+  float load = smoothstep(.38, .72, at + grit * .55 + .16 * h11(row * 3.1 + k * 40. + side)) * smoothstep(1.02, .9, at);        // snow lies on top of a branch, needles hang below
+  float turned = clamp(.50 - x / max(w, .01) * .42, 0., 1.), deep = .55 + .45 * smoothstep(.0, 1., abs(x) / max(w, .01));
+  vec3 needles = darkC * (.7 + .9 * at) + .10 * snowLo * turned;
+  over(c, mix(mix(needles, mix(snowLo * .8, snowHi, turned * deep), load * .86), hazeC, fog), a);
+}
+
+// one ball of snow, lit from the upper left, with the light the ground throws back
+void ball(inout vec3 c, vec2 q, float r) {
+  float d = length(q); if (d > r + 2.) return;
+  vec3 n = vec3(q / r, sqrt(max(0., 1. - d * d / (r * r))));
+  float l = clamp(dot(n, normalize(vec3(SUN, .62))), 0., 1.) + .07 * gn(q / r * 5. + r) + .16 * max(0., -n.y);
+  over(c, mix(snowLo * .62, snowHi, smoothstep(-.02, .95, l)), cover(d - r));
+}
+void snowman(inout vec3 c, vec2 q, float k) {
+  q /= U * (1.05 + .3 * k); if (abs(q.x) > 130. || q.y < -30. || q.y > 215.) return;
+  float s = u_lit > .5 ? 1. : .62; vec3 coal = vec3(.035, .035, .045), twig = vec3(.20, .13, .09) * s, red = vec3(.74, .10, .12) * s;
+  over(c, snowLo * .55, .6 * smoothstep(1., .2, length((q - vec2(26, -3)) / vec2(74, 11))));            // the shadow he throws
+  float arm = min(seg(q, vec2(-28, 88), vec2(-78, 116)), min(seg(q, vec2(-62, 107), vec2(-70, 126)), seg(q, vec2(-62, 107), vec2(-84, 105))));
+  arm = min(arm, min(seg(q, vec2(28, 88), vec2(76, 108)), min(seg(q, vec2(60, 101), vec2(72, 120)), seg(q, vec2(60, 101), vec2(82, 97)))));
+  over(c, twig, cover(arm - 1.7));
+  ball(c, q - vec2(0, 34), 44.); ball(c, q - vec2(1, 88), 33.); 
+  for (int i = 0; i < 3; i++) over(c, coal, cover(length(q - vec2(5. - .5 * float(i), 74. + 13. * float(i))) - 2.7));
+  ball(c, q - vec2(1, 132), 24.);
+  float flap = sin(u_t * 2.1 + q.y * .06) * 3.5;                                                        // the scarf, its end in the wind
+  vec2 t = q - vec2(17. + flap * smoothstep(108., 70., q.y), 92); float knit = .82 + .18 * sin(q.x * 1.1 + q.y * .5);
+  over(c, red * knit * .85, cover(max(abs(t.x) - 6.5, abs(t.y) - 20.)));
+  vec2 n = q - vec2(1, 112. + .006 * q.x * q.x); over(c, red * knit * (1.05 - .014 * q.x), cover(max(abs(n.x) - 25., abs(n.y) - 6.5)));
+  for (int i = 0; i < 5; i++) { float x = float(i) - 2.; over(c, coal, cover(length(q - vec2(4. + x * 4.6, 119.5 + .9 * x * x)) - 1.5)); }
+  over(c, coal, cover(min(length(q - vec2(-5, 139)), length(q - vec2(13, 139))) - 2.8));
+  float nx = (q.x - 4.) / 27.; over(c, mix(vec3(.98, .50, .14), vec3(.62, .22, .05), smoothstep(-3., 4., 131. - q.y)) * s, cover(max(abs(q.y - 131. + nx * 2.) - 4.6 * (1. - nx), -nx * 27.)));
+  vec2 b = rot(.10) * (q - vec2(-1, 153)); vec3 felt = vec3(.055, .055, .07) * (1.3 - .02 * b.x) + .05 * smoothstep(-8., -14., b.x);
+  over(c, felt, cover(max(abs(b.x) - 17. - b.y * .05, abs(b.y - 19.) - 18.))); over(c, red * .9, cover(max(abs(b.x) - 17.4, abs(b.y - 6.) - 3.6)));
+  over(c, felt, cover((length(b / vec2(29., 4.)) - 1.) * 4.));
+  over(c, snowHi, cover((length((b - vec2(-1, 37)) / vec2(17.5, 4. + .5 * sin(b.x * .3 + 1.))) - 1.) * 4.));
+  over(c, snowHi, cover((length((b - vec2(-21, 2.5)) / vec2(8., 2.4)) - 1.) * 2.4));
+}
+
+void main() {
+  vec2 V = VIEW, p = here(); U = sqrt(V.x * V.y) / 1200.;
+  float tint = 4.72 + .40 * sin(u_hue); bool day = u_lit > .5;
+  hazeC = day ? lch(.90, .018, tint) : lch(.27, .058, tint);
+  snowHi = day ? lch(.985, .008, tint) : lch(.80, .045, tint); snowLo = day ? lch(.80, .042, tint) : lch(.27, .075, tint);
+  darkC = day ? vec3(.17, .25, .25) : vec3(.018, .035, .045);
+  swirl = 30. * vec2(gn(p / 330. + vec2(u_t * .11, u_seed)), gn(p / 330. + vec2(9., u_t * .13)));
+  float eye = V.y * (.42 + .17 * sin(u_t * .021 + u_seed) + .07 * sin(u_t * .0083 + 2.));                // the horizon never rests
+  vec3 at[4]; int from = -1;                                                                             // x, height above the hill's zero, its ground
+  for (int i = 0; i < 4; i++) {
+    float fi = float(i), x = p.x + u_orb.x * .3 + u_t * U * (2.6 + 3.8 * fi + 1.5 * fi * fi) + fi * 911.;
+    at[i] = vec3(x, p.y - eye + V.y * (.015 + .075 * fi + .022 * fi * fi), hill(x, fi));
+    if (at[i].y < at[i].z - 2.) from = i;                                                               // nothing behind this one shows: skip it
+  }
+  vec3 c = hazeC;
+  if (from < 0) {
+    float up = (p.y - eye) / V.y, cloud = fbm(p / (520. * U) + vec2(u_t * .02, u_t * .006) + u_seed);
+    c = day ? mix(hazeC, lch(.74, .045, tint), smoothstep(-.05, .75, up + cloud * .22))
+            : hazeC * (exp(-max(up, 0.) * 4.6) * .95 + max(0., cloud) * .16 * smoothstep(.0, .3, up));
+    flakes(0, 0, c);
+  }
+  for (int i = max(from, 0); i < 4; i++) {
+    float fi = float(i), x = at[i].x, y = at[i].y, g = at[i].z, fog = .80 - .265 * fi;
+    // the firs that stand behind the brow of this hill
+    if (y > g - 2. && y < g + 420. * U) {
+      float cell = (i == 0 ? 26. : i == 1 ? 46. : i == 2 ? 105. : 430.) * U, ci = floor(x / cell);
+      for (int j = -1; j <= 1; j++) {
+        float id = ci + float(j), h1 = h11(id * 3.7 + fi * 41. + u_seed), h2 = h11(id * 1.9 + fi * 13. + 5. + u_seed), tx = (id + .15 + .7 * h1) * cell;
+        float H = (i == 0 ? 42. : i == 1 ? 84. : i == 2 ? 165. : 330.) * U * (.62 + .6 * h11(id * 7.1 + fi));
+        if (abs(x - tx) > H * .27) continue;
+        if (h2 > (i == 3 ? .5 : .30 + .75 * n01(vec2(tx / (cell * 9.), fi * 5. + u_seed)))) continue;    // in groves, with clearings between
+        fir(c, vec2(x - tx, y - hill(tx, fi) + H * .03), H, h1, max(0., fog));
+      }
+    }
+    // the snow on it: lit where it faces the light, blue in the hollows
+    if (y < g + 2.) {
+      float slope = (hill(x + 6. * U, fi) - g) / (6. * U), deep = (g - y) / U;
+      float wave = gn(vec2(x / (210. * U) + deep * .006, deep / 74. + fi * 9.)), l = .50 - slope * 1.5 + .26 * wave + .30 * exp(-max(deep, 0.) / 13.) - .0012 * deep;
+      vec3 s = mix(mix(snowLo, snowHi, clamp(l, 0., 1.) * (day ? 1. : .80)), hazeC, max(0., fog * .9));
+      if (i > 1) {                                                                                     // crystals that catch the light for a moment
+        vec2 w = vec2(x, deep * U) / 3.4, wi = floor(w); float k = h21(wi + fi * 77.), on = sin(u_t * (.8 + k * 1.7) + k * 400.);
+        s += (day ? .10 : .42) * step(.972, h21(wi.yx + 13.)) * smoothstep(.93, 1., on) * smoothstep(.5, .1, length(fract(w) - .5));
+      }
+      over(c, s, cover(y - g));
+    }
+    if (i == 3) {
+      float cell = 1900. * U, id = floor(x / cell), k = h11(id * 5.3 + u_seed), mx = (id + .25 + .5 * k) * cell;
+      snowman(c, vec2(x - mx, y - hill(mx, 3.) + 26. * U), h11(id + 3.));
+    }
+    if (i == 0) flakes(1, 1, c); else if (i == 1) flakes(2, 3, c); else if (i == 2) flakes(4, 4, c);
+  }
+  flakes(5, 9, c);
+  if (day) c *= mix(vec3(1), u_paper / max(u_paper.r, .01), .85);                                        // on sepia, the snow of a low sun
+  done(c);
+}` },
+
+    /* sheets of coloured light that fold over each other: each one swells to a bright edge and
+       breaks off there, and the edge splits the light a little, as glass does */
+    silk: { fs: `
+void main() {
+  vec2 V = VIEW, q = (here() + u_orb - .5 * V) / sqrt(V.x * V.y) * 1.25 + u_seed; float T = u_t * .028;
+  float H = .80 + u_hue - .7 * sin(u_hue); bool day = u_lit > .5;                    // round the whole wheel, longest at the orange
+  vec2 w = q + .55 * vec2(gn(q * .9 + vec2(T, -T * .6)), gn(q * .9 + vec2(7.7 - T * .7, T)));
+  w += .22 * vec2(gn(w * 1.7 - vec2(T * .9, 3.)), gn(w * 1.7 + vec2(5., T * 1.1)));
+  float air = n01(w * .8 + vec2(-T, 4.));
+  vec3 c = day ? mix(u_paper, lch(.90, .05, H + 3.7), air * .8) : lch(.05 + .27 * air * air, .015 + .085 * air, H + 3.6);
+  for (int i = 0; i < 3; i++) {
+    float fi = float(i); vec2 r = rot(fi * 1.9 + .3) * w * (.62 + .16 * fi) + vec2(fi * 5.1 + T * .5, -T * (.3 + .2 * fi));
+    float f = gn(r) + .30 * gn(r * 1.9 + vec2(T, 8.)), ph = f * (1.9 + .3 * fi) + T * (.8 - .5 * fi) + fi * .37;
+    float s = fract(ph), n = n01(r * 1.3 + 31. + T), px = fwidth(f) * 2.2 + 1e-4;
+    float edge = clamp(mix(.006, .20, smoothstep(.42, .85, n)) + px, 0., .5);          // crisp here, out of focus there
+    float body = smoothstep(.12, .95, s); body *= body * (.25 + .75 * body);
+    float there = smoothstep(.30, .62, n01(r * .75 + 60. - T * .6));                   // a sheet is not everywhere
+    #define CUT(o) smoothstep(1., 1. - edge, s + o)
+    vec3 a = body * there * vec3(CUT(0.), CUT(.012), CUT(.03));                        // red reaches furthest
+    float sheen = smoothstep(.35, .95, n01(r * vec2(2.1, 1.2) + vec2(ph * 1.4, T))) * s;
+    float hue = H + .28 * (n - .5) + (i == 1 ? -.25 : 0.);
+    vec3 k = day ? lch(.80 - .10 * s + .10 * sheen, .13 - .05 * sheen, hue) : lch(.40 + .27 * s + .13 * sheen, .20 - .06 * sheen, hue);
+    c = mix(c, k, a * (day ? .85 : .94));
+    float some = smoothstep(.45, .75, n01(r * .9 + 90. + T * .8)) * there;             // green just inside some edges, violet beyond them
+    float rim = exp(-pow((s - .955) / (.022 + edge * .35), 2.)) * some, spill = exp(-s / .13) * smoothstep(0., .02 + px, s) * smoothstep(.5, .8, n01(r + 120. - T));
+    c = mix(c, day ? lch(.80, .15, H + 1.65) : lch(.68, .20, H + 1.65), rim * .8);
+    c = mix(c, day ? lch(.78, .12, H + 4.75) : lch(.52, .19, H + 4.75), spill * there * .75);
   }
   done(c);
 }` },
