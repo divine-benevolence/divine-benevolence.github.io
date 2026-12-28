@@ -1285,6 +1285,7 @@ html[data-theme="dark"] .card.has-art.is-open { box-shadow: none; }
 #app-nosleep     { --edge-from: 270deg; }
 #app-daybreak    { --edge-from: 45deg; }
 #app-nihao       { --edge-from: 135deg; }
+#app-halflight   { --edge-from: 225deg; }
 .app-spark .dot  { fill: var(--glyph, var(--text)); }
 .app-spark .dim  { fill: var(--glyph, var(--text)); opacity: .32; }
 
@@ -1307,6 +1308,8 @@ html[data-theme="dark"] .card.has-art.is-open { box-shadow: none; }
 @keyframes g-rise { 0%, 100% { transform: translateY(13px); } 35%, 75% { transform: translateY(0); } }
 .g-sunrise .rays { animation: g-rays 6s var(--ease) infinite; }
 @keyframes g-rays { 0%, 28%, 88%, 100% { opacity: 0; } 42%, 72% { opacity: 1; } }
+.g-blinds .level { transform-box: fill-box; transform-origin: bottom; animation: g-level 7s var(--ease) infinite; }
+@keyframes g-level { 0%, 12%, 100% { transform: scaleY(var(--lo)); } 40%, 72% { transform: scaleY(var(--hi)); } }
 .g-brush .line { stroke-width: 1.8; }
 .g-brush .grid { fill: none; stroke: var(--glyph, var(--text)); stroke-width: 1; opacity: .38; }
 .g-brush .pen { stroke-dasharray: 100 100; animation: g-write 10s linear infinite backwards; }
@@ -1322,7 +1325,8 @@ html[data-theme="dark"] .card.has-art.is-open { box-shadow: none; }
   80% { transform: translate(24px, -10px); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .app-spark .run, .app-spark .beat, .g-shelf .pull, .g-shelf .lean, .g-dots .dim, .g-dots .drift, .g-sunrise .rise, .g-sunrise .rays, .g-brush .pen { animation: none; }
+  .app-spark .run, .app-spark .beat, .g-shelf .pull, .g-shelf .lean, .g-dots .dim, .g-dots .drift, .g-sunrise .rise, .g-sunrise .rays, .g-brush .pen, .g-blinds .level { animation: none; }
+  .g-blinds .level { transform: scaleY(var(--hi)); }
   .app-spark .run { stroke-dasharray: none; }
 }
 
@@ -2044,9 +2048,9 @@ html[lang="en"] .panel-english { display: none; }
     </div>
     <!-- updates:start (written by scripts/build-feeds.js from assets/updates.json) -->
     <ol class="new-list">
+      <li><time datetime="2026-12-28">28 December</time><a href="https://github.com/divine-benevolence/halflight"><span class="new-dot" style="background:var(--c-butter)"></span><b>Brightness for every display, in one place</b><span class="new-text">Halflight is a small app for the Mac menu bar and the Windows tray. Drag a bar and that display gets brighter, built in or external. If you like, it follows the sun and the clouds over your city. Free and open source.</span></a></li>
       <li><time datetime="2026-12-28">28 December</time><a href="/blog/rust-for-python-devs/"><span class="new-dot" style="background:var(--c-salmon)"></span><b>Python Said Yes</b><span class="new-text">Rust for Python developers. Python runs twelve small programs without an error and gets every one wrong; Rust refuses to build them. Guess the output, change the code, and meet the thirteenth, where Rust is the one that gets it wrong.</span></a></li>
       <li><time datetime="2026-12-28">28 December</time><a href="/blog/hutchinson-visualized/"><span class="new-dot" style="background:var(--c-teal)"></span><b>Hutchinson’s Method, Visualized</b><span class="new-text">How do you add up the diagonal of a matrix you can never write down? Toss coins. The algorithm in six figures you can play with, a small network where HAWQ-V2 is held against the truth, and sixteen places that run on it.</span></a></li>
-      <li><time datetime="2026-12-27">27 December</time><a href="/blog/battle-of-chamkaur/"><span class="new-dot" style="background:var(--c-butter)"></span><b>The Battle of Chamkaur</b><span class="new-text">Forty Sikhs, one mud house, one winter’s day: the battle hour by hour, and who each warrior was, with parents, lineage and dates wherever a source gives them.</span></a></li>
     </ol>
     <!-- updates:end -->
   </section>
@@ -3850,7 +3854,7 @@ const repos = [
 /* ── apps: things to use rather than read. `stage: 'dev'` renders an inert
    "in development" card; give an app a `url` once it ships and it becomes a
    solid card that opens the app. `glyph` picks the foot sketch
-   (spark|pulse|weave|dots|shelf|sunrise|brush); `color` tints its sketch and heading (hues lifted from a pastel
+   (spark|pulse|weave|dots|shelf|sunrise|brush|blinds); `color` tints its sketch and heading (hues lifted from a pastel
    iridescent palette that also runs round every live card's edge). `local: true` marks an app that lives inside this
    site: it opens in the same tab, after the page's UI has dissolved and only
    the dotted background is left (see LAUNCH, below). ── */
@@ -3867,6 +3871,8 @@ const apps = [
     blurb:'First words in nine languages, for the day you land and cannot read a thing' },
   { id:'daybreak', color:'#D9860B', label:'Daybreak', url:'https://github.com/divine-benevolence/daybreak', glyph:'sunrise',
     blurb:'Tells you when your Claude limit resets, so you can stop checking' },
+  { id:'halflight', keys:'display displays monitor monitors screen external brightness dimmer backlight DDC/CI menu bar tray mac macos windows cross-platform homebrew scoop daylight weather', color:'#A08C00', label:'Halflight', url:'https://github.com/divine-benevolence/halflight', glyph:'blinds',
+    blurb:'The brightness of every display you own, in one small panel, on Mac and Windows' },
   { id:'stock-notes', color:'#1FB39A', label:'Stock Notes', stage:'dev',
     blurb:'A watchlist and notes that never leave your computer' },
 ];
@@ -4540,7 +4546,14 @@ const BRUSH = '<svg class="app-spark g-brush" viewBox="0 0 112 40" aria-hidden="
    'M89.3 10.6 L90.2 10.9 L91.3 11.0 L95.9 9.3 L96.8 9.1 L98.1 9.2 L99.1 10.1 L98.9 10.5 L95.8 14.4 L95.7 14.8 L95.3 14.8',
    'M93.6 15.0 L94.4 15.4 L95.2 16.1 L95.7 17.0 L96.2 18.5 L97.0 23.5 L96.9 27.8 L96.3 30.4 L95.6 31.6 L94.8 32.2 L91.4 30.7',
    'M87.8 20.1 L89.7 20.4 L102.2 18.6 L103.9 18.7 L105.8 19.2'].map((d, i) => '<path class="line pen" pathLength="100" style="animation-delay:' + (i * .25).toFixed(2) + 's" d="' + d + '"/>').join('') + '</svg>';
-const GLYPHS = { spark: SPARK, pulse: PULSE, weave: WEAVE, dots: DOTS, shelf: SHELF, sunrise: SUNRISE, brush: BRUSH };
+/* Halflight: three displays side by side, the light in each going up and down
+   on its own, a little after the one before it */
+const BLINDS = '<svg class="app-spark g-blinds" viewBox="0 0 112 40" aria-hidden="true">' +
+  [[4, 28, 14, .25, .62], [38, 38, 5, .2, .85], [82, 28, 14, .5, .3]].map(([x, w, y, lo, hi], i) =>
+    '<rect class="area level" style="--lo:' + lo + ';--hi:' + hi + ';animation-delay:' + (i * .5) + 's" x="' + x + '" y="' + y + '" width="' + w + '" height="' + (31 - y) + '"/>' +
+    '<rect class="line" x="' + x + '" y="' + y + '" width="' + w + '" height="' + (31 - y) + '" rx="2"/>' +
+    '<path class="line" d="M' + (x + w / 2) + ' 31 V37 M' + (x + w / 2 - 6) + ' 37 H' + (x + w / 2 + 6) + '"/>').join('') + '</svg>';
+const GLYPHS = { spark: SPARK, pulse: PULSE, weave: WEAVE, dots: DOTS, shelf: SHELF, sunrise: SUNRISE, brush: BRUSH, blinds: BLINDS };
 
 apps.forEach(a => {
   const live = Boolean(a.url);

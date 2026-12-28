@@ -572,6 +572,10 @@ I18N.add('pa', {
 "Keeps your screen awake so that you do not have to be": "ਤੁਹਾਡੀ ਸਕ੍ਰੀਨ ਨੂੰ ਜਗਾਈ ਰੱਖਦੀ ਹੈ ਤਾਂ ਜੋ ਤੁਹਾਨੂੰ ਨਾ ਜਾਗਣਾ ਪਵੇ",
 "Daybreak": "Daybreak",
 "Tells you when your Claude limit resets, so you can stop checking": "ਦੱਸਦੀ ਹੈ ਕਿ ਤੁਹਾਡੀ Claude ਹੱਦ ਕਦੋਂ ਰੀਸੈੱਟ ਹੋਵੇਗੀ, ਤਾਂ ਜੋ ਵਾਰ-ਵਾਰ ਨਾ ਵੇਖਣਾ ਪਵੇ",
+"Halflight": "Halflight",
+"The brightness of every display you own, in one small panel, on Mac and Windows": "ਤੁਹਾਡੀਆਂ ਸਾਰੀਆਂ ਸਕ੍ਰੀਨਾਂ ਦੀ ਚਮਕ ਇੱਕ ਛੋਟੇ ਪੈਨਲ ਵਿੱਚ, Mac ਅਤੇ Windows ਉੱਤੇ",
+"Brightness for every display, in one place": "ਹਰ ਸਕ੍ਰੀਨ ਦੀ ਚਮਕ, ਇੱਕੋ ਥਾਂ",
+"Halflight is a small app for the Mac menu bar and the Windows tray. Drag a bar and that display gets brighter, built in or external. If you like, it follows the sun and the clouds over your city. Free and open source.": "Halflight ਇੱਕ ਛੋਟੀ ਐਪ ਹੈ ਜੋ Mac ਦੀ ਮੀਨੂ ਬਾਰ ਅਤੇ Windows ਦੀ ਟ੍ਰੇ ਵਿੱਚ ਰਹਿੰਦੀ ਹੈ। ਇੱਕ ਪੱਟੀ ਖਿੱਚੋ ਤਾਂ ਉਹ ਸਕ੍ਰੀਨ ਵੱਧ ਚਮਕਦੀ ਹੈ, ਭਾਵੇਂ ਅੰਦਰਲੀ ਹੋਵੇ ਜਾਂ ਬਾਹਰੀ। ਜੇ ਤੁਸੀਂ ਚਾਹੋ ਤਾਂ ਇਹ ਤੁਹਾਡੇ ਸ਼ਹਿਰ ਦੇ ਸੂਰਜ ਅਤੇ ਬੱਦਲਾਂ ਦੇ ਨਾਲ ਚੱਲਦੀ ਹੈ। ਮੁਫ਼ਤ ਅਤੇ ਓਪਨ ਸੋਰਸ।",
 "Stock Notes": "ਸਟਾਕ ਨੋਟਸ",
 "A watchlist and notes that never leave your computer": "ਵਾਚਲਿਸਟ ਅਤੇ ਨੋਟਸ ਜੋ ਕਦੇ ਤੁਹਾਡੇ ਕੰਪਿਊਟਰ ਤੋਂ ਬਾਹਰ ਨਹੀਂ ਜਾਂਦੇ",
 /* blog and news */

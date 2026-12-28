@@ -572,6 +572,10 @@ I18N.add('nl', {
 "Keeps your screen awake so that you do not have to be": "Houdt je scherm wakker, zodat jij dat niet hoeft te zijn",
 "Daybreak": "Daybreak",
 "Tells you when your Claude limit resets, so you can stop checking": "Vertelt je wanneer je Claude-limiet wordt gereset, zodat je niet hoeft te blijven kijken",
+"Halflight": "Halflight",
+"The brightness of every display you own, in one small panel, on Mac and Windows": "De helderheid van al je beeldschermen in één klein paneel, op Mac en Windows",
+"Brightness for every display, in one place": "Helderheid voor elk beeldscherm, op één plek",
+"Halflight is a small app for the Mac menu bar and the Windows tray. Drag a bar and that display gets brighter, built in or external. If you like, it follows the sun and the clouds over your city. Free and open source.": "Halflight is een kleine app voor de menubalk van de Mac en het systeemvak van Windows. Sleep aan een balk en dat beeldscherm wordt helderder, ingebouwd of extern. Als je wilt, volgt de app de zon en de wolken boven je stad. Gratis en open source.",
 "Stock Notes": "Beursnotities",
 "A watchlist and notes that never leave your computer": "Een volglijst en notities die je computer nooit verlaten",
 /* blog and news */

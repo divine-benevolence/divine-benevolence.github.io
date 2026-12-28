@@ -18,7 +18,7 @@ const html = read('index.html'), updates = JSON.parse(read('assets/updates.json'
 const list = name => { const s = html.indexOf(`const ${name} = [`), e = html.indexOf('\n]', s); if (s < 0 || e < 0) throw new Error(name + ' not found in index.html'); return new Function('return ' + html.slice(s + `const ${name} = `.length, e + 2))(); };
 
 updates.forEach((u, i) => {
-  if (!/^\d{4}-\d\d-\d\d$/.test(u.date) || !u.title || !u.text || !/^\//.test(u.url)) throw new Error('bad entry in updates.json: ' + JSON.stringify(u));
+  if (!/^\d{4}-\d\d-\d\d$/.test(u.date) || !u.title || !u.text || !/^(\/|https:\/\/)/.test(u.url)) throw new Error('bad entry in updates.json: ' + JSON.stringify(u));
   if (i && u.date > updates[i - 1].date) throw new Error('updates.json must be newest first: ' + u.title);
 });
 
@@ -35,13 +35,14 @@ const out = { 'index.html': html.replace(/<!-- updates:start[\s\S]*?updates:end 
 if (!html.includes('<!-- updates:start')) throw new Error('updates markers missing from index.html');
 
 /* RSS */
+const link = u => /^\//.test(u) ? SITE + u : u;   /* an app may live at an address of its own */
 const when = d => new Date(d + 'T09:00:00Z').toUTCString();
 out['feed.xml'] = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>Karamjot Singh: guides, apps and essays</title><link>${SITE}/</link><language>en</language>
 <description>What is new in the Knowledge Base.</description>
 <atom:link href="${SITE}/feed.xml" rel="self" type="application/rss+xml"/><lastBuildDate>${when(updates[0].date)}</lastBuildDate>
-${updates.map(u => `<item><title>${esc(u.title)}</title><link>${SITE}${esc(u.url)}</link><guid isPermaLink="false">${u.date}-${esc(u.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''))}</guid><pubDate>${when(u.date)}</pubDate><category>${esc(u.guide)}</category><description>${esc(u.text)}</description></item>`).join('\n')}
+${updates.map(u => `<item><title>${esc(u.title)}</title><link>${esc(link(u.url))}</link><guid isPermaLink="false">${u.date}-${esc(u.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''))}</guid><pubDate>${when(u.date)}</pubDate><category>${esc(u.guide)}</category><description>${esc(u.text)}</description></item>`).join('\n')}
 </channel></rss>
 `;
 

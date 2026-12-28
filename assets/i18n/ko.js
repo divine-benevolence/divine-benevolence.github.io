@@ -572,6 +572,10 @@ I18N.add('ko', {
 "Keeps your screen awake so that you do not have to be": "화면이 대신 깨어 있으니 당신은 자도 됩니다",
 "Daybreak": "Daybreak",
 "Tells you when your Claude limit resets, so you can stop checking": "Claude 한도가 언제 초기화되는지 알려 주니 이제 그만 확인해도 됩니다",
+"Halflight": "Halflight",
+"The brightness of every display you own, in one small panel, on Mac and Windows": "가진 모든 디스플레이의 밝기를 작은 패널 하나에서, Mac과 Windows 모두",
+"Brightness for every display, in one place": "모든 디스플레이의 밝기를 한곳에서",
+"Halflight is a small app for the Mac menu bar and the Windows tray. Drag a bar and that display gets brighter, built in or external. If you like, it follows the sun and the clouds over your city. Free and open source.": "Halflight는 Mac 메뉴 막대와 Windows 알림 영역에 들어가는 작은 앱입니다. 막대를 끌면 내장이든 외장이든 그 디스플레이가 밝아집니다. 원한다면 당신이 사는 도시의 해와 구름을 따라가기도 합니다. 무료 오픈 소스입니다.",
 "Stock Notes": "주식 노트",
 "A watchlist and notes that never leave your computer": "내 컴퓨터를 절대 떠나지 않는 관심 종목과 메모",
 /* blog and news */
