@@ -139,6 +139,8 @@ I18N.add('ko', {
 "{n1} more section in this chapter": "이 장에 {n1}개 절 더 있음",
 "{n1} more sections in this chapter": "이 장에 {n1}개 절 더 있음",
 "Showing the top {n1} of {n2} chapters — add a word to narrow it down.": "{n2}개 장 중 상위 {n1}개를 표시합니다. 단어를 더하면 범위를 좁힐 수 있습니다.",
+"Hutchinson’s": "허친슨",
+"Method": "방법",
 "The Battle": "참카우르",
 "of Chamkaur": "전투",
 "Superpowers:": "슈퍼파워:",
@@ -566,6 +568,9 @@ I18N.add('ko', {
 "Stock Notes": "주식 노트",
 "A watchlist and notes that never leave your computer": "내 컴퓨터를 절대 떠나지 않는 관심 종목과 메모",
 /* blog and news */
+"Hutchinson’s Method, Visualized": "눈으로 보는 허친슨 방법",
+"Random signs in, the trace of a matrix you never see out: the algorithm, why it works, HAWQ-V2 up close, and sixteen places where it is the engine": "무작위 부호를 넣으면 한 번도 볼 수 없는 행렬의 대각합이 나온다: 알고리즘과 그 원리, 가까이서 본 HAWQ-V2, 그리고 이 방법이 엔진인 열여섯 곳",
+"How do you add up the diagonal of a matrix you can never write down? Toss coins. The algorithm in six figures you can play with, a small network where HAWQ-V2 is held against the truth, and sixteen places that run on it.": "적어 둘 수조차 없는 행렬의 대각 성분을 어떻게 더할까? 동전을 던지면 된다. 직접 만져 보는 그림 여섯 개로 보는 알고리즘, HAWQ-V2를 정답과 맞대어 본 작은 신경망, 그리고 이 방법으로 돌아가는 열여섯 곳.",
 "The Battle of Chamkaur": "참카우르 전투",
 "Forty Sikhs held a mud house for a day against an army of a million that had come for the Guru: the day hour by hour, and a card for every warrior whose name we have": "구루를 잡으러 온 백만 대군에 맞서 흙집 하나를 하루 동안 지킨 시크교도 마흔 명: 그날의 시간별 기록과, 이름이 전해지는 모든 전사의 카드",
 "Forty Sikhs, one mud house, one winter’s day: the battle hour by hour, and who each warrior was, with parents, lineage and dates wherever a source gives them.": "시크교도 마흔 명, 흙집 한 채, 어느 겨울날. 전투를 시간 순으로 따라가며 전사 한 사람 한 사람이 누구였는지 살핀다. 사료가 있으면 부모, 가계, 생몰 날짜도 함께 실었다.",

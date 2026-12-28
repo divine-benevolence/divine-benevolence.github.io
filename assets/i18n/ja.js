@@ -139,6 +139,8 @@ I18N.add('ja', {
 "{n1} more section in this chapter": "この章にさらに {n1} 節",
 "{n1} more sections in this chapter": "この章にさらに {n1} 節",
 "Showing the top {n1} of {n2} chapters — add a word to narrow it down.": "{n2} 章のうち上位 {n1} 章を表示しています。語を足すと絞り込めます。",
+"Hutchinson’s": "ハッチンソン法を",
+"Method": "見る",
 "The Battle": "チャムカウル",
 "of Chamkaur": "の戦い",
 "Superpowers:": "スーパーパワー",
@@ -566,6 +568,9 @@ I18N.add('ja', {
 "Stock Notes": "株ノート",
 "A watchlist and notes that never leave your computer": "あなたのパソコンから出ることのないウォッチリストとメモ",
 /* blog and news */
+"Hutchinson’s Method, Visualized": "目で見るハッチンソン法",
+"Random signs in, the trace of a matrix you never see out: the algorithm, why it works, HAWQ-V2 up close, and sixteen places where it is the engine": "ランダムな符号を入れると、決して目にすることのない行列のトレースが出てくる。アルゴリズム、それが成り立つ理由、HAWQ-V2 の詳しい解説、そしてこの手法が動かしている 16 の場面",
+"How do you add up the diagonal of a matrix you can never write down? Toss coins. The algorithm in six figures you can play with, a small network where HAWQ-V2 is held against the truth, and sixteen places that run on it.": "書き出すことのできない行列の対角成分を、どうやって足し合わせる？ コインを投げればいい。触って動かせる 6 つの図で見るアルゴリズム、HAWQ-V2 を正解と突き合わせた小さなネットワーク、そしてこの手法で動いている 16 の場面。",
 "The Battle of Chamkaur": "チャムカウルの戦い",
 "Forty Sikhs held a mud house for a day against an army of a million that had come for the Guru: the day hour by hour, and a card for every warrior whose name we have": "グルを捕らえに来た百万の軍勢を相手に、四十人のシク教徒が土壁の家を一日守り抜いた。その一日を時を追ってたどり、名の伝わる戦士一人ひとりにカードを添えて",
 "Forty Sikhs, one mud house, one winter’s day: the battle hour by hour, and who each warrior was, with parents, lineage and dates wherever a source gives them.": "四十人のシク教徒、一軒の土壁の家、冬の一日。戦いを時を追ってたどり、戦士一人ひとりが誰だったのかを記す。史料のあるかぎり、両親、家系、生没の日付も添えた。",

@@ -139,6 +139,8 @@ I18N.add('de', {
 "{n1} more section in this chapter": "{n1} weiterer Abschnitt in diesem Kapitel",
 "{n1} more sections in this chapter": "{n1} weitere Abschnitte in diesem Kapitel",
 "Showing the top {n1} of {n2} chapters — add a word to narrow it down.": "Die besten {n1} von {n2} Kapiteln. Ein weiteres Wort grenzt die Suche ein.",
+"Hutchinson’s": "Hutchinsons",
+"Method": "Methode",
 "The Battle": "Die Schlacht",
 "of Chamkaur": "von Chamkaur",
 "Superpowers:": "Superkräfte:",
@@ -566,6 +568,9 @@ I18N.add('de', {
 "Stock Notes": "Aktiennotizen",
 "A watchlist and notes that never leave your computer": "Eine Watchlist und Notizen, die deinen Computer nie verlassen",
 /* blog and news */
+"Hutchinson’s Method, Visualized": "Hutchinsons Methode, sichtbar gemacht",
+"Random signs in, the trace of a matrix you never see out: the algorithm, why it works, HAWQ-V2 up close, and sixteen places where it is the engine": "Zufällige Vorzeichen hinein, die Spur einer Matrix heraus, die man nie zu sehen bekommt: der Algorithmus, warum er funktioniert, HAWQ-V2 aus der Nähe und sechzehn Orte, an denen er der Motor ist",
+"How do you add up the diagonal of a matrix you can never write down? Toss coins. The algorithm in six figures you can play with, a small network where HAWQ-V2 is held against the truth, and sixteen places that run on it.": "Wie summiert man die Diagonale einer Matrix, die man nie aufschreiben kann? Mit Münzwürfen. Der Algorithmus in sechs Abbildungen zum Ausprobieren, ein kleines Netz, an dem HAWQ-V2 mit der Wahrheit verglichen wird, und sechzehn Orte, die davon leben.",
 "The Battle of Chamkaur": "Die Schlacht von Chamkaur",
 "Forty Sikhs held a mud house for a day against an army of a million that had come for the Guru: the day hour by hour, and a card for every warrior whose name we have": "Vierzig Sikhs hielten einen Tag lang ein Lehmhaus gegen ein Heer von einer Million, das den Guru holen wollte: der Tag Stunde für Stunde und eine Karte für jeden Kämpfer, dessen Name überliefert ist",
 "Forty Sikhs, one mud house, one winter’s day: the battle hour by hour, and who each warrior was, with parents, lineage and dates wherever a source gives them.": "Vierzig Sikhs, ein Lehmhaus, ein Wintertag: die Schlacht Stunde für Stunde und wer jeder Kämpfer war, mit Eltern, Herkunft und Daten, wo eine Quelle sie nennt.",

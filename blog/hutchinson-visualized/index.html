@@ -1,0 +1,1815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hutchinson’s Method, Visualized — Karamjot Singh</title>
+<meta name="description" content="How to add up the diagonal of a matrix you can never write down: Hutchinson’s stochastic trace estimator with its algorithm, proof, variance, six interactive figures, a close look at HAWQ-V2, and sixteen places where it is the engine.">
+<meta name="author" content="Karamjot Singh">
+<link rel="canonical" href="https://divine-benevolence.github.io/blog/hutchinson-visualized/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Karamjot Singh">
+<meta property="og:url" content="https://divine-benevolence.github.io/blog/hutchinson-visualized/">
+<meta property="og:image" content="https://divine-benevolence.github.io/blog/hutchinson-visualized/cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hutchinson’s method, visualized: a matrix as a field of bars. The bars off the diagonal have almost cancelled, the diagonal stands.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Hutchinson’s Method, Visualized">
+<meta property="og:description" content="Random signs in, the trace of a matrix you never see out: the algorithm, why it works, HAWQ-V2 up close, and sixteen places it is the engine.">
+<meta property="article:published_time" content="2026-12-28">
+<script>
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'dark' || t === 'sepia') document.documentElement.dataset.theme = t;
+    /* Sepia warmth (Night Shift-style slider, assets/warmth.js): cached colours, applied before paint */
+    (function () { var w = JSON.parse(localStorage.getItem('warmth') || 'null'), D = document.documentElement; if (w && w.v && D.dataset.theme === 'sepia') for (var p in w.v) D.style.setProperty(p, w.v[p]); })();
+    var a = localStorage.getItem('accent');   /* set on the home page */
+    if (/^(terracotta|indigo|teal|moss|plum|ochre|rose)$/.test(a || '')) document.documentElement.dataset.accent = a;
+  } catch (e) { /* localStorage unavailable — default to light */ }
+  /* hide the raw TeX until KaTeX has typeset it (see MATH, below) */
+  document.documentElement.classList.add('math-wait');
+</script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cstyle%3Epath%7Bstroke:%230E0E0E%7D@media(prefers-color-scheme:dark)%7Bpath%7Bstroke:%23F5F5F5%7D%7D%3C/style%3E%3Cpath d='M33 5Q30 31.5 15.7 54Q40.7 43.7 58.2 23Q32 17 6.3 25Q29.7 35.2 45.8 55' fill='none' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap">
+<!-- KaTeX is served from this site (assets/katex), so the maths never waits on a CDN -->
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<script defer src="../../assets/katex/katex.min.js" onload="typeset()" onerror="typeset()"></script>
+<style>
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+/* Tokens: the same palette, themes and accents as index.html. */
+:root {
+  --font-script: 'Dancing Script', cursive;
+  --font-sans:   'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono:   'JetBrains Mono', 'SF Mono', ui-monospace, monospace;
+
+  --bg:     #FAF8F5;
+  --text:   #0E0E0E;
+  --text-2: #5A564F;
+  --text-3: #605C55;
+  --rule:   #DCD6CC;
+  --focus:  #0E0E0E;
+  --bar-bg: rgba(250,248,245,.8);
+  --dot:    #CBC3B4;
+  --sheet-edge: rgba(14,14,14,.07);
+
+  /* card palette: identical in every theme, as on the home page */
+  --c-mint:#C3E8C9;        --t-mint:#0F1A11;
+  --c-teal:#A8DED2;        --t-teal:#06201A;
+  --c-sky:#B8E4F0;         --t-sky:#0C1A1F;
+  --c-periwinkle:#C9C6F9;  --t-periwinkle:#12102A;
+  --c-pink:#F6BFE9;        --t-pink:#20101C;
+  --c-salmon:#F3BCAF;      --t-salmon:#21100C;
+  --c-peach:#F6CFB2;       --t-peach:#20140A;
+  --c-sand:#EDD9AE;        --t-sand:#1E1808;
+  --c-butter:#F0E5A6;      --t-butter:#1E1A04;
+  --c-ink:#0E0E0E;         --t-ink:#F5F5F5;
+  --ink-border: transparent;
+
+  --ease: cubic-bezier(.4,0,.2,1);
+}
+html[data-theme="sepia"] {
+  --bg: #F9EBBE; --text: #33281A; --text-2: #67552F; --text-3: #655336;
+  --rule: #E6D296; --focus: #33281A; --bar-bg: rgba(249,235,190,.8); --dot: #DCC183;
+  --sheet-edge: rgba(51,40,26,.10);
+}
+html[data-theme="dark"] {
+  --bg: #0C0C0E; --text: #EDEDED; --text-2: #A8A29A; --text-3: #A5A098;
+  --rule: #2A2A2E; --focus: #F5F5F5; --bar-bg: rgba(12,12,14,.8); --dot: #2E2E38;
+  --sheet-edge: rgba(255,255,255,.09);
+  --c-ink: #1A1A1E; --ink-border: #333333;
+}
+
+:root { --accent: var(--text); }
+html[data-accent="terracotta"] { --acc-l: #B04A26; --acc-s: #A1401F; --acc-d: #F0895F; }
+html[data-accent="indigo"]     { --acc-l: #4A4CC8; --acc-s: #4240B4; --acc-d: #A3A6FF; }
+html[data-accent="teal"]       { --acc-l: #0B766E; --acc-s: #09675F; --acc-d: #45CFBF; }
+html[data-accent="moss"]       { --acc-l: #4C7522; --acc-s: #43681D; --acc-d: #9AD268; }
+html[data-accent="plum"]       { --acc-l: #8C3584; --acc-s: #7E2F78; --acc-d: #E58ADB; }
+html[data-accent="ochre"]      { --acc-l: #93640A; --acc-s: #7E5508; --acc-d: #F0BE4C; }
+html[data-accent="rose"]       { --acc-l: #B8325A; --acc-s: #A62B50; --acc-d: #FF8FAF; }
+html[data-accent]                     { --accent: var(--acc-l); }
+html[data-theme="sepia"][data-accent] { --accent: var(--acc-s); }
+html[data-theme="dark"][data-accent]  { --accent: var(--acc-d); }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--bg); color: var(--text); font-family: var(--font-sans);
+  font-size: 16px; line-height: 1.5; min-height: 100vh; overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+.dots {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image: radial-gradient(circle at center, var(--dot) 1.9px, transparent 2px);
+  background-size: 26px 26px;
+}
+main, footer.wrap { position: relative; z-index: 1; }
+.wrap { max-width: 1200px; margin: 0 auto; padding-left: max(24px, env(safe-area-inset-left)); padding-right: max(24px, env(safe-area-inset-right)); }
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+
+/* top bar — same structure as the home page */
+.topbar { position: sticky; top: 0; z-index: 50; background: var(--bar-bg); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.topbar-inner { max-width: 1200px; margin: 0 auto; padding: 12px max(24px, env(safe-area-inset-right)) 12px max(24px, env(safe-area-inset-left)); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 16px; }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; text-decoration: none; color: inherit; }
+.brand-mark { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--text); display: grid; place-items: center; }
+.brand-mark svg { width: 19px; height: 19px; display: block; }
+.brand-mark path { stroke: var(--bg); }
+.topbar-name { font-size: 15px; font-weight: 500; color: var(--text); white-space: nowrap; }
+.topbar-right { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+.topbar-links { display: flex; gap: 20px; flex-wrap: wrap; }
+.topbar-links a { font-size: 14px; color: var(--text-2); text-decoration: none; transition: color .18s var(--ease); white-space: nowrap; }
+.topbar-links a:hover { color: var(--text); }
+.prefs-btn { display: grid; place-items: center; width: 36px; height: 36px; flex-shrink: 0; border: 1px solid var(--rule); border-radius: 50%; background: transparent; color: var(--text); cursor: pointer; transition: background .2s var(--ease), border-color .2s var(--ease); }
+.prefs-btn:hover, .prefs-btn[aria-expanded="true"] { background: color-mix(in srgb, var(--text) 7%, transparent); border-color: var(--text-2); }
+.prefs-btn svg { width: 18px; height: 18px; display: block; }
+.prefs { position: fixed; z-index: 60; width: min(340px, calc(100vw - 32px)); padding: 14px 16px 10px; background: var(--bg); border: 1px solid var(--rule); border-radius: 16px; box-shadow: 0 18px 50px -18px rgba(0,0,0,.35), 0 2px 6px rgba(0,0,0,.06); font-size: 13px; color: var(--text-2); }
+.prefs[hidden] { display: none; }
+.pf-row { display: flex; align-items: center; gap: 12px; padding: 10px 0; }
+.pf-k { width: 68px; flex: none; font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-2); }
+.pf-note { margin: 6px 0 2px; font-size: 12px; color: var(--text-2); }
+.seg { display: inline-flex; gap: 2px; padding: 2px; border-radius: 10px; background: color-mix(in srgb, var(--text) 6%, transparent); }
+.seg input { position: absolute; opacity: 0; width: 0; height: 0; }
+.seg label { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 8px; cursor: pointer; font-size: 13px; color: var(--text-2); white-space: nowrap; }
+.seg label:hover { color: var(--text); }
+.seg input:checked + label { background: var(--bg); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.14); }
+.seg input:focus-visible + label { outline: 3px solid var(--focus); outline-offset: 1px; }
+.sw { width: 11px; height: 11px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--text) 30%, transparent); }
+.sw-light { background: #FAF8F5; } .sw-sepia { background: #F2DFA4; } .sw-dark { background: #1A1A1E; }
+/* ══════════════════════════════════════ post header ═════════════════ */
+.post-hero { max-width: 880px; padding-top: clamp(48px, 9vh, 110px); padding-bottom: clamp(28px, 5vh, 52px); }
+.kicker { font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--text-2); }
+.kicker a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--rule); }
+.kicker a:hover { color: var(--text); border-color: currentColor; }
+.post-title { margin-top: 18px; font-size: clamp(38px, 6.4vw, 72px); font-weight: 600; letter-spacing: -.035em; line-height: 1.02; }
+.post-title .script { display: block; font-family: var(--font-script); font-weight: 700; font-size: 1.22em; letter-spacing: 0; line-height: 1.05; color: var(--accent); padding-bottom: .06em; }
+.dek { margin-top: 18px; max-width: 62ch; font-size: 19px; line-height: 1.55; color: var(--text-2); }
+.dek code { font-size: .86em; }
+
+/* ══════════════════════════════════════ the sheet ═══════════════════ */
+.sheet {
+  max-width: 880px; margin: 0 auto 72px;
+  padding: clamp(24px, 5vw, 56px);
+  background: var(--bg); border: 1px solid var(--sheet-edge); border-radius: 24px;
+  box-shadow: 0 30px 80px -50px rgba(0,0,0,.35);
+}
+
+/* ── colours ── the same hues as the einsum post. --op*: the bars of Figure 1
+   (up, down, diagonal). --lk0 and --ls0: the two series of every chart. */
+:root {
+  --lk0:#1C66B8; --lk1:#0A766A; --lk2:#6B45C4; --lk3:#3A6B17; --lk4:#A02F78; --lk5:#3A4FAE;
+  --ls0:#C2410C; --ls1:#BE1E52; --ls2:#8A5A00;
+  --op0:#3B8FD9; --op1:#E0567A; --op2:#D9932B; --op3:#8A63E0; --op4:#13A0A0;
+  --opout:#2FA36B; --opprod:#8A63E0;
+}
+html[data-theme="sepia"] {
+  --lk0:#18599F; --lk1:#08665B; --lk2:#5E3AB0; --lk3:#325C12; --lk4:#8C2868; --lk5:#334597;
+  --ls0:#A93708; --ls1:#A51846; --ls2:#764C00;
+}
+html[data-theme="dark"] {
+  --lk0:#7DB5F5; --lk1:#4FD1BE; --lk2:#B79BF5; --lk3:#93CF6A; --lk4:#EE8ACB; --lk5:#9AA9F5;
+  --ls0:#FF9A5C; --ls1:#FF85A8; --ls2:#F2C14E;
+}
+
+/* ── type inside the sheet ── */
+/* only the article's own paragraphs and lists: cards, captions and panels keep their own sizes */
+.prose > p, .prose > ul > li, .prose > ol > li { font-size: 17px; line-height: 1.66; }
+.prose > p { margin: 14px 0; }
+.prose > ul, .prose > ol { margin: 12px 0 14px 22px; }
+.prose > ul > li, .prose > ol > li { margin: 6px 0; }
+.prose li::marker { color: var(--text-2); }
+.prose p { margin-top: 0; margin-bottom: 0; }
+.prose > p { margin: 14px 0; }
+.prose a, .src a { color: inherit; text-decoration-color: color-mix(in srgb, var(--text) 35%, transparent); text-underline-offset: 3px; }
+.prose a:hover, .src a:hover { text-decoration-color: currentColor; }
+.prose b, .prose strong { font-weight: 600; }
+.prose em { font-style: italic; }
+code, pre, .live, .plot svg, canvas, .mono { font-variant-ligatures: none !important; font-feature-settings: "calt" 0, "liga" 0 !important; }
+code { font-family: var(--font-mono); font-size: .84em; padding: .08em .36em; border-radius: 5px; background: color-mix(in srgb, var(--text) 6.5%, transparent); white-space: nowrap; }
+.muted { color: var(--text-2); }
+
+/* section heads */
+.era {
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px;
+  margin-top: 64px; padding-bottom: 12px; border-bottom: 1.5px solid var(--text);
+  font-size: clamp(22px, 2.6vw, 28px); font-weight: 600; letter-spacing: -.02em; line-height: 1.15; color: var(--accent);
+  scroll-margin-top: 80px;
+}
+.era:first-of-type { margin-top: 36px; }
+.era-n { font-family: var(--font-mono); font-size: 13px; font-weight: 500; letter-spacing: .1em; color: var(--text-2); }
+.sub { margin-top: 40px; font-size: 20px; font-weight: 600; letter-spacing: -.015em; line-height: 1.25; scroll-margin-top: 80px; }
+.sub-n { font-family: var(--font-mono); font-size: 12px; font-weight: 500; color: var(--accent); margin-right: 10px; letter-spacing: .08em; }
+
+/* contents */
+.toc { margin: 4px 0 8px; padding: 18px 20px; border: 1px solid var(--rule); border-radius: 16px; }
+.toc-k { font-family: var(--font-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--text-2); }
+.toc ol { list-style: none; margin-top: 10px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 24px; counter-reset: toc; }
+.toc li { counter-increment: toc; font-size: 15px; line-height: 1.4; display: flex; gap: 10px; }
+.toc li::before { content: counter(toc, upper-roman); font-family: var(--font-mono); font-size: 11px; color: var(--accent); min-width: 2.2em; padding-top: 3px; }
+.toc a { color: var(--text); text-decoration: none; border-bottom: 1px solid transparent; }
+.toc a:hover { border-color: currentColor; }
+
+.rules { list-style: none; margin: 22px 0 0; counter-reset: r; display: grid; gap: 0; }
+.rules li { counter-increment: r; position: relative; padding: 14px 0 14px 46px; border-bottom: 1px solid var(--rule); font-size: 17px; line-height: 1.6; }
+.rules li:last-child { border-bottom: 0; }
+.rules li::before { content: counter(r, decimal-leading-zero); position: absolute; left: 0; top: 17px; font-family: var(--font-mono); font-size: 12px; color: var(--accent); letter-spacing: .1em; }
+.rules b { font-weight: 600; }
+
+/* Body text is justified, with hyphenation so the spacing stays even. Code,
+   headings, captions and the small gallery cards stay ragged-right. */
+.dek, .prose > p, .prose > ul > li, .prose > ol > li, .rules li, .note p, .threads li {
+  text-align: justify; -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 6 3 2; text-wrap: pretty;
+}
+@media (max-width: 480px) {   /* a phone column is too narrow to justify without gaps */
+  .dek, .prose > p, .prose > ul > li, .prose > ol > li, .rules li, .note p, .threads li { text-align: left; }
+}
+
+/* maths */
+.tex { margin: 18px 0; font-size: 1.22em; overflow-x: auto; overflow-y: hidden; padding: 4px 2px 6px; scrollbar-width: thin; text-align: center; }
+.tex .katex { font-size: 1em; }
+.math-wait .tex { visibility: hidden; }
+.tex.raw { font-family: var(--font-mono); font-size: 14px; color: var(--text-2); white-space: pre-wrap; text-align: left; }
+
+/* code */
+pre.code {
+  margin: 18px 0; padding: 14px 16px; border-radius: 14px; overflow-x: auto;
+  background: color-mix(in srgb, var(--text) 4%, var(--bg)); border: 1px solid var(--rule);
+  font-family: var(--font-mono); font-size: 13px; line-height: 1.65; color: var(--text); tab-size: 4;
+}
+pre.code .c { color: var(--text-2); }
+pre.code .s { color: var(--lk2); }
+pre.code .kw { color: var(--text-2); }
+pre.code .bad { color: var(--ls1); font-weight: 600; }
+pre.code .good { color: var(--lk1); font-weight: 600; }
+
+/* callouts */
+.note { margin: 22px 0; padding: 16px 18px 16px 20px; border-radius: 14px; border: 1px solid var(--rule); border-left: 3px solid var(--accent); background: color-mix(in srgb, var(--text) 2.5%, var(--bg)); }
+.note p { margin: 0; font-size: 16px; line-height: 1.6; }
+.note p + p { margin-top: 10px; }
+.note .k { display: block; font-family: var(--font-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+.quote { margin: 24px 0; padding: 4px 0 4px 22px; border-left: 2px solid var(--text); }
+.quote p { font-size: 19px; line-height: 1.55; font-style: italic; }
+.quote cite { display: block; margin-top: 8px; font-style: normal; font-size: 13.5px; color: var(--text-2); }
+
+/* tables */
+.tbl-wrap { overflow-x: auto; margin: 18px 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 1.45; }
+table.t th { text-align: left; font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--text-2); padding: 8px 10px; border-bottom: 1.5px solid var(--text); white-space: nowrap; }
+table.t td { padding: 9px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+table.t td.num { font-family: var(--font-mono); text-align: right; white-space: nowrap; }
+table.t td .sp, table.t td code { font-size: 13px; }
+table.t tr.hl td { background: color-mix(in srgb, var(--text) 4%, transparent); }
+.role { display: inline-block; font-family: var(--font-mono); font-size: 11.5px; padding: 2px 8px; border-radius: 99px; border: 1px solid currentColor; white-space: nowrap; }
+
+/* history */
+.hist { list-style: none; margin: 22px 0 6px; }
+.hist li { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+.hist li:last-child { border-bottom: 0; }
+.hist .yr { font-family: var(--font-mono); font-size: 14px; font-weight: 500; color: var(--accent); padding-top: 2px; }
+.hist .who { font-weight: 600; }
+.hist p { margin: 0; font-size: 16px; line-height: 1.6; }
+
+/* ══════════════════════════════════════ 3D stages ═══════════════════ */
+.stage { margin: 26px 0 30px; border: 1px solid var(--rule); border-radius: 20px; overflow: hidden; background: color-mix(in srgb, var(--text) 2.2%, var(--bg)); }
+.stage-head { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; padding: 12px 14px 0; }
+.stage-title { font-family: var(--font-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--text-2); }
+.stage canvas { display: block; width: 100%; height: 440px; touch-action: pan-y; cursor: grab; outline: none; }
+.stage canvas.grabbing { cursor: grabbing; }
+.stage canvas:focus-visible { box-shadow: inset 0 0 0 3px var(--focus); }
+.stage-bar { display: flex; align-items: center; gap: 8px 10px; flex-wrap: wrap; padding: 10px 12px 12px; border-top: 1px solid var(--rule); }
+.stage-cap { padding: 0 14px 14px; font-size: 14.5px; line-height: 1.55; color: var(--text-2); }
+.stage-cap b { color: var(--text); font-weight: 600; }
+.live { min-height: 1.6em; padding: 10px 14px 0; font-family: var(--font-mono); font-size: 13px; line-height: 1.55; color: var(--text); overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+.live b { font-weight: 600; }
+.live .dim { color: var(--text-2); }
+
+.btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 99px; border: 1px solid var(--rule); background: var(--bg); color: var(--text); font: 500 13px var(--font-sans); cursor: pointer; transition: border-color .15s var(--ease), background .15s var(--ease); white-space: nowrap; }
+.btn:hover { border-color: var(--text-2); }
+.btn[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+.btn svg { width: 13px; height: 13px; display: block; }
+.seg2 { display: inline-flex; gap: 2px; padding: 2px; border-radius: 99px; background: color-mix(in srgb, var(--text) 7%, transparent); }
+.seg2 .btn { border-color: transparent; background: transparent; padding: 5px 12px; }
+.seg2 .btn[aria-pressed="true"] { background: var(--bg); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.16); border-color: transparent; }
+.hint { font-size: 12px; color: var(--text-2); }
+
+/* cost bars */
+.bars { margin: 14px 0 4px; display: grid; gap: 10px; }
+.bar-row { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr) 86px; gap: 12px; align-items: center; font-size: 13.5px; }
+.bar-row .bl { color: var(--text-2); line-height: 1.35; }
+.bar-row .bl b { color: var(--text); font-weight: 600; }
+.bar-track { height: 14px; border-radius: 99px; background: color-mix(in srgb, var(--text) 7%, transparent); overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 99px; background: var(--text); min-width: 4px; transition: width .5s var(--ease); }
+.bar-row.best .bar-fill { background: var(--lk1); }
+.bar-row.bad .bar-fill { background: var(--ls1); }
+.bar-row .bv { font-family: var(--font-mono); font-size: 12.5px; text-align: right; white-space: nowrap; }
+.bars-note { font-size: 12.5px; color: var(--text-2); }
+
+/* ── coda ── */
+.coda { margin-top: 56px; }
+.coda h2 { font-size: clamp(22px, 2.6vw, 28px); font-weight: 600; letter-spacing: -.02em; color: var(--accent); padding-bottom: 12px; border-bottom: 1.5px solid var(--text); }
+.threads { list-style: none; counter-reset: t; }
+.threads li { counter-increment: t; position: relative; padding: 16px 0 16px 44px; border-bottom: 1px solid var(--rule); font-size: 17px; line-height: 1.6; color: var(--text-2); }
+.threads li::before { content: counter(t, decimal-leading-zero); position: absolute; left: 0; top: 19px; font-family: var(--font-mono); font-size: 12px; color: var(--accent); letter-spacing: .1em; }
+.threads b { color: var(--text); font-weight: 600; }
+.src p { font-size: 13.5px; }
+.src { margin-top: 40px; font-size: 13.5px; line-height: 1.65; color: var(--text-2); }
+.src h3 { font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--text-2); margin-bottom: 8px; }
+.src ol { margin-left: 20px; }
+.src li { margin: 4px 0; }
+.src i { font-style: italic; }
+
+.footer { border-top: 1px solid var(--rule); padding: 22px 0 40px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.footer-note { font-size: 14px; color: var(--text-2); }
+.footer-note a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--rule); transition: color .18s var(--ease), border-color .18s var(--ease); }
+.footer-note a:hover { color: var(--text); border-color: currentColor; }
+.footer-links { display: inline-flex; gap: 20px; }
+
+/* maths inside a sentence, and in the cards */
+.tx { white-space: nowrap; }
+.tx .katex { font-size: 1.06em; }
+.math-wait .tx { visibility: hidden; }
+.tx.raw { font-family: var(--font-mono); font-size: .84em; white-space: normal; }
+
+/* ── the sign vector and the 3×3 worked example ── */
+.pm { font-family: var(--font-mono); font-weight: 600; }
+.worked { margin: 22px 0; padding: 18px; border: 1px solid var(--rule); border-radius: 18px; background: color-mix(in srgb, var(--text) 2.2%, var(--bg)); display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px 28px; align-items: center; }
+.grid3 { display: grid; grid-template-columns: repeat(4, 50px); gap: 5px; font-family: var(--font-mono); font-size: 14px; }
+.grid3 > * { height: 44px; border-radius: 9px; display: grid; place-items: center; border: 1px solid transparent; }
+.grid3 button { font: 600 16px var(--font-mono); cursor: pointer; background: var(--text); color: var(--bg); }
+.grid3 button[data-s="-1"] { background: var(--bg); color: var(--text); border-color: var(--text); }
+.grid3 .d { background: color-mix(in srgb, var(--opout) 32%, var(--bg)); font-weight: 600; }
+.grid3 .p { background: color-mix(in srgb, var(--op0) 24%, var(--bg)); }
+.grid3 .n { background: color-mix(in srgb, var(--op1) 24%, var(--bg)); }
+.grid3 .o { background: color-mix(in srgb, var(--text) 4%, var(--bg)); color: var(--text-2); }
+.worked .say { font-size: 15px; line-height: 1.6; color: var(--text-2); }
+.worked .say p + p { margin-top: 8px; }
+.worked .say b { color: var(--text); }
+.eight { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 12px 0; }
+.eight button { font: 500 12.5px var(--font-mono); padding: 7px 4px; border-radius: 9px; border: 1px solid var(--rule); background: var(--bg); color: var(--text); cursor: pointer; }
+.eight button[aria-pressed="true"] { border-color: var(--text); box-shadow: inset 0 0 0 1px var(--text); }
+.eight b { display: block; font-size: 15px; }
+
+/* ── charts: drawn as SVG at the width they are shown, so text never shrinks ── */
+.plot { position: relative; padding: 8px 12px 10px; }
+.plot svg { display: block; width: 100%; overflow: visible; font-family: var(--font-mono); touch-action: pan-y; }
+.plot text { fill: var(--text-2); font-size: 11px; }
+.plot text.k { fill: var(--text); font-weight: 500; paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
+.plot .gl { stroke: var(--rule); stroke-width: 1; }
+.plot .ax { stroke: var(--text-2); stroke-width: 1; }
+.plot .ref { stroke: var(--text-2); stroke-width: 1.5; stroke-dasharray: 6 4; fill: none; }
+.plot .s1 { stroke: var(--lk0); } .plot .s2 { stroke: var(--ls0); }
+.plot .ln { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.plot .f1 { fill: var(--lk0); } .plot .f2 { fill: var(--ls0); }
+.plot .ring { stroke: var(--bg); stroke-width: 2; }
+.plot .hair { stroke: var(--text-2); stroke-width: 1; }
+.tip { position: absolute; z-index: 5; pointer-events: none; padding: 7px 10px; border-radius: 9px; background: var(--bg); border: 1px solid var(--rule); box-shadow: 0 8px 24px -12px rgba(0,0,0,.4); font: 12px/1.5 var(--font-mono); color: var(--text); white-space: nowrap; }
+.tip[hidden] { display: none; }
+.keys { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 10px 14px 0; font-size: 12.5px; color: var(--text-2); }
+.keys span { display: inline-flex; align-items: center; gap: 7px; }
+.keys i { width: 16px; height: 3px; border-radius: 2px; background: var(--kc); }
+.keys i.dot { width: 9px; height: 9px; border-radius: 50%; }
+.keys i.wash { height: 11px; opacity: .22; }
+.keys i.faint { opacity: .4; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); gap: 8px; padding: 10px 12px 12px; }
+.tile { padding: 10px 12px; border-radius: 12px; border: 1px solid var(--rule); background: var(--bg); min-width: 0; }
+.tile span { display: block; font-size: 12px; line-height: 1.35; color: var(--text-2); }
+.tile b { display: block; margin-top: 3px; font-size: 20px; font-weight: 600; letter-spacing: -.01em; }
+.tile small { display: block; font-size: 11.5px; color: var(--text-2); }
+.ctl { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-2); flex: 1 1 200px; }
+.ctl input { flex: 1; min-width: 80px; accent-color: var(--accent, var(--text)); }
+.ctl output { font-family: var(--font-mono); color: var(--text); min-width: 4.4em; }
+.ctl.fix { flex: 0 0 auto; }
+.seg2 { flex-wrap: wrap; border-radius: 18px; }
+.duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.duo h4, .plot-h { padding: 12px 14px 0; font-size: 13.5px; font-weight: 600; }
+.tview { padding: 0 14px 12px; font-size: 13.5px; color: var(--text-2); }
+.tview summary { cursor: pointer; }
+.stage .stage-cap { padding-top: 12px; border-top: 1px solid var(--rule); }
+
+/* the bit-width picker */
+.bits { display: grid; gap: 6px; padding: 12px 12px 4px; }
+.bits > div { display: grid; grid-template-columns: minmax(0, 1fr) 96px auto; gap: 12px; align-items: center; font-size: 13.5px; }
+.bits .nm b { font-weight: 600; } .bits .nm small { color: var(--text-2); font-size: 12px; margin-left: 6px; }
+.bits .tr { font-family: var(--font-mono); font-size: 12.5px; text-align: right; }
+.bits .hd { font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; color: var(--text-2); }
+.bits .seg2 .btn { padding: 4px 11px; font-family: var(--font-mono); }
+
+/* ── where it is the engine ── */
+.uses { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 18px 0 8px; }
+.use { display: flex; flex-direction: column; gap: 7px; padding: 15px 16px 14px; border: 1px solid var(--rule); border-radius: 18px; min-width: 0; }
+.use:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.use.star { border-color: color-mix(in srgb, var(--accent) 55%, var(--rule)); }
+.use h4 { font-size: 16.5px; font-weight: 600; letter-spacing: -.01em; line-height: 1.3; }
+.use .eqn { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; padding: 5px 0; font-size: 15.5px; }
+.use p { font-size: 14.5px; line-height: 1.55; color: var(--text-2); }
+.use .mv { margin-top: auto; padding-top: 9px; border-top: 1px solid var(--rule); font-size: 13px; line-height: 1.5; }
+.use .mv b { font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--accent); margin-right: 8px; }
+
+/* the footer's links wrap on a phone */
+.footer-links { flex-wrap: wrap; gap: 10px 20px; }
+
+/* the algorithm, set as a recipe */
+.algo { margin: 22px 0; border: 1px solid var(--rule); border-radius: 18px; overflow: hidden; }
+.algo h4 { padding: 12px 18px; font-size: 15px; font-weight: 600; border-bottom: 1px solid var(--rule); background: color-mix(in srgb, var(--text) 4%, var(--bg)); }
+.algo dl { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 4px 12px; padding: 12px 18px 0; font-size: 15px; line-height: 1.55; }
+.algo dt { font-family: var(--font-mono); font-size: 12px; color: var(--accent); padding-top: 3px; }
+.algo ol { list-style: none; counter-reset: a; padding: 10px 18px 14px; }
+.algo li { counter-increment: a; position: relative; padding: 5px 0 5px 30px; font-size: 15.5px; line-height: 1.6; }
+.algo li::before { content: counter(a); position: absolute; left: 0; top: 8px; font: 500 12px var(--font-mono); color: var(--text-2); }
+.algo li.in { padding-left: 54px; }
+
+@media (max-width: 640px) {
+  .uses, .duo, .worked { grid-template-columns: minmax(0, 1fr); }
+  .bits > div { grid-template-columns: minmax(0, 1fr) auto; }
+  .bits .seg2 { grid-column: 1 / -1; justify-self: start; }
+  .bits .hd span:last-child { display: none; }
+  .tx { white-space: normal; }
+}
+
+@media (max-width: 760px) {
+  .bar-row { grid-template-columns: minmax(0, 1fr) 80px; }
+  .bar-row .bar-track { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (max-width: 640px) {
+  .sheet { border-radius: 0; border-left: 0; border-right: 0; margin-left: 0; margin-right: 0; padding: 24px max(18px, env(safe-area-inset-left)) 32px; box-shadow: none; }
+  .post-hero { padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right)); }
+  .dek { font-size: 17px; }
+  .toc ol { grid-template-columns: minmax(0, 1fr); }
+  .prose > p, .prose > ul > li, .prose > ol > li, .rules li { font-size: 16px; }
+  .stage canvas { height: 340px; }
+  .hist li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .topbar-links { gap: 14px; }
+  .stage { margin-left: -6px; margin-right: -6px; }
+  .prose code { white-space: normal; overflow-wrap: anywhere; }
+  .stage .live { white-space: normal; min-height: 3.2em; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+
+<div class="dots" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../" aria-label="Back to the home page">
+      <span class="brand-mark">
+        <svg viewBox="0 0 64 64" fill="none" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M33 5Q30 31.5 15.7 54Q40.7 43.7 58.2 23Q32 17 6.3 25Q29.7 35.2 45.8 55"/>
+        </svg>
+      </span>
+      <span class="topbar-name">Karamjot Singh</span>
+    </a>
+    <div class="topbar-right">
+      <nav class="topbar-links" aria-label="Site">
+        <a href="../../#blogs">Blogs</a>
+        <a href="../../">All guides</a>
+      </nav>
+      <button class="prefs-btn" id="prefs-open" type="button" title="Appearance" aria-haspopup="dialog" aria-expanded="false" aria-controls="prefs">
+        <span class="sr-only">Appearance: theme</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".6"/><circle cx="17.5" cy="10.5" r=".6"/><circle cx="8.5" cy="7.5" r=".6"/><circle cx="6.5" cy="12.5" r=".6"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.83-.44-1.12-.29-.29-.44-.65-.44-1.12a1.64 1.64 0 0 1 1.67-1.67h2c3.05 0 5.55-2.5 5.55-5.55C21.97 6.01 17.46 2 12 2z"/></svg>
+      </button>
+      <div class="prefs" id="prefs" role="dialog" aria-label="Appearance" hidden>
+        <div class="pf-row">
+          <span class="pf-k" id="pf-theme">Theme</span>
+          <div class="seg" role="radiogroup" aria-labelledby="pf-theme">
+            <input type="radio" name="theme" id="th-light" value="light"><label for="th-light"><i class="sw sw-light"></i>Light</label>
+            <input type="radio" name="theme" id="th-sepia" value="sepia"><label for="th-sepia"><i class="sw sw-sepia"></i>Sepia</label>
+            <input type="radio" name="theme" id="th-dark" value="dark"><label for="th-dark"><i class="sw sw-dark"></i>Dark</label>
+          </div>
+        </div>
+        <div class="pf-row" data-warmth="warmth" hidden>
+          <span class="pf-k">Warmth</span>
+        </div>
+        <p class="pf-note">The accent colour is set on the home page. Saved in this browser only.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<article>
+
+  <header class="post-hero wrap">
+    <p class="kicker"><a href="../../#blogs">Blogs</a> · <time datetime="2026-12-28">28 Dec 2026</time> · 25 min read</p>
+    <h1 class="post-title">Hutchinson’s method, <span class="script">visualized</span></h1>
+    <p class="dek">
+      How do you add up the diagonal of a matrix you can never write down? Multiply it by a few vectors of
+      random signs. Here is that trick taken apart: the algorithm, why it works, how wrong it can be, and the
+      places where it quietly does the work, from choosing the bits of a quantized network to counting triangles
+      in a graph.
+    </p>
+  </header>
+
+  <div class="sheet prose">
+
+    <nav class="toc" aria-label="Contents">
+      <span class="toc-k">Contents</span>
+      <ol>
+        <li><a href="#what">A trace you cannot read</a></li>
+        <li><a href="#history">Who invented it, when and why</a></li>
+        <li><a href="#why">Why it works</a></li>
+        <li><a href="#algorithm">The algorithm</a></li>
+        <li><a href="#probes">Which random vectors, and how many</a></li>
+        <li><a href="#family">One trick, many quantities</a></li>
+        <li><a href="#hawq">Up close: HAWQ-V2</a></li>
+        <li><a href="#engine">Sixteen places it is the engine</a></li>
+        <li><a href="#better">Doing better: Hutch++</a></li>
+        <li><a href="#bites">Things that bite</a></li>
+      </ol>
+    </nav>
+
+    <noscript><div class="note"><p>The figures on this page are drawn with JavaScript. The text reads fine without it.</p></div></noscript>
+
+    <!-- ═══════════════════════════════════════════════════════════ I ═══ -->
+    <h2 class="era" id="what"><span class="era-n">I</span>A trace you cannot read</h2>
+
+    <p>
+      The <em>trace</em> of a square matrix is the sum of its diagonal, <span class="tx">\operatorname{tr}(A) = \sum_i A_{ii}</span>.
+      It is also the sum of the eigenvalues, which is why it turns up everywhere: total curvature, total variance,
+      degrees of freedom. If the matrix is in memory, one line gives it to you, and you should stop reading here.
+    </p>
+    <p>
+      The interesting matrices are not in memory. Take the Hessian of a network’s loss, the matrix of all its second
+      derivatives. For ResNet-50, with 25.6 million weights, it would fill about 2.6 petabytes in float32. Nobody
+      can build it. But anybody can <em>multiply</em> by it: <span class="tx">Hv</span> costs about as much as a couple of extra backward
+      passes. The same is true of an inverse (solve a system instead), of a product of ten sparse matrices, and of the
+      Jacobian of a neural ODE. Such a matrix is a box with one slot: a vector goes in, a vector comes out.
+    </p>
+    <p>
+      You could still get the trace exactly by feeding in the unit vectors one at a time, since
+      <span class="tx">e_i^\top A\, e_i = A_{ii}</span>. That is <span class="tx">n</span> multiplications, 25.6 million of them for ResNet-50.
+      Hutchinson’s method gets close with fifty or a hundred. Each one uses a vector <span class="tx">z</span> whose entries are
+      <span class="tx">+1</span> or <span class="tx">-1</span>, by the toss of a coin:
+    </p>
+    <div class="tex">\operatorname{tr}(A) \;\approx\; \frac{1}{m}\sum_{j=1}^{m} z_j^{\top} A\, z_j
+      \qquad\qquad z_j \in \{-1,+1\}^n \;\text{ at random}</div>
+
+    <section class="stage" aria-labelledby="f1-t">
+      <div class="stage-head">
+        <span class="stage-title" id="f1-t">Figure 1 · the signs cancel, the diagonal stays</span>
+        <span class="hint" id="f1-m"></span>
+      </div>
+      <div class="live" id="f1-live"></div>
+      <canvas id="f1-cv" tabindex="0" role="img" aria-label="An 8 by 8 matrix drawn as a field of bars. Every entry is multiplied by the two random signs of its row and column. As probes are averaged, the bars off the diagonal shrink to nothing and only the diagonal is left standing."></canvas>
+      <div class="stage-bar">
+        <button class="btn" type="button" id="f1-play">Pause</button>
+        <button class="btn" type="button" id="f1-step">One more probe</button>
+        <button class="btn" type="button" id="f1-reset">Start again</button>
+        <div class="seg2" role="group" aria-label="What the bars show">
+          <button class="btn" type="button" id="f1-avg" aria-pressed="true">Running average</button>
+          <button class="btn" type="button" id="f1-one" aria-pressed="false">Latest probe</button>
+        </div>
+      </div>
+      <p class="stage-cap"><b>Each bar is one entry of A, times the signs of its row and its column.</b> On the diagonal (green) both signs are the same coin,
+        so their product is always +1 and the bar never moves. Everywhere else a bar points up (blue) in one probe and down (pink) in the next, and the average
+        drains away. The estimate is the sum of all the bars; the trace is the sum of the green ones. Drag to turn it, double-click to reset.</p>
+    </section>
+
+    <p>
+      That picture is the whole method. A single probe mixes the diagonal you want with every off-diagonal entry you
+      do not, each with a random sign. Average a few probes and the unwanted part cancels against itself, while
+      the diagonal is the same every time.
+    </p>
+
+    <!-- ═══════════════════════════════════════════════════════════ II ══ -->
+    <h2 class="era" id="history"><span class="era-n">II</span>Who invented it, when and why</h2>
+
+    <p>It was invented to draw smooth surfaces through noisy measurements, and it was found at least three times.</p>
+
+    <ol class="hist">
+      <li><span class="yr">1987</span><p><span class="who">Didier Girard</span>, in Grenoble, writes a report on a fast “Monte-Carlo cross-validation” for large, noisy least-squares problems (published in 1989). It estimates a trace with vectors made from normal random numbers.</p></li>
+      <li><span class="yr">1989</span><p><span class="who">Michael F. Hutchinson</span>, in Australia, fits smoothing splines to large data sets and needs the trace of their <em>influence matrix</em>. He replaces Girard’s normal numbers with random signs, which are simpler and have the smallest variance. The paper appears in <i>Communications in Statistics</i>, and again the year after, so both dates are cited.</p></li>
+      <li><span class="yr">1989</span><p>The physicist <span class="who">John Skilling</span> uses the same idea to find <i>The eigenvalues of mega-dimensional matrices</i>. This is why the diffusion literature says “Skilling–Hutchinson”.</p></li>
+      <li><span class="yr">1993</span><p><span class="who">Shao-Jing Dong and Keh-Fei Liu</span> bring random signs to lattice quantum chromodynamics under the name <em>Z<sub>2</sub> noise</em>, and argue that no other noise does better.</p></li>
+      <li><span class="yr">2007</span><p><span class="who">Bekas, Kokiopoulou and Saad</span> estimate the whole diagonal, entry by entry, instead of its sum.</p></li>
+      <li><span class="yr">2011</span><p><span class="who">Haim Avron and Sivan Toledo</span> prove how many probes are enough. <span class="who">Farbod Roosta-Khorasani and Uri Ascher</span> sharpen the bounds a few years later.</p></li>
+      <li><span class="yr">2017</span><p><span class="who">Ubaru, Chen and Saad</span> analyse the pairing with Lanczos’s algorithm, which gives log-determinants and spectra.</p></li>
+      <li><span class="yr">2019</span><p>Deep learning finds it: <span class="who">FFJORD</span> for generative flows, then <span class="who">HAWQ-V2</span> and <span class="who">PyHessian</span> for the curvature of a network.</p></li>
+      <li><span class="yr">2021</span><p><span class="who">Meyer, Musco, Musco and Woodruff</span> publish <span class="who">Hutch++</span>, with a better rate of convergence for positive semi-definite matrices (Part IX).</p></li>
+    </ol>
+
+    <h3 class="sub">The problem it was made for</h3>
+    <p>
+      Fit a smooth curve to noisy points and you have to choose how smooth. Too stiff and it misses the shape; too loose
+      and it follows the noise. <em>Generalized cross-validation</em> (GCV) picks the smoothness <span class="tx">\lambda</span>
+      from the data alone, by minimising
+    </p>
+    <div class="tex">\mathrm{GCV}(\lambda) \;=\; \frac{n\,\lVert y - S_\lambda\, y\rVert^2}{\bigl(n - \operatorname{tr} S_\lambda\bigr)^2}</div>
+    <p>
+      Here <span class="tx">S_\lambda</span> is the influence matrix, the one that turns the data <span class="tx">y</span> into the fitted curve
+      <span class="tx">S_\lambda y</span>, and its trace says how many degrees of freedom the curve is using. The top is easy: fit once. The bottom
+      needs the trace of a matrix that is never formed. But fitting the curve <em>is</em> multiplying by <span class="tx">S_\lambda</span>, so
+      Hutchinson’s answer was to fit the curve once more, to pure random signs.
+    </p>
+
+    <section class="stage" aria-labelledby="f2-t">
+      <div class="stage-head"><span class="stage-title" id="f2-t">Figure 2 · the original use: how smooth?</span></div>
+      <div class="duo">
+        <div><h4>80 noisy points and the fit</h4><div class="plot" id="gcv-fit"></div></div>
+        <div><h4>GCV score at every smoothness</h4><div class="plot" id="gcv-curve"></div></div>
+      </div>
+      <div class="keys"><span><i style="--kc:var(--lk0)"></i>exact trace, 80 solves</span><span><i style="--kc:var(--ls0)"></i>Hutchinson, <span id="gcv-k">1 solve</span></span></div>
+      <div class="tiles" id="gcv-tiles"></div>
+      <div class="stage-bar">
+        <label class="ctl">Smoothness λ <input type="range" id="gcv-l" min="0" max="60" step="1" value="12"><output id="gcv-lo"></output></label>
+        <div class="seg2" role="group" aria-label="Number of probes">
+          <button class="btn" type="button" data-m="1" aria-pressed="true">1 probe</button>
+          <button class="btn" type="button" data-m="10" aria-pressed="false">10 probes</button>
+        </div>
+        <button class="btn" type="button" id="gcv-new">New signs</button>
+        <button class="btn" type="button" id="gcv-min">Go to the minimum</button>
+      </div>
+      <p class="stage-cap"><b>Move λ and look for the lowest point.</b> The blue score uses the true trace; the orange one guesses it from random signs.
+        They need not agree on the height. They only have to agree on where the bottom is, and even one probe usually gets close.
+        The same signs are kept for every λ, which makes the orange curve smooth: fresh signs at every λ would make it jitter (Part X).</p>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════ III ═ -->
+    <h2 class="era" id="why"><span class="era-n">III</span>Why it works</h2>
+
+    <p>Write out the product <span class="tx">z^\top A z</span> and take the average over the random signs:</p>
+    <div class="tex">\mathbb{E}\bigl[z^\top A z\bigr]
+      = \sum_{i,j} A_{ij}\,\mathbb{E}[z_i z_j]
+      = \sum_{i} A_{ii}\cdot 1 \;+\; \sum_{i\ne j} A_{ij}\cdot 0
+      = \operatorname{tr}(A)</div>
+    <ul>
+      <li><b>On the diagonal</b>, <span class="tx">z_i z_i = (\pm1)^2 = 1</span>. Not on average: always.</li>
+      <li><b>Off the diagonal</b>, <span class="tx">z_i</span> and <span class="tx">z_j</span> are two independent coins. Their product is +1 half the time and −1 the other half, so it averages to zero.</li>
+    </ul>
+    <p>
+      In matrix form the only fact used is <span class="tx">\mathbb{E}[zz^\top] = I</span>. Any random vector with that property will do, which leaves
+      room to choose (Part V). Nothing was asked of <span class="tx">A</span>: it need not be symmetric, positive, sparse or even known. The
+      estimate is <em>unbiased</em>, right on average from the very first probe.
+    </p>
+    <p>
+      If you have read <a href="../einsum-visualized/">Einsum, Visualized</a>, there is a neat way to see it. The trace is
+      <code style="white-space:nowrap">ii-&gt;</code>, which needs the entries of <span class="tx">A</span>. The probe is <code style="white-space:nowrap">i,ij,j-&gt;</code>, which only needs
+      <span class="tx">A</span> times something. The random signs turn a repeated letter into two letters that agree on average.
+    </p>
+
+    <h3 class="sub">By hand, all eight of them</h3>
+    <p>A 3×3 matrix has only 2³ = 8 sign vectors, so you can check the claim completely. Click the signs:</p>
+    <div class="worked">
+      <div class="grid3" id="w3" aria-label="A 3 by 3 matrix with a sign on every row and column"></div>
+      <div class="say">
+        <p id="w3-say" aria-live="polite"></p>
+        <div class="eight" id="w3-all" role="group" aria-label="All eight sign vectors"></div>
+        <p>The eight answers average to exactly <b>12</b>, the trace. They come in pairs, because flipping every sign changes nothing.</p>
+      </div>
+    </div>
+
+    <h3 class="sub">What the trace looks like</h3>
+    <p>
+      In two dimensions you can see every probe at once. Walk a vector of length <span class="tx">\sqrt{2}</span> around the circle and plot
+      <span class="tx">z^\top A z</span>. It is a wave, and the trace is its average height. For a Hessian this says something concrete: the trace
+      is <span class="tx">n</span> times the average curvature over all directions.
+    </p>
+    <section class="stage" aria-labelledby="f3-t">
+      <div class="stage-head"><span class="stage-title" id="f3-t">Figure 3 · every direction at once</span></div>
+      <div class="live" id="wave-live"></div>
+      <div class="plot" id="wave"></div>
+      <div class="keys"><span><i style="--kc:var(--lk0)"></i>zᵀAz in direction φ</span><span><i class="dot" style="--kc:var(--ls0)"></i>the four sign vectors</span></div>
+      <div class="stage-bar">
+        <label class="ctl">λ₁ <input type="range" id="wv-a" min="-20" max="50" value="40"><output></output></label>
+        <label class="ctl">λ₂ <input type="range" id="wv-b" min="-20" max="50" value="10"><output></output></label>
+        <label class="ctl">turned by <input type="range" id="wv-t" min="0" max="90" value="25"><output></output></label>
+      </div>
+      <p class="stage-cap"><b>Sign vectors read the wave at two heights, equally far above and below the trace.</b> Turn the matrix to 0° and it is diagonal:
+        both readings land on the trace and one probe is exact. At 45° the off-diagonal entry is at its largest and so is the error.
+        The eigenvalues, and so the trace, have not changed at all.</p>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════ IV ══ -->
+    <h2 class="era" id="algorithm"><span class="era-n">IV</span>The algorithm</h2>
+
+    <div class="algo">
+      <h4>Hutchinson’s trace estimator</h4>
+      <dl>
+        <dt>input</dt><dd>a function <span class="tx">v \mapsto Av</span>, the size <span class="tx">n</span>, a number of probes <span class="tx">m</span></dd>
+        <dt>output</dt><dd>an estimate of <span class="tx">\operatorname{tr}(A)</span>, and how far to trust it</dd>
+      </dl>
+      <ol>
+        <li>for <span class="tx">j = 1, \dots, m</span>:</li>
+        <li class="in">draw <span class="tx">z</span>: <span class="tx">n</span> independent signs, +1 or −1 with probability ½ each</li>
+        <li class="in">multiply once: <span class="tx">w \leftarrow A z</span></li>
+        <li class="in">one dot product: <span class="tx">q_j \leftarrow z^\top w</span></li>
+        <li>return the mean of the <span class="tx">q_j</span>, and their standard deviation divided by <span class="tx">\sqrt{m}</span></li>
+      </ol>
+    </div>
+
+    <p>In NumPy, with all the probes in one block so that the multiplication runs as a single matrix product:</p>
+<pre class="code">def hutchinson(matvec, n, m=100, rng=np.random.default_rng(0)):
+    Z = rng.integers(0, 2, (n, m)) * 2.0 - 1        <span class="c"># m columns of random signs</span>
+    q = np.einsum(<span class="s">"im,im->m"</span>, Z, matvec(Z))         <span class="c"># z' A z, one per column</span>
+    return q.mean(), q.std(ddof=1) / np.sqrt(m)     <span class="c"># the estimate and its standard error</span>
+
+B = np.random.default_rng(1).standard_normal((2000, 2000))
+A = B @ B.T / 2000
+
+hutchinson(lambda Z: A @ Z, 2000)     <span class="good">→ 1997.8 ± 6.7</span>
+np.trace(A)                           <span class="good">→ 1999.0</span></pre>
+    <p>
+      One hundred products instead of two thousand, and an answer within 0.1%. Always return the standard error. It is free,
+      and it is the difference between an estimate and a guess.
+    </p>
+
+    <div class="tbl-wrap"><table class="t">
+      <thead><tr><th></th><th>products with A</th><th>memory</th><th>answer</th></tr></thead>
+      <tbody>
+        <tr><td>Build A, sum the diagonal</td><td><span class="tx">n</span>, or whatever building costs</td><td><span class="tx">n^2</span></td><td>exact</td></tr>
+        <tr><td>Unit vectors, one by one</td><td><span class="tx">n</span></td><td><span class="tx">n</span></td><td>exact</td></tr>
+        <tr class="hl"><td><b>Hutchinson</b></td><td><span class="tx">m</span>, often 10 to 100</td><td><span class="tx">n</span> per probe</td><td>unbiased, error <span class="tx">\propto 1/\sqrt{m}</span></td></tr>
+      </tbody>
+    </table></div>
+
+    <p>
+      The products do not depend on one another, so the loop is perfectly parallel: split the probes over machines and average. You can also stop early.
+      Keep going until the standard error is small enough, and you have paid for exactly the accuracy you needed.
+    </p>
+
+    <!-- ═══════════════════════════════════════════════════════════ V ═══ -->
+    <h2 class="era" id="probes"><span class="era-n">V</span>Which random vectors, and how many</h2>
+
+    <p>
+      Being right on average says nothing about being right today. That is the job of the variance, and here the choice of
+      random vector matters. For a symmetric matrix, with <span class="tx">\lVert A\rVert_F^2</span> the sum of all squared entries:
+    </p>
+    <div class="tbl-wrap"><table class="t">
+      <thead><tr><th>probe</th><th>variance of one probe</th><th>in words</th></tr></thead>
+      <tbody>
+        <tr class="hl"><td><b>Random signs</b><br>(Rademacher, Z<sub>2</sub>)</td><td><span class="tx">2\sum_{i\ne j} A_{ij}^2</span></td><td>only the off-diagonal entries make noise. The least possible for independent entries</td></tr>
+        <tr><td><b>Gaussian</b><br><span class="tx">z_i \sim \mathcal N(0,1)</span></td><td><span class="tx">2\,\lVert A\rVert_F^2</span></td><td>the diagonal makes noise too, but only the eigenvalues matter, not the basis</td></tr>
+        <tr><td><b>On a sphere</b><br><span class="tx">\lVert z\rVert = \sqrt n</span></td><td><span class="tx">\tfrac{2n}{n+2}\bigl(\lVert A\rVert_F^2 - \tfrac{\operatorname{tr}(A)^2}{n}\bigr)</span></td><td>Gaussian without the noise in its length</td></tr>
+        <tr><td><b>Unit vectors</b><br><span class="tx">\sqrt n\, e_i</span></td><td><span class="tx">n\sum_i A_{ii}^2 - \operatorname{tr}(A)^2</span></td><td>samples the diagonal. Perfect if it is flat, terrible if one entry holds everything</td></tr>
+      </tbody>
+    </table></div>
+    <p>
+      Signs are the default for good reason: they never add noise on the diagonal. Averaging <span class="tx">m</span> probes divides the variance by
+      <span class="tx">m</span>, so the error shrinks like <span class="tx">1/\sqrt{m}</span>: <b>four times the probes for half the error</b>. Try it:
+    </p>
+
+    <section class="stage" aria-labelledby="f4-t">
+      <div class="stage-head"><span class="stage-title" id="f4-t">Figure 4 · the probe lab</span><span class="hint" id="lab-note"></span></div>
+      <div class="stage-bar" style="border-top:0">
+        <div class="seg2" role="group" aria-label="Matrix" id="lab-mat">
+          <button class="btn" type="button" data-k="heavy" aria-pressed="false">Strong diagonal</button>
+          <button class="btn" type="button" data-k="dense" aria-pressed="true">Dense</button>
+          <button class="btn" type="button" data-k="rank1" aria-pressed="false">One direction</button>
+          <button class="btn" type="button" data-k="zero" aria-pressed="false">Trace near zero</button>
+        </div>
+        <div class="seg2" role="group" aria-label="Probe" id="lab-probe">
+          <button class="btn" type="button" data-k="sign" aria-pressed="true">Signs</button>
+          <button class="btn" type="button" data-k="gauss" aria-pressed="false">Gaussian</button>
+          <button class="btn" type="button" data-k="sphere" aria-pressed="false">Sphere</button>
+          <button class="btn" type="button" data-k="unit" aria-pressed="false">Unit</button>
+        </div>
+        <button class="btn" type="button" id="lab-new">New run</button>
+      </div>
+      <div class="keys"><span><i style="--kc:var(--ls0)"></i>one run</span><span><i class="faint" style="--kc:var(--lk0)"></i>23 other runs</span><span><i class="wash" style="--kc:var(--lk0)"></i>trace ± 2 standard errors</span></div>
+      <div class="plot" id="lab"></div>
+      <div class="tiles" id="lab-tiles"></div>
+      <h4 class="plot-h">Standard deviation of a single probe, for this matrix</h4>
+      <div style="padding:0 14px 14px"><div class="bars" id="lab-bars"></div></div>
+      <p class="stage-cap"><b>A 48×48 matrix, 24 independent runs of up to 512 probes.</b> The band comes from the formulas above, not from the runs, and the runs stay inside it
+        about 95% of the time. Try signs and then Gaussian on <b>Strong diagonal</b>; try anything on <b>Trace near zero</b>, where the error is as small as before but a percentage of the trace means nothing.</p>
+    </section>
+
+    <h3 class="sub">So how many?</h3>
+    <p>
+      If <span class="tx">A</span> is positive semi-definite (a covariance, a kernel, a Gauss–Newton matrix), then <span class="tx">\lVert A\rVert_F \le \operatorname{tr}(A)</span>, and the
+      relative error of <span class="tx">m</span> probes is at most
+    </p>
+    <div class="tex">\frac{\text{standard error}}{\operatorname{tr}(A)} \;\le\; \sqrt{\frac{2}{m}}\;\frac{\lVert A\rVert_F}{\operatorname{tr}(A)} \;=\; \sqrt{\frac{2}{m\,r}} \;\le\; \sqrt{\frac{2}{m}},
+      \qquad r = \frac{\operatorname{tr}(A)^2}{\lVert A\rVert_F^2}</div>
+    <p>Two things are worth stopping at.</p>
+    <ul>
+      <li><b>The size of the matrix is missing.</b> The worst case for a million-by-million matrix is the same as for a ten-by-ten one.</li>
+      <li><b>Big matrices are usually easier.</b> The number <span class="tx">r</span> is an <em>effective rank</em>: about how many eigenvalues share the trace. When thousands of them do, the error is divided by the root of thousands, and ten probes can be plenty. The hard case is a trace that sits in one or two directions.</li>
+    </ul>
+    <p>
+      If you need a guarantee, Roosta-Khorasani and Ascher proved that <span class="tx">m \ge 6\,\varepsilon^{-2}\ln(2/\delta)</span> sign probes give a relative error below
+      <span class="tx">\varepsilon</span> with probability <span class="tx">1-\delta</span>, for every positive semi-definite matrix. For 5% error with 95% confidence that is 8,854 probes. It covers the
+      worst matrix there is; the standard error covers yours, and is normally far kinder.
+    </p>
+
+    <!-- ═══════════════════════════════════════════════════════════ VI ══ -->
+    <h2 class="era" id="family"><span class="era-n">VI</span>One trick, many quantities</h2>
+
+    <p>A surprising number of things are the trace of something you can multiply by. Change the matrix, keep the coins.</p>
+
+    <div class="tbl-wrap"><table class="t">
+      <thead><tr><th>you want</th><th>average this</th><th>each probe costs</th></tr></thead>
+      <tbody>
+        <tr><td>the trace, <span class="tx">\operatorname{tr}(A)</span></td><td><span class="tx">z^\top (Az)</span></td><td>one product</td></tr>
+        <tr><td>the diagonal itself</td><td><span class="tx">z \odot (Az)</span></td><td>one product</td></tr>
+        <tr><td>the size, <span class="tx">\lVert A\rVert_F^2 = \operatorname{tr}(A^\top A)</span></td><td><span class="tx">\lVert Az\rVert^2</span></td><td>one product</td></tr>
+        <tr><td><span class="tx">\operatorname{tr}(AB)</span>, <span class="tx">\operatorname{tr}(A^3)</span>, …</td><td><span class="tx">z^\top A(Bz)</span></td><td>one product per factor</td></tr>
+        <tr><td><span class="tx">\operatorname{tr}(A^{-1})</span></td><td><span class="tx">z^\top x</span> where <span class="tx">Ax = z</span></td><td>one linear solve</td></tr>
+        <tr><td><span class="tx">\log\det A = \operatorname{tr}(\log A)</span></td><td><span class="tx">z^\top \log(A)\, z</span></td><td>a few Lanczos steps</td></tr>
+        <tr><td>the gradient of <span class="tx">\log\det A</span></td><td><span class="tx">(A^{-1}z)^\top (\partial A)\, z</span></td><td>one solve, one product</td></tr>
+        <tr><td>the whole spectrum</td><td><span class="tx">z^\top \delta(\lambda - A)\, z</span></td><td>a few Lanczos steps</td></tr>
+      </tbody>
+    </table></div>
+
+    <p>
+      The diagonal version deserves a second look, because optimizers use it. Without the final sum the noise has nothing to cancel against:
+      entry <span class="tx">i</span> has variance <span class="tx">\sum_{j\ne i} A_{ij}^2</span>, all of row <span class="tx">i</span>. A trace can be good after ten probes while
+      single diagonal entries are still mostly noise, so everyone who uses the diagonal smooths it, over neighbours or over time.
+    </p>
+
+    <h3 class="sub">Three examples at a size that matters</h3>
+    <p>
+      Take a sparse matrix from a 200×200 grid (a Laplacian plus the identity), so <span class="tx">n = 40{,}000</span>. Its inverse would fill 12.8 GB. Its eigenvalues
+      are known on paper, which gives something to check against. And take a graph with 100,000 nodes and 992,590 edges; the number of triangles in a graph is
+      <span class="tx">\operatorname{tr}(A^3)/6</span>, because each triangle is six closed walks of three steps.
+    </p>
+<pre class="code"><span class="c"># tr(L⁻¹): a conjugate-gradient solve per probe</span>
+inv = lambda Z: np.stack([cg(L, z, rtol=1e-6)[0] for z in Z.T], 1)
+hutchinson(inv, 40_000, m=30)                         <span class="good">→ 10,139 ± 7        exact 10,144</span>
+
+<span class="c"># log det L: 25 Lanczos steps per probe</span>
+q = [lanczos_quad(L, z, np.log, steps=25) for z in probes]   <span class="c"># 30 probes</span>
+np.mean(q)                                            <span class="good">→ 60,314 ± 21       exact 60,345</span>
+
+<span class="c"># triangles: three sparse products per probe</span>
+walk = lambda Z: G @ (G @ (G @ Z)) / 6
+hutchinson(walk, 100_000, m=30)                       <span class="good">→ 3.87 M ± 0.02 M   exact 3,867,493</span></pre>
+    <p>
+      Thirty probes each, and each took about a second or less on a 4-core cloud machine. The log-determinant deserves its own line in the notebook. Gaussian processes,
+      normalizing flows and determinantal models are all built on one, and the textbook route is a Cholesky factorisation that costs
+      <span class="tx">n^3/3</span>.
+    </p>
+
+    <details class="tview" style="padding:0"><summary>The Lanczos quadrature used above, in full</summary>
+<pre class="code">def lanczos_quad(A, z, f, steps):
+    <span class="c">"""z' f(A) z for symmetric A: run Lanczos from z, then use the small tridiagonal matrix."""</span>
+    norm = np.linalg.norm(z); q = z / norm
+    Q, alpha, beta, prev, b = [q], [], [], 0 * q, 0.0
+    for j in range(steps):
+        w = A @ q - b * prev
+        a = w @ q; w -= a * q; alpha.append(a)
+        for u in Q: w -= (w @ u) * u                  <span class="c"># keep the basis orthogonal</span>
+        b = np.linalg.norm(w)
+        if j &lt; steps - 1:
+            beta.append(b); prev, q = q, w / b; Q.append(q)
+    theta, U = np.linalg.eigh(np.diag(alpha) + np.diag(beta, 1) + np.diag(beta, -1))
+    return norm**2 * (U[0]**2 @ f(theta))</pre></details>
+
+    <!-- ═══════════════════════════════════════════════════════════ VII ═ -->
+    <h2 class="era" id="hawq"><span class="era-n">VII</span>Up close: HAWQ-V2</h2>
+
+    <p>
+      This is where I met the method, while implementing HAWQ-V2. The question there is practical. You want to store a network in fewer bits, and not every layer
+      can stand it. Which layers may go down to 2 or 3 bits, and which must keep 8? With 50 layers and three choices each there are
+      <span class="tx">3^{50}</span> answers, and testing one takes an evaluation run.
+    </p>
+    <p>
+      HAWQ-V2 (Dong et al., 2020) scores the layers instead. Rounding the weights <span class="tx">w</span> to <span class="tx">Q(w)</span> moves them by a small
+      <span class="tx">\Delta = Q(w) - w</span>. Expand the loss around the trained weights:
+    </p>
+    <div class="tex">L(w+\Delta) \;\approx\; L(w) \;+\; \underbrace{g^\top \Delta}_{\approx\,0 \text{ after training}} \;+\; \tfrac12\, \Delta^\top H\, \Delta</div>
+    <p>
+      The gradient is about zero at the end of training, so the damage is the last term, a quadratic form in the Hessian. The first HAWQ used the layer’s largest eigenvalue. The second
+      uses the <em>average</em> eigenvalue, which is the trace divided by the number of weights:
+    </p>
+    <div class="tex">\Omega \;=\; \sum_{\text{layers } l} \frac{\operatorname{tr}(H_l)}{n_l}\;\bigl\lVert Q(w_l) - w_l \bigr\rVert^2</div>
+
+    <div class="note">
+      <span class="k">The rounding error is a probe</span>
+      <p>The paper argues for the average trace along the eigenvectors of <span class="tx">H</span>. There is a shorter way to see it from here. Rounding errors look
+      random: about zero on average, nearly unrelated from one weight to the next. So <span class="tx">\Delta</span> is itself a random vector with
+      <span class="tx">\mathbb{E}[\Delta\Delta^\top] \approx \tfrac{\lVert\Delta\rVert^2}{n} I</span>, and the argument of Part III gives</p>
+      <div class="tex" style="font-size:1.1em">\mathbb{E}\bigl[\tfrac12 \Delta^\top H \Delta\bigr] \;=\; \tfrac12\,\frac{\operatorname{tr}(H)}{n}\,\lVert\Delta\rVert^2</div>
+      <p>Quantizing a layer runs one step of Hutchinson’s method by accident. Computing the trace first tells you what it will say.</p>
+    </div>
+
+    <h3 class="sub"><span class="sub-n">VII·1</span>The Hessian you never build</h3>
+    <p>
+      One thing is missing: multiplying by <span class="tx">H</span>. Barak Pearlmutter’s trick from 1994 does it with two backward passes. Take the gradient
+      <span class="tx">g</span>, dot it with a fixed <span class="tx">z</span>, and differentiate that number again: <span class="tx">\nabla_w\,(g^\top z) = Hz</span>. In PyTorch the whole of it is short:
+    </p>
+<pre class="code">def layer_traces(model, loss, m=50):
+    W = [p for p in model.parameters() if p.dim() > 1]           <span class="c"># one weight tensor per layer</span>
+    g = torch.autograd.grad(loss, W, create_graph=True)          <span class="c"># can be differentiated again</span>
+    tr = torch.zeros(len(W), m)
+    for j in range(m):
+        z  = [torch.randint_like(w, 2) * 2 - 1 for w in W]       <span class="c"># random signs</span>
+        Hz = torch.autograd.grad(g, W, grad_outputs=z, retain_graph=True)
+        tr[:, j] = torch.stack([(a * b).sum() for a, b in zip(z, Hz)])
+    return tr.mean(1), tr.std(1) / m**0.5                        <span class="c"># over w.numel() for HAWQ-V2</span></pre>
+    <p>
+      The authors report the traces of all 54 layers of ResNet-50 in 30 minutes on four GPUs.
+    </p>
+
+    <h3 class="sub"><span class="sub-n">VII·2</span>A network small enough to check</h3>
+    <p>
+      How good are these estimates? For a real network nobody knows, since the exact answer is out of reach. Here is one where it is not: five layers, about 12,000 weights, on 8×8 images of
+      handwritten digits (98.1% on images it has not seen). At this size the exact trace of every layer’s Hessian can be computed.
+    </p>
+    <div class="tbl-wrap"><table class="t" id="hw-tab">
+      <thead><tr><th>layer</th><th style="text-align:right">weights</th><th style="text-align:right">exact trace</th><th style="text-align:right">50 probes</th><th style="text-align:right">average, tr/n</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <p>
+      Fifty probes land within 7% of the truth on every layer. The layers themselves differ by a factor of <b>400</b> in average trace, so 7% is far more than enough to rank them. This is why the method suits the job:
+      you are not after the number, you are after the order.
+    </p>
+    <p>
+      And is the rounding error really like a probe? At 4 bits, comparing <span class="tx">\tfrac12\Delta^\top H\Delta</span> for the actual rounding error with the prediction from the trace:
+    </p>
+    <div class="tbl-wrap"><table class="t" id="hw-q">
+      <thead><tr><th>layer, at 4 bits</th><th style="text-align:right">actual ½ΔᵀHΔ</th><th style="text-align:right">predicted from the trace</th><th style="text-align:right">ratio</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <p>Within about a factor of two, for a single “probe” that is not even random. The layers are hundreds of times apart, so that is good enough.</p>
+
+    <h3 class="sub"><span class="sub-n">VII·3</span>Choose the bits</h3>
+    <p>With five layers and four widths there are 1,024 ways to quantize this network. Every one of them was run, so the prediction can be held against what happened.</p>
+
+    <section class="stage" aria-labelledby="f5-t">
+      <div class="stage-head"><span class="stage-title" id="f5-t">Figure 5 · all 1,024 bit assignments</span><span class="hint" id="hw-rho"></span></div>
+      <div class="bits" id="hw-bits"></div>
+      <div class="tiles" id="hw-tiles"></div>
+      <div class="stage-bar">
+        <label class="ctl">Budget <input type="range" id="hw-b" min="20" max="80" value="30"><output id="hw-bo"></output></label>
+        <button class="btn" type="button" id="hw-pick">Best Ω in budget</button>
+        <button class="btn" type="button" id="hw-pick2">Best without the trace</button>
+        <button class="btn" type="button" id="hw-u3">All 3-bit</button>
+        <button class="btn" type="button" id="hw-u4">All 4-bit</button>
+      </div>
+      <div class="stage-bar">
+        <span class="hint">Predict the damage from</span>
+        <div class="seg2" role="group" aria-label="Horizontal axis" id="hw-x">
+          <button class="btn" type="button" data-x="om" aria-pressed="true">Ω: trace × rounding error</button>
+          <button class="btn" type="button" data-x="un" aria-pressed="false">rounding error alone</button>
+        </div>
+      </div>
+      <div class="keys"><span><i class="dot" style="--kc:var(--lk0)"></i>one bit assignment</span><span><i class="dot" style="--kc:var(--ls0)"></i>the one selected above</span></div>
+      <div class="plot" id="hw-sc"></div>
+      <p class="stage-cap"><b>Across: predicted. Up: measured.</b> With the traces the points fall into line; take the traces away and they scatter. The dashed line is a perfect prediction. Small changes follow it, and past a rise of about 0.01 the points climb above it. Tap a point to load its bits.
+        At 3 bits per weight, all layers at 3 bits score 85.0%. Ω moves the bits to where the curvature is, and the same size scores 92.8%.</p>
+    </section>
+
+    <p>
+      The rank correlation between Ω and the measured rise in loss is 0.97. With the rounding error alone it is 0.46. It is not magic, though. Drag the budget below 2.5 bits and Ω stops finding good
+      assignments, and by then its size is wrong as well: with every layer at 2 bits it predicts a rise of 0.22 and the loss goes up by 4.7. Steps that large leave the region where a quadratic describes the loss. HAWQ-V2 is a map of the
+      neighbourhood, not of the country.
+    </p>
+    <p>
+      On a real network you cannot run every assignment, but Ω is so cheap that you can score them all and keep, for every size, the one with the least Ω: the <em>Pareto frontier</em> of the HAWQ-V2 paper. HAWQ-V3 hands
+      the same sum to an integer linear program, with latency as a further constraint. For the rest of the story, see <a href="https://divine-benevolence.github.io/quantization/14_mixed_precision_search">Mixed Precision &amp; Bit Allocation</a> in the Quantization guide.
+    </p>
+
+    <div class="note">
+      <span class="k">Measured on the way</span>
+      <p><b>Probe one layer at a time.</b> The code above draws signs for the whole network at once, which gives all the layers for one product. But then <span class="tx">z_l^\top (Hz)_l</span> also picks up the Hessian <em>between</em> layers, and
+      that is pure noise. On the third layer of this network the standard error was 0.21 with whole-network probes and 0.038 with probes that are zero outside the layer. That is five times smaller, worth
+      about thirty times as many probes. If a small layer looks noisy, give it probes of its own.</p>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════ VIII ═ -->
+    <h2 class="era" id="engine"><span class="era-n">VIII</span>Sixteen places it is the engine</h2>
+
+    <p>In each of these someone needed a trace, had only a way to multiply, and tossed coins. The line at the bottom of each card is the multiplication.</p>
+
+    <h3 class="sub"><span class="sub-n">VIII·1</span>Inside neural networks</h3>
+    <div class="uses">
+      <div class="use star"><h4>Mixed-precision quantization</h4><div class="eqn"><span class="tx">\operatorname{tr}(H_l)/n_l</span></div><p>HAWQ-V2 and V3 weigh each layer’s rounding error by its average curvature, and spend bits where the loss is steep (Part VII).</p><p class="mv"><b>Az</b>gradient of a gradient</p></div>
+      <div class="use"><h4>Looking at the loss landscape</h4><div class="eqn"><span class="tx">\operatorname{tr}(H),\quad \tfrac1n\operatorname{tr}\delta(\lambda - H)</span></div><p>PyHessian reports the trace and the whole eigenvalue density of a network, to compare architectures and optimizers.</p><p class="mv"><b>Az</b>gradient of a gradient, then Lanczos</p></div>
+      <div class="use"><h4>Second-order optimizers</h4><div class="eqn"><span class="tx">\operatorname{diag}(H) = \mathbb{E}[z\odot Hz]</span></div><p>AdaHessian replaces Adam’s squared gradient by this diagonal, averaged over blocks and over time. Sophia uses it for language models, and refreshes it only every ten steps.</p><p class="mv"><b>Az</b>one extra backward pass, one probe</p></div>
+      <div class="use"><h4>Continuous normalizing flows</h4><div class="eqn"><span class="tx">\tfrac{d}{dt}\log p(x) = -\operatorname{tr}\bigl(\tfrac{\partial f}{\partial x}\bigr)</span></div><p>FFJORD lets any network be the flow. The trace of its Jacobian would cost one backward pass per dimension; a probe costs one in all.</p><p class="mv"><b>zᵀA</b>one backward pass through f</p></div>
+      <div class="use"><h4>Likelihoods of diffusion models</h4><div class="eqn"><span class="tx">\nabla\!\cdot \tilde f(x,t) = \operatorname{tr}(\nabla \tilde f)</span></div><p>To say how probable an image is, a score-based model integrates this divergence along its probability-flow ODE. The papers call it the Skilling–Hutchinson estimator.</p><p class="mv"><b>zᵀA</b>one backward pass per solver step</p></div>
+      <div class="use"><h4>Sliced score matching</h4><div class="eqn"><span class="tx">\operatorname{tr}(\nabla_x s_\theta) = \mathbb{E}[v^\top \nabla_x s_\theta\, v]</span></div><p>The training loss of a score model contains the trace of a Jacobian. Projecting on random directions makes it affordable for images.</p><p class="mv"><b>zᵀA</b>one backward pass through s</p></div>
+      <div class="use"><h4>Residual flows</h4><div class="eqn"><span class="tx">\log\det(I + J) = \sum_{k\ge1} \tfrac{(-1)^{k+1}}{k}\operatorname{tr}(J^k)</span></div><p>An ordinary ResNet becomes invertible, and its log-determinant a series of traces. A random cut-off keeps the infinite sum unbiased.</p><p class="mv"><b>zᵀA</b>k backward passes for the k-th term</p></div>
+      <div class="use"><h4>Physics-informed networks</h4><div class="eqn"><span class="tx">\Delta u = \operatorname{tr}(\nabla^2 u)</span></div><p>The Laplacian in a differential equation is the trace of a Hessian. In high dimensions the residual is estimated from a few directions instead of all of them.</p><p class="mv"><b>zᵀAz</b>a second derivative along z</p></div>
+      <div class="use"><h4>Jacobian regularization</h4><div class="eqn"><span class="tx">\lVert J\rVert_F^2 = \mathbb{E}\,\lVert J^\top z\rVert^2</span></div><p>Networks that react less to small changes of the input are more robust. Penalising the size of the Jacobian takes one random projection per step.</p><p class="mv"><b>Aᵀz</b>one backward pass to the input</p></div>
+    </div>
+
+    <h3 class="sub"><span class="sub-n">VIII·2</span>Statistics</h3>
+    <div class="uses">
+      <div class="use"><h4>Choosing how smooth</h4><div class="eqn"><span class="tx">\operatorname{tr}(S_\lambda)</span></div><p>The original: degrees of freedom for generalized cross-validation, for splines, ridge regression and inverse problems (Figure 2).</p><p class="mv"><b>Az</b>smooth a vector of random signs</p></div>
+      <div class="use"><h4>Gaussian processes</h4><div class="eqn"><span class="tx">\partial\log\det K = \operatorname{tr}(K^{-1}\,\partial K)</span></div><p>Fitting a kernel needs this gradient at every step. GPyTorch gets it from conjugate gradients and random probes, ten of them by default.</p><p class="mv"><b>Az</b>a conjugate-gradient solve on the GPU</p></div>
+      <div class="use"><h4>How heritable is a trait?</h4><div class="eqn"><span class="tx">\operatorname{tr}(K^2),\quad K = \tfrac1M XX^\top</span></div><p>With a million people, the matrix of who is related to whom cannot be stored. RHE-mc estimates its traces with about ten random vectors and never forms it.</p><p class="mv"><b>Az</b>two passes over the genotypes</p></div>
+    </div>
+
+    <h3 class="sub"><span class="sub-n">VIII·3</span>Physics, chemistry and graphs</h3>
+    <div class="uses">
+      <div class="use"><h4>The inside of a proton</h4><div class="eqn"><span class="tx">\operatorname{tr}(\Gamma D^{-1})</span></div><p>In lattice QCD the “disconnected” quark loops are traces of the inverse of an enormous Dirac matrix. Physicists use Z<sub>2</sub> noise for them.</p><p class="mv"><b>Az</b>a Dirac solve on a supercomputer</p></div>
+      <div class="use"><h4>Electrons in large molecules</h4><div class="eqn"><span class="tx">n(r) = 2\operatorname{tr}\bigl(\hat\rho\,\delta(r-\hat r)\bigr)</span></div><p>Stochastic density-functional theory replaces thousands of orbitals by a few random ones. The error per electron falls as the system grows.</p><p class="mv"><b>Az</b>a polynomial of the Hamiltonian</p></div>
+      <div class="use"><h4>Counting triangles</h4><div class="eqn"><span class="tx">\#\triangle = \tfrac16\operatorname{tr}(A^3)</span></div><p>Triangles measure how tightly a social network is knit. Listing them is slow where there are hubs; three sparse products per probe is not.</p><p class="mv"><b>Az</b>pass the signs along the edges, three times</p></div>
+      <div class="use"><h4>The spectrum of a network</h4><div class="eqn"><span class="tx">\mu(\lambda) = \tfrac1n\operatorname{tr}\delta(\lambda - A)</span></div><p>Borrowed from condensed-matter physics: the density of eigenvalues as a fingerprint of a graph, computed for graphs with over a billion edges on one machine.</p><p class="mv"><b>Az</b>Chebyshev or Lanczos steps</p></div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════ IX ══ -->
+    <h2 class="era" id="better"><span class="era-n">IX</span>Doing better: Hutch++</h2>
+
+    <p>
+      The weak spot is <span class="tx">1/\sqrt m</span>. One more correct digit costs a hundred times the probes. And the hard case is a trace that sits in
+      a few large eigenvalues, which is exactly the case where those few directions are easy to find. Hutch++ puts the two together:
+    </p>
+    <div class="tex">\operatorname{tr}(A) \;=\; \underbrace{\operatorname{tr}(Q^\top A Q)}_{\text{the big directions, exactly}} \;+\; \underbrace{\operatorname{tr}\bigl((I-QQ^\top)\,A\,(I-QQ^\top)\bigr)}_{\text{what is left, by Hutchinson}}</div>
+    <p>
+      Spend a third of the products to find a basis <span class="tx">Q</span> of the dominant directions, a third to add up the trace inside it exactly, and a third to estimate the small remainder.
+      For positive semi-definite matrices the number of products for a relative error <span class="tx">\varepsilon</span> drops from order <span class="tx">1/\varepsilon^2</span> to order <span class="tx">1/\varepsilon</span>.
+    </p>
+<pre class="code">def hutchpp(matvec, n, m=99, rng=np.random.default_rng(0)):
+    signs = lambda k: rng.integers(0, 2, (n, k)) * 2.0 - 1
+    Q, _ = np.linalg.qr(matvec(signs(m // 3)))         <span class="c"># the directions A stretches most</span>
+    G = signs(m // 3)
+    G -= Q @ (Q.T @ G)                                 <span class="c"># probes with those directions removed</span>
+    return np.sum(Q * matvec(Q)) + np.sum(G * matvec(G)) / (m // 3)</pre>
+
+    <section class="stage" aria-labelledby="f6-t">
+      <div class="stage-head"><span class="stage-title" id="f6-t">Figure 6 · error against products with A</span></div>
+      <div class="keys"><span><i style="--kc:var(--lk0)"></i>Hutchinson</span><span><i style="--kc:var(--ls0)"></i>Hutch++</span></div>
+      <div class="duo">
+        <div><h4>Eigenvalues fall fast, 1/i²</h4><div class="plot" id="hp-fast"></div></div>
+        <div><h4>Eigenvalues fall slowly, 1/√i</h4><div class="plot" id="hp-slow"></div></div>
+      </div>
+      <details class="tview"><summary>The numbers</summary><div class="tbl-wrap"><table class="t" id="hp-tab"></table></div></details>
+      <p class="stage-cap"><b>Median relative error over 100 runs, on 1,000×1,000 matrices.</b> Where a few directions hold the trace, Hutch++ is a thousand times more accurate for the same 384 products.
+        Where they do not, there is little to gain, and plain Hutchinson was already good.</p>
+    </section>
+
+    <p>
+      <b>XTrace</b> (Epperly, Tropp and Webber) goes a step further and lets every probe do both jobs, by leaving out one at a time. Other ways to the same end: subtract an approximation of <span class="tx">A</span> whose trace you know
+      and estimate only the difference, or colour the graph of a sparse matrix so that the largest neighbours never meet in one probe.
+    </p>
+    <p>
+      For a Hessian trace in HAWQ-V2 the plain version is still the right choice. You need a ranking, not three digits.
+    </p>
+
+    <!-- ═══════════════════════════════════════════════════════════ X ═══ -->
+    <h2 class="era" id="bites"><span class="era-n">X</span>Things that bite</h2>
+    <ol class="rules">
+      <li><b>Zeros and ones are not signs.</b> <code>randint(0, 2)</code> gives 0 and 1. Forget the <code>* 2 - 1</code> and <span class="tx">\mathbb{E}[zz^\top]</span> is no longer the identity. The answer is wrong and no error appears.</li>
+      <li><b>A trace near zero has no relative error.</b> An indefinite Hessian early in training can have large positive and negative parts that nearly cancel. Report the standard error, not a percentage.</li>
+      <li><b>“It stopped moving” is not “it is right”.</b> A common rule stops when the running mean changes by less than 0.1%. The mean of 50 numbers changes little whatever happens. Stop on the standard error.</li>
+      <li><b>Unbiased does not survive a function.</b> If <span class="tx">\hat t</span> is unbiased for <span class="tx">\log\det A</span>, <span class="tx">e^{\hat t}</span> is not unbiased for <span class="tx">\det A</span>: it comes out too large on average.</li>
+      <li><b>Know when to keep the signs.</b> Comparing nearby settings, or solving an ODE with adaptive steps, needs a smooth function: draw <span class="tx">z</span> once and hold it. Stochastic training needs fresh signs at every step, or the bias of one draw is learned.</li>
+      <li><b>The product has to be the product.</b> Stop a linear solver early and you get the trace of a slightly different matrix, and no number of probes will repair it.</li>
+      <li><b>Set the network to <code>eval()</code>.</b> Dropout draws a new mask and batch norm mixes the images, so the Hessian belongs to a different function each time. Some fused attention kernels also have no second derivative; switch to the plain one.</li>
+      <li><b>The diagonal is much noisier than the trace.</b> Smooth it before you divide by it.</li>
+    </ol>
+
+    <!-- ═══════════════════════════════════════════════════════════ coda ═ -->
+    <section class="coda" aria-labelledby="coda-title">
+      <h2 id="coda-title">The short version</h2>
+      <ol class="threads">
+        <li><b>If you can multiply by it, you can estimate its trace.</b> Random signs in, one dot product out, average.</li>
+        <li><b>It works because a sign times itself is always one</b>, and a sign times another averages to nothing.</li>
+        <li><b>The noise is the off-diagonal.</b> It fades like <span class="tx">1/\sqrt m</span>, whatever the size of the matrix. Report the standard error with every estimate.</li>
+        <li><b>Look for the hidden trace.</b> Curvature, degrees of freedom, divergence, log-determinants, triangles: once you see that a quantity is a trace, a few coin tosses will do.</li>
+      </ol>
+    </section>
+
+    <div class="src">
+      <h3>Sources and further reading</h3>
+      <ol>
+        <li>M. F. Hutchinson, <i>A stochastic estimator of the trace of the influence matrix for Laplacian smoothing splines</i>, Communications in Statistics – Simulation and Computation 18 (1989), 1059–1076, and 19 (1990), 433–450; <a href="https://doi.org/10.1080/03610919008812866">doi</a>.</li>
+        <li>D. A. Girard, <i>A fast “Monte-Carlo cross-validation” procedure for large least squares problems with noisy data</i>, Numerische Mathematik 56 (1989); <a href="https://doi.org/10.1007/BF01395775">doi</a>.</li>
+        <li>J. Skilling, <i>The eigenvalues of mega-dimensional matrices</i>, in Maximum Entropy and Bayesian Methods (1989).</li>
+        <li>S.-J. Dong and K.-F. Liu, <i>Stochastic estimation with Z<sub>2</sub> noise</i> (1993); <a href="https://arxiv.org/abs/hep-lat/9308015">arXiv</a>.</li>
+        <li>B. A. Pearlmutter, <i>Fast exact multiplication by the Hessian</i>, Neural Computation 6 (1994).</li>
+        <li>C. Bekas, E. Kokiopoulou and Y. Saad, <i>An estimator for the diagonal of a matrix</i>, Applied Numerical Mathematics 57 (2007).</li>
+        <li>H. Avron and S. Toledo, <i>Randomized algorithms for estimating the trace of an implicit symmetric positive semi-definite matrix</i>, Journal of the ACM 58 (2011); H. Avron, <i>Counting triangles in large graphs using randomized matrix trace estimation</i> (2010).</li>
+        <li>F. Roosta-Khorasani and U. Ascher, <i>Improved bounds on sample size for implicit matrix trace estimators</i>, Foundations of Computational Mathematics 15 (2015); <a href="https://arxiv.org/abs/1308.2475">arXiv</a>.</li>
+        <li>S. Ubaru, J. Chen and Y. Saad, <i>Fast estimation of tr(f(A)) via stochastic Lanczos quadrature</i>, SIAM J. Matrix Anal. Appl. 38 (2017).</li>
+        <li>R. A. Meyer, C. Musco, C. Musco and D. P. Woodruff, <i>Hutch++: Optimal stochastic trace estimation</i> (2021); <a href="https://arxiv.org/abs/2010.09649">arXiv</a>. E. N. Epperly, J. A. Tropp and R. J. Webber, <i>XTrace</i> (2024); <a href="https://arxiv.org/abs/2301.07825">arXiv</a>.</li>
+        <li>Z. Dong et al., <i>HAWQ-V2: Hessian Aware trace-Weighted Quantization of Neural Networks</i>, NeurIPS (2020); <a href="https://arxiv.org/abs/1911.03852">arXiv</a>. Z. Yao et al., <i>HAWQ-V3</i> (2021); <a href="https://arxiv.org/abs/2011.10680">arXiv</a>, and <i>PyHessian</i> (2020); <a href="https://arxiv.org/abs/1912.07145">arXiv</a>.</li>
+        <li>Optimizers: Z. Yao et al., <a href="https://arxiv.org/abs/2006.00719"><i>AdaHessian</i></a> (2021); H. Liu et al., <a href="https://arxiv.org/abs/2305.14342"><i>Sophia</i></a> (2024).</li>
+        <li>Generative models: W. Grathwohl et al., <a href="https://arxiv.org/abs/1810.01367"><i>FFJORD</i></a> (2019); R. T. Q. Chen et al., <a href="https://arxiv.org/abs/1906.02735"><i>Residual flows</i></a> (2019); Y. Song et al., <a href="https://arxiv.org/abs/1905.07088"><i>Sliced score matching</i></a> (2019) and <a href="https://arxiv.org/abs/2011.13456"><i>Score-based generative modeling through SDEs</i></a> (2021).</li>
+        <li>Elsewhere: J. R. Gardner et al., <a href="https://arxiv.org/abs/1809.11165"><i>GPyTorch</i></a> (2018); Z. Hu et al., <a href="https://arxiv.org/abs/2312.14499"><i>Hutchinson trace estimation for PINNs</i></a> (2024); J. Hoffman et al., <a href="https://arxiv.org/abs/1908.02729"><i>Robust learning with Jacobian regularization</i></a> (2019); A. Pazokitoroudi et al., <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7419517"><i>RHE-mc</i></a> (2020); R. Baer, D. Neuhauser and E. Rabani, <i>Self-averaging stochastic Kohn–Sham density-functional theory</i>, Phys. Rev. Lett. 111 (2013); K. Dong, A. R. Benson and D. Bindel, <a href="https://arxiv.org/abs/1905.09758"><i>Network density of states</i></a> (2019).</li>
+      </ol>
+      <p style="margin-top:12px">Every number on this page that is not attributed to a paper was computed for it, with NumPy 2.5, SciPy 1.18 and PyTorch 2.16. Figures 1 to 4 compute theirs in your browser. In Part VII the traces use 512 training images and the losses all 1,437; weights are rounded symmetrically, with one scale per layer.</p>
+    </div>
+
+  </div>
+</article>
+</main>
+
+<footer class="wrap">
+  <div class="footer">
+    <span class="footer-note">&copy; Karamjot Singh &middot; 2026</span>
+    <span class="footer-note footer-links"><a href="../../#blogs">&larr; All posts</a><a href="../../">Home</a><a href="https://github.com/divine-benevolence/divine-benevolence.github.io/issues/new?title=Feedback%3A%20Hutchinson%27s%20Method%2C%20Visualized&amp;body=Page%3A%20https%3A//divine-benevolence.github.io/blog/hutchinson-visualized/%0A%0AWhat%20is%20wrong%2C%20unclear%20or%20missing%3F%0A%0A" target="_blank" rel="noopener">Give feedback</a></span>
+  </div>
+</footer>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════ MATH ══
+   Typeset every .tex (a line of its own) and .tx (inside a sentence) with KaTeX. Called by the KaTeX script's onload (and
+   onerror); the timer is a backstop in case neither fires. */
+let typesetDone = false;
+function typeset() {
+  if (typesetDone) return;
+  typesetDone = true;
+  document.querySelectorAll('.tex, .tx').forEach(n => {
+    const src = n.textContent.trim();
+    try {
+      if (!window.katex) throw new Error('KaTeX unavailable');
+      katex.render((n.classList.contains('tex') || n.closest('.eqn') ? '\\displaystyle ' : '') + src, n, { throwOnError: true });
+    } catch (e) {
+      n.textContent = src;
+      n.classList.add('raw');
+    }
+  });
+  document.documentElement.classList.remove('math-wait');
+}
+setTimeout(typeset, 5000);
+
+/* ══════════════════════════════════════════════════════ theme switch ══
+   Same storage key and values as the home page, so the choice carries over. */
+(function () {
+  const html = document.documentElement;
+  const apply = theme => { if (theme === 'light') delete html.dataset.theme; else html.dataset.theme = theme; };
+  let stored = 'light';
+  try { stored = localStorage.getItem('theme') || 'light'; } catch (e) { /* no-op */ }
+  document.querySelectorAll('.prefs input[name="theme"]').forEach(i => {
+    if (i.value === stored) i.checked = true;
+    i.addEventListener('change', () => { apply(i.value); try { localStorage.setItem('theme', i.value); } catch (e) { /* no-op */ } });
+  });
+  const btn = document.getElementById('prefs-open'), box = document.getElementById('prefs');
+  const place = () => {
+    const r = btn.getBoundingClientRect();
+    box.style.left = Math.max(16, Math.min(r.right - box.offsetWidth, window.innerWidth - box.offsetWidth - 16)) + 'px';
+    box.style.top = (r.bottom + 10) + 'px';
+  };
+  const open = show => {
+    box.hidden = !show;
+    btn.setAttribute('aria-expanded', String(show));
+    if (show) { place(); const c = box.querySelector('input:checked'); if (c) c.focus({ preventScroll: true }); }
+  };
+  btn.addEventListener('click', e => { e.stopPropagation(); open(box.hidden); });
+  document.addEventListener('click', e => { if (!box.hidden && !box.contains(e.target) && !btn.contains(e.target)) open(false); });
+  document.addEventListener('focusin', e => { if (!box.hidden && !box.contains(e.target) && e.target !== btn) open(false); });
+  box.addEventListener('keydown', e => { if (e.key === 'Escape') { open(false); btn.focus(); } });
+  window.addEventListener('resize', () => { if (!box.hidden) place(); });
+})();
+</script>
+<script>
+/* ═══════════════════════════════════════════════════════════════════════
+   HUTCHINSON'S METHOD, VISUALIZED — everything on this page that moves.
+
+   ·  View      the small 3D renderer of the einsum post: boxes, lines and
+                labels on a 2D canvas, depth-sorted, drag to turn
+   ·  plot      a few helpers for SVG charts drawn at their real width
+   ·  figures   1 the field of bars, 2 GCV, the 3×3 example, 3 the wave,
+                4 the probe lab, 5 the HAWQ-V2 bit picker, 6 Hutch++
+   ·  DATA      Part VII and Figure 6: measured once, stored here
+   ═══════════════════════════════════════════════════════════════════════ */
+(function () {
+'use strict';
+
+const RM = matchMedia('(prefers-reduced-motion: reduce)');
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const sum = a => a.reduce((x, y) => x + y, 0);
+const range = n => Array.from({ length: n }, (_, i) => i);
+const minus = s => String(s).replace(/-/g, '−');
+const fx = (x, d = 2) => minus((Math.abs(x) < .5 * 10 ** -d ? 0 : x).toFixed(d));
+const sig = x => { if (!x) return '0'; const a = Math.abs(x); return minus(a >= 100 ? x.toFixed(0) : a >= 10 ? x.toFixed(1) : a >= .1 ? x.toFixed(2) : x.toExponential(1).replace(/e([+-])0?(\d+)/, (_, s, d) => ' × 10' + (s === '-' ? '⁻' : '') + [...d].map(c => '⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join(''))); };
+/* a small seeded generator, so the page opens the same way for everyone */
+function rng(seed) { let a = seed >>> 0; return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const signs = (n, r) => Float64Array.from({ length: n }, () => r() < .5 ? -1 : 1);
+const normal = r => Math.sqrt(-2 * Math.log(1 - r())) * Math.cos(2 * Math.PI * r());
+/* one button of a group is pressed */
+const press = (btns, on) => btns.forEach(b => b.setAttribute('aria-pressed', String(b === on)));
+
+/* ═══════════════════════════════════════════════════════════ colour ══ */
+const probe = document.createElement('canvas').getContext('2d');
+function toRGB(css) {
+  probe.fillStyle = '#000'; probe.fillStyle = css;
+  const s = probe.fillStyle;
+  if (s[0] === '#') return [parseInt(s.slice(1, 3), 16), parseInt(s.slice(3, 5), 16), parseInt(s.slice(5, 7), 16)];
+  const m = s.match(/[\d.]+/g);
+  return m ? [+m[0], +m[1], +m[2]] : [128, 128, 128];
+}
+const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+const rgba = (c, a = 1) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`;
+let PAL = null;
+function readPalette() {
+  const cs = getComputedStyle(document.documentElement);
+  const g = n => toRGB(cs.getPropertyValue(n).trim() || '#888');
+  PAL = {
+    bg: g('--bg'), text: g('--text'), text2: g('--text-2'), rule: g('--rule'),
+    dark: document.documentElement.dataset.theme === 'dark',
+    op: [0, 1, 2, 3, 4].map(i => g('--op' + i)), out: g('--opout'), prod: g('--opprod'),
+    lk: [0, 1, 2, 3, 4, 5].map(i => g('--lk' + i)), ls: [0, 1, 2].map(i => g('--ls' + i)),
+  };
+}
+const hueOf = c => c === 'out' ? PAL.out : c === 'prod' ? PAL.prod : PAL.op[c % PAL.op.length];
+function voxColor(v) {
+  const h = hueOf(v.c);
+  const ghost = mix(h, PAL.bg, .9), pastel = mix(h, PAL.bg, PAL.dark ? .52 : .6);
+  const vivid = PAL.dark ? mix(h, [255, 255, 255], .12) : h;
+  return mix(mix(ghost, pastel, v.lv), vivid, v.hl);
+}
+const ckey = k => Array.isArray(k) ? PAL[k[0]][k[1]] : PAL[k];
+
+/* ═══════════════════════════════════════════════════════════ 3D view ═ */
+const LIGHT = (() => { const v = [-.35, .85, .45], n = Math.hypot(...v); return v.map(x => x / n); })();
+const FONT_AX = '600 13px "JetBrains Mono", ui-monospace, monospace';
+const FONT_NAME = '500 12px "JetBrains Mono", ui-monospace, monospace';
+const FONT_SYM = '400 22px "Space Grotesk", sans-serif';
+
+class View {
+  constructor(cv, o = {}) {
+    this.cv = cv; this.ctx = cv.getContext('2d');
+    this.yaw0 = o.yaw ?? -.62; this.pitch0 = o.pitch ?? .45;
+    this.yaw = this.yaw0; this.pitch = this.pitch0;
+    this.pad = o.pad ?? 16; this.spread = o.spread ?? .15; this.vox = []; this.lines = []; this.labels = [];
+    this.frame = null; this.userTurned = false; this.onTap = null; this.onTurn = null;
+    this.W = 0; this.H = 0; this.dpr = 1;
+    this._bind();
+  }
+  _bind() {
+    const cv = this.cv; let d = null;
+    cv.addEventListener('pointerdown', e => {
+      if (e.button > 0) return;
+      d = { x: e.clientX, y: e.clientY, yaw: this.yaw, pitch: this.pitch, moved: false, touch: e.pointerType === 'touch' };
+      try { cv.setPointerCapture(e.pointerId); } catch (_) { /* no-op */ }
+    });
+    cv.addEventListener('pointermove', e => {
+      if (!d) return;
+      const dx = e.clientX - d.x, dy = e.clientY - d.y;
+      if (!d.moved && Math.abs(dx) + Math.abs(dy) > 5) { d.moved = true; cv.classList.add('grabbing'); }
+      if (!d.moved) return;
+      this.yaw = d.yaw + dx * .009;
+      if (!d.touch) this.pitch = clamp(d.pitch + dy * .009, -.2, 1.45);
+      this.userTurned = true; this.onTurn && this.onTurn();
+    });
+    const end = () => { if (d && !d.moved && this.onTap) this.onTap(); d = null; cv.classList.remove('grabbing'); };
+    cv.addEventListener('pointerup', end);
+    cv.addEventListener('pointercancel', () => { d = null; cv.classList.remove('grabbing'); });
+    cv.addEventListener('dblclick', () => { this.resetCam(); });
+    cv.addEventListener('keydown', e => {
+      const k = e.key;
+      if (k === 'ArrowLeft') this.yaw -= .15;
+      else if (k === 'ArrowRight') this.yaw += .15;
+      else if (k === 'ArrowUp') this.pitch = clamp(this.pitch - .12, -.2, 1.45);
+      else if (k === 'ArrowDown') this.pitch = clamp(this.pitch + .12, -.2, 1.45);
+      else if (k === ' ' || k === 'Enter') { this.onTap && this.onTap(); e.preventDefault(); return; }
+      else if (k === 'Home' || k === '0') { this.resetCam(); e.preventDefault(); return; }
+      else return;
+      e.preventDefault(); this.userTurned = true; this.onTurn && this.onTurn();
+    });
+  }
+  resetCam() { this.yaw = this.yaw0; this.pitch = this.pitch0; this.userTurned = false; this.onTurn && this.onTurn(); }
+  resize() {
+    const r = this.cv.getBoundingClientRect();
+    if (!r.width || !r.height) return false;
+    this.W = r.width; this.H = r.height; this.dpr = Math.min(2, window.devicePixelRatio || 1);
+    this.cv.width = Math.round(this.W * this.dpr); this.cv.height = Math.round(this.H * this.dpr);
+    return true;
+  }
+  static basis(yaw, pitch) {
+    const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+    return [[cy, sy * sp, -sy * cp], [0, cp, sp], [sy, -cy * sp, cy * cp]];
+  }
+  /* frame the given points ([x, y, z, radius]) so they fit at the resting
+     angle and at a little turn either side of it */
+  fit(points, yaw = this.yaw0, pitch = this.pitch0, spread = this.spread) {
+    const mn = [1e9, 1e9, 1e9], mx = [-1e9, -1e9, -1e9];
+    points.forEach(p => { for (let k = 0; k < 3; k++) { mn[k] = Math.min(mn[k], p[k] - p[3]); mx[k] = Math.max(mx[k], p[k] + p[3]); } });
+    const center = [(mn[0] + mx[0]) / 2, (mn[1] + mx[1]) / 2, (mn[2] + mx[2]) / 2];
+    const R = Math.hypot(mx[0] - mn[0], mx[1] - mn[1], mx[2] - mn[2]) / 2 + .5;
+    const D = R * 3.6;
+    let best = { scale: Infinity, offX: 0, offY: 0 };
+    for (const yw of [yaw - spread, yaw, yaw + spread]) {
+      const [ex, ey, ez] = View.basis(yw, pitch);
+      let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+      for (const p of points) for (let c = 0; c < 8; c++) {
+        const px = p[0] - center[0] + (c & 1 ? p[3] : -p[3]), py = p[1] - center[1] + (c & 2 ? p[3] : -p[3]), pz = p[2] - center[2] + (c & 4 ? p[3] : -p[3]);
+        const vx = px * ex[0] + py * ey[0] + pz * ez[0], vy = px * ex[1] + py * ey[1] + pz * ez[1], vz = px * ex[2] + py * ey[2] + pz * ez[2];
+        const k = D / (D - vz);
+        x0 = Math.min(x0, vx * k); x1 = Math.max(x1, vx * k); y0 = Math.min(y0, vy * k); y1 = Math.max(y1, vy * k);
+      }
+      const s = Math.min((this.W - 2 * this.pad) / (x1 - x0), (this.H - 2 * this.pad) / (y1 - y0));
+      if (yw === yaw) { best.offX = (x0 + x1) / 2; best.offY = (y0 + y1) / 2; }
+      best.scale = Math.min(best.scale, s);
+    }
+    return { center, D, scale: best.scale, offX: best.offX, offY: best.offY };
+  }
+  draw() {
+    const ctx = this.ctx, F = this.frame;
+    if (!F || !this.W) return;
+    ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    ctx.clearRect(0, 0, this.W, this.H);
+    const [ex, ey, ez] = View.basis(this.yaw, this.pitch);
+    const D = F.D, f = F.scale * D;
+    const cxs = this.W / 2 - F.offX * F.scale, cys = this.H / 2 + F.offY * F.scale;
+    const view = (x, y, z) => {
+      const px = x - F.center[0], py = y - F.center[1], pz = z - F.center[2];
+      return [px * ex[0] + py * ey[0] + pz * ez[0], px * ex[1] + py * ey[1] + pz * ez[1], px * ex[2] + py * ey[2] + pz * ez[2]];
+    };
+    const proj = (v) => { const k = f / (D - v[2]); return [cxs + v[0] * k, cys - v[1] * k]; };
+    for (const l of this.lines) if (l.back) this._line(l, view, proj);
+    const items = [];
+    for (const v of this.vox) {
+      if (v.a <= .01) continue;
+      items.push({ v, c: view(v.x, v.y, v.z), k: view(v.x, v.floor ? 0 : v.y, v.z)[2] });   /* bars on the floor are sorted by where they stand */
+    }
+    items.sort((a, b) => a.k - b.k);
+    const axes = [ex, ey, ez];
+    for (const it of items) this._vox(it, axes, D, proj);
+    for (const l of this.lines) if (!l.back) this._line(l, view, proj);
+    for (const l of this.labels) this._label(l, view, proj);
+  }
+  _vox(it, axes, D, proj) {
+    const v = it.v, c = it.c, ctx = this.ctx, s = v.s ?? 1;
+    const h = [(v.hx ?? .5) * s, (v.hy ?? .5) * s, (v.hz ?? .5) * s];
+    const toCam = [-c[0], -c[1], D - c[2]];
+    const col = voxColor(v), hue = hueOf(v.c);
+    const edge = mix(hue, PAL.text, PAL.dark ? .05 : .4);
+    const glow = v.hl > .05;
+    for (let a = 0; a < 3; a++) {
+      const n = axes[a];
+      const dn = n[0] * toCam[0] + n[1] * toCam[1] + n[2] * toCam[2];
+      if (Math.abs(dn) <= h[a]) continue;
+      const sg = dn > 0 ? 1 : -1;
+      const u = axes[(a + 1) % 3], w = axes[(a + 2) % 3], hu = h[(a + 1) % 3], hw = h[(a + 2) % 3];
+      const fc = [c[0] + sg * n[0] * h[a], c[1] + sg * n[1] * h[a], c[2] + sg * n[2] * h[a]];
+      const p = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([i, j]) => proj([fc[0] + i * u[0] * hu + j * w[0] * hw, fc[1] + i * u[1] * hu + j * w[1] * hw, fc[2] + i * u[2] * hu + j * w[2] * hw]));
+      const lum = .8 + .2 * sg * (n[0] * LIGHT[0] + n[1] * LIGHT[1] + n[2] * LIGHT[2]);
+      ctx.beginPath(); ctx.moveTo(p[0][0], p[0][1]);
+      for (let i = 1; i < 4; i++) ctx.lineTo(p[i][0], p[i][1]);
+      ctx.closePath();
+      if (glow) { ctx.shadowColor = rgba(hue, .6 * v.hl); ctx.shadowBlur = 12 * v.hl; }
+      ctx.fillStyle = rgba(col.map(x => Math.min(255, x * lum)), v.a);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.lineWidth = glow ? .8 + 1.2 * v.hl : .7;
+      ctx.strokeStyle = rgba(glow ? mix(edge, hue, .5) : edge, v.a * (glow ? .9 : (PAL.dark ? .55 : .42)));
+      ctx.stroke();
+    }
+  }
+  _line(l, view, proj) {
+    if ((l.alpha ?? 1) <= .01) return;
+    const ctx = this.ctx;
+    const a = proj(view(...l.a)), b = proj(view(...l.b));
+    ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]);
+    ctx.setLineDash(l.dash || []);
+    ctx.lineWidth = l.w || 1;
+    ctx.strokeStyle = rgba(ckey(l.ck || 'text2'), l.alpha ?? 1);
+    ctx.stroke(); ctx.setLineDash([]);
+  }
+  _label(l, view, proj) {
+    const a = l.alpha ?? 1;
+    if (a <= .02) return;
+    const ctx = this.ctx, p = proj(view(...l.pos));
+    ctx.font = l.font === 'name' ? FONT_NAME : l.font === 'sym' ? FONT_SYM : FONT_AX;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    if (l.font !== 'sym') {
+      const w = ctx.measureText(l.text).width + 10, hh = l.font === 'name' ? 18 : 19;
+      ctx.fillStyle = rgba(PAL.bg, .78 * a);
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(p[0] - w / 2, p[1] - hh / 2, w, hh, 6); else ctx.rect(p[0] - w / 2, p[1] - hh / 2, w, hh);
+      ctx.fill();
+    }
+    ctx.fillStyle = rgba(ckey(l.ck || 'text2'), a);
+    ctx.fillText(l.text, p[0], p[1] + .5);
+  }
+}
+
+/* ═══════════════════════════════════════════════ stage registry ══════ */
+const stages = new Set();
+let palDirty = true;
+function addStage(st) {
+  stages.add(st);
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    st.visible = e.isIntersecting;
+    if (st.visible && !st.ready) { st.init(); st.ready = true; }
+  }), { rootMargin: '120px 0px' });
+  io.observe(st.el);
+  const ro = new ResizeObserver(() => { if (st.ready) { st.anim && st.anim.refit(); st.dirty = true; } });
+  ro.observe(st.el);
+}
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  if (palDirty) { readPalette(); palDirty = false; stages.forEach(s => { s.dirty = true; }); }
+  if (!document.hidden) stages.forEach(s => {
+    if (!s.visible || !s.ready || !s.anim) return;
+    s.anim.tick(dt);
+    s.anim.view.draw();
+  });
+  requestAnimationFrame(frame);
+}
+new MutationObserver(() => { palDirty = true; }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'style', 'data-accent'] });
+
+/* ═══════════════════════════════════════════════════ Figure 1: bars ══ */
+class BarField {
+  constructor(view, ui) {
+    this.view = view; this.ui = ui;
+    /* a symmetric 8×8 matrix with a positive diagonal and lively neighbours */
+    this.A = [
+      [3.1, 1.4, -.9, .6, -1.3, .8, .5, -1.0], [0, 2.2, 1.1, -1.5, .7, -.6, 1.2, .9], [0, 0, 3.6, .8, -1.1, 1.5, -.7, .6],
+      [0, 0, 0, 2.6, 1.3, -.8, -1.4, .7], [0, 0, 0, 0, 3.3, .9, 1.0, -1.2], [0, 0, 0, 0, 0, 2.0, -1.1, .8], [0, 0, 0, 0, 0, 0, 2.9, 1.4], [0, 0, 0, 0, 0, 0, 0, 2.4]];
+    this.n = 8;
+    for (let i = 0; i < 8; i++) for (let j = 0; j < i; j++) this.A[i][j] = this.A[j][i];
+    this.trace = sum(this.A.map((r, i) => r[i]));
+    this.one = false; this.playing = !RM.matches; this.MAX = 400;
+    this.h = range(64).map(() => 0);
+    this.build(); this.reset(); this.refit();
+  }
+  build() {
+    const n = this.n, P = 1.2, o = (n - 1) / 2;
+    this.at = i => (i - o) * P;
+    this.vox = [];
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++)
+      this.vox.push({ i, j, x: this.at(j), z: this.at(i), y: 0, hx: .44, hz: .44, hy: .02, c: i === j ? 'out' : 0, lv: 1, hl: i === j ? .55 : 0, a: 1, floor: true });
+    /* the two copies of z, along the back and the left edge */
+    this.zr = range(n).map(i => ({ x: this.at(-1.5), z: this.at(i), y: 0, hx: .4, hy: .2, hz: .4, c: 0, lv: 1, hl: .3, a: 1, floor: true }));
+    this.zc = range(n).map(j => ({ x: this.at(j), z: this.at(-1.5), y: 0, hx: .4, hy: .2, hz: .4, c: 0, lv: 1, hl: .3, a: 1, floor: true }));
+    this.view.vox = [...this.vox, ...this.zr, ...this.zc];
+    const e = this.at(-.5), f = this.at(n - .5);
+    this.view.lines = range(n + 1).flatMap(k => { const t = this.at(k - .5); return [{ a: [t, 0, e], b: [t, 0, f], ck: 'rule', back: true }, { a: [e, 0, t], b: [f, 0, t], ck: 'rule', back: true }]; });
+  }
+  reset() { this.r = rng(93); this.m = 0; this.acc = range(64).map(() => 0); this.z = null; this.qs = 0; this.wait = .3; this.hold = 0; this.probe(); }
+  probe() {
+    if (this.m >= this.MAX) return;
+    const z = this.z = signs(this.n, this.r); let q = 0;
+    this.cur = range(64).map(k => { const i = k >> 3, j = k & 7, v = this.A[i][j] * z[i] * z[j]; this.acc[k] += v; q += v; return v; });
+    this.m++; this.q = q; this.qs += q;
+    this.say();
+  }
+  say() {
+    this.ui(this);
+    const S = z => z > 0 ? 0 : 1;
+    this.zr.forEach((v, i) => { v.c = S(this.z[i]); }); this.zc.forEach((v, i) => { v.c = S(this.z[i]); });
+    this.view.labels = [
+      ...range(this.n).flatMap(i => [{ text: this.z[i] > 0 ? '+' : '−', pos: [this.at(-1.5), .75, this.at(i)], ck: 'text' }, { text: this.z[i] > 0 ? '+' : '−', pos: [this.at(i), .75, this.at(-1.5)], ck: 'text' }]),
+      { text: 'z', pos: [this.at(-2.6), 0, .6], ck: 'text2' }, { text: 'z', pos: [.6, 0, this.at(-2.7)], ck: 'text2' }];
+  }
+  refit() {
+    if (!this.view.resize()) return;
+    const c = this.at(-2.2), d = this.at(7.5);
+    this.view.frame = this.view.fit([[c, 0, c, .3], [d, 0, c, .3], [c, 0, d, .3], [d, 0, d, .3], [this.at(0), 3.2, this.at(0), .1]]);
+  }
+  tick(dt) {
+    if (this.playing) {
+      this.wait -= dt;
+      if (this.wait <= 0) {
+        if (this.m < this.MAX) { this.probe(); this.wait = this.one ? .8 : this.m < 5 ? 1.1 : this.m < 16 ? .45 : this.m < 60 ? .12 : .035; }
+        else { this.wait = 4; if (++this.hold > 1) this.reset(); }
+      }
+    }
+    const k = RM.matches ? 1 : 1 - Math.exp(-dt * 10);
+    this.vox.forEach((v, q) => {
+      const t = this.one ? this.cur[q] : this.acc[q] / this.m;
+      this.h[q] += (t - this.h[q]) * k;
+      const h = this.h[q];
+      v.hy = Math.max(.02, Math.abs(h) / 2); v.y = h / 2;
+      if (v.i !== v.j) v.c = h >= 0 ? 0 : 1;
+    });
+  }
+}
+function setupBars() {
+  const cv = $('#f1-cv'), live = $('#f1-live'), cnt = $('#f1-m'), play = $('#f1-play');
+  const st = { el: cv, visible: false, ready: false, anim: null };
+  const ui = F => {
+    const est = F.qs / F.m, off = est - F.trace;
+    cnt.textContent = F.m + (F.m === 1 ? ' probe' : ' probes');
+    live.innerHTML = F.one
+      ? `<span class="dim">this probe:</span> zᵀAz = <b>${fx(F.q)}</b> <span class="dim">= trace</span> ${fx(F.trace)} <span class="dim">+ noise</span> ${fx(F.q - F.trace)}`
+      : `<span class="dim">average of ${F.m}:</span> <b>${fx(est)}</b> <span class="dim">= trace</span> ${fx(F.trace)} <span class="dim">+ noise</span> ${fx(off)}`;
+  };
+  const sync = () => { if (st.anim) play.textContent = st.anim.playing ? 'Pause' : 'Play'; };
+  st.init = () => {
+    const view = new View(cv, { yaw: -.62, pitch: .6, pad: 10, spread: .1 });
+    st.anim = new BarField(view, ui); view.onTap = () => { st.anim.playing = !st.anim.playing; sync(); };
+    if (RM.matches) for (let k = 0; k < 24; k++) st.anim.probe();
+    sync();
+  };
+  play.addEventListener('click', () => { if (st.anim) { st.anim.playing = !st.anim.playing; sync(); } });
+  $('#f1-step').addEventListener('click', () => { if (st.anim) { st.anim.playing = false; st.anim.probe(); sync(); } });
+  $('#f1-reset').addEventListener('click', () => { if (st.anim) st.anim.reset(); });
+  const two = [$('#f1-avg'), $('#f1-one')];
+  two.forEach((b, i) => b.addEventListener('click', () => { press(two, b); if (st.anim) { st.anim.one = !!i; st.anim.say(); } }));
+  addStage(st);
+}
+
+/* ═══════════════════════════════════════════════════════ SVG charts ══ */
+/* draw(host, W) now and whenever the host changes width */
+function mount(host, draw) {
+  host = typeof host === 'string' ? $(host) : host;
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('role', 'img'); host.appendChild(svg);
+  const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true; host.appendChild(tip);
+  let W = 0;
+  const api = {
+    svg, host, tip,
+    redraw() { if (W) { const o = draw(W); svg.setAttribute('viewBox', `0 0 ${W} ${o.H}`); svg.setAttribute('height', o.H); svg.setAttribute('aria-label', o.label || ''); svg.innerHTML = o.s; api.o = o; } },
+  };
+  new ResizeObserver(() => { const w = Math.round(host.clientWidth - 24); if (w > 0 && w !== W) { W = w; api.redraw(); } }).observe(host);
+  /* hover: the chart names what is under the pointer */
+  const move = e => {
+    if (!api.o || !api.o.hover) return;
+    const r = svg.getBoundingClientRect(), h = api.o.hover(e.clientX - r.left, e.clientY - r.top);
+    const old = $('.hv', svg); if (old) old.remove();
+    if (!h) { tip.hidden = true; return; }
+    svg.insertAdjacentHTML('beforeend', `<g class="hv">${h.mark || ''}</g>`);
+    tip.innerHTML = h.html; tip.hidden = false;
+    const x = h.x + 12, w = tip.offsetWidth;
+    tip.style.left = clamp(x + 14 + w > host.clientWidth ? x - w - 14 : x + 14, 4, Math.max(4, host.clientWidth - w - 4)) + 'px';
+    tip.style.top = Math.max(0, h.y - 10) + 'px';
+  };
+  svg.addEventListener('pointermove', move); svg.addEventListener('pointerdown', move);
+  svg.addEventListener('pointerleave', () => { tip.hidden = true; const o = $('.hv', svg); if (o) o.remove(); });
+  return api;
+}
+const lin = (a, b, p, q) => { const f = x => p + (x - a) / (b - a) * (q - p); f.inv = y => a + (y - p) / (q - p) * (b - a); return f; };
+const logs = (a, b, p, q) => { const g = lin(Math.log10(a), Math.log10(b), p, q), f = x => g(Math.log10(x)); f.inv = y => 10 ** g.inv(y); return f; };
+function nice(a, b, n = 5) {
+  const s0 = (b - a) / n, p = 10 ** Math.floor(Math.log10(s0)), s = [1, 2, 5, 10].map(k => k * p).find(k => k >= s0), out = [];
+  for (let v = Math.ceil(a / s) * s; v <= b + 1e-9; v += s) out.push(+v.toFixed(8));
+  return out;
+}
+const path = pts => pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('');
+const T = (x, y, t, a = 'middle', c = '') => `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${a}" class="${c}">${t}</text>`;
+const hl = (x0, x1, y, c = 'gl') => `<path class="${c}" d="M${x0} ${y.toFixed(1)}H${x1}"/>`;
+const sup = k => '10' + (k < 0 ? '⁻' : '') + [...String(Math.abs(k))].map(c => '⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join('');
+const tile = (k, v, s = '') => `<div class="tile"><span>${k}</span><b>${v}</b>${s ? `<small>${s}</small>` : ''}</div>`;
+
+/* ═══════════════════════════════════════════════════ Figure 2: GCV ══ */
+function setupGCV() {
+  const n = 80, r = rng(5), xs = range(n).map(i => (i + .5) / n);
+  const truth = xs.map(x => Math.sin(2 * Math.PI * 1.15 * x) * (1 - .35 * x) + .45 * Math.exp(-(((x - .68) / .07) ** 2)));
+  const y = Float64Array.from(truth, t => t + .24 * normal(r));
+  /* the smoother: S = (I + λ DᵀD)⁻¹ with D the second difference, a banded solve */
+  const K = range(n).map(() => new Float64Array(3));   /* K[i][d] = entry (i, i+d) */
+  for (let k = 0; k < n - 2; k++) [1, -2, 1].forEach((a, i) => [1, -2, 1].forEach((b, j) => { if (j >= i) K[k + i][j - i] += a * b; }));
+  function solver(lam) {   /* banded LDLᵀ */
+    const d = new Float64Array(n), l1 = new Float64Array(n), l2 = new Float64Array(n);
+    for (let i = 0; i < n; i++) {
+      d[i] = 1 + lam * K[i][0] - (i > 0 ? l1[i - 1] ** 2 * d[i - 1] : 0) - (i > 1 ? l2[i - 2] ** 2 * d[i - 2] : 0);
+      l1[i] = (lam * K[i][1] - (i > 0 ? l1[i - 1] * l2[i - 1] * d[i - 1] : 0)) / d[i];
+      l2[i] = lam * K[i][2] / d[i];
+    }
+    return b => {
+      const x = Float64Array.from(b);
+      for (let i = 0; i < n; i++) { if (i > 0) x[i] -= l1[i - 1] * x[i - 1]; if (i > 1) x[i] -= l2[i - 2] * x[i - 2]; }
+      for (let i = 0; i < n; i++) x[i] /= d[i];
+      for (let i = n - 1; i >= 0; i--) { if (i + 1 < n) x[i] -= l1[i] * x[i + 1]; if (i + 2 < n) x[i] -= l2[i] * x[i + 2]; }
+      return x;
+    };
+  }
+  const L = range(61).map(k => 10 ** (-1 + k * .1)), S = L.map(solver);
+  const fit = S.map(s => s(y)), rss = fit.map(f => sum([...f].map((v, i) => (y[i] - v) ** 2)));
+  const exact = S.map(s => { let t = 0; for (let i = 0; i < n; i++) { const e = new Float64Array(n); e[i] = 1; t += s(e)[i]; } return t; });
+  const score = t => t.map((v, k) => n * rss[k] / (n - v) ** 2);
+  const gE = score(exact), argmin = a => a.indexOf(Math.min(...a));
+  let m = 1, seed = 1, k = 12, est, gH;
+  const draw = () => {
+    const q = rng(100 + seed), Z = range(m).map(() => signs(n, q));
+    est = S.map(s => sum(Z.map(z => { const w = s(z); let t = 0; for (let i = 0; i < n; i++) t += z[i] * w[i]; return t; })) / m);
+    gH = score(est);
+  };
+  draw();
+  const A = mount('#gcv-fit', W => {
+    const H = 230, X = lin(0, 1, 4, W - 4), Y = lin(-1.8, 1.6, H - 8, 8);
+    let s = hl(0, W, Y(0));
+    s += xs.map((x, i) => `<circle cx="${X(x).toFixed(1)}" cy="${Y(y[i]).toFixed(1)}" r="2.6" style="fill:var(--text-2);opacity:.65"/>`).join('');
+    s += `<path class="ln" style="stroke:var(--text);stroke-width:2.4" d="${path([...fit[k]].map((v, i) => [X(xs[i]), Y(v)]))}"/>`;
+    return { H, s, label: 'Noisy points and the smooth curve fitted through them.' };
+  });
+  const B = mount('#gcv-curve', W => {
+    const H = 230, x0 = 38, y1 = H - 30, X = logs(.1, 1e5, x0, W - 8);
+    const lo = Math.min(...gE) * .85, hi = Math.min(...gE) * 3.4, Y = lin(lo, hi, y1, 10);
+    let s = nice(lo, hi, 4).map(v => hl(x0, W - 8, Y(v)) + T(x0 - 6, Y(v) + 4, v.toFixed(2), 'end')).join('');
+    s += [-1, 1, 3, 5].map(e => T(X(10 ** e), y1 + 16, sup(e))).join('') + T((x0 + W - 8) / 2, H - 1, 'λ, smoother →');
+    s += `<clipPath id="gcv-c"><rect x="${x0}" y="0" width="${W - x0}" height="${y1}"/></clipPath><g clip-path="url(#gcv-c)">`;
+    s += `<path class="hair" d="M${X(L[k])} 0V${y1}"/>`;
+    [[gE, 1], [gH, 2]].forEach(([g, c]) => { s += `<path class="ln s${c}" d="${path(g.map((v, i) => [X(L[i]), Y(v)]))}"/>`; });
+    [[gE, 1], [gH, 2]].forEach(([g, c]) => { const i = argmin(g); s += `<circle class="f${c} ring" cx="${X(L[i])}" cy="${Y(g[i])}" r="5.5"/>`; });
+    return { H, s: s + '</g>', label: 'GCV score against smoothness, with the exact trace and with Hutchinson’s estimate. The dots mark the two minima.',
+      hover: px => { const i = clamp(Math.round((Math.log10(X.inv(px)) + 1) * 10), 0, 60); return { x: X(L[i]), y: 20, mark: `<path class="hair" d="M${X(L[i])} 0V${y1}"/>`, html: `λ = ${sig(L[i])}<br>exact ${gE[i].toFixed(4)}<br>estimate ${gH[i].toFixed(4)}` }; } };
+  });
+  const tiles = () => {
+    const a = argmin(gE), b = argmin(gH);
+    $('#gcv-lo').textContent = sig(L[k]);
+    $('#gcv-tiles').innerHTML = tile('degrees of freedom, exact', exact[k].toFixed(1), 'tr S at this λ') + tile('estimated', est[k].toFixed(1), m + (m === 1 ? ' probe' : ' probes')) +
+      tile('best λ, exact', sig(L[a])) + tile('best λ, estimated', sig(L[b]));
+  };
+  const all = () => { A.redraw(); B.redraw(); tiles(); };
+  const sl = $('#gcv-l');
+  sl.addEventListener('input', () => { k = +sl.value; all(); });
+  $('#gcv-new').addEventListener('click', () => { seed++; draw(); all(); });
+  $('#gcv-min').addEventListener('click', () => { k = argmin(gH); sl.value = k; all(); });
+  const bs = $$('button[data-m]');
+  bs.forEach(b => b.addEventListener('click', () => { press(bs, b); m = +b.dataset.m; $('#gcv-k').textContent = m === 1 ? '1 solve' : m + ' solves'; draw(); all(); }));
+  tiles();
+}
+
+/* ═══════════════════════════════════════════════ the 3×3, by hand ════ */
+function setupThree() {
+  const A = [[4, 1, -2], [1, 3, 0], [-2, 0, 5]], z = [1, -1, 1];
+  const all = []; for (const a of [1, -1]) for (const b of [1, -1]) for (const c of [1, -1]) all.push([a, b, c]);
+  const q = v => sum(A.flatMap((r, i) => r.map((x, j) => x * v[i] * v[j])));
+  const pm = v => v > 0 ? '+' : '−', num = v => (v < 0 ? '−' : '') + Math.abs(v);
+  const g = $('#w3'), box = $('#w3-all');
+  const flip = i => { z[i] = -z[i]; draw(i); };
+  function draw(focus) {
+    const btn = (i, w) => `<button type="button" data-i="${i}" data-s="${z[i]}" data-w="${w}" aria-label="Sign ${i + 1} is ${z[i] > 0 ? 'plus' : 'minus'}: flip it">${pm(z[i])}</button>`;
+    g.innerHTML = '<span></span>' + [0, 1, 2].map(j => btn(j, 'c')).join('') + A.map((r, i) => btn(i, 'r') + r.map((x, j) => { const v = x * z[i] * z[j]; return `<span class="${i === j ? 'd' : v > 0 ? 'p' : v < 0 ? 'n' : 'o'}">${num(v + 0)}</span>`; }).join('')).join('');
+    const off = q(z) - 12;
+    $('#w3-say').innerHTML = `Diagonal: 4 + 3 + 5 = <b>12</b>, whatever the signs.<br>Off the diagonal: <b>${num(off)}</b> this time.<br>So this probe says zᵀAz = <b>${q(z)}</b>.`;
+    box.innerHTML = all.map((v, i) => `<button type="button" data-k="${i}" aria-pressed="${v.every((s, k) => s === z[k])}">${v.map(pm).join(' ')}<b>${q(v)}</b></button>`).join('');
+    if (focus != null) { const f = g.querySelector(`button[data-i="${focus}"][data-w="${draw.w || 'r'}"]`); if (f) f.focus({ preventScroll: true }); }
+  }
+  g.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { draw.w = b.dataset.w; flip(+b.dataset.i); } });
+  box.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { all[b.dataset.k].forEach((s, i) => { z[i] = s; }); draw(); box.children[b.dataset.k].focus({ preventScroll: true }); } });
+  draw();
+}
+
+/* ═══════════════════════════════════════════════ Figure 3: the wave ══ */
+function setupWave() {
+  const I = ['#wv-a', '#wv-b', '#wv-t'].map(s => $(s));
+  const get = () => [I[0].value / 10, I[1].value / 10, +I[2].value];
+  const W = mount('#wave', w => {
+    const [l1, l2, deg] = get(), th = deg * Math.PI / 180, tr = l1 + l2, f = p => tr + (l1 - l2) * Math.cos(2 * (p - th));
+    const wide = w > 560, R = wide ? 92 : 78, cx = wide ? 112 : w / 2, cy = wide ? 125 : 95;
+    const x0 = wide ? 270 : 34, top = wide ? 14 : 208, H = top + 250, y1 = H - 36, xe = w - (wide ? 8 : 4);
+    /* left: the matrix as a shape, with radius √2-circle and the vector at every angle scaled by zᵀAz */
+    const kmax = Math.max(2 * Math.abs(l1), 2 * Math.abs(l2), .5), rad = v => R * Math.abs(v) / kmax;
+    const pt = (p, r) => [cx + r * Math.cos(p), cy - r * Math.sin(p)];
+    let s = `<circle cx="${cx}" cy="${cy}" r="${rad(tr).toFixed(1)}" class="ref"/>`;
+    const seg = []; let cur = null;
+    for (let k = 0; k <= 360; k++) { const p = k * Math.PI / 180, v = f(p), sg = v >= 0; if (!cur || cur.sg !== sg) { cur = { sg, p: [] }; seg.push(cur); } cur.p.push(pt(p, rad(v))); }
+    s += seg.map(g => `<path class="ln s1" d="${path(g.p)}" ${g.sg ? '' : 'style="stroke:var(--ls1)"'}/>`).join('');
+    const S = [45, 135, 225, 315];
+    s += S.map(d => { const p = d * Math.PI / 180, e = pt(p, rad(f(p))), o = pt(p, R + 13); return `<path class="hair" d="M${cx} ${cy}L${e[0]} ${e[1]}"/><circle class="f2 ring" cx="${e[0]}" cy="${e[1]}" r="5"/>` + T(o[0], o[1] + 4, (Math.cos(p) > 0 ? '+' : '−') + (Math.sin(p) > 0 ? '+' : '−')); }).join('');
+    /* right: the same thing unrolled */
+    const lo = Math.min(0, 2 * l1, 2 * l2), hi = Math.max(0, 2 * l1, 2 * l2, lo + 1), pad = (hi - lo) * .1;
+    const X = lin(0, 360, x0, xe), Y = lin(lo - pad, hi + pad, y1, top);
+    s += nice(lo - pad, hi + pad, 5).map(v => hl(x0, xe, Y(v)) + T(x0 - 6, Y(v) + 4, minus(v), 'end')).join('');
+    s += [0, 90, 180, 270, 360].map(d => T(X(d), y1 + 17, d + '°', d === 0 ? 'start' : d === 360 ? 'end' : 'middle')).join('') + T((x0 + xe) / 2, H - 3, 'direction φ of z');
+    s += `<path class="ln s1" d="${path(range(181).map(k => [X(2 * k), Y(f(k * Math.PI / 90))]))}"/>` + hl(x0, xe, Y(tr), 'ref');
+    s += S.map(d => { const v = f(d * Math.PI / 180); return `<circle class="f2 ring" cx="${X(d)}" cy="${Y(v)}" r="5.5"/>`; }).join('');
+    const low = (deg + (l1 >= l2 ? 90 : 0) + (deg < 45 ? 180 : l1 >= l2 ? 0 : 180)) % 360;   /* over a trough, where the wave leaves room */
+    s += T(clamp(X(low), x0 + 40, xe - 40), Y(tr) - 7, 'trace ' + fx(tr, 1), 'middle', 'k');
+    return { H, s, label: `The value of z transpose A z in every direction is a wave around the trace, ${tr.toFixed(1)}.`,
+      hover: (px, py) => { if (px < x0 || py < top) return null; const d = clamp(Math.round(X.inv(px)), 0, 360), v = f(d * Math.PI / 180); return { x: X(d), y: Y(v), mark: `<circle class="f1 ring" cx="${X(d)}" cy="${Y(v)}" r="5"/>`, html: `φ = ${d}°<br>zᵀAz = ${fx(v)}` }; } };
+  });
+  const say = () => {
+    const [l1, l2, deg] = get(), t = deg * Math.PI / 180, c = Math.cos(t), s = Math.sin(t), a = l1 * c * c + l2 * s * s, d = l1 * s * s + l2 * c * c, b = (l1 - l2) * s * c;
+    I.forEach((i, k) => { i.nextElementSibling.textContent = k < 2 ? fx(i.value / 10, 1) : i.value + '°'; });
+    $('#wave-live').innerHTML = `A = [ ${fx(a)} &nbsp;${fx(b)} ; ${fx(b)} &nbsp;${fx(d)} ] <span class="dim">· signs read</span> <b>${fx(a + d + 2 * b)}</b> <span class="dim">or</span> <b>${fx(a + d - 2 * b)}</b> <span class="dim">· trace</span> <b>${fx(a + d)}</b>`;
+    W.redraw();
+  };
+  I.forEach(i => i.addEventListener('input', say)); say();
+}
+
+/* ═══════════════════════════════════════════ Figure 4: the probe lab ═ */
+function setupLab() {
+  const n = 48, RUNS = 24, M = 512, r = rng(21);
+  const sym = f => { const A = range(n).map(() => new Float64Array(n)); for (let i = 0; i < n; i++) for (let j = i; j < n; j++) A[i][j] = A[j][i] = f(i, j); return A; };
+  const G = range(n).map(() => Float64Array.from({ length: n }, () => normal(r)));
+  const u = Float64Array.from({ length: n }, (_, i) => Math.exp(-(((i - 18) / 9) ** 2)) + .12); const uu = sum([...u].map(x => x * x));
+  const MAT = {
+    heavy: ['the diagonal dwarfs the rest', sym((i, j) => i === j ? 1 + 2.5 * Math.abs(Math.sin(i * 1.7)) : .06 * normal(r))],
+    dense: ['a random covariance matrix', sym((i, j) => { let s = 0; for (let k = 0; k < n; k++) s += G[i][k] * G[j][k]; return s / n; })],
+    rank1: ['rank 1: a single eigenvalue holds the whole trace', sym((i, j) => u[i] * u[j] * n / uu)],
+    zero: ['positive and negative eigenvalues cancel', (() => { const A = sym(() => .5 * normal(r)); const t = sum(A.map((q, i) => q[i])) / n; A.forEach((q, i) => { q[i] += .01 - t; }); return A; })()],
+  };
+  const tr = A => sum(A.map((q, i) => q[i]));
+  const sd = (A, p) => {
+    let F = 0, D = 0; const t = tr(A); A.forEach((q, i) => q.forEach((x, j) => { F += x * x; if (i === j) D += x * x; }));
+    return Math.sqrt(Math.max(0, { sign: 2 * (F - D), gauss: 2 * F, sphere: 2 * n / (n + 2) * (F - t * t / n), unit: n * D - t * t }[p]));
+  };
+  const NAMES = { sign: 'Signs', gauss: 'Gaussian', sphere: 'Sphere', unit: 'Unit vectors' };
+  const quad = (A, z) => { let q = 0; for (let i = 0; i < n; i++) { const a = A[i]; let w = 0; for (let j = 0; j < n; j++) w += a[j] * z[j]; q += z[i] * w; } return q; };
+  const TK = range(37).map(k => Math.min(M, Math.round(2 ** (k / 4)))).filter((v, i, a) => !i || v !== a[i - 1]);
+  let mat = 'dense', prb = 'sign', seed = 3, runs;
+  const go = () => {
+    const A = MAT[mat][1], q = rng(1000 * seed + 7);
+    const probe = () => {
+      if (prb === 'sign') return quad(A, signs(n, q));
+      if (prb === 'unit') { const i = Math.floor(q() * n); return n * A[i][i]; }
+      const z = Float64Array.from({ length: n }, () => normal(q)); let s = 1;
+      if (prb === 'sphere') s = n / sum([...z].map(x => x * x));
+      return s * quad(A, z);
+    };
+    runs = range(RUNS).map(() => { let s = 0, k = 0; const out = []; for (let m = 1; m <= M; m++) { s += probe(); if (m === TK[k]) { out.push(s / m); k++; } } return out; });
+  };
+  const P = mount('#lab', W => {
+    const A = MAT[mat][1], t = tr(A), s1 = sd(A, prb), H = 300, x0 = 44, xe = W - 8, y1 = H - 36;
+    const worst = Math.max(...Object.keys(NAMES).filter(k => k !== 'unit').map(k => sd(A, k)));   /* one scale for all probes, so they compare */
+    const h = Math.max(worst, 1e-6) * 2.2, X = logs(1, M, x0, xe), Y = lin(t - h, t + h, y1, 10);
+    let s = nice(t - h, t + h, 5).map(v => hl(x0, xe, Y(v)) + T(x0 - 6, Y(v) + 4, minus(v), 'end')).join('');
+    s += [1, 4, 16, 64, 256, 512].filter(m => W > 420 || m !== 256).map(m => T(X(m), y1 + 17, m, m === M ? 'end' : 'middle')).join('') + T((x0 + xe) / 2, H - 3, 'probes averaged, m');
+    s += `<clipPath id="lab-c"><rect x="${x0}" y="4" width="${xe - x0}" height="${y1 - 4}"/></clipPath><g clip-path="url(#lab-c)">`;
+    s += `<path d="${path([...TK.map(m => [X(m), Y(t + 2 * s1 / Math.sqrt(m))]), ...TK.slice().reverse().map(m => [X(m), Y(t - 2 * s1 / Math.sqrt(m))])])}Z" style="fill:var(--lk0);opacity:.12"/>`;
+    s += runs.slice(1).map(q => `<path class="ln s1" style="stroke-width:1.1;opacity:.35" d="${path(q.map((v, i) => [X(TK[i]), Y(v)]))}"/>`).join('');
+    s += hl(x0, xe, Y(t), 'ref') + `<path class="ln s2" d="${path(runs[0].map((v, i) => [X(TK[i]), Y(v)]))}"/></g>`;
+    s += T(xe, Y(t) - 7, 'trace ' + fx(t, 1), 'end', 'k');
+    return { H, s, label: `Running averages of 24 runs closing in on the trace, ${t.toFixed(1)}, as probes are added.`,
+      hover: px => { if (px < x0) return null; const v = X.inv(px); let i = 0; TK.forEach((m, k) => { if (Math.abs(Math.log(m / v)) < Math.abs(Math.log(TK[i] / v))) i = k; }); const m = TK[i]; return { x: X(m), y: Y(runs[0][i]), mark: `<path class="hair" d="M${X(m)} 10V${y1}"/><circle class="f2 ring" cx="${X(m)}" cy="${clamp(Y(runs[0][i]), 10, y1)}" r="5"/>`, html: `m = ${m}<br>this run ${fx(runs[0][i])}<br>± ${fx(s1 / Math.sqrt(m))} expected` }; } };
+  });
+  const side = () => {
+    const A = MAT[mat][1], t = tr(A), s1 = sd(A, prb), end = runs[0][runs[0].length - 1], k100 = TK.findIndex(m => m >= 64);
+    $('#lab-note').textContent = MAT[mat][0];
+    const need = Math.ceil((s1 / (.05 * t)) ** 2);
+    $('#lab-tiles').innerHTML = tile('trace', fx(t)) + tile('this run at m = 64', fx(runs[0][k100]), '± ' + fx(s1 / 8) + ' expected') + tile('this run at m = 512', fx(end), '± ' + fx(s1 / Math.sqrt(M)) + ' expected') +
+      tile('probes for a 5% error', need.toLocaleString('en-US'), 'one standard error');
+    const all = Object.keys(NAMES).map(k => [k, sd(A, k)]), mx = Math.max(...all.map(a => a[1]));
+    $('#lab-bars').innerHTML = all.map(([k, v]) => `<div class="bar-row"><div class="bl"><b>${NAMES[k]}</b>${k === prb ? ' · shown above' : ''}</div><div class="bar-track"><div class="bar-fill" style="width:${(100 * v / mx).toFixed(1)}%;background:var(${k === prb ? '--ls0' : '--lk0'})"></div></div><div class="bv">${fx(v)}</div></div>`).join('');
+  };
+  const all = () => { go(); P.redraw(); side(); };
+  const mb = $$('#lab-mat .btn'), pb = $$('#lab-probe .btn');
+  mb.forEach(b => b.addEventListener('click', () => { press(mb, b); mat = b.dataset.k; all(); }));
+  pb.forEach(b => b.addEventListener('click', () => { press(pb, b); prb = b.dataset.k; all(); }));
+  $('#lab-new').addEventListener('click', () => { seed++; all(); });
+  all();
+}
+
+/* ═══════════════════════════════════════════ Part VII: measured ══════
+   A five-layer CNN on scikit-learn's 8×8 digits. sq: squared rounding error
+   at 2, 3, 4 and 8 bits; rise: measured rise of the training loss for all
+   4⁵ assignments, in units of 1e-6, first layer slowest; acc: test accuracy
+   as the number of right answers out of 360. */
+const DATA = {"layers":[{"name":"Conv 1","shape":"1→8, 3×3","n":72,"exact":1.5354,"est":1.42853,"se":0.149,"sq":[1.7579,0.20424,0.040137,0.00011484],"q4":[0.0002016,0.000428]},{"name":"Conv 2","shape":"8→16, 3×3","n":1152,"exact":0.268516,"est":0.265031,"se":0.0204,"sq":[20.645,2.091,0.36897,0.0011564],"q4":[7.821e-05,4.3e-05]},{"name":"Conv 3","shape":"16→16, 3×3","n":2304,"exact":0.569969,"est":0.560393,"se":0.0284,"sq":[21.908,3.6455,0.61823,0.0019323],"q4":[6.132e-05,7.647e-05]},{"name":"Linear 1","shape":"256→32","n":8192,"exact":16.4923,"est":16.8361,"se":1.2,"sq":[24.972,8.9612,1.5274,0.0050014],"q4":[0.001793,0.001538]},{"name":"Linear 2","shape":"32→10","n":320,"exact":30.1258,"est":29.1609,"se":1.65,"sq":[3.7753,0.42026,0.082224,0.00024544],"q4":[0.004365,0.00387]}],"rise":[4728368,2398495,1809569,1928450,5803462,1300209,473390,536547,5112963,1080286,289487,347318,5137791,799569,262284,286918,5977190,2620582,1626261,1812397,7548398,1817591,509783,695941,6204013,1201802,277039,388930,6424593,1055785,262692,358056,5553025,2396137,1476844,1643803,6884876,1512413,456351,606063,5811525,1071757,240315,346891,6010053,923768,231046,318940,5647571,2392411,1482019,1649990,6974881,1508444,447632,598967,5899679,1059943,239946,342409,6110148,920518,232004,317896,4852685,2307324,1517268,1641342,5960417,1153652,374644,422936,5318317,987174,242565,294074,5364585,730920,216801,237805,6030265,2534488,1437571,1619118,7532395,1614913,454872,594185,6213235,1072421,258289,340100,6463454,947042,244686,311339,5664610,2356635,1336311,1500110,6949805,1348445,416841,526795,5876166,959091,229644,306439,6104995,831269,219448,278499,5787066,2367504,1345606,1510342,7062340,1357571,411515,522076,5972460,955926,232135,305040,6214348,836270,222915,279940,4725849,2249599,1506132,1627366,5856708,1105262,356409,407572,5198364,935449,228696,279746,5245883,694806,203960,225944,6001040,2542771,1448892,1631428,7507161,1632972,466802,609913,6163098,1077849,263794,348073,6408645,954775,250103,319320,5625975,2354373,1340840,1505881,6931704,1362670,421615,534575,5833356,961116,232408,310567,6055212,834982,221998,282396,5738841,2362256,1347204,1512825,7037137,1371917,416599,530355,5925565,957316,234545,309013,6159768,839432,225397,283783,4638286,2207242,1498414,1616244,5738407,1068293,351740,395989,5080812,889221,222877,267425,5132728,661301,199786,216618,5878098,2477722,1425893,1602712,7335986,1591160,462497,597359,6001204,1035878,258711,336776,6249392,921220,246294,309795,5516507,2297636,1322188,1482257,6767576,1326836,420522,525900,5676987,923458,229408,301587,5903868,806511,220264,275323,5627494,2306380,1328534,1489247,6873056,1338007,415454,522085,5765939,921463,231636,300680,6005484,812106,223586,277123,4767402,2125253,1786192,1873366,5130845,582293,186663,193441,4670749,532373,98933,117034,4684093,343578,88250,81069,5678879,2068005,1478166,1605686,6158623,613882,83207,97740,5172678,373137,27461,31423,5337894,266377,23861,16587,5358024,1900170,1334705,1452207,5669370,481404,73417,87732,4958315,341601,18878,26429,5089437,226927,16707,12954,5445158,1885210,1345526,1464286,5737506,460368,65259,76532,5036759,327207,17900,23637,5181117,218311,16239,11493,4892232,2034004,1507729,1590381,5308501,475404,135960,133623,4835692,478338,73026,87695,4872449,307182,66010,57507,5634901,1925413,1229659,1347064,6014157,430478,53202,46728,5077731,283396,17847,14474,5268861,195738,16408,5251,5376290,1799821,1136144,1242850,5622478,344255,45835,41466,4925227,261226,12062,10433,5083698,167878,11966,3179,5474194,1790802,1140386,1247948,5706434,334073,42446,35332,5007619,253557,12345,9849,5180679,165056,12484,3020,4740960,1974377,1498212,1580262,5171908,445108,130485,126320,4672058,437888,69635,80741,4718240,281267,64014,53443,5532014,1884641,1208630,1325487,5913090,423259,53848,45571,4965830,268567,18306,14162,5159755,187439,17478,5311,5271832,1755431,1111684,1218481,5529081,336674,45547,39318,4821854,245838,12005,9545,4980136,158991,12539,2899,5359260,1743544,1113576,1220802,5606424,326782,41987,33386,4900196,237615,12195,9044,5072535,155673,13039,2731,4664062,1965451,1514792,1595372,5067742,428734,131968,124890,4562348,412624,68405,76851,4612886,264966,64449,51731,5411131,1850875,1202744,1316344,5734632,403611,56746,47018,4801184,248807,18315,12496,4999463,173991,18358,5111,5161344,1726901,1108417,1212456,5359917,321655,49183,41751,4663697,226856,12311,8452,4828040,147410,13629,2978,5245290,1714238,1108759,1213172,5433966,312047,45167,35344,4736531,219141,12430,7874,4914965,144042,14023,2683,4557696,1986081,1742807,1820047,4911110,468355,157628,156843,4500210,454482,86624,96087,4510077,293747,82971,67942,5394546,1874857,1404129,1516498,5855189,432658,53373,49259,4929145,257486,17085,11487,5064688,171204,17395,4515,5105643,1723161,1261500,1364761,5413184,338097,48346,48792,4749383,235837,10555,8750,4850089,143635,12342,3544,5200203,1713745,1275499,1379979,5488416,320211,42411,40075,4831209,223160,10354,7258,4944252,136207,12585,2665,4763284,1974278,1563522,1634299,5178458,423047,130870,127721,4723558,450035,70562,83344,4752255,288568,69080,57489,5499478,1836639,1261913,1365232,5820474,331645,38933,26246,4918417,215787,11643,4581,5079748,140303,13845,796,5266422,1722502,1168120,1262120,5483543,268033,34959,25170,4811185,203307,7577,3150,4940730,121787,10945,381,5370402,1718541,1177690,1272408,5571432,258671,32754,21485,4897215,195488,7874,2793,5040651,118729,11361,301,4641607,1946086,1580728,1651962,5066498,405015,129617,124042,4584535,418036,70050,78535,4621578,268969,70095,55365,5402483,1803276,1249790,1352965,5721316,324652,39978,25819,4814775,202008,12698,4323,4979294,133146,15524,848,5170743,1689035,1154306,1248909,5397298,261572,35285,23911,4720414,190136,8213,2644,4848941,114977,12149,297,5265517,1683157,1162550,1257528,5480391,252517,33093,20547,4803856,182198,8425,2306,4945387,111823,12579,216,4575529,1943040,1600425,1670650,4968653,391004,131304,122287,4480929,394745,69651,75180,4523849,254519,71446,54267,5299565,1780579,1250820,1351353,5559041,309902,42209,27194,4664214,187368,13081,3550,4834399,123932,16577,939,5076655,1671181,1157663,1249950,5243055,250267,38177,25912,4574554,175954,8767,2202,4711026,106997,13324,482,5167149,1664171,1163842,1256471,5322014,241255,35552,22006,4652226,168078,8925,1802,4801510,103588,13658,339,4705263,2078872,1811088,1890287,5085178,523031,162553,171785,4653124,522580,95502,113550,4653258,333321,85790,77509,5596478,1992742,1493796,1609439,6025569,477132,47746,48622,5071654,297830,15852,14009,5201239,193628,14534,4549,5295677,1832683,1345837,1451701,5570130,372196,42293,47723,4888036,274243,9381,10862,4981042,163748,9777,3340,5394522,1823687,1362980,1470302,5649475,353182,36451,38875,4972740,260631,8967,9127,5078725,156071,9901,2482,4911460,2073953,1628431,1699858,5367890,478781,134928,141677,4894697,522664,79700,101216,4915512,332107,72462,67363,5686830,1947100,1333362,1439628,6004039,369329,34643,24880,5070948,253401,10612,6438,5228161,161213,11263,840,5447861,1825342,1233766,1330120,5650655,296088,29812,23360,4957221,239403,6459,4729,5080156,140223,8285,246,5556116,1821626,1244859,1342229,5742542,286173,27628,19465,5046370,230921,6587,4201,5183391,137380,8552,172,4783318,2038934,1642004,1714166,5247383,456330,132772,136019,4748756,485822,78022,94485,4779031,308793,72526,63647,5586996,1910614,1319587,1426109,5904769,361422,35722,24335,4965227,237622,11445,6061,5126093,152478,12609,825,5348682,1788417,1217822,1315148,5562751,288572,30137,21920,4863861,223957,6868,3995,4986748,131792,9207,102,5447433,1782447,1227128,1325152,5649762,278972,28021,18435,4950133,215343,6951,3530,5086442,128736,9491,32,4708830,2032800,1660282,1731392,5142016,439965,134497,133626,4638096,457977,76818,89811,4674666,291925,73350,61702,5473643,1882533,1317295,1421011,5728866,342589,37796,25487,4802230,218281,11448,4795,4968942,140409,13325,730,5245252,1765624,1217873,1312755,5396101,273949,32771,23588,4705797,205115,7116,3121,4837246,120993,10085,137,5339509,1758251,1224924,1320433,5478809,264491,30241,19626,4786829,196664,7130,2622,4931143,117698,10283,5],"acc":[94,157,190,179,132,236,300,288,128,240,314,303,131,264,319,311,89,145,208,194,137,238,308,291,141,258,320,311,141,263,321,316,91,159,216,204,137,252,312,298,147,262,323,315,145,267,324,320,93,157,217,206,136,253,313,298,146,263,323,316,145,270,324,319,94,153,206,193,129,245,308,302,128,257,319,313,127,272,323,318,94,148,218,207,137,251,312,298,140,264,324,315,140,271,327,318,96,156,223,215,137,255,313,302,146,272,329,316,146,281,328,319,95,155,224,214,137,255,313,302,144,276,328,316,146,281,328,318,96,156,208,194,130,245,307,302,131,256,322,312,128,271,324,316,93,146,219,203,137,251,310,296,140,262,323,313,139,272,326,318,96,155,225,212,136,255,313,302,145,271,328,317,145,280,327,319,97,154,224,216,136,256,313,302,146,271,327,317,144,281,328,318,96,158,209,194,132,244,304,303,132,259,323,312,130,275,323,318,95,147,220,209,138,251,310,298,141,264,324,317,139,272,327,317,96,157,224,211,137,256,313,302,145,273,326,316,148,281,327,319,96,156,224,213,136,256,313,302,146,271,326,318,147,281,328,319,105,177,202,201,151,288,327,328,151,293,338,334,153,306,341,337,104,187,214,210,148,297,339,333,161,312,345,341,158,316,346,343,110,196,227,221,154,307,341,336,166,316,346,343,167,322,349,346,110,201,226,220,154,307,341,336,164,318,346,344,165,322,350,345,108,176,217,216,158,299,329,331,153,304,340,335,152,315,342,340,108,194,239,235,154,306,342,341,166,319,346,344,160,323,350,346,110,195,244,241,157,314,346,343,169,322,346,349,169,325,351,350,111,205,241,242,157,316,347,344,167,323,348,348,168,326,351,350,109,184,216,214,157,301,331,331,152,302,342,335,153,315,342,340,109,196,241,235,155,307,343,341,168,319,346,344,164,323,350,346,112,198,246,242,158,316,345,342,170,322,347,349,169,326,351,349,111,205,243,242,158,316,347,342,168,324,348,350,167,327,351,350,109,185,217,211,159,305,330,331,154,302,342,336,157,315,342,342,109,198,241,235,156,309,344,341,168,321,347,345,166,324,350,347,112,201,245,243,161,316,345,342,170,323,347,349,172,326,351,348,111,207,243,243,160,316,345,342,170,325,348,350,171,329,351,350,111,186,199,196,159,298,332,330,156,300,339,338,152,311,343,340,108,198,219,213,153,305,345,341,163,317,349,350,162,323,351,350,111,203,229,229,159,314,348,342,168,319,350,350,168,326,353,352,112,209,224,223,160,315,348,343,166,321,350,350,169,326,353,352,112,185,211,208,156,303,333,335,160,301,338,337,158,311,343,341,108,199,232,227,158,316,348,346,166,322,347,351,166,328,352,354,111,201,239,235,163,318,350,346,172,322,353,353,169,329,352,354,110,202,237,231,165,319,351,346,172,324,352,353,169,332,353,354,112,188,211,203,159,302,334,333,160,301,339,339,158,310,344,342,110,201,230,230,158,315,348,345,170,322,348,352,169,329,350,353,110,200,238,235,166,318,351,346,174,325,353,353,173,331,353,354,109,209,237,234,167,320,351,347,174,325,353,353,169,332,353,354,115,187,209,204,159,303,334,335,160,302,340,339,159,310,345,344,110,200,228,230,160,315,347,344,170,323,349,352,169,330,351,354,111,204,236,233,166,319,348,345,176,326,354,353,173,331,353,354,110,209,235,231,169,321,351,346,176,326,354,353,171,333,353,354,112,182,197,194,153,296,332,329,154,298,338,336,155,310,341,339,108,198,211,207,150,303,345,339,163,317,348,348,161,322,350,350,113,194,221,223,160,312,348,343,171,319,350,350,167,328,352,350,113,202,219,217,158,314,348,342,169,319,350,350,166,328,352,352,111,179,209,206,155,297,333,334,159,297,337,335,155,309,342,339,109,192,227,226,154,313,349,343,170,319,348,350,168,327,350,353,110,196,233,230,160,316,350,346,173,321,353,352,172,327,353,353,110,199,231,226,158,317,351,346,172,322,351,352,170,328,353,353,113,184,206,202,156,298,332,331,158,297,338,336,157,308,344,342,110,196,227,230,156,314,349,344,170,320,348,351,169,328,350,352,109,197,234,231,160,316,351,346,174,322,352,352,174,330,353,353,109,202,234,231,159,317,351,346,173,322,352,352,171,330,353,353,114,187,205,202,160,297,331,332,159,300,338,337,157,308,344,342,110,199,230,229,157,313,348,344,170,321,349,351,170,329,349,353,111,198,234,231,163,317,349,346,175,323,354,352,174,331,354,354,109,203,232,229,166,318,351,346,174,324,352,352,173,331,354,354],"hpp":{"bud":[12,24,48,96,192,384],"fast":{"hutch":[[0.0972,0.166,0.267],[0.0581,0.111,0.207],[0.0469,0.0861,0.159],[0.0302,0.0609,0.101],[0.018,0.0468,0.0763],[0.0173,0.0324,0.0495]],"hpp":[[0.0143,0.0266,0.0456],[0.00328,0.00691,0.013],[0.00128,0.00234,0.00345],[0.000278,0.000577,0.000846],[8.01e-05,0.000148,0.000206],[1.41e-05,3.11e-05,4.76e-05]]},"slow":{"hutch":[[0.00452,0.0107,0.016],[0.00437,0.00687,0.0108],[0.00178,0.00363,0.00661],[0.00151,0.00323,0.00538],[0.00113,0.00228,0.00408],[0.000506,0.00135,0.00275]],"hpp":[[0.00665,0.0123,0.0211],[0.00362,0.00764,0.0132],[0.00241,0.00577,0.0103],[0.00145,0.00308,0.00604],[0.000893,0.00175,0.00303],[0.000562,0.00108,0.00182]]}}};
+
+function setupHawq() {
+  const L = DATA.layers, B = [2, 3, 4, 8], N = sum(L.map(l => l.n));
+  $('#hw-tab tbody').innerHTML = L.map(l => `<tr><td><b>${l.name}</b> <span class="muted">${l.shape}</span></td><td class="num">${l.n.toLocaleString('en-US')}</td><td class="num">${l.exact.toFixed(2)}</td><td class="num">${l.est.toFixed(2)} ± ${l.se.toFixed(2)}</td><td class="num">${(l.exact / l.n).toFixed(5)}</td></tr>`).join('');
+  $('#hw-q tbody').innerHTML = L.map(l => `<tr><td>${l.name}</td><td class="num">${sig(l.q4[0])}</td><td class="num">${sig(l.q4[1])}</td><td class="num">${(l.q4[0] / l.q4[1]).toFixed(2)}</td></tr>`).join('');
+  const all = range(1024).map(k => {
+    const c = [4, 3, 2, 1, 0].map(p => k >> 2 * p & 3);
+    return { c, size: sum(c.map((b, i) => L[i].n * B[b])) / N, om: sum(c.map((b, i) => L[i].est / L[i].n * L[i].sq[b])) / 2, un: sum(c.map((b, i) => L[i].sq[b])), rise: DATA.rise[k] * 1e-6, acc: DATA.acc[k] / 360 };
+  });
+  const rank = f => { const o = range(1024).sort((a, b) => f(all[a]) - f(all[b])), r = []; o.forEach((k, i) => { r[k] = i; }); return r; };
+  const rho = f => { const a = rank(f), b = rank(p => p.rise), n = 1024; return 1 - 6 * sum(a.map((v, i) => (v - b[i]) ** 2)) / (n * (n * n - 1)); };
+  let cur = 0, ax = 'om';
+  const idx = c => c.reduce((a, b) => a * 4 + b, 0);
+  const inBudget = (b, f) => all.reduce((m, p, k) => p.size <= b + 1e-9 && (m < 0 || f(p) < f(all[m])) ? k : m, -1);
+  $('#hw-bits').innerHTML = `<div class="hd"><span>LAYER</span><span style="text-align:right">tr/n</span><span>BITS</span></div>` + L.map((l, i) => `<div><span class="nm"><b>${l.name}</b><small>${l.n.toLocaleString('en-US')} weights</small></span><span class="tr">${(l.est / l.n).toFixed(5)}</span><span class="seg2" role="group" aria-label="Bits for ${l.name}">${B.map((b, j) => `<button class="btn" type="button" data-l="${i}" data-b="${j}">${b}</button>`).join('')}</span></div>`).join('');
+  const P = mount('#hw-sc', W => {
+    const om = ax === 'om', H = Math.min(400, Math.max(300, W * .62)), x0 = 46, xe = W - 10, y1 = H - 38;
+    const X = om ? logs(1e-5, .4, x0, xe) : logs(6e-3, 100, x0, xe), Y = logs(3e-6, 12, y1, 10);
+    let s = [-5, -4, -3, -2, -1, 0, 1].map(e => hl(x0, xe, Y(10 ** e)) + T(x0 - 6, Y(10 ** e) + 4, sup(e), 'end')).join('');
+    s += (om ? [-5, -4, -3, -2, -1] : [-2, -1, 0, 1, 2]).map(e => T(X(10 ** e), y1 + 17, sup(e), e === 2 ? 'end' : 'middle')).join('') + T((x0 + xe) / 2, H - 2, om ? 'predicted rise in loss, ½ Ω' : 'rounding error, ‖ΔW‖²');
+    s += T(x0, 6, 'measured rise in loss', 'start');
+    if (om) s += `<path class="ref" d="M${X(1e-5)} ${Y(1e-5)}L${X(.4)} ${Y(.4)}"/>` + T(xe, Y(.4) + 18 + 135 * (y1 - Y(.4)) / (xe - x0), 'predicted = measured', 'end');
+    s += all.map(p => `<circle class="f1" cx="${X(p[ax]).toFixed(1)}" cy="${Y(p.rise).toFixed(1)}" r="3" opacity=".42"/>`).join('');
+    const c = all[cur]; s += `<circle class="f2 ring" cx="${X(c[ax]).toFixed(1)}" cy="${Y(c.rise).toFixed(1)}" r="7"/>`;
+    const near = (px, py) => { let b = -1, d = 500; all.forEach((p, k) => { const e = (X(p[ax]) - px) ** 2 + (Y(p.rise) - py) ** 2; if (e < d) { d = e; b = k; } }); return b; };
+    return { H, s, near, label: 'Predicted against measured rise in loss for 1,024 bit assignments, both on logarithmic axes.',
+      hover: (px, py) => { const k = near(px, py); if (k < 0) return null; const p = all[k]; return { x: X(p[ax]), y: Y(p.rise), mark: `<circle class="f1 ring" cx="${X(p[ax])}" cy="${Y(p.rise)}" r="6"/>`, html: `bits ${p.c.map(b => B[b]).join(' · ')}<br>${p.size.toFixed(2)} bits per weight<br>loss +${sig(p.rise)}<br>accuracy ${(100 * p.acc).toFixed(1)}%` }; } };
+  });
+  const show = () => {
+    const p = all[cur];
+    $$('#hw-bits .btn').forEach(b => b.setAttribute('aria-pressed', String(p.c[b.dataset.l] === +b.dataset.b)));
+    $('#hw-tiles').innerHTML = tile('bits per weight', p.size.toFixed(2), (32 / p.size).toFixed(1) + '× smaller than float32') + tile('predicted rise, ½ Ω', sig(p.om)) + tile('measured rise', sig(p.rise)) + tile('test accuracy', (100 * p.acc).toFixed(1) + '%', 'float: 98.1%');
+    P.redraw();
+  };
+  const lab = () => { $('#hw-rho').textContent = 'rank correlation ' + rho(p => p[ax]).toFixed(2); };
+  $('#hw-bits').addEventListener('click', e => { const b = e.target.closest('.btn'); if (!b) return; const c = all[cur].c.slice(); c[b.dataset.l] = +b.dataset.b; cur = idx(c); show(); });
+  P.svg.addEventListener('click', e => { const r = P.svg.getBoundingClientRect(), k = P.o.near(e.clientX - r.left, e.clientY - r.top); if (k >= 0) { cur = k; show(); } });
+  const sl = $('#hw-b'), out = $('#hw-bo'), bud = () => sl.value / 10;
+  let last = p => p.om;
+  const pick = f => { last = f; cur = inBudget(bud(), f); show(); };
+  sl.addEventListener('input', () => { out.textContent = '≤ ' + bud().toFixed(1); pick(last); });
+  out.textContent = '≤ ' + bud().toFixed(1);
+  $('#hw-pick').addEventListener('click', () => pick(p => p.om));
+  $('#hw-pick2').addEventListener('click', () => pick(p => p.un));
+  $('#hw-u3').addEventListener('click', () => { cur = idx([1, 1, 1, 1, 1]); show(); });
+  $('#hw-u4').addEventListener('click', () => { cur = idx([2, 2, 2, 2, 2]); show(); });
+  const xb = $$('#hw-x .btn'); xb.forEach(b => b.addEventListener('click', () => { press(xb, b); ax = b.dataset.x; lab(); P.redraw(); }));
+  lab(); pick(p => p.om);
+}
+
+/* ═══════════════════════════════════════════════ Figure 6: Hutch++ ═══ */
+function setupHutchpp() {
+  const D = DATA.hpp, M = D.bud;
+  const one = (id, d) => mount(id, W => {
+    const H = 250, x0 = 40, xe = W - 10, y1 = H - 36, X = logs(12, 384, x0, xe), Y = logs(1e-5, 1, y1, 12);
+    let s = [-5, -4, -3, -2, -1, 0].map(e => hl(x0, xe, Y(10 ** e)) + T(x0 - 6, Y(10 ** e) + 4, sup(e), 'end')).join('');
+    s += M.map(m => T(X(m), y1 + 17, m, m === 384 ? 'end' : 'middle')).join('') + T((x0 + xe) / 2, H - 2, 'products with A');
+    [['hutch', 1], ['hpp', 2]].forEach(([k, c]) => {
+      s += `<path d="${path([...d[k].map((v, i) => [X(M[i]), Y(v[0])]), ...d[k].map((v, i) => [X(M[i]), Y(v[2])]).reverse()])}Z" style="fill:var(--${c === 1 ? 'lk0' : 'ls0'});opacity:.12"/>`;
+      s += `<path class="ln s${c}" d="${path(d[k].map((v, i) => [X(M[i]), Y(v[1])]))}"/>` + d[k].map((v, i) => `<circle class="f${c} ring" cx="${X(M[i])}" cy="${Y(v[1])}" r="4.5"/>`).join('');
+    });
+    return { H, s, label: 'Median relative error of Hutchinson and Hutch++ against the number of products.',
+      hover: px => { let i = 0; M.forEach((m, k) => { if (Math.abs(X(m) - px) < Math.abs(X(M[i]) - px)) i = k; }); return { x: X(M[i]), y: 24, mark: `<path class="hair" d="M${X(M[i])} 12V${y1}"/>`, html: `${M[i]} products<br>Hutchinson ${sig(d.hutch[i][1])}<br>Hutch++ ${sig(d.hpp[i][1])}` }; } };
+  });
+  one('#hp-fast', D.fast); one('#hp-slow', D.slow);
+  $('#hp-tab').innerHTML = `<thead><tr><th>products</th><th>1/i², Hutchinson</th><th>1/i², Hutch++</th><th>1/√i, Hutchinson</th><th>1/√i, Hutch++</th></tr></thead><tbody>` +
+    M.map((m, i) => `<tr><td>${m}</td>${[D.fast.hutch, D.fast.hpp, D.slow.hutch, D.slow.hpp].map(a => `<td class="num" style="text-align:left">${sig(a[i][1])}</td>`).join('')}</tr>`).join('') + '</tbody>';
+}
+
+readPalette();
+[setupBars, setupGCV, setupThree, setupWave, setupLab, setupHawq, setupHutchpp].forEach(f => { try { f(); } catch (e) { console.error(e); } });
+requestAnimationFrame(t => { last = t; requestAnimationFrame(frame); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { palDirty = true; });
+})();
+</script>
+<script src="../../assets/warmth.js" defer></script>
+<script src="../../assets/footbar.js" defer></script>
+</body>
+</html>

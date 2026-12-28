@@ -139,6 +139,8 @@ I18N.add('zh', {
 "{n1} more section in this chapter": "本章还有 {n1} 个小节",
 "{n1} more sections in this chapter": "本章还有 {n1} 个小节",
 "Showing the top {n1} of {n2} chapters — add a word to narrow it down.": "显示 {n2} 章中的前 {n1} 章；再加一个词可缩小范围。",
+"Hutchinson’s": "哈钦森",
+"Method": "方法",
 "The Battle": "查姆考尔",
 "of Chamkaur": "之战",
 "Superpowers:": "超能力：",
@@ -566,6 +568,9 @@ I18N.add('zh', {
 "Stock Notes": "股票笔记",
 "A watchlist and notes that never leave your computer": "自选股与笔记，永不离开你的电脑",
 /* blog and news */
+"Hutchinson’s Method, Visualized": "哈钦森方法可视化",
+"Random signs in, the trace of a matrix you never see out: the algorithm, why it works, HAWQ-V2 up close, and sixteen places where it is the engine": "输入随机的正负号，输出一个你永远看不到的矩阵的迹：算法本身、它为什么成立、近看 HAWQ-V2，以及以它为引擎的十六个地方",
+"How do you add up the diagonal of a matrix you can never write down? Toss coins. The algorithm in six figures you can play with, a small network where HAWQ-V2 is held against the truth, and sixteen places that run on it.": "一个永远写不下来的矩阵，怎样把它的对角线加起来？抛硬币。六幅可以动手玩的图讲清算法，一个小网络让 HAWQ-V2 与真实答案对照，还有靠它运转的十六个地方。",
 "The Battle of Chamkaur": "查姆考尔之战",
 "Forty Sikhs held a mud house for a day against an army of a million that had come for the Guru: the day hour by hour, and a card for every warrior whose name we have": "四十名锡克教徒守着一座土屋，整整一天抵挡前来捉拿古鲁的百万大军：逐时讲述那一天，并为每一位留下姓名的战士制作一张卡片",
 "Forty Sikhs, one mud house, one winter’s day: the battle hour by hour, and who each warrior was, with parents, lineage and dates wherever a source gives them.": "四十名锡克教徒，一座土屋，一个冬日：逐时讲述这场战斗，并介绍每一位战士是谁；凡有史料可考，均注明父母、家世与生卒日期。",

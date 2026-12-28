@@ -139,6 +139,8 @@ I18N.add('nl', {
 "{n1} more section in this chapter": "{n1} andere sectie in dit hoofdstuk",
 "{n1} more sections in this chapter": "{n1} andere secties in dit hoofdstuk",
 "Showing the top {n1} of {n2} chapters — add a word to narrow it down.": "Dit zijn de beste {n1} van {n2} hoofdstukken. Voeg een woord toe om te verfijnen.",
+"Hutchinson’s": "De methode van",
+"Method": "Hutchinson",
 "The Battle": "De slag",
 "of Chamkaur": "bij Chamkaur",
 "Superpowers:": "Superkrachten:",
@@ -566,6 +568,9 @@ I18N.add('nl', {
 "Stock Notes": "Beursnotities",
 "A watchlist and notes that never leave your computer": "Een volglijst en notities die je computer nooit verlaten",
 /* blog and news */
+"Hutchinson’s Method, Visualized": "De methode van Hutchinson in beeld",
+"Random signs in, the trace of a matrix you never see out: the algorithm, why it works, HAWQ-V2 up close, and sixteen places where it is the engine": "Willekeurige plussen en minnen erin, het spoor van een matrix die je nooit ziet eruit: het algoritme, waarom het werkt, HAWQ-V2 van dichtbij en zestien plekken waar het de motor is",
+"How do you add up the diagonal of a matrix you can never write down? Toss coins. The algorithm in six figures you can play with, a small network where HAWQ-V2 is held against the truth, and sixteen places that run on it.": "Hoe tel je de diagonaal op van een matrix die je nooit kunt opschrijven? Met muntjes. Het algoritme in zes figuren om mee te spelen, een klein netwerk waarin HAWQ-V2 naast de waarheid wordt gelegd, en zestien plekken die erop draaien.",
 "The Battle of Chamkaur": "De slag bij Chamkaur",
 "Forty Sikhs held a mud house for a day against an army of a million that had come for the Guru: the day hour by hour, and a card for every warrior whose name we have": "Veertig sikhs hielden een dag lang stand in een lemen huis tegen een leger van een miljoen man dat voor de Guru kwam: de dag van uur tot uur, en een kaart voor elke strijder van wie we de naam kennen",
 "Forty Sikhs, one mud house, one winter’s day: the battle hour by hour, and who each warrior was, with parents, lineage and dates wherever a source gives them.": "Veertig sikhs, één lemen huis, één winterdag: de slag van uur tot uur, en wie elke strijder was, met ouders, afkomst en data waar een bron die geeft.",

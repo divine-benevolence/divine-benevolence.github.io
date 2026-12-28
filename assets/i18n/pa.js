@@ -139,6 +139,8 @@ I18N.add('pa', {
 "{n1} more section in this chapter": "ਇਸ ਅਧਿਆਇ ਵਿੱਚ {n1} ਹੋਰ ਭਾਗ",
 "{n1} more sections in this chapter": "ਇਸ ਅਧਿਆਇ ਵਿੱਚ {n1} ਹੋਰ ਭਾਗ",
 "Showing the top {n1} of {n2} chapters — add a word to narrow it down.": "{n2} ਵਿੱਚੋਂ ਪਹਿਲੇ {n1} ਅਧਿਆਇ ਵਿਖਾਏ ਜਾ ਰਹੇ ਹਨ। ਖੋਜ ਘਟਾਉਣ ਲਈ ਇੱਕ ਸ਼ਬਦ ਹੋਰ ਜੋੜੋ।",
+"Hutchinson’s": "ਹਚਿਨਸਨ ਦਾ",
+"Method": "ਤਰੀਕਾ",
 "The Battle": "ਚਮਕੌਰ",
 "of Chamkaur": "ਦੀ ਜੰਗ",
 "Superpowers:": "ਸੁਪਰਪਾਵਰਾਂ:",
@@ -566,6 +568,9 @@ I18N.add('pa', {
 "Stock Notes": "ਸਟਾਕ ਨੋਟਸ",
 "A watchlist and notes that never leave your computer": "ਵਾਚਲਿਸਟ ਅਤੇ ਨੋਟਸ ਜੋ ਕਦੇ ਤੁਹਾਡੇ ਕੰਪਿਊਟਰ ਤੋਂ ਬਾਹਰ ਨਹੀਂ ਜਾਂਦੇ",
 /* blog and news */
+"Hutchinson’s Method, Visualized": "ਹਚਿਨਸਨ ਦਾ ਤਰੀਕਾ, ਤਸਵੀਰਾਂ ਵਿੱਚ",
+"Random signs in, the trace of a matrix you never see out: the algorithm, why it works, HAWQ-V2 up close, and sixteen places where it is the engine": "ਬੇਤਰਤੀਬ ਪਲੱਸ-ਮਾਈਨਸ ਪਾਓ, ਤੇ ਉਸ ਮੈਟ੍ਰਿਕਸ ਦਾ ਟ੍ਰੇਸ ਕੱਢੋ ਜੋ ਕਦੇ ਦਿਸਦਾ ਹੀ ਨਹੀਂ: ਐਲਗੋਰਿਦਮ, ਇਹ ਕਿਉਂ ਚੱਲਦਾ ਹੈ, HAWQ-V2 ਨੇੜਿਓਂ, ਤੇ ਸੋਲਾਂ ਥਾਵਾਂ ਜਿੱਥੇ ਇਹੀ ਇੰਜਣ ਹੈ",
+"How do you add up the diagonal of a matrix you can never write down? Toss coins. The algorithm in six figures you can play with, a small network where HAWQ-V2 is held against the truth, and sixteen places that run on it.": "ਜਿਸ ਮੈਟ੍ਰਿਕਸ ਨੂੰ ਕਦੇ ਲਿਖਿਆ ਹੀ ਨਹੀਂ ਜਾ ਸਕਦਾ, ਉਸ ਦਾ ਵਿਕਰਣ ਕਿਵੇਂ ਜੋੜੀਏ? ਸਿੱਕੇ ਉਛਾਲ ਕੇ। ਛੇ ਤਸਵੀਰਾਂ ਵਿੱਚ ਐਲਗੋਰਿਦਮ ਜਿਨ੍ਹਾਂ ਨਾਲ ਤੁਸੀਂ ਖੇਡ ਸਕਦੇ ਹੋ, ਇੱਕ ਛੋਟਾ ਨੈੱਟਵਰਕ ਜਿੱਥੇ HAWQ-V2 ਨੂੰ ਸੱਚ ਨਾਲ ਮਿਲਾਇਆ ਗਿਆ, ਤੇ ਸੋਲਾਂ ਥਾਵਾਂ ਜੋ ਇਸੇ ਉੱਤੇ ਚੱਲਦੀਆਂ ਹਨ।",
 "The Battle of Chamkaur": "ਚਮਕੌਰ ਦੀ ਜੰਗ",
 "Forty Sikhs held a mud house for a day against an army of a million that had come for the Guru: the day hour by hour, and a card for every warrior whose name we have": "ਚਾਲੀ ਸਿੰਘਾਂ ਨੇ ਇੱਕ ਕੱਚੀ ਗੜ੍ਹੀ ਵਿੱਚੋਂ ਸਾਰਾ ਦਿਨ ਦਸ ਲੱਖ ਦੀ ਉਸ ਫ਼ੌਜ ਦਾ ਟਾਕਰਾ ਕੀਤਾ ਜੋ ਗੁਰੂ ਸਾਹਿਬ ਨੂੰ ਫੜਨ ਆਈ ਸੀ: ਉਸ ਦਿਨ ਦਾ ਪਹਿਰ-ਦਰ-ਪਹਿਰ ਹਾਲ, ਤੇ ਹਰ ਉਸ ਯੋਧੇ ਦਾ ਕਾਰਡ ਜਿਸ ਦਾ ਨਾਂ ਸਾਡੇ ਤੱਕ ਪਹੁੰਚਿਆ ਹੈ",
 "Forty Sikhs, one mud house, one winter’s day: the battle hour by hour, and who each warrior was, with parents, lineage and dates wherever a source gives them.": "ਚਾਲੀ ਸਿੰਘ, ਇੱਕ ਕੱਚੀ ਗੜ੍ਹੀ, ਸਿਆਲ ਦਾ ਇੱਕ ਦਿਨ: ਜੰਗ ਦਾ ਪਹਿਰ-ਦਰ-ਪਹਿਰ ਹਾਲ, ਤੇ ਹਰ ਯੋਧਾ ਕੌਣ ਸੀ, ਮਾਪਿਆਂ, ਵੰਸ਼ ਤੇ ਤਾਰੀਖ਼ਾਂ ਸਮੇਤ, ਜਿੱਥੇ ਕੋਈ ਸਰੋਤ ਦੱਸਦਾ ਹੈ।",

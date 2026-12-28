@@ -107,6 +107,7 @@ Some of my work knowledge is available at **[divine-benevolence.github.io](https
 ## Blogs
 
 - 🪂 **[Superpowers: How To](https://divine-benevolence.github.io/blog/superpowers-how-to/)** — a safety card for nineteen things AI models have learned to do, from reading postcodes to Skydive: what goes in, what comes out, and the tensor shapes in between
+- ± **[Hutchinson’s Method, Visualized](https://divine-benevolence.github.io/blog/hutchinson-visualized/)** — random signs in, the trace of a matrix you never see out: the algorithm, why it works, HAWQ-V2 up close, and sixteen places where it is the engine
 - ⊗ **[Einsum, Visualized](https://divine-benevolence.github.io/blog/einsum-visualized/)** — one string for a dot product, a 1×1 convolution or a whole attention layer: einsum in 3D, from Einstein’s 1916 shorthand to the GEMM it becomes under the hood
 - ∑ **[Equations That Changed the World](https://divine-benevolence.github.io/blog/equations-that-changed-the-world/)** — seventeen lines of maths, from Pythagoras to chaos theory: what each one says, and what it set in motion
 - 🌼 **[The Battle of Chamkaur](https://divine-benevolence.github.io/blog/battle-of-chamkaur/)** — forty Sikhs in a mud house against an army of a million that had come for the Guru: the day hour by hour, and a card for every warrior whose name we have
