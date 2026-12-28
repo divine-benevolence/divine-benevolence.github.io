@@ -47,7 +47,7 @@ I18N.add('ko', {
 "Show {n1} more": "{n1}편 더 보기",
 "About": "소개",
 "I’m an AI Research Scientist at Renesas Electronics in Singapore, on the HPC AI R&D team. I work on the frameworks we use to train, quantize and tune models for cars, from CNNs to ViTs and LLMs.": "싱가포르 르네사스 일렉트로닉스의 HPC AI R&D 팀에서 AI 연구 과학자로 일하고 있습니다. CNN부터 ViT, LLM까지 차량용 모델을 학습, 양자화, 튜닝하는 데 쓰는 프레임워크를 다룹니다.",
-"Previously, I was a Senior ML Engineer at OmniVision Technologies, designing efficient computer vision models for edge deployment. I have an MTech in Intelligent Systems from NUS, Singapore.": "이전에는 OmniVision Technologies에서 시니어 ML 엔지니어로 일하며 엣지 배포를 위한 효율적인 컴퓨터 비전 모델을 설계했습니다. 싱가포르국립대학교(NUS)에서 지능형 시스템 전공으로 기술 석사(MTech) 학위를 받았습니다.",
+"Previously, I was a Senior ML Engineer at OmniVision Technologies, designing efficient computer vision models for edge deployment. I have an MTech in Intelligent Systems from the National University of Singapore.": "이전에는 OmniVision Technologies에서 시니어 ML 엔지니어로 일하며 엣지 배포를 위한 효율적인 컴퓨터 비전 모델을 설계했습니다. 싱가포르국립대학교에서 지능형 시스템 전공으로 기술 석사(MTech) 학위를 받았습니다.",
 "I like playing with algorithms, clean software design, machine learning experimentation and": "제가 즐기는 것은 알고리즘, 깔끔한 소프트웨어 설계, 머신러닝 실험, 그리고",
 "math": "수학",
 ". The guides and apps here are open source.": "입니다. 이곳의 가이드와 앱은 오픈 소스입니다.",

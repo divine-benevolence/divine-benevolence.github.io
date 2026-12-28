@@ -47,7 +47,7 @@ I18N.add('de', {
 "Show {n1} more": "{n1} weitere anzeigen",
 "About": "Über mich",
 "I’m an AI Research Scientist at Renesas Electronics in Singapore, on the HPC AI R&D team. I work on the frameworks we use to train, quantize and tune models for cars, from CNNs to ViTs and LLMs.": "Ich bin AI Research Scientist bei Renesas Electronics in Singapur, im HPC-AI-R&D-Team. Ich arbeite an den Frameworks, mit denen wir Modelle für Autos trainieren, quantisieren und abstimmen, von CNNs bis zu ViTs und LLMs.",
-"Previously, I was a Senior ML Engineer at OmniVision Technologies, designing efficient computer vision models for edge deployment. I have an MTech in Intelligent Systems from NUS, Singapore.": "Zuvor war ich Senior ML Engineer bei OmniVision Technologies und habe effiziente Computer-Vision-Modelle für den Einsatz auf Edge-Geräten entworfen. Ich habe einen MTech in Intelligent Systems von der NUS in Singapur.",
+"Previously, I was a Senior ML Engineer at OmniVision Technologies, designing efficient computer vision models for edge deployment. I have an MTech in Intelligent Systems from the National University of Singapore.": "Zuvor war ich Senior ML Engineer bei OmniVision Technologies und habe effiziente Computer-Vision-Modelle für den Einsatz auf Edge-Geräten entworfen. Ich habe einen MTech in Intelligent Systems von der National University of Singapore.",
 "I like playing with algorithms, clean software design, machine learning experimentation and": "Ich spiele gern mit Algorithmen, sauberem Softwaredesign, Machine-Learning-Experimenten und",
 "math": "Mathematik",
 ". The guides and apps here are open source.": ". Die Leitfäden und Apps hier sind Open Source.",

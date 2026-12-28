@@ -47,7 +47,7 @@ I18N.add('zh', {
 "Show {n1} more": "再显示 {n1} 篇",
 "About": "关于我",
 "I’m an AI Research Scientist at Renesas Electronics in Singapore, on the HPC AI R&D team. I work on the frameworks we use to train, quantize and tune models for cars, from CNNs to ViTs and LLMs.": "我是瑞萨电子（Renesas Electronics）新加坡 HPC AI 研发团队的 AI 研究科学家，参与开发我们用来训练、量化和调优车载模型的框架，涵盖 CNN、ViT 和 LLM。",
-"Previously, I was a Senior ML Engineer at OmniVision Technologies, designing efficient computer vision models for edge deployment. I have an MTech in Intelligent Systems from NUS, Singapore.": "此前，我在豪威科技（OmniVision Technologies）担任高级机器学习工程师，为边缘部署设计高效的计算机视觉模型。我拥有新加坡国立大学（NUS）智能系统技术硕士学位。",
+"Previously, I was a Senior ML Engineer at OmniVision Technologies, designing efficient computer vision models for edge deployment. I have an MTech in Intelligent Systems from the National University of Singapore.": "此前，我在豪威科技（OmniVision Technologies）担任高级机器学习工程师，为边缘部署设计高效的计算机视觉模型。我拥有新加坡国立大学智能系统技术硕士学位。",
 "I like playing with algorithms, clean software design, machine learning experimentation and": "我喜欢琢磨算法、简洁的软件设计、机器学习实验和",
 "math": "数学",
 ". The guides and apps here are open source.": "。这里的指南和应用都是开源的。",

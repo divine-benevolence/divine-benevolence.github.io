@@ -47,7 +47,7 @@ I18N.add('pa', {
 "Show {n1} more": "{n1} ਹੋਰ ਵਿਖਾਓ",
 "About": "ਮੇਰੇ ਬਾਰੇ",
 "I’m an AI Research Scientist at Renesas Electronics in Singapore, on the HPC AI R&D team. I work on the frameworks we use to train, quantize and tune models for cars, from CNNs to ViTs and LLMs.": "ਮੈਂ ਸਿੰਗਾਪੁਰ ਵਿੱਚ Renesas Electronics ਦੀ HPC AI R&D ਟੀਮ ਵਿੱਚ AI ਖੋਜ ਵਿਗਿਆਨੀ ਹਾਂ। ਮੇਰਾ ਕੰਮ ਉਨ੍ਹਾਂ ਫਰੇਮਵਰਕਾਂ ਉੱਤੇ ਹੈ ਜਿਨ੍ਹਾਂ ਨਾਲ ਅਸੀਂ ਗੱਡੀਆਂ ਲਈ ਮਾਡਲ ਟ੍ਰੇਨ, ਕੁਆਂਟਾਈਜ਼ ਅਤੇ ਟਿਊਨ ਕਰਦੇ ਹਾਂ, CNN ਤੋਂ ਲੈ ਕੇ ViT ਅਤੇ LLM ਤੱਕ।",
-"Previously, I was a Senior ML Engineer at OmniVision Technologies, designing efficient computer vision models for edge deployment. I have an MTech in Intelligent Systems from NUS, Singapore.": "ਇਸ ਤੋਂ ਪਹਿਲਾਂ ਮੈਂ OmniVision Technologies ਵਿੱਚ ਸੀਨੀਅਰ ML ਇੰਜੀਨੀਅਰ ਸੀ, ਜਿੱਥੇ ਮੈਂ ਐੱਜ ਯੰਤਰਾਂ ਲਈ ਕੁਸ਼ਲ ਕੰਪਿਊਟਰ ਵਿਜ਼ਨ ਮਾਡਲ ਡਿਜ਼ਾਈਨ ਕੀਤੇ। ਮੈਂ NUS, ਸਿੰਗਾਪੁਰ ਤੋਂ ਇੰਟੈਲੀਜੈਂਟ ਸਿਸਟਮਜ਼ ਵਿੱਚ MTech ਕੀਤੀ ਹੈ।",
+"Previously, I was a Senior ML Engineer at OmniVision Technologies, designing efficient computer vision models for edge deployment. I have an MTech in Intelligent Systems from the National University of Singapore.": "ਇਸ ਤੋਂ ਪਹਿਲਾਂ ਮੈਂ OmniVision Technologies ਵਿੱਚ ਸੀਨੀਅਰ ML ਇੰਜੀਨੀਅਰ ਸੀ, ਜਿੱਥੇ ਮੈਂ ਐੱਜ ਯੰਤਰਾਂ ਲਈ ਕੁਸ਼ਲ ਕੰਪਿਊਟਰ ਵਿਜ਼ਨ ਮਾਡਲ ਡਿਜ਼ਾਈਨ ਕੀਤੇ। ਮੈਂ ਨੈਸ਼ਨਲ ਯੂਨੀਵਰਸਿਟੀ ਆਫ਼ ਸਿੰਗਾਪੁਰ ਤੋਂ ਇੰਟੈਲੀਜੈਂਟ ਸਿਸਟਮਜ਼ ਵਿੱਚ MTech ਕੀਤੀ ਹੈ।",
 "I like playing with algorithms, clean software design, machine learning experimentation and": "ਮੈਨੂੰ ਐਲਗੋਰਿਦਮਾਂ, ਸਾਫ਼-ਸੁਥਰੇ ਸਾਫ਼ਟਵੇਅਰ ਡਿਜ਼ਾਈਨ, ਮਸ਼ੀਨ ਲਰਨਿੰਗ ਦੇ ਤਜਰਬਿਆਂ ਅਤੇ",
 "math": "ਗਣਿਤ",
 ". The guides and apps here are open source.": " ਨਾਲ ਖੇਡਣਾ ਪਸੰਦ ਹੈ। ਇੱਥੋਂ ਦੀਆਂ ਗਾਈਡਾਂ ਅਤੇ ਐਪਾਂ ਓਪਨ ਸੋਰਸ ਹਨ।",
