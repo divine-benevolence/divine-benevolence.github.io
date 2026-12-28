@@ -971,6 +971,49 @@ hutchinson(walk, 100_000, m=30)                       <span class="good">→ 3.8
       about thirty times as many probes. If a small layer looks noisy, give it probes of its own.</p>
     </div>
 
+    <h3 class="sub" id="nncf"><span class="sub-n">VII·4</span>The minus sign that ended the search</h3>
+    <p>
+      In September 2023 I was trying the automatic mixed-precision example for MobileNetV2 in <a href="https://github.com/openvinotoolkit/nncf">NNCF</a>, the model compression
+      framework of Intel’s OpenVINO. Its HAWQ-V2 code draws one probe after another until the running mean <span class="tx">t_j</span> of the trace settles, up to 200 of them by default.
+      Mine stopped after six. This was the test:
+    </p>
+<pre class="code">diff_avg = abs(mean_avg_total_trace - avg_total_trace) \
+  / <span class="bad">(avg_total_trace + self._diff_eps)</span>
+if diff_avg &lt; tolerance:
+    return mean_avg_traces_per_param</pre>
+    <p>In symbols, with <span class="tx">\varepsilon = 10^{-6}</span> to keep the division safe:</p>
+    <div class="tex">d_j \;=\; \frac{\lvert\, t_j - t_{j-1} \rvert}{t_{j-1} + \varepsilon} \;<\; \text{tolerance}</div>
+    <p>
+      The top has its absolute value and the bottom does not. Once the mean falls below zero, <span class="tx">d_j</span> is negative, and a negative number is smaller than
+      any tolerance. The loop ends at the very next probe, however far the mean is still moving. This is the log from my report, where the tolerance was <span class="tx">10^{-6}</span>:
+    </p>
+    <div class="tbl-wrap"><table class="t">
+      <thead><tr><th>probe</th><th style="text-align:right">diff_avg</th><th>what it says</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td class="num">26366.834</td><td>The mean before it was zero, so this is a division by ε. The first estimate is 0.026.</td></tr>
+        <tr><td>2</td><td class="num">0.154</td><td>The mean moved by 15%.</td></tr>
+        <tr><td>3</td><td class="num">0.286</td><td>By 29%.</td></tr>
+        <tr><td>4</td><td class="num">0.783</td><td>By 78%.</td></tr>
+        <tr><td>5</td><td class="num">4.321</td><td>By 432%, down through zero. The mean is now negative.</td></tr>
+        <tr class="hl"><td>6</td><td class="num"><b>−0.367</b></td><td>By 37%, with the wrong sign. <b>“Converged.”</b></td></tr>
+      </tbody>
+    </table></div>
+    <p>
+      The last step was 367,000 times larger than the tolerance, and it passed. At a perfect minimum no direction curves downwards and the trace cannot be negative, but a real network
+      is rarely at one, and a mean of a few noisy probes can dip below zero even when the true trace is above it. Nothing warns you. Every layer still gets a number,
+      Ω still ranks the layers, and the bits are handed out on the word of six probes.
+    </p>
+    <p>The repair is one more absolute value, the way PyHessian already had it:</p>
+<pre class="code">diff_avg = abs(mean_avg_total_trace - avg_total_trace) \
+  / <span class="good">(abs(avg_total_trace) + self._diff_eps)</span></pre>
+    <p>
+      I reported the bug with this fix in <a href="https://github.com/openvinotoolkit/nncf/issues/2155">issue 2155</a> on 25 September 2023. The maintainers put it into <a href="https://github.com/openvinotoolkit/nncf/pull/2159">pull request 2159</a> and merged it the next day.
+      The line had been there since at least June 2020, when NNCF moved to GitHub.
+    </p>
+    <p>
+      The repaired test gets the sign right, but it still asks whether the mean has stopped moving, not whether it is correct. For that you need the standard error (<a href="#bites">Part X</a>).
+    </p>
+
     <!-- ═══════════════════════════════════════════════════════════ VIII ═ -->
     <h2 class="era" id="engine"><span class="era-n">VIII</span>Sixteen places it is the engine</h2>
 
@@ -1048,7 +1091,7 @@ hutchinson(walk, 100_000, m=30)                       <span class="good">→ 3.8
     <ol class="rules">
       <li><b>Zeros and ones are not signs.</b> <code>randint(0, 2)</code> gives 0 and 1. Forget the <code>* 2 - 1</code> and <span class="tx">\mathbb{E}[zz^\top]</span> is no longer the identity. The answer is wrong and no error appears.</li>
       <li><b>A trace near zero has no relative error.</b> An indefinite Hessian early in training can have large positive and negative parts that nearly cancel. Report the standard error, not a percentage.</li>
-      <li><b>“It stopped moving” is not “it is right”.</b> A common rule stops when the running mean changes by less than 0.1%. The mean of 50 numbers changes little whatever happens. Stop on the standard error.</li>
+      <li><b>“It stopped moving” is not “it is right”.</b> A common rule stops when the running mean changes by less than 0.1%. The mean of 50 numbers changes little whatever happens. Stop on the standard error. If you do use such a rule, divide by the <em>absolute value</em> of the mean, or a negative trace ends the loop at once (<a href="#nncf">VII·4</a>).</li>
       <li><b>Unbiased does not survive a function.</b> If <span class="tx">\hat t</span> is unbiased for <span class="tx">\log\det A</span>, <span class="tx">e^{\hat t}</span> is not unbiased for <span class="tx">\det A</span>: it comes out too large on average.</li>
       <li><b>Know when to keep the signs.</b> Comparing nearby settings, or solving an ODE with adaptive steps, needs a smooth function: draw <span class="tx">z</span> once and hold it. Stochastic training needs fresh signs at every step, or the bias of one draw is learned.</li>
       <li><b>The product has to be the product.</b> Stop a linear solver early and you get the trace of a slightly different matrix, and no number of probes will repair it.</li>
@@ -1081,11 +1124,12 @@ hutchinson(walk, 100_000, m=30)                       <span class="good">→ 3.8
         <li>S. Ubaru, J. Chen and Y. Saad, <i>Fast estimation of tr(f(A)) via stochastic Lanczos quadrature</i>, SIAM J. Matrix Anal. Appl. 38 (2017).</li>
         <li>R. A. Meyer, C. Musco, C. Musco and D. P. Woodruff, <i>Hutch++: Optimal stochastic trace estimation</i> (2021); <a href="https://arxiv.org/abs/2010.09649">arXiv</a>. E. N. Epperly, J. A. Tropp and R. J. Webber, <i>XTrace</i> (2024); <a href="https://arxiv.org/abs/2301.07825">arXiv</a>.</li>
         <li>Z. Dong et al., <i>HAWQ-V2: Hessian Aware trace-Weighted Quantization of Neural Networks</i>, NeurIPS (2020); <a href="https://arxiv.org/abs/1911.03852">arXiv</a>. Z. Yao et al., <i>HAWQ-V3</i> (2021); <a href="https://arxiv.org/abs/2011.10680">arXiv</a>, and <i>PyHessian</i> (2020); <a href="https://arxiv.org/abs/1912.07145">arXiv</a>.</li>
+        <li>The bug in Part VII·4: OpenVINO NNCF, <a href="https://github.com/openvinotoolkit/nncf/issues/2155">issue 2155</a> and <a href="https://github.com/openvinotoolkit/nncf/pull/2159">pull request 2159</a> (September 2023).</li>
         <li>Optimizers: Z. Yao et al., <a href="https://arxiv.org/abs/2006.00719"><i>AdaHessian</i></a> (2021); H. Liu et al., <a href="https://arxiv.org/abs/2305.14342"><i>Sophia</i></a> (2024).</li>
         <li>Generative models: W. Grathwohl et al., <a href="https://arxiv.org/abs/1810.01367"><i>FFJORD</i></a> (2019); R. T. Q. Chen et al., <a href="https://arxiv.org/abs/1906.02735"><i>Residual flows</i></a> (2019); Y. Song et al., <a href="https://arxiv.org/abs/1905.07088"><i>Sliced score matching</i></a> (2019) and <a href="https://arxiv.org/abs/2011.13456"><i>Score-based generative modeling through SDEs</i></a> (2021).</li>
         <li>Elsewhere: J. R. Gardner et al., <a href="https://arxiv.org/abs/1809.11165"><i>GPyTorch</i></a> (2018); Z. Hu et al., <a href="https://arxiv.org/abs/2312.14499"><i>Hutchinson trace estimation for PINNs</i></a> (2024); J. Hoffman et al., <a href="https://arxiv.org/abs/1908.02729"><i>Robust learning with Jacobian regularization</i></a> (2019); A. Pazokitoroudi et al., <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7419517"><i>RHE-mc</i></a> (2020); R. Baer, D. Neuhauser and E. Rabani, <i>Self-averaging stochastic Kohn–Sham density-functional theory</i>, Phys. Rev. Lett. 111 (2013); K. Dong, A. R. Benson and D. Bindel, <a href="https://arxiv.org/abs/1905.09758"><i>Network density of states</i></a> (2019).</li>
       </ol>
-      <p style="margin-top:12px">Every number on this page that is not attributed to a paper was computed for it, with NumPy 2.5, SciPy 1.18 and PyTorch 2.16. Figures 1 to 4 compute theirs in your browser. In Part VII the traces use 512 training images and the losses all 1,437; weights are rounded symmetrically, with one scale per layer.</p>
+      <p style="margin-top:12px">Every number on this page that is not attributed to a paper or to the issue in Part VII·4 was computed for it, with NumPy 2.5, SciPy 1.18 and PyTorch 2.16. Figures 1 to 4 compute theirs in your browser. In Part VII the traces use 512 training images and the losses all 1,437; weights are rounded symmetrically, with one scale per layer.</p>
     </div>
 
   </div>
