@@ -301,11 +301,11 @@ void main() {
 }` },
 
     /* folds of soft light in three colours. A fold is one long curve: light on one side of it, sharp
-       where the eye should rest, out of focus everywhere else. A picture is held for some three and
-       a half seconds; then nothing is replaced: the same folds bend, one after the other, into their
-       next shape, and the next colours run through them */
+       where the eye should rest, out of focus everywhere else. A picture is held for as long as the
+       reader likes; then nothing is replaced: the same folds bend, one after the other, into their
+       next shape, and the next colours run through them. The engine keeps the time (see pace) */
     trio: { fs: TRIO_GLSL + `
-const float EACH = 5.5, MOVE = 2.;                                                   // seconds per picture, the last MOVE of them on the way to the next
+uniform float u_pic, u_move, u_span;                                                 // which picture; how far on the way to the next (0 while held); how much of its whole time is over
 vec3 lab(vec3 c) {
   c = pow(c, vec3(2.2));
   vec3 m = pow(vec3(dot(c, vec3(.4122214708, .5363325363, .0514459929)), dot(c, vec3(.2119034982, .6806995451, .1073969566)), dot(c, vec3(.0883024619, .2817188376, .6299787005))), vec3(1. / 3.));
@@ -326,11 +326,11 @@ vec3 colour(int k, int j) {                                                     
 vec4 dice(int k, int i) { float s = floor(u_seed); return vec4(h22(vec2(k, float(i) * 9. + s)), h22(vec2(s + 40., float(k * 3 + i)))); }
 void main() {
   vec2 q = (here() + u_orb - .5 * VIEW) / min(VIEW.x, VIEW.y);
-  int k = int(u_t / EACH); float s = floor(u_seed), at = u_t - float(k) * EACH, x = (at - EACH + MOVE) / MOVE, T = u_t * .16;
+  int k = int(u_pic); float s = floor(u_seed), x = u_move, T = u_t * .16;
   float turn = h11(float(k) + s) * TAU, run = clamp(.5 + .55 * dot(q, vec2(cos(turn), sin(turn))), 0., 1.);
   float pour = ease(clamp(x, 0., 1.) * 1.7 - run * .7);                              // the colours run across, from one side to the other
   vec3 deep = blend(colour(k, 0), colour(k + 1, 0), pour), main = blend(colour(k, 1), colour(k + 1, 1), pour), high = blend(colour(k, 2), colour(k + 1, 2), pour);
-  if (u_calm > .5) x = at / EACH;                                                    // reduced motion: the bending takes all the time there is
+  if (u_calm > .5) x = u_span;                                                    // reduced motion: the bending takes all the time there is
   vec2 way = vec2(s * 3.7, 0.) + (float(k) + ease(x)) * vec2(.62, .38);              // the soft noise that shapes everything travels on
   vec3 c = blend(deep, main, (u_lit > .5 ? .34 : .42) * smoothstep(.0, .55, gn(q * .8 + way + 4. + T * .3)));
   for (int i = 0; i < 3; i++) {
@@ -570,8 +570,8 @@ void main() {
   }
 
   /* ═════════════════════════════ the engine ════════════════════════════════ */
-  const EPOCH = 2400, METER = 3, HUE_SECS = 540, SEG = 6;
-  const NAMES = ['res', 'org', 'orb', 's', 't', 'lit', 'fade', 'dim', 'hue', 'seed', 'frame', 'calm', 'even', 'paper', 'lvl', 'pitch', 'cols', 'rows'];
+  const EPOCH = 2400, HOLD = 7, MOVE = 3, METER = 3, HUE_SECS = 540, SEG = 6;
+  const NAMES = ['res', 'org', 'orb', 's', 't', 'lit', 'fade', 'dim', 'hue', 'seed', 'frame', 'calm', 'even', 'paper', 'lvl', 'pitch', 'cols', 'rows', 'pic', 'move', 'span'];
 
   function create(canvas) {
     const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'low-power' });
@@ -582,6 +582,7 @@ void main() {
     let progs, vao, tex, lost = false;
     let cur = null, next = null, fade = 0, t = 0, seed = 0, hue = Math.random() * 6.283, frame = 0, meter = METER;
     let quality = 1, slow = 0, stale = true;
+    let pic = 0, since = -HOLD, hold = HOLD;                           /* Trio: the picture, and the seconds since its hold ended (below 0: still held) */
 
     function setup() {
       progs = {}; vao = gl.createVertexArray(); gl.bindVertexArray(vao);
@@ -621,6 +622,7 @@ void main() {
         gl.uniform1f(u.s, scale); gl.uniform1f(u.t, v.t); gl.uniform1f(u.lit, v.lit ? 1 : 0); gl.uniform1f(u.fade, v.fade);
         gl.uniform1f(u.dim, v.dim); gl.uniform1f(u.hue, v.hue); gl.uniform1f(u.seed, v.seed); gl.uniform1f(u.frame, frame % 64);
         gl.uniform1f(u.calm, v.calm ? 1 : 0); gl.uniform1f(u.even, v.even); gl.uniform3fv(u.paper, v.paper); gl.uniform1i(u.lvl, 0);
+        gl.uniform1f(u.pic, v.pic); gl.uniform1f(u.move, Math.max(0, v.since / MOVE)); gl.uniform1f(u.span, (v.since + v.hold) / (v.hold + MOVE));
         return u;
       };
       if (!src.vs) { gl.disable(gl.BLEND); use(id); gl.drawArrays(gl.TRIANGLES, 0, 3); return; }
@@ -650,7 +652,15 @@ void main() {
        shaders to stay smooth after days of running */
     function begin(id) {
       if (cur !== id) { cur = id; stale = true; slow = 0; }
+      pic = Math.floor(Math.random() * 40); since = -hold;
       t = Math.random() * 200; seed = Math.floor(Math.random() * 97) + Math.random();
+    }
+
+    /* Trio's clock, in real seconds. A new hold counts from when the picture came, and never cuts into it */
+    function pace(dt, want) {
+      if (want !== hold) { if (since < 0) since = Math.min(0, since + hold - want); hold = want; }
+      since += dt;
+      if (since >= MOVE) { since = Math.min(0, since - MOVE - hold); pic++; }
     }
 
     canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; });
@@ -664,10 +674,10 @@ void main() {
       /* a change goes through the empty background: half a second out, half in */
       set(id) { if (!cur) { begin(id); fade = 0; next = null; } else next = id === cur ? null : id; },
       stop() { cur = next = null; fade = 0; },
-      /* look: { lit, paper: [r,g,b] 0..1, dim, speed, calm } */
+      /* look: { lit, paper: [r,g,b] 0..1, dim, speed, calm, hold (seconds Trio stays on a picture) } */
       frame(dt, look) {
         if (lost || !cur) return;
-        t += dt * look.speed; hue = (hue + dt * 6.283 / HUE_SECS) % 6.283; frame++;
+        t += dt * look.speed; pace(dt, look.hold || HOLD); hue = (hue + dt * 6.283 / HUE_SECS) % 6.283; frame++;
         const out = next || t > EPOCH;
         fade = Math.min(1, Math.max(0, fade + (out ? -dt / .5 : dt / .7)));
         if (out && fade === 0) { begin(next || cur); next = null; }
@@ -677,7 +687,7 @@ void main() {
         if (slow > 45 && quality > .25) { quality *= .7; slow = 0; stale = true; }
         if (stale) size();
 
-        const v = { t, seed, hue, fade: fade * fade * (3 - 2 * fade), even: look.lit ? .2 : 1, ...look };      /* on paper the full correction would show as smudges, and paper wears evenly anyway */
+        const v = { t, seed, hue, pic, since, fade: fade * fade * (3 - 2 * fade), even: look.lit ? .2 : 1, ...look, hold };      /* on paper the full correction would show as smudges, and paper wears evenly anyway */
         meter -= dt;
         if (meter <= 0) {
           draw(cur, MW, MH, MW / innerWidth, v);
@@ -691,7 +701,7 @@ void main() {
         if (lost) return;
         if (stale) size();
         const w = ctx.canvas.width, h = ctx.canvas.height;
-        draw(id, w, h, w / 460, { t: 60 + clock, seed: 11.3, hue: hue + 1, fade: 1, even: 0, ...look, dim: 1 });
+        draw(id, w, h, w / 460, { t: 60 + clock, seed: 11.3, hue: hue + 1, fade: 1, even: 0, ...look, dim: 1, pic: 10 + Math.floor(clock / 7), since: clock % 7 - 4, hold: 4 });
         ctx.drawImage(canvas, 0, canvas.height - h, w, h, 0, 0, w, h);
       },
       gl,

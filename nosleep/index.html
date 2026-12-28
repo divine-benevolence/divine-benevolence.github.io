@@ -362,6 +362,7 @@ html.chrome-on .chrome { opacity: 1; visibility: visible; transform: none; trans
 .full-btn { margin-left: auto; border: 1px solid var(--rule); }
 /* dimming: after how long, and how far down */
 .dim-row { margin-top: 12px; color: var(--text-2); font-size: 13.5px; font-weight: 500; }
+.panel-foot[hidden] { display: none; }
 .dim-level { display: inline-flex; align-items: center; gap: 10px; }
 .dim-level input { width: 150px; height: 28px; accent-color: var(--text); cursor: pointer; touch-action: none; }
 .dim-level output { min-width: 4ch; font-family: var(--font-mono); font-size: 12.5px; color: var(--text); }
@@ -450,6 +451,16 @@ html.chrome-on .chrome { opacity: 1; visibility: visible; transform: none; trans
             </span>
             <button class="switch" id="shuffle" type="button" role="switch" aria-checked="false"><i aria-hidden="true"></i>New pattern every 15 minutes</button>
             <button class="full-btn" id="full" type="button">Full screen</button>
+          </div>
+          <div class="panel-foot dim-row" id="hold-row" hidden>
+            <span id="hold-label">Trio stays on each picture for</span>
+            <span class="seg" id="hold" role="radiogroup" aria-labelledby="hold-label">
+              <button type="button" role="radio" data-secs="4" aria-checked="false">4 s</button>
+              <button type="button" role="radio" data-secs="7" aria-checked="false">7 s</button>
+              <button type="button" role="radio" data-secs="15" aria-checked="false">15 s</button>
+              <button type="button" role="radio" data-secs="30" aria-checked="false">30 s</button>
+              <button type="button" role="radio" data-secs="60" aria-checked="false">1 min</button>
+            </span>
           </div>
           <div class="panel-foot dim-row">
             <span id="dim-label">Dim when left alone</span>
@@ -574,7 +585,7 @@ html.chrome-on .chrome { opacity: 1; visibility: visible; transform: none; trans
   const SHUFFLE_MS = 15 * 60 * 1000;
   const scene = $('scene'), tiles = $('tiles'), panel = $('panel'), pickBtn = $('pick-btn');
   let engine = null, pattern = 'dots', coverTimer = 0, stopTimer = 0, drawUntil = 0;
-  let paper = [0, 0, 0];
+  let paper = [0, 0, 0], hold = 7;                       /* hold: seconds Trio stays on a picture */
 
   function getEngine() {
     if (engine === null) {
@@ -583,7 +594,7 @@ html.chrome-on .chrome { opacity: 1; visibility: visible; transform: none; trans
     return engine;
   }
   const lit = () => root.dataset.theme !== 'dark';
-  const look = level => ({ lit: lit(), paper, dim: level * (lit() ? .94 : 1), speed: reduce.matches ? .5 : 1, calm: reduce.matches });
+  const look = level => ({ lit: lit(), paper, dim: level * (lit() ? .94 : 1), speed: reduce.matches ? .5 : 1, calm: reduce.matches, hold });
 
   function showScene(on) {
     clearTimeout(coverTimer); clearTimeout(stopTimer);
@@ -599,6 +610,7 @@ html.chrome-on .chrome { opacity: 1; visibility: visible; transform: none; trans
     if (id !== 'dots') { engine.set(id); if (was === 'dots') showScene(true); }
     else if (was !== 'dots') showScene(false);
     $('pick-name').textContent = PATTERNS.find(p => p.id === id).name;
+    $('hold-row').hidden = id !== 'trio';
     tiles.querySelectorAll('.tile').forEach(b => {
       const on = b.dataset.id === id;
       b.setAttribute('aria-checked', String(on)); b.tabIndex = on ? 0 : -1;
@@ -681,6 +693,18 @@ html.chrome-on .chrome { opacity: 1; visibility: visible; transform: none; trans
   }
   function setShuffle(on) { shuffle = on; store.set('shuffle', on ? '1' : '0'); $('shuffle').setAttribute('aria-checked', String(on)); armShuffle(); }
   $('shuffle').addEventListener('click', () => setShuffle(!shuffle));
+
+  /* ── how long Trio stays on a picture; the choice shows while Trio is on ── */
+  function setHold(secs, keep) {
+    hold = secs;
+    if (keep) store.set('hold', secs);
+    $('hold').querySelectorAll('button').forEach(b => {
+      const on = +b.dataset.secs === secs;
+      b.setAttribute('aria-checked', String(on)); b.tabIndex = on ? 0 : -1;
+    });
+  }
+  $('hold').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setHold(+b.dataset.secs, true); });
+  setHold(['4', '7', '15', '30', '60'].includes(store.get('hold')) ? +store.get('hold') : hold, false);
 
   /* ── dimming when left alone: after how long, and how far; for every pattern ── */
   function setDim(secs, level, keep) {
