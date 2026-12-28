@@ -166,8 +166,7 @@ html:not(.chrome-on) body { cursor: none; }
 }
 .scene.is-on { opacity: 1; visibility: visible; transition-delay: 0s; }
 /* light paper under the dots dims too when the room is left alone (dark needs none) */
-.shade { position: fixed; inset: 0; z-index: 1; background: #000; opacity: 0; pointer-events: none; transition: opacity 6s linear; }
-.shade.is-on { opacity: .34; }
+.shade { position: fixed; inset: 0; z-index: 1; background: #000; opacity: 0; pointer-events: none; }
 html[data-theme="dark"] .shade { display: none; }
 
 /* ═════════════════════════════ first-contact hint ════════════════════════
@@ -282,6 +281,8 @@ html.chrome-on .chrome { opacity: 1; visibility: visible; transform: none; trans
 .tip p { color: var(--text-2); }
 .tip p + p { margin-top: 6px; }
 .tip p:first-child { color: var(--text); }
+.tip a { color: var(--text); text-underline-offset: 3px; touch-action: manipulation; }
+.tip::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 14px; }      /* so that the pointer can cross the gap to the link */
 .tip kbd {
   font-family: var(--font-mono); font-size: 11.5px; padding: 0 5px; border-radius: 4px;
   border: 1px solid var(--rule); color: var(--text);
@@ -343,6 +344,12 @@ html.chrome-on .chrome { opacity: 1; visibility: visible; transform: none; trans
 .switch[aria-checked="true"] i { background: var(--text); }
 .switch[aria-checked="true"] i::after { transform: translateX(14px); background: var(--bg); }
 .full-btn { margin-left: auto; border: 1px solid var(--rule); }
+/* dimming: after how long, and how far down */
+.dim-row { margin-top: 12px; color: var(--text-2); font-size: 13.5px; font-weight: 500; }
+.dim-level { display: inline-flex; align-items: center; gap: 10px; }
+.dim-level input { width: 150px; height: 28px; accent-color: var(--text); cursor: pointer; touch-action: none; }
+.dim-level output { min-width: 4ch; font-family: var(--font-mono); font-size: 12.5px; color: var(--text); }
+.dim-level.is-off { opacity: .4; }
 
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
 .info:focus-visible { border-radius: 50%; }
@@ -428,16 +435,30 @@ html.chrome-on .chrome { opacity: 1; visibility: visible; transform: none; trans
             <button class="switch" id="shuffle" type="button" role="switch" aria-checked="false"><i aria-hidden="true"></i>New pattern every 15 minutes</button>
             <button class="full-btn" id="full" type="button">Full screen</button>
           </div>
+          <div class="panel-foot dim-row">
+            <span id="dim-label">Dim when left alone</span>
+            <span class="seg" id="dim-after" role="radiogroup" aria-labelledby="dim-label">
+              <button type="button" role="radio" data-secs="0" aria-checked="false">Never</button>
+              <button type="button" role="radio" data-secs="60" aria-checked="false">1 min</button>
+              <button type="button" role="radio" data-secs="300" aria-checked="false">5 min</button>
+              <button type="button" role="radio" data-secs="900" aria-checked="false">15 min</button>
+            </span>
+            <label class="dim-level" id="dim-level-row"><span>to</span>
+              <input id="dim-level" type="range" min="10" max="90" step="5" value="55" aria-label="Brightness when dimmed">
+              <output id="dim-out" for="dim-level">55%</output>
+            </label>
+          </div>
         </div>
       </span>
       <span class="info-wrap" id="info-wrap">
         <button class="info" id="info" type="button" aria-label="About No Sleep" aria-expanded="false" aria-describedby="tip">i</button>
-        <span class="tip" id="tip" role="tooltip">
+        <span class="tip" id="tip" role="note">
           <p>Keeps this screen awake while the page is open.</p>
           <p>Scroll or press <kbd>↓</kbd> for the menu, <kbd>↑</kbd> to hide it.</p>
           <p><kbd>←</kbd> <kbd>→</kbd> change the pattern, <kbd>P</kbd> shows all of them, <kbd>D</kbd> swaps dark and light.</p>
           <p><span id="tip-full"><kbd>F</kbd> full screen · </span><kbd>Esc</kbd> home</p>
           <p>Every pattern keeps moving and evens out its light, to spare OLED and LCD screens from burn-in.</p>
+          <p>Trio is inspired by <a href="https://x.com/ItsMaclouis" target="_blank" rel="noopener">Mac Louis ↗</a></p>
         </span>
       </span>
     </div>
@@ -479,8 +500,8 @@ html.chrome-on .chrome { opacity: 1; visibility: visible; transform: none; trans
     turnSecs: 600,                  /* one full turn of the drift heading */
     breatheSecs: 80,                /* one slow swell of brightness */
     breatheDepth: .14,              /* ±14% around the resting level */
-    idleAfter: 60,                  /* seconds without input before dimming */
-    idleLevel: .55,                 /* … to this brightness */
+    idleAfter: 60,                  /* seconds without input before dimming (0: never) … */
+    idleLevel: .55,                 /* … to this brightness; both can be changed in the picker */
     fps: 30,
   };
   const field = $('field'), spotIn = $('spot-in');
@@ -494,6 +515,7 @@ html.chrome-on .chrome { opacity: 1; visibility: visible; transform: none; trans
   } catch (e) { /* no handoff */ }
 
   let lastInput = performance.now(), dim = 1, lastTs = 0, acc = 0;
+  let previewUntil = 0;                                  /* while the brightness is being chosen, it is shown */
   let fieldOn = true;                                    /* false once another pattern covers the dots */
   const speedNow = () => FIELD.speed * (reduce.matches ? .5 : 1);   /* the drift is the protection, so it stays, just gentler */
 
@@ -508,8 +530,9 @@ html.chrome-on .chrome { opacity: 1; visibility: visible; transform: none; trans
     const v = speedNow();
     px = (px + Math.cos(heading) * v * dt) % FIELD.tile;
     py = (py + Math.sin(heading) * v * dt) % FIELD.tile;
-    const alone = (performance.now() - lastInput) / 1000 > FIELD.idleAfter, idle = alone ? FIELD.idleLevel : 1;
-    dim += (idle - dim) * Math.min(1, dt * .8);                       /* ease, never snap */
+    const now = performance.now(), preview = now < previewUntil;
+    const alone = FIELD.idleAfter > 0 && (now - lastInput) / 1000 > FIELD.idleAfter;
+    dim += ((alone || preview ? FIELD.idleLevel : 1) - dim) * Math.min(1, dt * (now < previewUntil + 1500 ? 6 : .8));      /* ease, never snap */
     const swell = 1 - FIELD.breatheDepth / 2 + (FIELD.breatheDepth / 2) * Math.sin(ts / 1000 * 2 * Math.PI / FIELD.breatheSecs);
     if (fieldOn) {
       const tr = 'translate3d(' + px.toFixed(2) + 'px,' + py.toFixed(2) + 'px,0)';
@@ -517,10 +540,11 @@ html.chrome-on .chrome { opacity: 1; visibility: visible; transform: none; trans
       spotIn.style.transform = tr;
       field.style.opacity = (dim * swell).toFixed(3);
     }
-    if (alone !== shaded) { shaded = alone; $('shade').classList.toggle('is-on', alone && pattern === 'dots'); }
+    const shade = pattern === 'dots' ? ((1 - dim) * .75).toFixed(3) : '0';
+    if (shade !== shaded) $('shade').style.opacity = shaded = shade;
     paintScene(dt, dim * swell);
   }
-  let shaded = false;
+  let shaded = '0';
 
   /* ═══════════════════════════════════════════════════════════════════════
      THE PATTERNS — Dots is the field above; the other eleven are drawn by
@@ -564,7 +588,6 @@ html.chrome-on .chrome { opacity: 1; visibility: visible; transform: none; trans
       const on = b.dataset.id === id;
       b.setAttribute('aria-checked', String(on)); b.tabIndex = on ? 0 : -1;
     });
-    $('shade').classList.toggle('is-on', shaded && id === 'dots');
     armShuffle();
   }
   function choose(id) { show(id); store.set('pattern', pattern); }
@@ -634,6 +657,24 @@ html.chrome-on .chrome { opacity: 1; visibility: visible; transform: none; trans
   }
   function setShuffle(on) { shuffle = on; store.set('shuffle', on ? '1' : '0'); $('shuffle').setAttribute('aria-checked', String(on)); armShuffle(); }
   $('shuffle').addEventListener('click', () => setShuffle(!shuffle));
+
+  /* ── dimming when left alone: after how long, and how far; for every pattern ── */
+  function setDim(secs, level, keep) {
+    FIELD.idleAfter = secs; FIELD.idleLevel = level;
+    if (keep) { store.set('dimAfter', secs); store.set('dimLevel', level); }
+    $('dim-after').querySelectorAll('button').forEach(b => {
+      const on = +b.dataset.secs === secs;
+      b.setAttribute('aria-checked', String(on)); b.tabIndex = on ? 0 : -1;
+    });
+    $('dim-level').value = Math.round(level * 100); $('dim-out').textContent = Math.round(level * 100) + '%';
+    $('dim-level').disabled = !secs; $('dim-level-row').classList.toggle('is-off', !secs);
+  }
+  $('dim-after').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setDim(+b.dataset.secs, FIELD.idleLevel, true); });
+  $('dim-level').addEventListener('input', e => { setDim(FIELD.idleAfter, e.target.value / 100, true); previewUntil = performance.now() + 1500; armHide(); });
+  {
+    const secs = store.get('dimAfter'), level = +store.get('dimLevel');
+    setDim(['0', '60', '300', '900'].includes(secs) ? +secs : FIELD.idleAfter, level >= .1 && level <= .9 ? level : FIELD.idleLevel, false);
+  }
 
   /* the name, for a moment, when a key changed something and the bars are away */
   const toast = $('toast');
@@ -904,6 +945,7 @@ html.chrome-on .chrome { opacity: 1; visibility: visible; transform: none; trans
     if (e.key === 'Escape' && panel.classList.contains('is-open')) {
       e.preventDefault(); setPanel(false); pickBtn.focus(); armHide(); return;
     }
+    if (e.target.id === 'dim-level' && /^(Arrow|Page|Home|End)/.test(e.key)) return;      /* the slider has its own use for these */
     switch (e.key) {
       case 'ArrowDown': case 'PageDown': case 'End':
         e.preventDefault(); showBars(); break;
