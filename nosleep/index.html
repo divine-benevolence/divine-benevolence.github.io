@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>No Sleep — Karamjot Singh</title>
-<meta name="description" content="Keep a screen or laptop awake behind one of eleven slow patterns, from drifting dots to a snowy evening, each in dark and light. Burn-in protection for OLED and LCD, works in any modern browser.">
+<meta name="description" content="Keep a screen or laptop awake behind one of twelve slow patterns, from drifting dots to a snowy evening, each in dark and light. Burn-in protection for OLED and LCD, works in any modern browser.">
 <meta name="theme-color" content="#0C0C0E">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -154,7 +154,7 @@ html:not(.chrome-on) body { cursor: none; }
 }
 .spot-in { background-image: radial-gradient(circle at center, var(--dot-hi) 2.1px, transparent 2.2px); }
 
-/* ═════════════════════════════ the other ten patterns ════════════════════
+/* ═════════════════════════════ the other eleven patterns ═════════════════
    One canvas over the dots (assets/nosleep/patterns.js draws into it). With
    Dots chosen it is transparent and nothing is drawn. */
 .scene {
@@ -523,7 +523,7 @@ html.chrome-on .chrome { opacity: 1; visibility: visible; transform: none; trans
   let shaded = false;
 
   /* ═══════════════════════════════════════════════════════════════════════
-     THE PATTERNS — Dots is the field above; the other ten are drawn by
+     THE PATTERNS — Dots is the field above; the other eleven are drawn by
      assets/nosleep/patterns.js into the canvas that lies over it. The dots
      stay underneath as the start, the way home and the fallback.
      ═══════════════════════════════════════════════════════════════════════ */

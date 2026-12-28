@@ -1,6 +1,6 @@
 /* ==========================================================================
    No Sleep: the patterns behind the picker.
-   Ten WebGL2 patterns; the eleventh, the drifting dots, is plain CSS in
+   Eleven WebGL2 patterns; the twelfth, the drifting dots, is plain CSS in
    nosleep/index.html and stays the default (and the fallback without WebGL2).
 
    What every pattern here does about burn-in, whatever it draws:
@@ -13,8 +13,9 @@
         real wear of a panel. See Ledger below.
      3. The colours keep turning, so red, green and blue subpixels take turns:
         through the whole wheel, or part of it where only some colours look
-        right (Snow, Aurora, Fireflies). Blue ages fastest, so it is held 10% lower.
-     4. Dark versions sit on true black, where an OLED pixel is off.
+        right (Snow, Aurora, Fireflies). Trio changes all its colours every five
+        seconds instead. Blue ages fastest, so it is held 10% lower.
+     4. Dark versions sit on true black, where an OLED pixel is off (Trio: on a tint close to it).
      5. Brightness swells slowly and drops when nobody has touched anything
         for a minute (u_dim, decided by the page).
      6. Every 40 minutes the scene fades out and returns with a new seed, so
@@ -30,6 +31,7 @@
     { id: 'dots',      name: 'Dots' },
     { id: 'snow',      name: 'Snow',      mp: 1.4 },
     { id: 'silk',      name: 'Silk',      mp: 1.0 },
+    { id: 'trio',      name: 'Trio',      mp: 1.8 },
     { id: 'shimmer',   name: 'Shimmer',   mp: 3.2 },
     { id: 'plume',     name: 'Plume',     mp: 0.9 },
     { id: 'aurora',    name: 'Aurora',    mp: 0.6 },
@@ -39,6 +41,25 @@
     { id: 'contours',  name: 'Contours',  mp: 2.4 },
     { id: 'lava',      name: 'Lava',      mp: 0.7 },
   ];
+
+  /* Trio's colours, three at a time: ground, main, light. The look and the colours are after the
+     "color inspiration" posts of Mac Louis (@ItsMaclouis on X), #167 to #177, and two sets from his
+     light studies. To add a set, add a line; keep their number prime, then any step through them
+     (see trio's picture) meets each one before a repeat. */
+  const TRIOS = [
+    '#13160F #756B24 #C1E0A6', '#100F16 #354D65 #8A98CA', '#1D2019 #478913 #97DD86', '#141B13 #A49494 #A2E897',
+    '#241426 #58236E #AAE493', '#1A191D #947F8C #B9AAA1', '#142A32 #947F8C #F0A4D4', '#2E2E2A #0065A4 #C67668',
+    '#001318 #1D4645 #B8D9E4', '#14140B #5F5142 #D5A257', '#1E1E1F #8A1A31 #AFAFB0',
+    '#15121C #5A45B4 #F5732E', '#0C1A1C #17A9AB #F09BAE',
+  ];
+  /* as OKLab, where the way from one colour to another stays clean instead of going through grey */
+  const oklab = hex => {
+    const [r, g, b] = [1, 3, 5].map(i => Math.pow(parseInt(hex.slice(i, i + 2), 16) / 255, 2.2));
+    const l = Math.cbrt(.4122214708 * r + .5363325363 * g + .0514459929 * b), m = Math.cbrt(.2119034982 * r + .6806995451 * g + .1073969566 * b), s = Math.cbrt(.0883024619 * r + .2817188376 * g + .6299787005 * b);
+    return [.2104542553 * l + .7936177850 * m - .0040720468 * s, 1.9779984951 * l - 2.4285922050 * m + .4505937099 * s, .0259040371 * l + .7827717662 * m - .8086757660 * s];
+  };
+  const TRIO_GLSL = `const int SETS = ${TRIOS.length}; const vec3 INKS[${TRIOS.length * 3}] = vec3[](${
+    TRIOS.flatMap(t => t.split(' ')).map(h => 'vec3(' + oklab(h).map(x => x.toFixed(4)).join() + ')').join()});`;
 
   /* ═════════════════════════════ shaders ═══════════════════════════════════
      Lengths are CSS pixels with y upward, so a pattern has the same size on
@@ -267,6 +288,58 @@ void main() {
     c = mix(c, day ? lch(.78, .12, H + 4.75) : lch(.52, .19, H + 4.75), spill * there * .75);
   }
   done(c);
+}` },
+
+    /* folds of soft light in three colours, held for some four seconds while they breathe, then the
+       next folds in the next three. A fold is one long curve: light on one side of it, sharp where
+       the eye should rest, out of focus everywhere else */
+    trio: { fs: TRIO_GLSL + `
+const float EACH = 5., MOVE = 1.5;                                                   // seconds per picture, the last MOVE of them on the way to the next
+vec3 lab(vec3 c) {
+  c = pow(c, vec3(2.2));
+  vec3 m = pow(vec3(dot(c, vec3(.4122214708, .5363325363, .0514459929)), dot(c, vec3(.2119034982, .6806995451, .1073969566)), dot(c, vec3(.0883024619, .2817188376, .6299787005))), vec3(1. / 3.));
+  return vec3(dot(m, vec3(.2104542553, .7936177850, -.0040720468)), dot(m, vec3(1.9779984951, -2.4285922050, .4505937099)), dot(m, vec3(.0259040371, .7827717662, -.8086757660)));
+}
+vec3 picture(int k, vec2 q) {
+  int s = int(u_seed), at = 3 * ((s + k * (1 + s % (SETS - 1))) % SETS); bool day = u_lit > .5;
+  float T = u_t * .16, z = float((k * 7 + s) % 61) * 3.7;                            // z: which picture this is
+  vec3 deep = INKS[at], main = INKS[at + 1], high = INKS[at + 2];
+  if (day) { deep = lab(u_paper); main = vec3(mix(main.x, .70, .55), main.yz * 1.25); high = vec3(mix(high.x, .76, .45), high.yz * 1.25); }
+  else deep.x *= mix(.45, 1., n01(q * .8 + z));                                      // the ground sinks to near black in places
+  vec2 w = q + .30 * vec2(gn(q * .9 + z + T * .4), gn(q * .9 + z + 9.1 - T * .3));
+  vec3 c = mix(deep, main, (day ? .40 : .55) * smoothstep(.02, .52, gn(w * 1.05 + z * 1.3 + 4.)));
+  float a0 = h11(z + 1.) * TAU, way = h11(z + 2.) < .5 ? -1. : 1.;
+  for (int i = 0; i < 3; i++) {
+    float fi = float(i); vec4 r = vec4(h22(vec2(z, fi + 3.)), h22(vec2(fi + 8., z)));
+    vec2 p = q - vec2((fi - 1.) * way * .52 + .34 * (r.x - .5), .52 * (r.y - .5));
+    p = rot(a0 + fi * way * (1.5 + .8 * r.z) + .10 * sin(T + fi * 2.)) * p;
+    p += .20 * vec2(gn(p * 1.3 + z + fi * 5. + T * .5), gn(p * 1.3 + z + fi * 5. + 31. - T * .4));
+    float bend = 2.6 + 1.6 * r.w, ph = r.z * TAU + T * .7, tall = .20 - .10 * r.w;
+    float d = (p.y + tall * sin(p.x * bend + ph)) / sqrt(1. + pow(tall * bend * cos(p.x * bend + ph), 2.));
+    float far = abs(p.x - .16 * sin(T * .8 + r.w * TAU)) / .62, blur = .002 + .30 * smoothstep(.22, 1.05, far) + .7 * fwidth(d);
+    float edge = smoothstep(-blur, blur, d), along = exp(-pow(far * .86, 4.));
+    float sheet = edge * exp(-pow(max(d, 0.) / (.26 + .20 * r.x), 1.7)) * along;
+    float mixing = smoothstep(-.34, .30, gn(p * 1.5 + z + 60. + fi * 7.) + (i == 1 ? .22 : -.10));
+    c = mix(c, deep, (1. - edge) * exp(min(d, 0.) / .16) * along * .85);             // the far side of the curve falls into shade
+    c = mix(c, mix(main, high, mixing), sheet);
+  }
+  return c;
+}
+vec3 show(vec3 c) { return lch(c.x, length(c.yz), atan(c.z, c.y + 1e-5)); }
+void main() {
+  vec2 q = (here() + u_orb - .5 * VIEW) / min(VIEW.x, VIEW.y);
+  int k = int(u_t / EACH); float x = clamp((u_t - float(k) * EACH - EACH + MOVE) / MOVE, 0., 1.);
+  float go = x * x * (3. - 2. * x), zoom = u_calm > .5 ? 0. : .16, a = h11(float(k) + u_seed) * TAU;
+  vec3 c = picture(k, q * (1. - zoom * go));
+  if (x > 0.) {                                                                      // the next one pours in along a wide, uneven front
+    float n = clamp(.5 + .30 * dot(q, vec2(cos(a), sin(a))) + .45 * gn(q * 1.3 + a), 0., 1.), S = .38;
+    c = mix(c, picture(k + 1, q * (1. + zoom * (1. - go))), u_calm > .5 ? go : smoothstep(n - S, n + S, mix(-S, 1. + S, go)));
+  }
+  if (u_lit > .5) {                                                                  // on paper the colour is stippled, as a risograph prints it: still while a picture is held
+    float speck = mix(h21(gl_FragCoord.xy + 17.3 * float(k % 64)), h21(gl_FragCoord.xy + 17.3 * float((k + 1) % 64)), go) - .5;
+    c = mix(c, lab(u_paper), speck * min(.42, 2.4 * distance(c, lab(u_paper))));
+  }
+  done(show(c) + (u_lit > .5 ? 0. : (h21(gl_FragCoord.xy + 17.3 * u_frame) - .5) * .02));   // in the dark, a breath of film grain
 }` },
 
     /* a field of fine ribbons combed by a slow current, in the spirit of the Mac's Drift */

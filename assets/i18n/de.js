@@ -287,8 +287,8 @@ I18N.add('de', {
 "First words in nine languages, for the day you land and cannot read a thing": "Erste Worte in neun Sprachen, für den Tag, an dem du landest und nichts lesen kannst",
 "Ni Hao, first words for your trip": "Ni Hao, erste Worte für deine Reise",
 "Mandarin, Cantonese, Korean, Japanese, Vietnamese, Spanish, Dutch, German and Punjabi from zero: the writing, the sounds, the phrases and a test, all without internet.": "Mandarin, Kantonesisch, Koreanisch, Japanisch, Vietnamesisch, Spanisch, Niederländisch, Deutsch und Punjabi von null an: die Schrift, die Laute, die Sätze und ein Test, alles ohne Internet.",
-"Eleven ways to stay awake": "Elf Arten, wach zu bleiben",
-"The app that keeps your screen on now has eleven patterns, from a snowy evening to folds of coloured silk, each in dark and light. All of them keep moving and even out their light, to spare the screen from burn-in.": "Die App, die deinen Bildschirm wach hält, hat jetzt elf Muster, von einem verschneiten Abend bis zu Falten aus farbiger Seide, jedes in Dunkel und Hell. Alle bleiben in Bewegung und verteilen ihr Licht gleichmäßig, um den Bildschirm vor dem Einbrennen zu schützen.",
+"Twelve ways to stay awake": "Zwölf Arten, wach zu bleiben",
+"The app that keeps your screen on now has twelve patterns, from a snowy evening to shapes that change their three colours every few seconds, each in dark and light. All of them keep moving and even out their light, to spare the screen from burn-in.": "Die App, die deinen Bildschirm wach hält, hat jetzt zwölf Muster, von einem verschneiten Abend bis zu Formen, die alle paar Sekunden ihre drei Farben wechseln, jedes in Dunkel und Hell. Alle bleiben in Bewegung und verteilen ihr Licht gleichmäßig, um den Bildschirm vor dem Einbrennen zu schützen.",
 /* guides: names */
 "Model Optimization": "Modell\u00adoptimierung",
 "Quantization": "Quantisierung",
