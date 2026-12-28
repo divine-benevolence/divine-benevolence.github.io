@@ -281,8 +281,6 @@ html.chrome-on .chrome { opacity: 1; visibility: visible; transform: none; trans
 .tip p { color: var(--text-2); }
 .tip p + p { margin-top: 6px; }
 .tip p:first-child { color: var(--text); }
-.tip a { color: var(--text); text-underline-offset: 3px; touch-action: manipulation; }
-.tip::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 14px; }      /* so that the pointer can cross the gap to the link */
 .tip kbd {
   font-family: var(--font-mono); font-size: 11.5px; padding: 0 5px; border-radius: 4px;
   border: 1px solid var(--rule); color: var(--text);
@@ -326,6 +324,14 @@ html.chrome-on .chrome { opacity: 1; visibility: visible; transform: none; trans
 .tile[data-id="dots"] .tile-pic { background: radial-gradient(circle at center, var(--dot-hi) 1.1px, transparent 1.2px) 0 0 / 12px 12px var(--bg); }
 .tile span:last-child { padding-left: 2px; }
 .tile:hover { color: var(--text); }
+/* who inspired a pattern: a link beside its name, over the tile and not inside it (it is a button) */
+.tile-wrap { position: relative; min-width: 0; container-type: inline-size; }
+.tile-by { position: absolute; right: 2px; bottom: 0; font: 500 11.5px/17.5px var(--font-sans); color: var(--text-2); text-decoration: none; white-space: nowrap; touch-action: manipulation; }
+.tile-by i { font-style: normal; }
+.tile-by::before { content: ""; position: absolute; inset: -4px -2px -8px; }                      /* easier to hit with a finger */
+.tile-by:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+@container (max-width: 172px) { .tile-by { font-size: 11px; } .tile-by i { display: none; } }        /* less room: no arrow; still less: only the name, and the arrow */
+@container (max-width: 152px) { .tile-by span { display: none; } .tile-by i { display: inline; } }
 .tile:hover .tile-pic { box-shadow: 0 0 0 1px var(--text-2); }
 .tile[aria-checked="true"] { color: var(--text); }
 .tile[aria-checked="true"] .tile-pic { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent); }
@@ -452,13 +458,12 @@ html.chrome-on .chrome { opacity: 1; visibility: visible; transform: none; trans
       </span>
       <span class="info-wrap" id="info-wrap">
         <button class="info" id="info" type="button" aria-label="About No Sleep" aria-expanded="false" aria-describedby="tip">i</button>
-        <span class="tip" id="tip" role="note">
+        <span class="tip" id="tip" role="tooltip">
           <p>Keeps this screen awake while the page is open.</p>
           <p>Scroll or press <kbd>↓</kbd> for the menu, <kbd>↑</kbd> to hide it.</p>
           <p><kbd>←</kbd> <kbd>→</kbd> change the pattern, <kbd>P</kbd> shows all of them, <kbd>D</kbd> swaps dark and light.</p>
           <p><span id="tip-full"><kbd>F</kbd> full screen · </span><kbd>Esc</kbd> home</p>
           <p>Every pattern keeps moving and evens out its light, to spare OLED and LCD screens from burn-in.</p>
-          <p>Trio is inspired by <a href="https://x.com/ItsMaclouis" target="_blank" rel="noopener">Mac Louis ↗</a></p>
         </span>
       </span>
     </div>
@@ -613,7 +618,12 @@ html.chrome-on .chrome { opacity: 1; visibility: visible; transform: none; trans
     b.innerHTML = '<span class="tile-pic" aria-hidden="true">' + (p.id === 'dots' ? '' : '<canvas width="288" height="180"></canvas>') + '</span><span></span>';
     b.lastChild.textContent = p.name;
     b.addEventListener('click', () => choose(p.id));
-    tiles.appendChild(b);
+    if (!p.by) { tiles.appendChild(b); return; }
+    const wrap = document.createElement('div'), a = document.createElement('a');
+    wrap.className = 'tile-wrap'; a.className = 'tile-by';
+    a.href = p.by.url; a.target = '_blank'; a.rel = 'noopener'; a.innerHTML = '<span>inspired by </span>' + p.by.name + '<i aria-hidden="true"> ↗</i>';
+    a.setAttribute('aria-label', p.name + ' is inspired by ' + p.by.name);
+    wrap.append(b, a); tiles.appendChild(wrap);
   });
   const pics = [...tiles.querySelectorAll('canvas')].map(c => ({ id: c.closest('.tile').dataset.id, ctx: c.getContext('2d'), c }));
   let turn = 0, clock = 0;
@@ -933,7 +943,7 @@ html.chrome-on .chrome { opacity: 1; visibility: visible; transform: none; trans
 
     /* in the picker the arrows walk the tiles, as in any group of radio buttons */
     const group = e.target.closest && e.target.closest('[role="radiogroup"]');
-    if (group && /^Arrow/.test(e.key)) {
+    if (group && onControl && onControl.matches('button') && /^Arrow/.test(e.key)) {
       e.preventDefault(); e.stopPropagation();
       const all = [...group.querySelectorAll('button:not(:disabled)')], at = all.indexOf(e.target.closest('button'));
       const cols = group === tiles ? getComputedStyle(tiles).gridTemplateColumns.split(' ').length : 1;

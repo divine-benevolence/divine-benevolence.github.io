@@ -31,7 +31,7 @@
     { id: 'dots',      name: 'Dots' },
     { id: 'snow',      name: 'Snow',      mp: 1.4 },
     { id: 'silk',      name: 'Silk',      mp: 1.0 },
-    { id: 'trio',      name: 'Trio',      mp: 3.2 },
+    { id: 'trio',      name: 'Trio',      mp: 3.2, by: { name: 'Mac Louis', url: 'https://x.com/ItsMaclouis' } },
     { id: 'shimmer',   name: 'Shimmer',   mp: 3.2 },
     { id: 'plume',     name: 'Plume',     mp: 0.9 },
     { id: 'aurora',    name: 'Aurora',    mp: 0.6 },
