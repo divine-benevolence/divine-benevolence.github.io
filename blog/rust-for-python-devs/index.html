@@ -333,7 +333,7 @@ td code { background:none; padding:0; font-size:13.5px; }
       </div>
       <div class="roll"><div id="roll"></div><div id="roll-dots" role="group" aria-label="The twelve programs"></div></div>
     </div>
-    <nav class="nav" aria-label="On this page"><a href="#why">Why Rust</a><a href="#cargo">Cargo</a><a href="#read">The syntax</a><a href="#whose">Twelve programs</a><a href="#first">Write your first program</a><a href="#yours">Call it from Python</a><a href="#week">Your first week</a></nav>
+    <nav class="nav" aria-label="On this page"><a href="#why">Why Rust</a><a href="#cargo">Cargo</a><a href="#read">The syntax</a><a href="#whose">Twelve programs</a><a href="#first">Write your first program</a><a href="#yours">Call it from Python</a><a href="#week">Your first week</a><a href="#part-2">Part 2</a></nav>
   </header>
 
   <noscript><div class="row" style="margin-top:32px"><div class="note prose"><p>The programs on this page are shown with JavaScript. You can read them, in both languages, <a href="https://github.com/divine-benevolence/divine-benevolence.github.io/tree/main/blog/rust-for-python-devs/programs">in the repository</a>.</p></div></div></noscript>
@@ -800,6 +800,17 @@ python -c "import editdist; print(editdist.distance('kitten', 'sitting'))"   # 3
       </ul>
       <p>To go on from here, <a href="https://doc.rust-lang.org/book/" target="_blank" rel="noopener">The Rust Programming Language</a> is free and good. <a href="https://rustlings.rust-lang.org" target="_blank" rel="noopener">Rustlings</a> is this page’s game at full length: small programs that do not build, for you to mend.</p>
       <p>And whether or not you ever write any, go and look for the line in your own code that says <code>best = weights</code>.</p>
+    </div>
+  </section>
+
+  <section class="part row" id="part-2">
+    <div class="prose"><h2>Coming in part 2</h2>
+      <p>Three things were left out, because each needs more room than was left here.</p>
+      <ul class="lead-list">
+        <li><b>Generics.</b> One function that works for many types, checked for each of them before the program runs. You have used one already: <code>Vec</code> holds any type, and <code>Vec&lt;i32&gt;</code> says which. In Python, the nearest thing is <code>list[T]</code> and <code>TypeVar</code>.</li>
+        <li><b>Traits of your own.</b> The word counter signed up to <code>Display</code>, which somebody else wrote. Part 2 writes one from nothing and uses it where Python would use a base class or a <code>Protocol</code>.</li>
+        <li><b>Async.</b> The words <code>async</code> and <code>await</code> are the same as in Python. Much of what is behind them is not: Rust has no event loop built in, so you choose one, and the borrow checker has opinions about what may be held across an <code>await</code>.</li>
+      </ul>
     </div>
   </section>
 
