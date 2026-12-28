@@ -48,7 +48,7 @@ I18N.add('ja', {
 "About": "プロフィール",
 "I’m an AI Research Scientist on Renesas Electronics’ HPC AI R&D team in Singapore, where I build the model training, quantization and tuning frameworks behind automotive AI — CNNs, ViTs and LLMs alike.": "シンガポールにあるルネサス エレクトロニクスの HPC AI 研究開発チームで、AI リサーチサイエンティストをしています。車載 AI を支えるモデルの学習、量子化、チューニングのフレームワークを、CNN、ViT、LLM のいずれについても開発しています。",
 "Before that I spent four years as a Senior ML Engineer at OmniVision Technologies, shipping computer vision to the edge. I did my MTech in Intelligent Systems at NUS.": "その前は OmniVision Technologies で 4 年間シニア ML エンジニアを務め、コンピュータービジョンをエッジ機器の製品に載せてきました。シンガポール国立大学（NUS）でインテリジェントシステムの技術修士号（MTech）を取得しています。",
-"The guides and apps here are open, with their source on GitHub.": "ここにあるガイドとアプリはオープンで、ソースは GitHub にあります。",
+"The guides and apps here are open source, on GitHub.": "ここにあるガイドとアプリはオープンソースで、GitHub にあります。",
 "I also helped fix a small bug in NNCF.": "NNCF の小さなバグの修正も手伝いました。",
 "GitHub: divine-benevolence (previously karam-nus)": "GitHub: divine-benevolence（旧 karam-nus）",
 "Evolution": "サイトの歩み",

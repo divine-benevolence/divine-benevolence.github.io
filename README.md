@@ -81,3 +81,5 @@ Then open [localhost:8000](http://localhost:8000). There is nothing to install.
 **Add a guide:** follow [the promotion workflow](resources/WORKFLOW-promote-wip-to-live.md).
 
 **Found a mistake?** [Open an issue](https://github.com/divine-benevolence/divine-benevolence.github.io/issues/new) with a link to the page.
+
+**Licence:** [MIT](LICENSE) for what I made. Third-party parts, such as KaTeX, the flags, and the fonts and stroke data in Ni Hao, keep their own licences, which sit next to them or are named on the page that uses them.
