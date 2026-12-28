@@ -11,8 +11,8 @@ const cls = k => k === 'no' ? 'no_' : k;
 
 /* ── colour the code ── */
 const RULES = {
-  py: /(#.*)|("(?:[^"\\]|\\.)*")|\b(\d[\d_.]*)\b|\b(def|return|for|in|if|else|or|lambda|import|from|match|case|global|None)\b/g,
-  rs: /(\/\/.*)|("(?:[^"\\]|\\.)*"|'\?')|\b(\d[\d_]*(?:\.\d+)?(?:u8)?)\b|\b(fn|let|mut|for|in|if|else|match|enum|use|move|dyn|as)\b/g,
+  py: /(#.*)|("(?:[^"\\]|\\.)*")|\b(\d[\d_.]*)\b|\b(def|return|for|in|if|else|or|lambda|import|from|match|case|global|None|class|with|as|assert|not|continue|self)\b/g,
+  rs: /(\/\/.*)|("(?:[^"\\]|\\.)*"|'\?')|\b(\d[\d_]*(?:\.\d+)?(?:u8)?)\b|\b(fn|let|mut|for|in|if|else|match|enum|use|move|dyn|as|pub|mod|struct|impl|continue|self|Self)\b/g,
 };
 const paint = (s, lang) => {
   let out = '', at = 0;
@@ -168,5 +168,6 @@ $('#show').addEventListener('click', () => { cases.forEach(c => c.reveal(true));
   $$('#race .opt').forEach(b => b.addEventListener('click', () => { size = +b.dataset.n; $$('#race .opt').forEach(o => o.setAttribute('aria-pressed', String(o === b))); start(); }));
   const eye = new IntersectionObserver(e => { if (e[0].isIntersecting) { eye.disconnect(); start(); } }, { threshold: .4 }); eye.observe($('#race'));
 })();
+FIRST.start({ $, $$, esc, paint });
 $$('pre.list[data-lang]').forEach(p => { p.innerHTML = paint(p.textContent, p.dataset.lang); });
 })();

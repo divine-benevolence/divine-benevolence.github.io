@@ -437,6 +437,34 @@ T.brightness = {
   tools: c => [{ range: 'a', name: 'First pixel' }, { range: 'b', name: 'Second pixel' }, ['Replay', s => T.brightness.run(s, c)]],
 };
 
+/* 14 ── words lent from a text, and words of your own (in "Write your first program") */
+T.words = {
+  hint: 'Type a sentence, and follow the words into the count.',
+  ready: () => ({ text: 'The cat saw the dog. The dog ran!', i: -1, ph: 0 }),
+  strip: w => w.replace(/^[!-/:-@[-`{-~]+|[!-/:-@[-`{-~]+$/g, '').toLowerCase(),
+  draw(s, rust) {
+    const nodes = [], links = []; let x = 14, y = 26, rows = 1; const words = s.text.split(/\s+/).filter(Boolean), short = w => w.length > 9 ? w.slice(0, 8) + '…' : w || '""';
+    const at = words.map(w => { const wd = w.length * 8.2 + 8; if (x + wd > 366) { x = 14; y += 30; rows++; } const p = { x: x + wd / 2, y, wd }; x += wd + 5; return p; });
+    nodes.push(box('text', 190, 11 + rows * 15, 372, rows * 30 + 6)); words.forEach((w, i) => nodes.push(cell('w' + i, at[i].x, at[i].y, w, { w: at[i].wd, h: 24, c: i === s.i ? 'solid' : i < s.i ? 'gone' : '' })));
+    const mid = rows * 30 + 46, top = mid + 46, seen = new Map(), upto = s.ph === 2 ? s.i : s.i - 1;
+    for (let i = 0; i <= upto; i++) { const w = this.strip(words[i]); seen.set(w, (seen.get(w) || 0) + 1); }
+    let e = 0; const cur = s.i >= 0 && s.i < words.length ? this.strip(words[s.i]) : null, isNew = cur != null && s.ph === 2 && seen.get(cur) === 1;
+    for (const [w, n] of seen) { const c = e % 3, r = Math.floor(e / 3), X = 48 + c * 124, Y = top + r * 36, hit = s.ph === 2 && w === cur; if (e < 9) nodes.push(cell('k' + w, X, Y, short(w), { w: 82, h: 28, c: hit ? 'good' : w ? '' : 'hot', from: { x: 214, y: mid } }), num('n' + w, X + 58, Y, n, { w: 28, h: 28, c: hit ? 'good' : '' })); e++; }
+    if (cur != null && s.i >= 0) {
+      nodes.push(tag('word', 8, mid, 'word'));
+      if (rust && s.ph === 0) links.push({ a: 'word', b: 'w' + s.i, c: 'loan' });
+      if (!rust || s.ph === 1) { if (s.ph < 2) { nodes.push(cell('own', 214, mid, short(s.ph === 0 ? words[s.i] : cur), { w: 96, h: 30, c: 'copy', from: { x: at[s.i].x, y: at[s.i].y } })); links.push(own('word', 'own')); } }
+    }
+    return { nodes, links, H: top + 96, isNew, cur, n: words.length };
+  },
+  py(s) { const d = this.draw(s, false); return { ...d, cap: s.i < 0 ? 'split makes a new str for every word before the loop begins.' : s.i >= d.n ? 'Done.' : s.ph === 0 ? 'word is a str of its own.' : s.ph === 1 ? 'lower makes another one.' : d.isNew ? 'A new word, so the dict keeps it.' : `The dict knows “${d.cur}”. Its count goes up.` }; },
+  rs(s) { const d = this.draw(s, true); return { ...d, cap: s.i < 0 ? 'split_whitespace makes nothing yet. It hands out loans one at a time.' : s.i >= d.n ? 'Done. The map owns every key in it, and the text is as it was.' : s.ph === 0 ? 'word is a &str: a loan of these letters (dotted). Nothing is copied.' : s.ph === 1 ? 'to_lowercase needs letters of its own, so it makes a String, which owns them.' : d.isNew ? 'A new word. The String moves into the map, which owns it now.' : `The map knows “${d.cur}”. Its count goes up and this String is freed.` }; },
+  async run(s, c) { const n = s.text.split(/\s+/).filter(Boolean).length; for (s.i = 0; s.i < n; s.i++) for (s.ph = 0; s.ph < 3; s.ph++) { const t = s.i < 2 ? 1500 : 420; c.go(s.i < 2 ? 500 : 260); await c.wait(t); } c.go(); },
+  async demo(s, c) { await c.wait(1500); await this.run(s, c); },
+  tools: c => [{ text: 'The cat saw the dog. The dog ran!', name: 'Text', max: 44, clean: t => t, set: (s, t) => { s.text = t; s.i = -1; s.ph = 0; c.go(150); } },
+    ['Next step', s => { const n = s.text.split(/\s+/).filter(Boolean).length; if (s.i >= n) { s.i = -1; s.ph = 0; } else if (s.i < 0) { s.i = 0; s.ph = 0; } else if (++s.ph > 2) { s.ph = 0; s.i++; } c.go(); }], ['Run it all', s => T.words.run(s, c)]],
+};
+
 /* ── put a figure on the page ── */
 const STOP = {};
 function mount(root, id, api) {
@@ -471,5 +499,5 @@ function mount(root, id, api) {
   const eye = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting) && !played) { played = true; eye.disconnect(); c.replay(); } }, { threshold: .35 });
   return { show() { c.go(0); eye.observe(root); }, changed() { if (played) c.replay(); else c.go(0); } };
 }
-return { mount, ids: Object.keys(T) };
+return { mount, ids: Object.keys(T).filter(id => id !== 'words') };
 })();

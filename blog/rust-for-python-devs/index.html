@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Python Said Yes: Rust for Python Developers — Karamjot Singh</title>
-<meta name="description" content="Rust for Python developers in twelve small programs. Python runs them all without an error and gets every one wrong; Rust refuses to build them. Guess the output, edit the Rust, and read what the real compiler said.">
+<meta name="description" content="Rust for Python developers, from the beginning: why use it, how Cargo works, twelve small programs that Python gets wrong and Rust refuses to build, and a first program of your own, step by step from cargo new to a finished tool.">
 <meta name="author" content="Karamjot Singh">
 <link rel="canonical" href="https://divine-benevolence.github.io/blog/rust-for-python-devs/">
 <meta property="og:type" content="article">
@@ -135,6 +135,7 @@ pre, .src, .list, .opt, .out, .says, .doc-head, code { font-variant-ligatures:no
 .how ol li::before { content:counter(h); position:absolute; left:0; top:-.13em; font:900 27px/1.2 var(--font-form); color:var(--rust); }
 
 h2 { font-family:var(--font-form); font-weight:900; font-size:clamp(46px, 6.4vw, 78px); line-height:.92; letter-spacing:-.005em; scroll-margin-top:84px; }
+.part, .case { scroll-margin-top:76px; }
 .part { margin-top:104px; padding-top:20px; border-top:1.5px solid var(--text); }
 .part h2 { margin-bottom:22px; color:var(--rust); }
 .part .lead { font-size:19px; line-height:1.6; }
@@ -168,6 +169,7 @@ h3 { font-family:var(--font-form); font-weight:700; font-size:clamp(31px, 3.6vw,
 .q { font-weight:600; font-size:15px; line-height:1.4; margin-bottom:10px; }
 .opts { display:flex; flex-wrap:wrap; gap:8px; }
 .opt { font:500 13px/1.35 var(--font-mono); font-variant-ligatures:none; color:var(--text); background:var(--paper); border:1.5px solid var(--ln); border-radius:4px; padding:8px 11px; cursor:pointer; text-align:left; }
+.opt.big { font-family:var(--font-sans); font-weight:600; font-size:15px; border:1.5px solid var(--text-2); }
 .opt:hover { border-color:var(--ink); background:var(--tint); }
 .out { font:500 13.5px/1.55 var(--font-mono); white-space:pre-wrap; overflow-wrap:anywhere; }
 .lab { font-size:13.5px; line-height:1.45; color:var(--text-2); margin-bottom:5px; }
@@ -227,6 +229,24 @@ html[data-theme="dark"] .sq { color:#101315; }
 .race b { display:block; margin-bottom:6px; } .race-two div:first-child b { color:var(--blue); } .race-two div + div b { color:var(--rust); } .race-two span { display:block; margin-top:7px; font-size:15px; font-variant-numeric:tabular-nums; }
 .race p { margin:14px 0 0 !important; font-size:14px; line-height:1.5; color:var(--text-2); text-align:left !important; }
 
+/* ── Cargo, and the first program ── */
+.nav { margin:44px 0 0; display:flex; flex-wrap:wrap; gap:4px 26px; padding:14px 0; border-top:1.5px solid var(--text); border-bottom:1px solid var(--rule); font-weight:600; font-size:15.5px; } .nav a { color:var(--text); text-decoration:none; } .nav a:hover { text-decoration:underline; text-decoration-color:var(--rust); text-decoration-thickness:2px; text-underline-offset:4px; }
+.lead-list { list-style:none; margin:0 0 20px !important; } .lead-list li { padding:12px 0; margin:0 !important; border-top:1px solid var(--rule); } .lead-list li:last-child { border-bottom:1px solid var(--rule); }
+.term { font:400 12.5px/1.6 var(--font-mono); white-space:pre; overflow:auto; font-variant-ligatures:none; font-feature-settings:"calt" 0, "liga" 0; } .term b { font-weight:700; color:var(--rust); } .py .term b { color:var(--blue); } .term i { color:var(--text-2); }
+.caret { display:inline-block; width:.55em; height:1.1em; vertical-align:-.18em; margin-left:2px; background:currentColor; }
+#cargo-desk { display:grid; grid-template-columns:minmax(0, 300px) minmax(0, 1fr) minmax(0, 300px); margin:22px 0 16px; background:var(--paper); border:1px solid var(--rule); border-top:3px solid var(--rust); border-radius:5px; }
+.cg-cmds { list-style:none; border-right:1px solid var(--rule); } .cg-cmds li + li { border-top:1px solid var(--rule); } .cg-cmds button { display:block; width:100%; text-align:left; border:0; background:none; color:var(--text); font:400 13.5px/1.4 var(--font-sans); padding:10px 14px; cursor:pointer; } .cg-cmds code { display:block; font-size:13.5px; font-weight:700; background:none; padding:0; } .cg-cmds span { color:var(--text-2); }
+.cg-cmds button:hover { background:var(--rust-bg); } .cg-cmds button[aria-pressed="true"] { background:var(--rust-bg); box-shadow:inset 4px 0 0 var(--rust); }
+.cg-main { display:flex; flex-direction:column; min-width:0; padding:14px 16px; } .cg-note { font-size:15px; line-height:1.45; min-height:2.9em; margin-bottom:12px; } .cg-main .term { flex:1; min-height:230px; padding:12px 14px; background:var(--bg); border-radius:4px; white-space:pre-wrap; overflow-wrap:anywhere; }
+.cg-files { border-left:1px solid var(--rule); padding:14px 14px; min-width:0; min-height:520px; } .cg-files p { font:700 13.5px var(--font-mono); margin-bottom:8px; } .cg-files ul { list-style:none; } .cg-files li { margin-bottom:4px; border-radius:4px; } .cg-files li button, .cg-files li div { display:block; width:100%; text-align:left; border:0; background:none; color:var(--text); font:400 13px/1.35 var(--font-sans); padding:5px 8px; border-radius:4px; } .cg-files li button { cursor:pointer; } .cg-files li button:hover, .cg-files li button[aria-pressed="true"] { background:color-mix(in srgb, var(--text) 8%, transparent); } .cg-files li code { background:none; padding:0; font-size:13px; } .cg-files li button code { text-decoration:underline; text-decoration-color:var(--rust); text-underline-offset:3px; } .cg-files li span { display:block; color:var(--text-2); }
+.cg-files .new, .cg-files .changed { animation:fresh 1.6s var(--ease) both; box-shadow:inset 3px 0 0 var(--green); } @keyframes fresh { from { background:color-mix(in srgb, var(--green) 40%, transparent); } }
+.cg-view { margin-top:10px; padding:10px 12px; background:var(--bg); border-radius:4px; font:400 12px/1.55 var(--font-mono); overflow:auto; max-height:210px; }
+.work { grid-template-columns:minmax(0, .82fr) minmax(0, 1.18fr); } .work .src { font-size:13px; }
+.tabs { justify-content:flex-start; padding:0 6px; gap:0; } .tabs button { font:500 13px var(--font-mono); color:var(--ink); background:none; border:0; border-bottom:3px solid transparent; padding:9px 10px 6px; cursor:pointer; } .tabs button[aria-pressed="true"] { border-bottom-color:var(--ink); font-weight:700; } .tabs button:only-child { cursor:default; border-bottom-color:transparent; font-weight:500; }
+.src .ln { display:block; margin:0 -16px 0 -14px; padding:0 16px 0 14px; min-width:max-content; } .src .ln.add { background:color-mix(in srgb, var(--green) 13%, transparent); box-shadow:inset 3px 0 0 var(--green); }
+.cmds { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; } .cmds .opt { font-size:12.5px; padding:6px 9px; } .cmds .opt[aria-pressed="true"] { background:var(--ink); color:var(--paper); border-color:var(--ink); } .cmds .opt:only-child { display:none; } .work .doc-foot { min-height:120px; } .work .term { max-height:330px; }
+.stepno { grid-column:1; grid-row:1 / span 2; font:900 24px/1.2 var(--font-form); color:var(--text-2); padding-top:8px; }
+
 /* tables and plain listings */
 .tbl { overflow-x:auto; margin:20px 0 22px; }
 table { width:100%; border-collapse:collapse; font-size:15.5px; line-height:1.45; }
@@ -249,7 +269,7 @@ td code { background:none; padding:0; font-size:13.5px; }
 @media (max-width:1000px) { .row { grid-template-columns:104px minmax(0, 1fr); } .no svg { height:48px; } }
 @media (max-width:820px) {
   .hero-in { grid-template-columns:minmax(0, 1fr); } .roll { max-width:none; justify-self:stretch; }
-  .desk, .toy { grid-template-columns:minmax(0, 1fr); } .toy figcaption { min-height:3em; }
+  .desk, .toy, #cargo-desk { grid-template-columns:minmax(0, 1fr); } .cg-cmds { border-right:0; border-bottom:1px solid var(--rule); display:flex; overflow-x:auto; } .cg-cmds li + li { border-top:0; border-left:1px solid var(--rule); } .cg-cmds li { flex:none; } .cg-files { border-left:0; border-top:1px solid var(--rule); min-height:420px; } .stepno { grid-column:1; grid-row:auto; padding:0; } .toy figcaption { min-height:3em; }
   .row { grid-template-columns:minmax(0, 1fr); } .row > *, .no { grid-column:1; grid-row:auto; } .no { margin-bottom:14px; }
   .part { margin-top:76px; }
 }
@@ -307,15 +327,69 @@ td code { background:none; padding:0; font-size:13.5px; }
   <header class="hero">
     <div class="hero-in">
       <div>
-        <p class="kicker"><a href="../../#blogs">Blogs</a> · Rust for Python developers · <time datetime="2026-12-28">28 Dec 2026</time> · 20 min read</p>
+        <p class="kicker"><a href="../../#blogs">Blogs</a> · Rust for Python developers · <time datetime="2026-12-28">28 Dec 2026</time> · 30 min read</p>
         <h1><span>Python</span><span>said yes</span></h1>
-        <p class="dek">Here are twelve small programs. Python runs all of them without an error, and all of them are wrong. Rust refuses to build them. By the time you see why, you will know the part of Rust that people find hard.</p>
+        <p class="dek">Rust from the beginning, for people who think in Python: why you might want it, how its tools work, and a first program of your own. In between are twelve small programs that Python runs without an error and gets wrong. Rust refuses to build them, and seeing why is how you learn the part that people find hard.</p>
       </div>
       <div class="roll"><div id="roll"></div><div id="roll-dots" role="group" aria-label="The twelve programs"></div></div>
     </div>
+    <nav class="nav" aria-label="On this page"><a href="#why">Why Rust</a><a href="#cargo">Cargo</a><a href="#read">The syntax</a><a href="#whose">Twelve programs</a><a href="#first">Write your first program</a><a href="#yours">Call it from Python</a><a href="#week">Your first week</a></nav>
   </header>
 
   <noscript><div class="row" style="margin-top:32px"><div class="note prose"><p>The programs on this page are shown with JavaScript. You can read them, in both languages, <a href="https://github.com/divine-benevolence/divine-benevolence.github.io/tree/main/blog/rust-for-python-devs/programs">in the repository</a>.</p></div></div></noscript>
+
+  <section class="part row" id="why">
+    <div class="prose"><h2>Why Rust</h2>
+      <p class="lead">You may have been running it for years. Polars, Hugging Face’s tokenizers, the core of Pydantic, Ruff and uv are all written in Rust. You call them from Python and never notice. This page is about what is underneath, and why it was worth the trouble.</p>
+      <ul class="lead-list">
+        <li><b>It finds mistakes before the program runs.</b> A type checker does some of this for Python. Rust’s compiler goes further, and also keeps track of who is using which value and for how long. Of the 68 versions of the twelve programs below and the one after them, it turned down 45.</li>
+        <li><b>It is fast, and you do not have to be clever.</b> Your code becomes machine code, with no interpreter underneath. How much you gain depends on how much of your Python was C all along: on this page, one program becomes 4 times faster and another 98 times.</li>
+        <li><b>Threads are safe to use.</b> There is no interpreter lock, and a program in which two threads could spoil each other’s data does not build. (An <code>unsafe</code> keyword lets experts go round the rules. You will not need it for a long time.)</li>
+        <li><b>You can hand it to people.</b> A finished program is one file. Whoever gets it needs no Python, no virtual environment and no instructions.</li>
+      </ul>
+      <p>The price is paid at the start. You write more slowly, the compiler takes its time, and it argues. So stay with Python for notebooks, for glue, for training models, and for anything that spends its time waiting for a GPU or a database, since Rust will wait just as long. Go to Rust for a hot loop over things NumPy cannot hold, for work that needs many threads, and for tools that other people will install.</p>
+    </div>
+  </section>
+
+  <section class="part" id="cargo">
+    <div class="row"><div class="prose"><h2>Cargo, the one tool you need</h2>
+      <p>One command installs Rust on a Mac or on Linux. For Windows there is an installer at <a href="https://rustup.rs" target="_blank" rel="noopener">rustup.rs</a>.</p>
+      <pre class="list">curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh</pre>
+      <p>You get <code>rustc</code>, the compiler, which you will hardly ever call yourself, and <code>cargo</code>, which you will call all day. Cargo does the work of uv, pip, pytest and Ruff. In your editor, install rust-analyzer; it is to Rust what Pylance is to Python.</p>
+      <p>Here is a project from its first minute to the finished file. Go down the list of commands, and press a file to look inside.</p>
+    </div></div>
+    <div id="cargo-desk"></div>
+    <div class="row"><div class="prose">
+      <p><button type="button" class="opt big" id="cargo-next">Next command</button></p>
+      <p>Three things that a Python developer should know about this:</p>
+      <ul>
+        <li><b>There is no virtual environment.</b> Every project lists its packages in <code>Cargo.toml</code> and builds with its own, so there is nothing to activate and nothing to mix up. A package is called a <em>crate</em>, and <a href="https://crates.io" target="_blank" rel="noopener">crates.io</a> is the PyPI.</li>
+        <li><b>There are two kinds of build.</b> <code>cargo run</code> makes a debug build: quick to make, slow to run, with extra checks. Add <code>--release</code> before you measure anything. Many first impressions of Rust as slow are debug builds.</li>
+        <li><b>You can delete <code>target/</code> whenever you like.</b> It is only what has been built, and it grows large.</li>
+      </ul>
+    </div></div>
+  </section>
+
+
+  <section class="part row" id="read">
+    <div class="prose"><h2>Enough syntax to read on</h2>
+      <div class="tbl"><table class="crib">
+        <thead><tr><th>Python</th><th>Rust</th><th>What to know</th></tr></thead>
+        <tbody>
+          <tr><td><code>x = 5</code></td><td><code>let x = 5;</code></td><td>Fixed, unless you say otherwise</td></tr>
+          <tr><td><code>x = 5</code></td><td><code>let mut x = 5;</code></td><td>May change</td></tr>
+          <tr><td><code>[1, 2, 3]</code></td><td><code>vec![1, 2, 3]</code></td><td>The type is <code>Vec&lt;i32&gt;</code>, a list of 32-bit integers</td></tr>
+          <tr><td><code>def f(a: int) -&gt; int:</code></td><td><code>fn f(a: i32) -&gt; i32 { … }</code></td><td>The last line, without a semicolon, is what it returns</td></tr>
+          <tr><td><code>for x in xs:</code></td><td><code>for x in &amp;xs { … }</code></td><td>Braces instead of indentation. <code>if</code> is the same, and needs no brackets</td></tr>
+          <tr><td><code>"hi"</code></td><td><code>"hi"</code></td><td>The type is <code>&amp;str</code>. Text that can grow is a <code>String</code></td></tr>
+          <tr><td><code>import os</code></td><td><code>use std::fs;</code></td><td><code>std</code> is the standard library</td></tr>
+          <tr><td><code>lambda x: x + 1</code></td><td><code>|x| x + 1</code></td><td>Called a closure</td></tr>
+          <tr><td><code>print(f"{x}")</code></td><td><code>println!("{x}")</code></td><td><code>{x:?}</code> is like Python’s <code>{x!r}</code>. The <code>!</code> marks a macro</td></tr>
+        </tbody>
+      </table></div>
+      <p>A Rust program starts at <code>main</code>. What makes the rest of the language feel strange is six questions that it asks about your values and Python does not. The next twelve programs go through them.</p>
+    </div>
+  </section>
 
   <section class="how row">
     <div class="prose">
@@ -330,23 +404,6 @@ td code { background:none; padding:0; font-size:13.5px; }
         <li><span class="sq crash" aria-hidden="true">!</span>it builds, then crashes when it runs</li>
       </ul>
       <p>The answers are recordings. Every version of every program was compiled with rustc 1.100.1 in release mode and run, and what you read is what came out. <a href="https://github.com/divine-benevolence/divine-benevolence.github.io/tree/main/blog/rust-for-python-devs/programs" target="_blank" rel="noopener">The programs and the script</a> are there if you want to check. The moving figure under each pair is a drawing of the rule at work, for you to play with.</p>
-    </div>
-  </section>
-
-  <section class="part row" id="read">
-    <div class="prose"><h2>Enough Rust to read on</h2>
-      <div class="tbl"><table class="crib">
-        <thead><tr><th>Python</th><th>Rust</th><th>What to know</th></tr></thead>
-        <tbody>
-          <tr><td><code>x = 5</code></td><td><code>let x = 5;</code></td><td>Fixed, unless you say otherwise</td></tr>
-          <tr><td><code>x = 5</code></td><td><code>let mut x = 5;</code></td><td>May change</td></tr>
-          <tr><td><code>[1, 2, 3]</code></td><td><code>vec![1, 2, 3]</code></td><td>The type is <code>Vec&lt;i32&gt;</code>, a list of 32-bit integers</td></tr>
-          <tr><td><code>def f(a: int) -&gt; int:</code></td><td><code>fn f(a: i32) -&gt; i32 { … }</code></td><td>The last line, without a semicolon, is what it returns</td></tr>
-          <tr><td><code>lambda x: x + 1</code></td><td><code>|x| x + 1</code></td><td>Called a closure</td></tr>
-          <tr><td><code>print(f"{x}")</code></td><td><code>println!("{x}")</code></td><td><code>{x:?}</code> is like Python’s <code>{x!r}</code>. The <code>!</code> marks a macro</td></tr>
-        </tbody>
-      </table></div>
-      <p>A Rust program starts at <code>main</code>. That is enough. The rest of the language, for our purposes, is six questions it asks about your values and Python does not.</p>
     </div>
   </section>
 
@@ -591,9 +648,89 @@ td code { background:none; padding:0; font-size:13.5px; }
     </div></div>
   </section>
 
+  <section class="part row" id="first">
+    <div class="prose"><h2>Write your first program</h2>
+      <p class="lead">Enough of programs that do not build. This one does. It counts the words in a file, and it grows in six steps from nothing to a tool you could give to somebody.</p>
+      <p>The marked lines are new in each step. The Python beside it does the same thing the same way, by hand; in real life you would use <code>collections.Counter</code>. To follow along, run <code>cargo new words</code>, and put a file <code>story.txt</code> next to <code>Cargo.toml</code>:</p>
+      <pre class="list">The cat saw the dog. The dog saw the cat - and the cat ran!</pre>
+    </div>
+  </section>
+
+  <section class="case" id="step-read">
+    <div class="row"><div class="stepno">Step 1</div><div class="prose"><h3>Read a file</h3>
+      <p>Take the name of a file from the command line and read what is in it.</p></div></div>
+    <div class="desk work" data-step="read"></div>
+    <div class="row after"><div class="prose">
+      <p>Two things can go wrong here, and each has a <code>?</code>. There may be no file name: <code>nth(1)</code> returns an <code>Option</code>, and <code>ok_or</code> turns its <code>None</code> into an error with a message. And there may be no such file. Press the other commands to see both. <code>main</code> says in its first line that it can fail, and <code>Ok(())</code> at the end means that it did not.</p>
+      <p>What comes after <code>--</code> goes to your program and not to Cargo.</p>
+      <p>There is no <code>with</code>. A Rust file is closed when its owner goes out of scope, like everything else.</p>
+      <p>One surprise: <code>len()</code> on Rust text counts bytes, so <code>"é".len()</code> is 2. To count letters, count <code>chars()</code>.</p>
+    </div></div>
+  </section>
+
+  <section class="case" id="step-count">
+    <div class="row"><div class="stepno">Step 2</div><div class="prose"><h3>Count the words</h3>
+      <p>A <code>HashMap</code> is a dict. Go through the words and count them in one.</p></div></div>
+    <div class="desk work" data-step="count"></div>
+    <div class="row after"><div class="prose">
+      <p>The busy line reads from the inside out. Find the <code>entry</code> for this word; if there is none, insert a 0; then add 1 to whatever is there. The <code>*</code> says “the number itself”, since <code>or_insert</code> only lends it to you.</p>
+      <p><code>let word</code> appears inside a loop that already has a <code>word</code>. That is allowed, and common: the new one hides the old one, so you do not have to invent <code>word2</code>.</p>
+      <p>Run the Rust again and the order changes. A dict remembers the order in which things went in, and a <code>HashMap</code> promises nothing. There is also a mistake in this output, the same one in both languages. Leave it for now.</p>
+      <p><b>Why there are two kinds of text.</b> A <code>String</code> owns its letters. A <code>&amp;str</code> is a loan of letters that belong to somebody else. That is all, and you know the reasons already from the first two questions. Watch which is which:</p>
+    </div></div>
+    <div class="desk words-desk"><div class="toy" id="words-toy"></div></div>
+  </section>
+
+  <section class="case" id="step-struct">
+    <div class="row"><div class="stepno">Step 3</div><div class="prose"><h3>Give it a shape</h3>
+      <p>In Python this is where a class appears. Rust splits a class in two: a <code>struct</code> says what it holds, and an <code>impl</code> says what it can do.</p></div></div>
+    <div class="desk work" data-step="struct"></div>
+    <div class="row after"><div class="prose">
+      <p><code>add</code> takes <code>&amp;mut self</code>, so everybody can see that it changes the counter. A method that only looks takes <code>&amp;self</code>. It is the median’s promise again, made for every method.</p>
+      <p><code>new</code> is not special. It is a function that returns a <code>Counter</code>, and people agree to call it that. And there is no inheritance. Where Python would share code through a parent class, Rust shares behaviour through <em>traits</em>, which come next.</p>
+      <p>The map holds <code>String</code> and not <code>&amp;str</code>, because the counter has to own its words. The text they came from is freed as soon as <code>add</code> is done with it.</p>
+    </div></div>
+  </section>
+
+  <section class="case" id="step-module">
+    <div class="row"><div class="stepno">Step 4</div><div class="prose"><h3>Give it a file of its own</h3>
+      <p>Move the counter to a second file, and teach it to list its most frequent words.</p></div></div>
+    <div class="desk work" data-step="module"></div>
+    <div class="row after"><div class="prose">
+      <p><code>mod counter;</code> says that there is a file <code>src/counter.rs</code> and that it belongs to the program. Everything in it is private until you write <code>pub</code>. Press the file names to see both files.</p>
+      <p><code>top</code> is what Python does with a generator and <code>sorted</code>. The steps <code>iter</code> and <code>map</code> do nothing by themselves; as with a generator, the work starts when somebody asks, and here <code>collect</code> asks. <code>Vec&lt;_&gt;</code> means “a list of whatever that turns out to be”. <code>Reverse</code> puts the big counts first.</p>
+      <p><code>Display</code> is a trait: a list of methods that a type promises to have. It is the counterpart of <code>__str__</code>, and it is why <code>print!("{counter}")</code> works. Python’s nearest idea is a <code>Protocol</code>, except that a Rust type has to sign up by name.</p>
+    </div></div>
+  </section>
+
+  <section class="case" id="step-test">
+    <div class="row"><div class="stepno">Step 5</div><div class="prose"><h3>Test it</h3>
+      <p>Tests live at the bottom of the file they test, and Cargo finds them.</p></div></div>
+    <div class="desk work" data-step="test"></div>
+    <div class="row after"><div class="prose">
+      <p>One of them fails. The story has a dash with a space on both sides. Strip the punctuation from a dash and an empty word is left, which has been counted since step 2. You can put a lone dash into the figure above and watch it happen.</p>
+      <p>Rust built this without a word, because nothing about it is against the rules. An empty <code>String</code> is a perfectly good <code>String</code>. The compiler looks after your values, and what they mean is still up to you.</p>
+      <p>Put the repair in, and the tests run again on both sides. <code>#[cfg(test)]</code> keeps the tests out of the finished program.</p>
+    </div></div>
+  </section>
+
+  <section class="case" id="step-clap">
+    <div class="row"><div class="stepno">Step 6</div><div class="prose"><h3>Finish it</h3>
+      <p>A real tool has options and a help page. In Python that is <code>argparse</code>, and in Rust nearly everybody uses a crate called clap. Add it with <code>cargo add clap --features derive</code>.</p></div></div>
+    <div class="desk work" data-step="clap"></div>
+    <div class="row after"><div class="prose">
+      <p>You describe the arguments as a struct, and <code>#[derive(Parser)]</code> writes the code that fills it in. The comments with three slashes become the help page, and the types do the checking: <code>top</code> is a <code>usize</code>, so “lots” is turned away before your code runs. Try the other two commands.</p>
+      <p>Now build it to keep:</p>
+      <pre class="list">cargo build --release
+./target/release/words story.txt</pre>
+      <p>That is one file of 1.1 MB. Copy it to another computer of the same kind and it runs, with nothing to install.</p>
+      <p>How fast is it? Counting 56 MB of text took 0.54 seconds, and the Python version took 2.0. That is not quite four times faster, and it is worth knowing why it is not more. <code>split</code>, <code>strip</code>, <code>lower</code> and the dict are all C inside, so Python was hardly slowing them down. The next section has the opposite case.</p>
+    </div></div>
+  </section>
+
   <section class="part row" id="yours">
-    <div class="prose"><h2>Move one function</h2>
-      <p>You do not have to leave Python for any of this, and you may have been running Rust for years: Polars, Hugging Face’s tokenizers, the core of Pydantic, Ruff and uv are all written in it. They are Python packages like any other, and you can make one before lunch.</p>
+    <div class="prose"><h2>Call it from Python</h2>
+      <p>You do not have to leave Python for any of this. A Python package can be Rust inside, as Polars is, and you can make one before lunch.</p>
       <p>A good candidate is a slow loop where every step needs the one before, which leaves NumPy little to do. Edit distance is one: how many letters must change to turn one string into another. This makes a project with <a href="https://pyo3.rs" target="_blank" rel="noopener">PyO3</a>, the bridge between the two languages:</p>
       <pre class="list">uv venv &amp;&amp; source .venv/bin/activate
 uv pip install maturin
@@ -661,7 +798,7 @@ python -c "import editdist; print(editdist.distance('kitten', 'sitting'))"   # 3
         <li><b>Use <code>unwrap()</code> while you explore</b>, then search for it before anyone depends on the program. Each one is a place where it can stop.</li>
         <li><b>Run <code>cargo clippy</code>.</b> It is Ruff with the patience of a teacher.</li>
       </ul>
-      <p>Stay with Python for notebooks, for glue, and for anything that spends its time waiting for a GPU or a database, since Rust will wait just as long. Go to Rust for a hot loop over things NumPy cannot hold, for work that needs many threads, and for a tool you want to hand to someone as a single file. <a href="https://doc.rust-lang.org/book/" target="_blank" rel="noopener">The Rust Programming Language</a> is free and good, and <a href="https://rustlings.rust-lang.org" target="_blank" rel="noopener">Rustlings</a> is this page’s game at full length: small programs that do not build, for you to mend.</p>
+      <p>To go on from here, <a href="https://doc.rust-lang.org/book/" target="_blank" rel="noopener">The Rust Programming Language</a> is free and good. <a href="https://rustlings.rust-lang.org" target="_blank" rel="noopener">Rustlings</a> is this page’s game at full length: small programs that do not build, for you to mend.</p>
       <p>And whether or not you ever write any, go and look for the line in your own code that says <code>best = weights</code>.</p>
     </div>
   </section>
@@ -708,6 +845,8 @@ python -c "import editdist; print(editdist.distance('kitten', 'sitting'))"   # 3
 </script>
 <script src="verdicts.js"></script>
 <script src="toys.js"></script>
+<script src="words.js"></script>
+<script src="first.js"></script>
 <script src="page.js"></script>
 <script src="../../assets/warmth.js" defer></script>
 <script src="../../assets/footbar.js" defer></script>
