@@ -518,7 +518,7 @@ table.t tr.hl td { background: color-mix(in srgb, var(--text) 4%, transparent); 
         <li><a href="#hawq">Up close: HAWQ-V2</a></li>
         <li><a href="#engine">Sixteen places it is the engine</a></li>
         <li><a href="#better">Doing better: Hutch++</a></li>
-        <li><a href="#bites">Things that bite</a></li>
+        <li><a href="#bites">Pitfalls to look out for</a></li>
       </ol>
     </nav>
 
@@ -971,7 +971,7 @@ hutchinson(walk, 100_000, m=30)                       <span class="good">→ 3.8
       about thirty times as many probes. If a small layer looks noisy, give it probes of its own.</p>
     </div>
 
-    <h3 class="sub" id="nncf"><span class="sub-n">VII·4</span>The minus sign that ended the search</h3>
+    <h3 class="sub" id="nncf"><span class="sub-n">VII·4</span>A small bug, and what it teaches</h3>
     <p>
       In September 2023 I was trying the automatic mixed-precision example for MobileNetV2 in <a href="https://github.com/openvinotoolkit/nncf">NNCF</a>, the model compression
       framework of Intel’s OpenVINO. Its HAWQ-V2 code draws one probe after another until the running mean <span class="tx">t_j</span> of the trace settles, up to 200 of them by default.
@@ -999,7 +999,7 @@ if diff_avg &lt; tolerance:
       </tbody>
     </table></div>
     <p>
-      The last step was 367,000 times larger than the tolerance, and it passed. At a perfect minimum no direction curves downwards and the trace cannot be negative, but a real network
+      The mean was still moving by more than a third, and the test let it through. It is an easy slip to make, because at a perfect minimum no direction curves downwards and the trace cannot be negative. But a real network
       is rarely at one, and a mean of a few noisy probes can dip below zero even when the true trace is above it. Nothing warns you. Every layer still gets a number,
       Ω still ranks the layers, and the bits are handed out on the word of six probes.
     </p>
@@ -1007,8 +1007,7 @@ if diff_avg &lt; tolerance:
 <pre class="code">diff_avg = abs(mean_avg_total_trace - avg_total_trace) \
   / <span class="good">(abs(avg_total_trace) + self._diff_eps)</span></pre>
     <p>
-      I reported the bug with this fix in <a href="https://github.com/openvinotoolkit/nncf/issues/2155">issue 2155</a> on 25 September 2023. The maintainers put it into <a href="https://github.com/openvinotoolkit/nncf/pull/2159">pull request 2159</a> and merged it the next day.
-      The line had been there since at least June 2020, when NNCF moved to GitHub.
+      I reported the bug with this fix in <a href="https://github.com/openvinotoolkit/nncf/issues/2155">issue 2155</a> on 25 September 2023. The maintainers were quick and kind about it: they put it into <a href="https://github.com/openvinotoolkit/nncf/pull/2159">pull request 2159</a> and merged it the next day.
     </p>
     <p>
       The repaired test gets the sign right, but it still asks whether the mean has stopped moving, not whether it is correct. For that you need the standard error (<a href="#bites">Part X</a>).
@@ -1087,7 +1086,7 @@ if diff_avg &lt; tolerance:
     </p>
 
     <!-- ═══════════════════════════════════════════════════════════ X ═══ -->
-    <h2 class="era" id="bites"><span class="era-n">X</span>Things that bite</h2>
+    <h2 class="era" id="bites"><span class="era-n">X</span>Pitfalls to look out for</h2>
     <ol class="rules">
       <li><b>Zeros and ones are not signs.</b> <code>randint(0, 2)</code> gives 0 and 1. Forget the <code>* 2 - 1</code> and <span class="tx">\mathbb{E}[zz^\top]</span> is no longer the identity. The answer is wrong and no error appears.</li>
       <li><b>A trace near zero has no relative error.</b> An indefinite Hessian early in training can have large positive and negative parts that nearly cancel. Report the standard error, not a percentage.</li>
