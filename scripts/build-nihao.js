@@ -49,6 +49,8 @@ self.addEventListener('activate', e => {
 });
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
+  /* a browser switched off on /notme.html is not counted here either */
+  if (/^https:\\/\\/[a-z0-9-]+\\.goatcounter\\.com\\/count/.test(e.request.url)) return e.respondWith(caches.has('not-me').then(no => no ? new Response(null, { status: 204 }) : fetch(e.request)));
   const page = e.request.mode === 'navigate';
   e.respondWith(caches.open(CACHE).then(c => c.match(page && /\\/nihao\\/(index\\.html)?$/.test(new URL(e.request.url).pathname) ? './' : e.request, { ignoreSearch: true })).then(r => r || fetch(e.request)));
 });

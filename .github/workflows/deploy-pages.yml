@@ -4,9 +4,9 @@ on:
   push:
     branches:
       - main
-  # Rebuild daily so the search index picks up new chapters in the guide repos.
+  # Rebuild every hour, for the visitor count and for new chapters in the guide repos.
   schedule:
-    - cron: '17 3 * * *'
+    - cron: '17 * * * *'
   workflow_dispatch:
 
 permissions:

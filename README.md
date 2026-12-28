@@ -48,7 +48,7 @@ The home page is one HTML file, with no framework and no bundler. Each guide liv
 
 ```mermaid
 flowchart LR
-  G["Guide repositories"] --> A["GitHub Actions<br/>on every push, and daily"]
+  G["Guide repositories"] --> A["GitHub Actions<br/>on every push, and hourly"]
   I["index.html<br/>guides, routes, apps, posts"] --> A
   U["assets/updates.json<br/>announcements"] --> A
   A --> S["Search index"]
