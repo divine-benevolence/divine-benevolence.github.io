@@ -23,30 +23,6 @@ const paint = (s, lang) => {
   return out + esc(s.slice(at));
 };
 
-/* ── line-work: one wave repeated down the sheet, its swell sliding sideways a little on every line ── */
-let seed = 7;
-const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-const waves = () => {
-  const f = 3 + Math.floor(rnd() * 3), g = 1 + Math.floor(rnd() * 2), p0 = rnd() * 6, d = [];
-  for (let i = -3; i < 47; i++) {
-    let s = '';
-    for (let x = 0; x <= 600; x += 6) {
-      const t = x / 600 * Math.PI * 2, y = i * 9 + 15 * Math.sin(f * t + p0 + i * .13) * Math.sin(g * t - i * .09);
-      s += (x ? 'L' : 'M') + x + ' ' + y.toFixed(1);
-    }
-    d.push(`<path d="${s}"/>`);
-  }
-  return `<svg class="guilloche" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${d.join('')}</svg>`;
-};
-const ring = (R, A, k, n, col, m = 1) => Array.from({ length: n }, (_, j) => {
-  const ph = j / n * Math.PI * 2; let s = '';
-  for (let i = 0; i <= 720; i++) {
-    const t = i / 720 * Math.PI * 2, r = R + A * Math.sin(k * t + ph) * Math.cos(m * t);
-    s += (i ? 'L' : 'M') + (250 + r * Math.cos(t)).toFixed(1) + ' ' + (250 + r * Math.sin(t)).toFixed(1);
-  }
-  return `<path d="${s}Z" style="stroke:var(${col})"/>`;
-}).join('');
-
 /* ── stamps ── */
 let ids = 0;
 const stamp = (kind, a, b, hit) => {
@@ -58,37 +34,12 @@ const stamp = (kind, a, b, hit) => {
   return `<div class="stamp st-${kind}${hit ? ' hit' : ''}" style="--tilt:${tilt}deg" aria-hidden="true"><svg viewBox="0 0 ${kind === 'yes' ? '160 160' : '200 120'}">${defs}<g filter="url(#${id}f)">${body}</g></svg></div>`;
 };
 
-/* ── numbers punched into the paper ── */
+/* ── the numbers beside the programs, drawn in dots ── */
 const PUNCH = ['0111010001100111010111001100010111000', '0010001100001000010000100001000111000', '0111010001000010001000100010001111100', '1111000001000010111000001000011111000', '0001000110010101001011111000100001000', '1111110000111100000100001100010111000', '0011001000100001111010001100010111000', '1111100001000100010001000010000100000', '0111010001100010111010001100010111000', '0111010001100010111100001000100110000'];
 const punch = n => {
   const s = String(n); let c = '';
   [...s].forEach((d, k) => { for (let i = 0; i < 35; i++) c += `<circle class="${PUNCH[d][i] === '1' ? '' : 'off'}" cx="${k * 60 + i % 5 * 10 + 5}" cy="${Math.floor(i / 5) * 10 + 5}" r="3.9"/>`; });
   return `<svg viewBox="0 0 ${s.length * 60 - 10} 70" role="img" aria-label="Number ${s}">${c}</svg>`;
-};
-
-/* ── what is in memory: names on the left, lists on the right ── */
-const drawMem = m => {
-  const H = Math.max(m.names.length, m.boxes.length * 1.5) * 40 + 8, ny = i => H / 2 + (i - (m.names.length - 1) / 2) * 40, by = i => H / 2 + (i - (m.boxes.length - 1) / 2) * Math.min(62, H / m.boxes.length);
-  return `<svg viewBox="0 0 400 ${H}" role="img" aria-label="${esc(m.say)}">` + m.names.map(([n, to, how], i) => {
-    const y = ny(i), off = how === 'gone' || how === 'refused';
-    const line = to == null ? '' : `<path class="${how === 'loan' ? 'loan' : 'own'}" d="M122 ${y}C180 ${y} 180 ${by(to)} 236 ${by(to)}"/><circle cx="236" cy="${by(to)}" r="4" style="fill:var(--ti)"/>`;
-    return line + `<g${off ? ' class="gone"' : ''}><path class="tag" d="M8 ${y - 14}H110L122 ${y}L110 ${y + 14}H8Z"/><text x="18" y="${y + 4.5}">${esc(n)}</text></g>` + (off ? `<path class="x" d="M136 ${y - 7}l14 14M150 ${y - 7}l-14 14"/>` : '');
-  }).join('') + m.boxes.map((b, i) => `<rect class="box" x="240" y="${by(i) - 18}" width="144" height="36" rx="4"/><text x="312" y="${by(i) + 4.5}" text-anchor="middle">${esc(b)}</text>`).join('') + '</svg>';
-};
-const MEM = {
-  checkpoint: {
-    py: { cap: 'Two names, one list. Whatever happens to it happens to both.', say: 'weights and best both point at one list, [9.9, 0.7]', names: [['weights', 0], ['best', 0]], boxes: ['[9.9, 0.7]'] },
-    0: { cap: 'The list has moved to best. The name weights no longer means anything.', say: 'best owns the list; weights owns nothing', names: [['weights', null, 'gone'], ['best', 0]], boxes: ['[0.2, 0.7]'] },
-    1: { cap: 'The list is out on loan to best (dotted), so weights may not change it.', say: 'weights owns the list, best borrows it', names: [['weights', 0], ['best', 0, 'loan']], boxes: ['[0.2, 0.7]'] },
-    2: { cap: 'Two lists, one owner each.', say: 'weights owns [9.9, 0.7], best owns [0.2, 0.7]', names: [['weights', 0], ['best', 1]], boxes: ['[9.9, 0.7]', '[0.2, 0.7]'] },
-  },
-  grid: {
-    py: { cap: 'Four names for one row.', say: 'row and all three rows of the grid point at one list', names: [['row', 0], ['grid[0]', 0], ['grid[1]', 0], ['grid[2]', 0]], boxes: ['[1, 0, 0]'] },
-    0: { cap: 'The first place in the grid took the row. There is nothing left for the other two.', say: 'grid 0 owns the row; the others get nothing', names: [['row', null, 'gone'], ['grid[0]', 0], ['grid[1]', null, 'refused'], ['grid[2]', null, 'refused']], boxes: ['[0, 0, 0]'] },
-    1: { cap: 'Three loans for reading are fine, until the program wants to write through one.', say: 'row owns the list, three grid places borrow it', names: [['row', 0], ['grid[0]', 0, 'loan'], ['grid[1]', 0, 'loan'], ['grid[2]', 0, 'loan']], boxes: ['[0, 0, 0]'] },
-    2: { cap: 'One loan for writing is out. A second is refused, and so is a third.', say: 'row owns the list, grid 0 has the only writing loan', names: [['row', 0], ['grid[0]', 0, 'loan'], ['grid[1]', null, 'refused'], ['grid[2]', null, 'refused']], boxes: ['[0, 0, 0]'] },
-    3: { cap: 'Three rows. The last place takes the original, so only two copies are made.', say: 'each place in the grid owns a row of its own', names: [['row', null, 'gone'], ['grid[0]', 0], ['grid[1]', 1], ['grid[2]', 2]], boxes: ['[1, 0, 0]', '[0, 0, 0]', '[0, 0, 0]'] },
-  },
 };
 
 /* ── a case ── */
@@ -100,10 +51,10 @@ const cases = ORDER.map(id => {
   const gut = (n, bad = []) => Array.from({ length: n }, (_, i) => bad.includes(i + 1) ? `<span class="bad">×${String(i + 1).padStart(2)}</span>` : i + 1).join('\n');
   const n = s => s.split('\n').length;
   root.innerHTML =
-    `<div class="doc py"><div class="doc-head"><span>${id}.py</span><span>Python ${d.version}${id === 'hits' ? ', free-threaded' : ''}</span></div><div class="src">${waves()}<pre class="gut" aria-hidden="true">${gut(n(d.python))}</pre><pre class="body" tabindex="0" role="region" aria-label="${id}.py">${paint(d.python, 'py')}</pre></div><div class="doc-foot"></div></div>` +
-    `<div class="doc rs"><div class="doc-head"><span>${id}.rs</span><span>rustc ${VERDICTS.rustc}</span></div><div class="src">${waves()}<pre class="gut" aria-hidden="true"></pre><pre class="body"></pre></div><div class="doc-foot" aria-live="polite"></div><div class="map" role="group" aria-label="Versions of ${id}.rs"></div></div>` +
-    (MEM[id] ? `<div class="mem" hidden><figure class="mpy"><figcaption></figcaption><div></div></figure><figure class="mrs"><figcaption></figcaption><div></div></figure></div>` : '');
-  const pyFoot = $('.py .doc-foot', root), rsFoot = $('.rs .doc-foot', root), map = $('.map', root), mem = $('.mem', root), [, rsGut] = $$('.gut', root), rsBody = $('.rs .body', root);
+    `<div class="doc py"><div class="doc-head"><span>${id}.py</span><span>Python ${d.version}${id === 'hits' ? ', free-threaded' : ''}</span></div><div class="src"><i class="now" hidden></i><pre class="gut" aria-hidden="true">${gut(n(d.python))}</pre><pre class="body" tabindex="0" role="region" aria-label="${id}.py">${paint(d.python, 'py')}</pre></div><div class="doc-foot"></div></div>` +
+    `<div class="doc rs"><div class="doc-head"><span>${id}.rs</span><span>rustc ${VERDICTS.rustc}</span></div><div class="src"><pre class="gut" aria-hidden="true"></pre><pre class="body"></pre></div><div class="doc-foot" aria-live="polite"></div><div class="map" role="group" aria-label="Versions of ${id}.rs"></div></div>` +
+    `<div class="toy" hidden></div>`;
+  const pyFoot = $('.py .doc-foot', root), rsFoot = $('.rs .doc-foot', root), map = $('.map', root), toyBox = $('.toy', root), now = $('.now', root), [, rsGut] = $$('.gut', root), rsBody = $('.rs .body', root);
   let open = false;
 
   const code = focus => {
@@ -127,11 +78,12 @@ const cases = ORDER.map(id => {
   const squares = () => {
     map.innerHTML = `<span class="map-l">${keys.length} versions</span>` + keys.map((k, i) => { const v = open ? d.versions[k].is : null; return `<button type="button" class="sq ${v ? cls(v) : ''}" ${v ? '' : 'style="--sc:var(--ln)"'} data-key="${k}" aria-pressed="${k === pick.join('')}" aria-label="Version ${i + 1} of ${keys.length}${v ? ': ' + WORD[v] : ''}">${v ? GLYPH[v] : ''}</button>`; }).join('');
   };
-  const memory = () => {
-    if (!mem) return;
-    mem.hidden = !open;
-    [['.mpy', MEM[id].py], ['.mrs', MEM[id][pick.join('')]]].forEach(([s, m]) => { $(s + ' figcaption', mem).textContent = m.cap; $(s + ' div', mem).innerHTML = drawMem(m); });
-  };
+  const toy = TOYS.mount(toyBox, id, {
+    key: () => pick.join(''), verdict: () => d.versions[pick.join('')],
+    line: l => { now.hidden = !l; if (l) now.style.setProperty('--l', l); },
+    fix: () => { const k = keys.filter(k => d.versions[k].is === 'right').pop(); [...k].forEach((c, i) => { pick[i] = +c; }); change(); },
+  });
+  const figure = first => { toyBox.hidden = !open; if (open) first ? toy.show() : toy.changed(); };
   const python = hit => {
     if (!open) {
       pyFoot.innerHTML = `<p class="q">${esc(d.ask)}</p><div class="opts">${d.guesses.map((g, i) => `<button type="button" class="opt" data-i="${i}">${esc(g)}</button>`).join('')}</div>`;
@@ -140,9 +92,9 @@ const cases = ORDER.map(id => {
     const g = guesses[id], good = g === d.answer;
     pyFoot.innerHTML = `<div class="foot-in"><p class="lab">${id === 'hits' ? 'Three runs print' : 'It runs, and prints'}</p><p class="out">${esc(d.out)}</p>${g == null ? '' : `<p class="guess">${good ? 'You said so.' : 'You said: ' + esc(d.guesses[g])}</p>`}</div>` + stamp('yes', `PYTHON ${d.version} · NO ERRORS ·`, '', hit);
   };
-  const all = (o = {}) => { code(o.focus); python(o.py); verdict(o.rs); squares(); memory(); };
-  const reveal = quiet => { if (open) return; open = true; all({ py: !quiet }); if (!quiet) { const s = $('.rs .stamp', root); if (s) { s.style.animationDelay = '.42s'; s.classList.add('hit'); } } tally(); };
-  const change = focus => { const first = !open; if (first) { open = true; python(true); memory(); tally(); } code(focus); verdict(true); squares(); memory(); };
+  const all = (o = {}) => { code(o.focus); python(o.py); verdict(o.rs); squares(); };
+  const reveal = quiet => { if (open) return; open = true; all({ py: !quiet }); figure(true); if (!quiet) { const s = $('.rs .stamp', root); if (s) { s.style.animationDelay = '.42s'; s.classList.add('hit'); } } tally(); };
+  const change = focus => { const first = !open; if (first) { open = true; python(true); tally(); } code(focus); verdict(true); squares(); figure(first); };
 
   root.addEventListener('click', e => {
     const o = e.target.closest('.opt'), s = e.target.closest('.slot'), q = e.target.closest('button.sq');
@@ -167,15 +119,54 @@ tally();
 $('#all').innerHTML = ORDER.map(id => `<span class="g" title="${id}.rs">${Object.keys(P[id].versions).sort().map(k => P[id].versions[k]).map(v => `<span class="sq ${cls(v.is)}">${GLYPH[v.is]}</span>`).join('')}</span>`).join('');
 $('#show').addEventListener('click', () => { cases.forEach(c => c.reveal(true)); $('#show').textContent = 'All answers are showing'; $('#show').disabled = true; });
 
-/* ── the first page ── */
-const CRAB = '<g class="crab"><path class="in" d="M172 262C172 222 206 204 250 204S328 222 328 262C328 296 294 312 250 312S172 296 172 262Z"/><path d="M228 206C226 194 224 188 220 180M272 206C274 194 276 188 280 180M214 172a7 7 0 1 0 12 6a7 7 0 1 0 -12 -6M274 178a7 7 0 1 0 12 -6a7 7 0 1 0 -12 6M232 276C242 286 258 286 268 276M180 238C160 230 150 214 152 194M320 238C340 230 350 214 348 194M178 290C160 294 150 304 146 318M322 290C340 294 350 304 354 318M190 302C176 310 170 320 170 334M310 302C324 310 330 320 330 334M172 272C154 272 142 278 134 290M328 272C346 272 358 278 366 290"/><path class="in" d="M152 194C132 188 124 168 134 148C138 160 146 164 154 164C156 154 162 146 172 144C182 166 174 188 152 194Z"/><path class="in" d="M348 194C368 188 376 168 366 148C362 160 354 164 346 164C344 154 338 146 328 144C318 166 326 188 348 194Z"/></g>';
-$('#rosette').innerHTML = `<svg class="turn" viewBox="0 0 500 500" aria-hidden="true">${ring(192, 44, 36, 7, '--g1', 6)}</svg><svg class="turn back" viewBox="0 0 500 500" aria-hidden="true">${ring(132, 46, 20, 8, '--g2', 5)}</svg><svg class="turn" viewBox="0 0 500 500" aria-hidden="true">${ring(70, 40, 12, 8, '--g3', 3)}</svg><svg viewBox="0 0 500 500" aria-hidden="true">${CRAB}</svg>` +
-  stamp('yes', 'PYTHON · TWELVE PROGRAMS · NO ERRORS ·').replace('class="stamp', 'class="s-yes stamp') + stamp('no', '', 'E0382').replace('class="stamp', 'class="s-no stamp');
+/* ── the first page: the twelve programs in turn, without giving the answers away ── */
+(() => {
+  const box = $('#roll'), dots = $('#roll-dots'), first = id => { const v = P[id].versions; return v[Object.keys(v).sort()[0]]; }, still = matchMedia('(prefers-reduced-motion: reduce)');
+  let at = -1, timer = 0;
+  dots.innerHTML = TWELVE.map((id, i) => `<button type="button" aria-label="Program ${i + 1}: ${id}"></button>`).join('');
+  const show = i => {
+    at = i; const id = TWELVE[i], v = first(id), code = P[id].python.split('\n').slice(0, 7);
+    box.innerHTML = `<div class="r-code"><p>${id}.py</p><pre>${paint(code.join('\n'), 'py')}</pre></div><div class="r-say r-py"><b>Python ${P[id].version.split('.').slice(0, 2).join('.')}</b><span>runs it, no errors</span>${stamp('yes', 'PYTHON · NO ERRORS · RUNS ·', '', true)}</div><div class="r-say r-rs"><b>rustc ${VERDICTS.rustc}</b><span>${esc(v.says)}</span>${stamp('no', '', v.code, true)}</div>`;
+    $('.r-rs .stamp', box).style.animationDelay = '.55s';
+    $$('button', dots).forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
+  };
+  const go = () => { clearInterval(timer); if (!still.matches) timer = setInterval(() => { if (!document.hidden && !box.matches(':hover')) show((at + 1) % 12); }, 4200); };
+  dots.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { show($$('button', dots).indexOf(b)); clearInterval(timer); } });
+  new IntersectionObserver(e => e[0].isIntersecting ? go() : clearInterval(timer)).observe(box);
+  show(0);
+})();
 
-const html = document.documentElement, lamp = $('#lamp');
-const label = () => { const on = html.dataset.theme === 'dark'; lamp.setAttribute('aria-pressed', String(on)); $('span', lamp).textContent = on ? 'Switch off the ultraviolet lamp' : 'Look under ultraviolet'; };
-lamp.addEventListener('click', () => { const i = $(html.dataset.theme === 'dark' ? '#th-light' : '#th-dark'); i.checked = true; i.dispatchEvent(new Event('change', { bubbles: true })); });
-new MutationObserver(label).observe(html, { attributes: true, attributeFilter: ['data-theme'] });
-label();
+/* ── the race: both fill the same table, at the speeds that were measured ── */
+(() => {
+  const TIME = { 100: [854e-6, 854e-6 / 79], 1000: [.12, .12 / 98], 3000: [1.29, 1.29 / 113] }, N = 150, LONG = 9;   // seconds; Python's run is stretched to LONG seconds
+  const letters = n => Array.from({ length: n }, () => 'acgt'[Math.floor(Math.random() * 4)]), cv = [$('#race-py'), $('#race-rs')], say = [$('#race-py-t'), $('#race-rs-t')];
+  let size = 1000, raf = 0, img = null;
+  const table = () => {
+    const a = letters(N), b = a.map(c => Math.random() < .25 ? pickLetter() : c), im = new ImageData(N, N); let row = Array.from({ length: N + 1 }, (_, j) => j);
+    function pickLetter() { return 'acgt'[Math.floor(Math.random() * 4)]; }
+    for (let i = 0; i < N; i++) {
+      const next = [i + 1]; for (let j = 0; j < N; j++) next.push(Math.min(row[j] + (a[i] !== b[j]), row[j + 1] + 1, next[j] + 1));
+      for (let j = 0; j < N; j++) { const u = Math.min(1, next[j + 1] / 95), k = (i * N + j) * 4, band = next[j + 1] % 8 < 1 ? 26 : 0; im.data.set([28 + 205 * u + band, 78 + 60 * (1 - Math.abs(u - .5) * 2) + 40 * u + band, 150 - 100 * u + band, 255], k); }
+      row = next;
+    }
+    return im;
+  };
+  const paintTo = (c, part) => { const x = c.getContext('2d'); x.clearRect(0, 0, N, N); if (part > 0) x.putImageData(img, 0, 0, 0, 0, N, Math.ceil(N * part)); };
+  const nice = s => s >= 1 ? s.toFixed(1) + ' s' : s >= 1e-3 ? (s * 1e3).toFixed(s < .01 ? 1 : 0) + ' ms' : (s * 1e6).toFixed(0) + ' µs';
+  const start = () => {
+    cancelAnimationFrame(raf); img = table(); const [tp, tr] = TIME[size], slow = LONG / tp, t0 = performance.now();
+    $('#race-note').textContent = `Slowed down ${Math.round(slow / (slow > 100 ? 100 : 1)) * (slow > 100 ? 100 : 1)} times so that you can see it. The picture is always a table of 150 by 150 letters.`;
+    const tick = t => {
+      const real = Math.min(tp, (still.matches ? tp : (t - t0) / 1000 / slow)), done = real / tr, over = real >= tp;
+      paintTo(cv[0], real / tp); paintTo(cv[1], over ? 1 : done % 1);
+      say[0].textContent = over ? `finished once, in ${nice(tp)}` : `${Math.floor(100 * real / tp)}% of the way`; say[1].textContent = `finished ${Math.floor(done + 1e-9)} times`;
+      if (!over) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+  }, still = matchMedia('(prefers-reduced-motion: reduce)');
+  cv.forEach(c => { c.width = c.height = N; });
+  $$('#race .opt').forEach(b => b.addEventListener('click', () => { size = +b.dataset.n; $$('#race .opt').forEach(o => o.setAttribute('aria-pressed', String(o === b))); start(); }));
+  const eye = new IntersectionObserver(e => { if (e[0].isIntersecting) { eye.disconnect(); start(); } }, { threshold: .4 }); eye.observe($('#race'));
+})();
 $$('pre.list[data-lang]').forEach(p => { p.innerHTML = paint(p.textContent, p.dataset.lang); });
 })();

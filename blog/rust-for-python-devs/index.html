@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://divine-benevolence.github.io/blog/rust-for-python-devs/cover.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The words Python Said Yes on security paper, with a round blue stamp that says yes and an oxide red one that says no, E0382.">
+<meta property="og:image:alt" content="The words Python Said Yes beside a short Python program, with a blue stamp that says yes and a red one that says no.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="Python Said Yes: Rust for Python Developers">
 <meta property="og:description" content="Twelve small programs that Python runs and gets wrong, and Rust refuses to build. Guess the output, then argue with the compiler.">
@@ -33,8 +33,7 @@
 <style>
 *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
 
-/* Security paper. Two inks: Python stamps in blue, Rust in oxide red. The dark theme is the same
-   page under an ultraviolet lamp, where the line-work glows and the hidden crab shows up. */
+/* Two colours all the way through: blue for Python, red for Rust. */
 :root {
   --font-form: 'Sofia Sans Extra Condensed', 'Arial Narrow', sans-serif;
   --font-sans: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -44,24 +43,20 @@
   --blue:#1F4E8C; --blue-bg:#E9F1F9; --blue-line:#7FA6D3;
   --rust:#A8361A; --rust-bg:#FBEFEA; --rust-line:#DD9A83;
   --green:#17683F; --amber:#855400; --crash:#5A2A82;
-  --g1:#5FA79A; --g2:#D58A9B; --g3:#8E95CF;
   --s-str:#17683F; --s-num:#8A3F8F; --s-kw:#1F4E8C; --s-com:#5C6A66;
-  --glow:none; --ease:cubic-bezier(.4,0,.2,1);
+  --ease:cubic-bezier(.4,0,.2,1);
 }
 html[data-theme="sepia"] {
   --bg:#F6E9C4; --paper:#FFF8E2; --text:#33281A; --text-2:#665330; --rule:#DFCB92; --focus:#33281A;
   --bar-bg:rgba(246,233,196,.84); --hole:#33281A; --blue-bg:#F1F0DC; --rust-bg:#FCEBD6; --s-com:#6E5C38;
-  --g1:#8FA36A; --g2:#D3895F; --g3:#A98BB0;
 }
 html[data-theme="dark"] {
-  --bg:#0A0A18; --paper:#101024; --text:#E6E8F5; --text-2:#A6A9C6; --rule:#2C2D4C; --focus:#F5F5F5;
-  --bar-bg:rgba(10,10,24,.82); --accent:#FF8A5C; --hole:#7DF9C8;
-  --blue:#7DB8FF; --blue-bg:#0F1732; --blue-line:#2F6CFF;
-  --rust:#FF8A5C; --rust-bg:#1E1024; --rust-line:#FF4F7B;
-  --green:#6BF0A6; --amber:#FFD15C; --crash:#D7A6FF;
-  --g1:#29F0B4; --g2:#FF4FA0; --g3:#5B7CFF;
-  --s-str:#7CEBA9; --s-num:#F29BE0; --s-kw:#8FC0FF; --s-com:#9094B8;
-  --glow:drop-shadow(0 0 3px color-mix(in srgb, currentColor 70%, transparent));
+  --bg:#101315; --paper:#181C1F; --text:#E9ECEB; --text-2:#A9B2B0; --rule:#30373A; --focus:#F5F5F5;
+  --bar-bg:rgba(16,19,21,.84); --accent:#F0906C; --hole:#E9ECEB;
+  --blue:#8DBDF2; --blue-bg:#18263A; --blue-line:#3D608A;
+  --rust:#F0906C; --rust-bg:#33201A; --rust-line:#8E4C36;
+  --green:#7FD3A2; --amber:#EDBE5C; --crash:#CBA6F0;
+  --s-str:#8FD6A8; --s-num:#DDA0D8; --s-kw:#8DBDF2; --s-com:#98A3A0;
 }
 
 html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
@@ -110,28 +105,18 @@ body { background:var(--bg); color:var(--text); font-family:var(--font-sans); fo
 h1 { font-family:var(--font-form); font-weight:900; font-size:clamp(84px, 14.5vw, 196px); line-height:.8; letter-spacing:-.012em; margin:26px 0 30px -.03em; color:var(--blue); }
 h1 span { display:block; }
 .dek { font-size:20px; line-height:1.55; max-width:56ch; }
-.rosette { position:relative; aspect-ratio:1; max-width:520px; width:100%; justify-self:center; }
-.rosette > svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
-.rosette path { fill:none; stroke-width:.55; }
-.rosette .turn { transform-origin:50% 50%; animation:turn 260s linear infinite; }
-.rosette .turn.back { animation-duration:340s; animation-direction:reverse; }
-@keyframes turn { to { transform:rotate(360deg); } }
-html[data-theme="dark"] .rosette path { stroke-width:.7; }
-html[data-theme="dark"] .rosette > svg { filter:drop-shadow(0 0 5px rgba(70,120,255,.55)); }
-.crab { opacity:0; transition:opacity .9s var(--ease); }
-.crab path { stroke:#FFB24D !important; stroke-width:2.4 !important; stroke-linecap:round; stroke-linejoin:round; }
-.crab .in { fill:#0A0A18; }
-html[data-theme="dark"] .crab { opacity:1; }
-.rosette .stamp { position:absolute; margin:0; top:auto; right:auto; }
+.roll { justify-self:end; width:100%; max-width:470px; }
+#roll { display:grid; gap:10px; min-height:372px; grid-template-rows:1fr auto auto; }
+.r-code, .r-say { background:var(--paper); border:1px solid var(--rule); border-radius:5px; animation:slide .45s var(--ease) both; }
+.r-code { padding:10px 16px 12px; overflow:hidden; } .r-code p { font:500 13px var(--font-mono); color:var(--text-2); margin-bottom:6px; }
+.r-code pre { font:400 13px/1.6 var(--font-mono); overflow:hidden; }
+.r-say { position:relative; padding:12px 130px 12px 16px; min-height:86px; display:flex; flex-direction:column; justify-content:center; font-size:14px; line-height:1.4; border-left:4px solid var(--blue); animation-delay:.12s; }
+.r-say b { font-weight:600; } .r-say span { font-family:var(--font-mono); font-size:12.5px; color:var(--text-2); overflow-wrap:anywhere; } .r-rs { border-left-color:var(--rust); animation-delay:.3s; }
+.r-say .stamp { width:92px; right:16px; top:-3px; } .r-rs .stamp { width:104px; top:11px; right:12px; }
+@keyframes slide { from { opacity:0; transform:translateY(10px); } }
+#roll-dots { display:flex; gap:2px; margin-top:12px; margin-left:-6px; } #roll-dots button { width:24px; height:24px; border:0; background:none; cursor:pointer; padding:0; display:grid; place-items:center; }
+#roll-dots button::before { content:''; width:9px; height:9px; border-radius:50%; background:var(--rule); transition:background .2s, transform .2s; } #roll-dots button:hover::before { background:var(--text-2); } #roll-dots button[aria-pressed="true"]::before { background:var(--rust); transform:scale(1.25); }
 main { overflow-x:clip; }
-.rosette .s-yes { left:-3%; top:7%; width:47%; }
-.rosette .s-no { right:-4%; bottom:9%; width:54%; }
-html[data-theme="dark"] .rosette .s-yes { left:-9%; top:-3%; width:40%; } html[data-theme="dark"] .rosette .s-no { bottom:-3%; width:44%; }
-.lamp { margin-top:26px; display:inline-flex; align-items:center; gap:10px; padding:9px 16px 9px 12px; border:1.5px solid var(--text); border-radius:4px; background:transparent; color:var(--text); font:600 14.5px var(--font-sans); cursor:pointer; }
-.lamp:hover { background:var(--text); color:var(--bg); }
-.lamp i { width:10px; height:10px; border-radius:50%; background:#7B3FF2; }
-html[data-theme="dark"] .lamp i { background:#B79BFF; box-shadow:0 0 10px 3px #7B3FF2; }
-.mrz { margin-top:44px; padding:14px 0 13px; border-top:1.5px solid var(--text); border-bottom:1.5px solid var(--text); font-family:var(--font-mono); font-size:clamp(9px, 1.62vw, 19.5px); line-height:1.6; letter-spacing:.06em; white-space:pre; overflow:hidden; color:var(--text); }
 
 /* ── reading column: numbers hang in the margin on wide screens ── */
 .row { display:grid; grid-template-columns:148px minmax(0, 720px); }
@@ -142,7 +127,7 @@ html[data-theme="dark"] .lamp i { background:#B79BFF; box-shadow:0 0 10px 3px #7
 .prose ul, .prose ol { margin:0 0 18px 22px; } .prose li { margin:0 0 9px; } .prose li::marker { color:var(--rust); }
 .prose b, .prose strong { font-weight:600; }
 code { font-family:var(--font-mono); font-size:.86em; font-variant-ligatures:none; background:color-mix(in srgb, var(--text) 7%, transparent); padding:.07em .34em; border-radius:3px; white-space:nowrap; }
-pre, .src, .list, .mrz, .opt, .out, .says, .doc-head, code { font-variant-ligatures:none !important; font-feature-settings:"calt" 0, "liga" 0 !important; }
+pre, .src, .list, .opt, .out, .says, .doc-head, code { font-variant-ligatures:none !important; font-feature-settings:"calt" 0, "liga" 0 !important; }
 
 .how { margin:56px 0 0; }
 .how ol { list-style:none; margin:0; counter-reset:h; }
@@ -159,7 +144,6 @@ h3 { font-family:var(--font-form); font-weight:700; font-size:clamp(31px, 3.6vw,
 .no svg { display:block; height:62px; width:auto; }
 .no circle { fill:var(--hole); }
 .no circle.off { opacity:.07; }
-html[data-theme="dark"] .no circle:not(.off) { filter:drop-shadow(0 0 1.5px var(--hole)); }
 .after { margin-top:26px; }
 
 /* ── the two documents ── */
@@ -170,9 +154,7 @@ html[data-theme="dark"] .no circle:not(.off) { filter:drop-shadow(0 0 1.5px var(
 .doc-head { position:relative; display:flex; align-items:baseline; justify-content:space-between; gap:12px; padding:9px 16px 8px; background:var(--tint); border-bottom:1px solid var(--ln); border-radius:4px 4px 0 0; font:500 13px var(--font-mono); color:var(--ink); }
 .doc-head span:last-child { font-size:12px; color:var(--text-2); }
 .src { position:relative; flex:1; display:grid; grid-template-columns:auto minmax(0, 1fr); font:400 13.5px/1.68 var(--font-mono); overflow:hidden; }
-.guilloche { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; color:var(--ln); opacity:.3; }
-.guilloche path { fill:none; stroke:currentColor; stroke-width:.6; vector-effect:non-scaling-stroke; }
-html[data-theme="dark"] .guilloche { opacity:.26; }
+.now { position:absolute; left:0; right:0; top:calc(16px + (var(--l) - 1) * 1.68em); height:1.68em; background:color-mix(in srgb, var(--blue) 13%, transparent); box-shadow:inset 3px 0 0 var(--blue); transition:top .3s var(--ease); }
 .src pre { position:relative; font:inherit; padding:16px 0 20px; }
 .src .gut { padding-left:14px; text-align:right; color:var(--text-2); opacity:.75; user-select:none; min-width:46px; }
 .gut .bad { color:var(--rust); font-weight:700; }
@@ -201,7 +183,7 @@ html[data-theme="dark"] .guilloche { opacity:.26; }
 /* ── stamps ── */
 .stamp { position:absolute; right:10px; top:6px; width:126px; color:var(--st); transform:rotate(var(--tilt, -9deg)); pointer-events:none; mix-blend-mode:multiply; z-index:2; }
 .stamp svg { display:block; width:100%; height:auto; overflow:visible; }
-html[data-theme="dark"] .stamp { mix-blend-mode:screen; filter:var(--glow); }
+html[data-theme="dark"] .stamp { mix-blend-mode:screen; }
 .stamp.hit { animation:hit .34s cubic-bezier(.2,1.1,.4,1) both; }
 @keyframes hit { from { opacity:0; transform:rotate(calc(var(--tilt, -9deg) + 7deg)) scale(1.85); } 55% { opacity:1; transform:rotate(var(--tilt, -9deg)) scale(.95); } to { transform:rotate(var(--tilt, -9deg)) scale(1); } }
 .st-yes { --st:var(--blue); } .st-no { --st:var(--rust); } .st-right { --st:var(--green); } .st-wrong { --st:var(--amber); } .st-crash { --st:var(--crash); }
@@ -215,20 +197,35 @@ button.sq { cursor:pointer; }
 button.sq:hover { filter:brightness(1.12); }
 button.sq[aria-pressed="true"] { box-shadow:0 0 0 2px var(--tint), 0 0 0 4px var(--text); }
 .sq.no_ { --sc:var(--rust); } .sq.right { --sc:var(--green); } .sq.wrong { --sc:var(--amber); } .sq.crash { --sc:var(--crash); }
-html[data-theme="dark"] .sq { color:#0A0A18; }
+html[data-theme="dark"] .sq { color:#101315; }
 .key { list-style:none !important; margin:0 0 18px !important; display:grid; gap:7px; }
 .key li { display:flex; gap:11px; align-items:center; margin:0; text-align:left; } .key .sq { flex:none; }
 
-/* what is in memory */
-.mem { grid-column:1 / -1; display:grid; grid-template-columns:subgrid; }
-.mem figure { background:var(--paper); border:1px solid var(--rule); border-radius:5px; padding:12px 16px 10px; min-width:0; }
-.mem figcaption { font-size:13.5px; line-height:1.45; color:var(--text-2); min-height:2.9em; }
-.mem svg { display:block; width:100%; max-width:430px; height:auto; margin:2px auto 0; }
-.mem text { font:500 13px var(--font-mono); fill:var(--text); }
-.mem .tag { fill:var(--tg); stroke:var(--ti); stroke-width:1.3; } .mem .box { fill:var(--tg); stroke:var(--ti); stroke-width:1.6; }
-.mem .own { stroke:var(--ti); stroke-width:2; fill:none; } .mem .loan { stroke:var(--ti); stroke-width:2; stroke-dasharray:2 5; stroke-linecap:round; fill:none; }
-.mem .gone { opacity:.42; } .mem .x { stroke:var(--rust); stroke-width:2.6; stroke-linecap:round; fill:none; }
-.mem .mpy { --ti:var(--blue); --tg:var(--blue-bg); } .mem .mrs { --ti:var(--rust); --tg:var(--rust-bg); }
+/* ── the moving figures ── */
+.toy { grid-column:1 / -1; display:grid; grid-template-columns:subgrid; row-gap:12px; }
+.toy-bar { grid-column:1 / -1; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 20px; padding:4px 2px 0; } .toy-bar p { font-weight:600; font-size:16px; }
+.toy-tools { display:flex; flex-wrap:wrap; align-items:center; gap:8px; } .toy-tools .opt, .fix, .race-pick .opt { font-family:var(--font-sans); font-weight:600; font-size:14px; border:1.5px solid var(--text-2); } .toy-tools .opt:hover, .fix:hover, .race-pick .opt:hover, .race-pick .opt[aria-pressed="true"] { background:var(--text); color:var(--bg); border-color:var(--text); }
+.toy-tools label { display:flex; align-items:center; gap:8px; font-size:14px; } .toy-tools input[type=text] { font:500 15px var(--font-mono); width:21ch; padding:7px 10px; border:1.5px solid var(--text-2); border-radius:4px; background:var(--paper); color:var(--text); } .toy-tools input[type=range] { width:130px; accent-color:var(--blue); }
+.toy figure { --ti:var(--blue); --tg:var(--blue-bg); position:relative; display:flex; flex-direction:column; background:var(--paper); border:1px solid var(--rule); border-top:3px solid var(--ti); border-radius:5px; padding:13px 16px 16px; min-width:0; }
+.toy .toy-rs { --ti:var(--rust); --tg:var(--rust-bg); }
+.toy figcaption { font-size:15px; line-height:1.45; min-height:2.9em; margin-bottom:10px; }
+.toy svg { display:block; width:100%; max-width:480px; height:auto; margin:auto; overflow:visible; }
+.fix { align-self:center; margin-top:12px; }
+.toy text { font:500 13px var(--font-mono); fill:var(--text); dominant-baseline:central; text-anchor:middle; pointer-events:none; } .t-tag text, .t-label text { text-anchor:start; } .t-label.mid text { text-anchor:middle; } .t-label.dim text { fill:var(--text-2); font-size:12px; } .t-label.big text { font-size:16px; font-weight:700; } .t-label.huge text { font-size:34px; font-weight:700; } .t-label.bad text { fill:var(--rust); }
+.t-tag path, .t-box rect, .t-cell rect, .t-num rect, .t-ring circle { fill:var(--tg); stroke:var(--ti); stroke-width:1.5; } .t-box rect { fill:color-mix(in srgb, var(--tg) 60%, var(--paper)); } .t-cell rect, .t-num rect { fill:var(--paper); }
+.toy .t-cell .fill, .toy .t-num .fill, .toy .t-box .fill { stroke:none; fill:color-mix(in srgb, var(--ti) 26%, transparent); }
+.t-cell.good rect:not(.fill), .t-num.good rect:not(.fill), .t-box.good rect:not(.fill) { fill:color-mix(in srgb, var(--green) 20%, var(--paper)); stroke:var(--green); } .t-cell.hot rect:not(.fill), .t-num.hot rect:not(.fill), .t-box.hot rect:not(.fill) { fill:color-mix(in srgb, var(--amber) 24%, var(--paper)); stroke:var(--amber); } .toy .t-cell.hot .fill { fill:color-mix(in srgb, var(--amber) 26%, transparent); }
+.t-cell.solid rect, .t-num.solid rect, .t-box.solid rect { fill:color-mix(in srgb, var(--ti) 34%, var(--paper)); } .t-box.solid2 rect { stroke-width:3; } .copy rect { stroke-dasharray:4 3; } .t-box.nil { visibility:hidden; }
+.toy .gone > * { opacity:.38; } .t-x path { stroke:var(--rust); stroke-width:4; stroke-linecap:round; fill:none; } .t-ptr path { fill:var(--ti); } .t-ptr.hot path { fill:var(--amber); }
+.t-needle path { stroke:var(--ti); stroke-width:4; stroke-linecap:round; } .t-needle.hot path, .t-ring.hot circle { stroke:var(--amber); }
+.t-link { fill:none; stroke:var(--ti); stroke-width:2; } .t-link.loan { stroke-dasharray:2 6; stroke-linecap:round; }
+.press { cursor:pointer; } .press:hover rect { stroke-width:3; } .press:focus-visible { outline:3px solid var(--focus); outline-offset:2px; }
+
+.race { margin:26px 0 24px; padding:16px 18px 18px; background:var(--paper); border:1px solid var(--rule); border-radius:5px; }
+.race-pick { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:16px; } .race-pick span { font-weight:600; margin-right:8px; }
+.race-two { display:grid; grid-template-columns:1fr 1fr; gap:18px; } .race canvas { display:block; width:100%; height:auto; aspect-ratio:1; border:1px solid var(--rule); image-rendering:pixelated; background:var(--bg); }
+.race b { display:block; margin-bottom:6px; } .race-two div:first-child b { color:var(--blue); } .race-two div + div b { color:var(--rust); } .race-two span { display:block; margin-top:7px; font-size:15px; font-variant-numeric:tabular-nums; }
+.race p { margin:14px 0 0 !important; font-size:14px; line-height:1.5; color:var(--text-2); text-align:left !important; }
 
 /* tables and plain listings */
 .tbl { overflow-x:auto; margin:20px 0 22px; }
@@ -251,8 +248,8 @@ td code { background:none; padding:0; font-size:13.5px; }
 
 @media (max-width:1000px) { .row { grid-template-columns:104px minmax(0, 1fr); } .no svg { height:48px; } }
 @media (max-width:820px) {
-  .hero-in { grid-template-columns:minmax(0, 1fr); } .rosette { max-width:380px; }
-  .desk, .mem { grid-template-columns:minmax(0, 1fr); } .mem { gap:12px; }
+  .hero-in { grid-template-columns:minmax(0, 1fr); } .roll { max-width:none; justify-self:stretch; }
+  .desk, .toy { grid-template-columns:minmax(0, 1fr); } .toy figcaption { min-height:3em; }
   .row { grid-template-columns:minmax(0, 1fr); } .row > *, .no { grid-column:1; grid-row:auto; } .no { margin-bottom:14px; }
   .part { margin-top:76px; }
 }
@@ -260,7 +257,7 @@ td code { background:none; padding:0; font-size:13.5px; }
   .crib thead { display:none; } .crib tr { display:grid; grid-template-columns:1fr 1fr; gap:3px 10px; padding:10px 0; border-bottom:1px solid var(--rule); } .crib td { border:0; padding:0; } .crib td:nth-child(3) { grid-column:1 / -1; color:var(--text-2); font-size:14.5px; } .crib td code { font-size:12px; }
   body { font-size:16.5px; } .prose p, .prose li { text-align:left; } .dek { font-size:18.5px; }
   .src { font-size:12px; } .src .gut { padding-left:6px; min-width:34px; } .src .body { padding-left:10px; }
-  .stamp { width:104px; } .rosette .stamp { width:46%; } .foot-in { padding-right:112px; } .full pre { margin-right:-96px; font-size:11px; } .sq { width:27px; height:27px; } .all .sq { width:17px; height:17px; }
+  .stamp { width:104px; } .foot-in { padding-right:112px; } .full pre { margin-right:-96px; font-size:11px; } .sq { width:27px; height:27px; } .all .sq { width:17px; height:17px; }
 }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } * { animation:none !important; transition:none !important; } }
 </style>
@@ -298,7 +295,7 @@ td code { background:none; padding:0; font-size:13.5px; }
         <div class="pf-row" data-warmth="warmth" hidden>
           <span class="pf-k">Warmth</span>
         </div>
-        <p class="pf-note">Dark is the page under an ultraviolet lamp. Saved in this browser only.</p>
+        <p class="pf-note">Saved in this browser only.</p>
       </div>
     </div>
   </div>
@@ -313,12 +310,9 @@ td code { background:none; padding:0; font-size:13.5px; }
         <p class="kicker"><a href="../../#blogs">Blogs</a> · Rust for Python developers · <time datetime="2026-12-28">28 Dec 2026</time> · 20 min read</p>
         <h1><span>Python</span><span>said yes</span></h1>
         <p class="dek">Here are twelve small programs. Python runs all of them without an error, and all of them are wrong. Rust refuses to build them. By the time you see why, you will know the part of Rust that people find hard.</p>
-        <button class="lamp" id="lamp" type="button" aria-pressed="false"><i aria-hidden="true"></i><span>Look under ultraviolet</span></button>
       </div>
-      <div class="rosette" id="rosette"></div>
+      <div class="roll"><div id="roll"></div><div id="roll-dots" role="group" aria-label="The twelve programs"></div></div>
     </div>
-    <div class="mrz" aria-hidden="true">P&lt;PYTHON&lt;&lt;SAID&lt;YES&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;
-E0382&lt;E0502&lt;E0596&lt;E0499&lt;E0597&lt;E0106&lt;E0515&lt;E0277&lt;E0308&lt;E0004&lt;RUST&lt;1100&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;12</div>
   </header>
 
   <noscript><div class="row" style="margin-top:32px"><div class="note prose"><p>The programs on this page are shown with JavaScript. You can read them, in both languages, <a href="https://github.com/divine-benevolence/divine-benevolence.github.io/tree/main/blog/rust-for-python-devs/programs">in the repository</a>.</p></div></div></noscript>
@@ -335,7 +329,7 @@ E0382&lt;E0502&lt;E0596&lt;E0499&lt;E0597&lt;E0106&lt;E0515&lt;E0277&lt;E0308&lt
         <li><span class="sq wrong" aria-hidden="true">~</span>it builds, and gives a wrong answer</li>
         <li><span class="sq crash" aria-hidden="true">!</span>it builds, then crashes when it runs</li>
       </ul>
-      <p>The answers are recordings. Every version of every program was compiled with rustc 1.100.1 in release mode and run, and what you read is what came out. <a href="https://github.com/divine-benevolence/divine-benevolence.github.io/tree/main/blog/rust-for-python-devs/programs" target="_blank" rel="noopener">The programs and the script</a> are there if you want to check.</p>
+      <p>The answers are recordings. Every version of every program was compiled with rustc 1.100.1 in release mode and run, and what you read is what came out. <a href="https://github.com/divine-benevolence/divine-benevolence.github.io/tree/main/blog/rust-for-python-devs/programs" target="_blank" rel="noopener">The programs and the script</a> are there if you want to check. The moving figure under each pair is a drawing of the rule at work, for you to play with.</p>
     </div>
   </section>
 
@@ -438,7 +432,7 @@ E0382&lt;E0502&lt;E0596&lt;E0499&lt;E0597&lt;E0106&lt;E0515&lt;E0277&lt;E0308&lt
     <div class="desk" data-program="grid"></div>
     <div class="row after"><div class="prose">
       <p>There is one row in memory and the grid holds it three times. <code>[[0] * 3] * 3</code> does the same, which is where most people meet this bug.</p>
-      <p>Go through the versions and watch the drawing. Handing the row over three times is two moves too many. Three loans for writing are two writers too many. Three loans for reading are fine, right up to the line that writes. Between them, the two rules close every road to a thing that is both shared and changing, and that is what four of the five bugs so far have been.</p>
+      <p>Press a cell in the figure, then go through the versions. Handing the row over three times is two moves too many. Three loans for writing are two writers too many. Three loans for reading are fine, right up to the line that writes. Between them, the two rules close every road to a thing that is both shared and changing, and that is what four of the five bugs so far have been.</p>
       <p>Sometimes you do want exactly that. Then you say so with a type, usually <code>Rc&lt;RefCell&lt;…&gt;&gt;</code>, which allows the sharing and checks for a second writer while the program runs.</p>
     </div></div>
   </section>
@@ -527,7 +521,7 @@ E0382&lt;E0502&lt;E0596&lt;E0499&lt;E0597&lt;E0106&lt;E0515&lt;E0277&lt;E0308&lt
     <div class="row">
       <div class="no"></div>
       <div class="prose"><h3>The name on the list</h3>
-        <p>Two users are banned. One of them has just logged in.</p>
+        <p>Two users are banned. One of them is at the door.</p>
       </div>
     </div>
     <div class="desk" data-program="banned"></div>
@@ -645,7 +639,12 @@ python -c "import editdist; print(editdist.distance('kitten', 'sitting'))"   # 3
           <tr><td>3,000</td><td class="num">1.3 s</td><td class="num">11 ms</td><td class="num">113×</td></tr>
         </tbody>
       </table></div>
-      <p>The first row is the one to remember. Going from Python to Rust and back costs about a tenth of a microsecond, so move the whole loop across and not its body.</p>
+      <div class="race" id="race">
+        <div class="race-pick"><span>A race, at the speeds in the table</span><button type="button" class="opt" data-n="100" aria-pressed="false">100 letters</button><button type="button" class="opt" data-n="1000" aria-pressed="true">1,000</button><button type="button" class="opt" data-n="3000" aria-pressed="false">3,000</button></div>
+        <div class="race-two"><div><b>Python</b><canvas id="race-py" role="img" aria-label="The table of edit distances, filled in by Python row by row"></canvas><span id="race-py-t"></span></div><div><b>Rust</b><canvas id="race-rs" role="img" aria-label="The same table, filled in by Rust again and again"></canvas><span id="race-rs-t"></span></div></div>
+        <p id="race-note"></p>
+      </div>
+      <p>The first row of the table is the one to remember. Going from Python to Rust and back costs about a tenth of a microsecond, so move the whole loop across and not its body.</p>
       <p><code>py.detach</code> lets go of Python’s lock while the loop runs. With it, 32 pairs of long strings took 0.35 seconds on one thread and 0.09 on four. Four threads of the Python version were no faster than one. PyO3 asks the compiler to check that nothing inside <code>detach</code> touches a Python object.</p>
       <p>Times are the best of five on a four-core 2.1 GHz Xeon in the cloud, with CPython 3.13 and PyO3 0.29.</p>
     </div>
@@ -708,6 +707,7 @@ python -c "import editdist; print(editdist.distance('kitten', 'sitting'))"   # 3
 })();
 </script>
 <script src="verdicts.js"></script>
+<script src="toys.js"></script>
 <script src="page.js"></script>
 <script src="../../assets/warmth.js" defer></script>
 <script src="../../assets/footbar.js" defer></script>
