@@ -2048,9 +2048,9 @@ html[lang="en"] .panel-english { display: none; }
     </div>
     <!-- updates:start (written by scripts/build-feeds.js from assets/updates.json) -->
     <ol class="new-list">
+      <li><time datetime="2026-12-29">29 December</time><a href="/blog/mars-rovers/"><span class="new-dot" style="background:var(--c-salmon)"></span><b>Still Driving on Mars</b><span class="new-text">Six rovers have driven on Mars and two are still going. Scroll, and a light flies you to every one: why it was sent, how long it lasted, how far it got, and what is on its way there now.</span></a></li>
       <li><time datetime="2026-12-28">28 December</time><a href="https://github.com/divine-benevolence/halflight"><span class="new-dot" style="background:var(--c-butter)"></span><b>Brightness for every display, in one place</b><span class="new-text">Halflight is a small app for the Mac menu bar and the Windows tray. Drag a bar and that display gets brighter, built in or external. If you like, it follows the sun and the clouds over your city. Free and open source.</span></a></li>
       <li><time datetime="2026-12-28">28 December</time><a href="/blog/rust-for-python-devs/"><span class="new-dot" style="background:var(--c-salmon)"></span><b>Python Said Yes</b><span class="new-text">Rust for Python developers. Python runs twelve small programs without an error and gets every one wrong; Rust refuses to build them. Guess the output, change the code, and meet the thirteenth, where Rust is the one that gets it wrong.</span></a></li>
-      <li><time datetime="2026-12-28">28 December</time><a href="/blog/hutchinson-visualized/"><span class="new-dot" style="background:var(--c-teal)"></span><b>Hutchinson’s Method, Visualized</b><span class="new-text">How do you add up the diagonal of a matrix you can never write down? Toss coins. The algorithm in six figures you can play with, a small network where HAWQ-V2 is held against the truth, and sixteen places that run on it.</span></a></li>
     </ol>
     <!-- updates:end -->
   </section>
@@ -3882,6 +3882,10 @@ const apps = [
    `shelf` technical, history or leisure, `cover` which album cover the page draws
    (see COVERS), `keys` extra words for the search box. ── */
 const posts = [
+  { id:'mars-rovers', no:9, title:'Still Driving on Mars', date:'2026-12-29', mins:15, shelf:'history',
+    url:'blog/mars-rovers/', cover:'mars',
+    keys:'mars rover rovers curiosity perseverance opportunity spirit sojourner zhurong ingenuity helicopter prop-m nasa jpl esa cnsa space exploration planet orbiter maven odyssey escapade mmx tianwen rosalind franklin skyfall sample return jezero gale',
+    blurb:'Every rover ever sent to Mars, and the two still going: why each was sent, how long it lasted, how far it got and what it found. A light travels with you and writes the story as you scroll' },
   { id:'python-said-yes', no:8, title:'Python Said Yes', date:'2026-12-28', mins:30, shelf:'technical',
     url:'blog/rust-for-python-devs/', cover:'stamps',
     keys:'rust for python developers devs rustc cargo compiler borrow checker ownership move lifetimes clone mut option result match threads gil free-threaded pyo3 maturin bugs programming beginner basics tutorial install rustup crate crates struct impl trait hashmap string clap testing why rust',
@@ -4616,6 +4620,16 @@ const COVERS = (() => {
   const title = (lines, ink, size = 17, extra = '') => lines.map((l, i) =>
     `<text x="14" y="${186 - (lines.length - 1 - i) * size * 1.08}" ${SG} font-size="${size}" font-weight="600" letter-spacing="-.4" fill="${ink}" ${extra}>${l}</text>`).join('');
   return {
+    /* the planet at dusk; one light has come round it past six landing sites, and two of them still glow */
+    mars: p => {
+      const ink = '#FFF1DE', at = [[118, 62], [150, 76], [171, 101], [160, 131], [127, 128], [110, 99]], lit = [3, 4];
+      return `<defs><radialGradient id="cv-mars" cx=".3" cy=".28" r=".85"><stop stop-color="#F08A4B"/><stop offset=".42" stop-color="#B4431F"/><stop offset=".8" stop-color="#3A130E"/><stop offset="1" stop-color="#160A0B"/></radialGradient><radialGradient id="cv-glow"><stop stop-color="#FFF6E8"/><stop offset=".22" stop-color="#FFD9A0" stop-opacity=".85"/><stop offset="1" stop-color="#FF9A45" stop-opacity="0"/></radialGradient></defs>` +
+        `<rect width="200" height="200" fill="#0F0A0E"/>` + [[24, 48], [52, 36], [38, 92], [80, 44], [66, 120], [20, 128], [186, 40], [92, 30]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i % 3 ? .7 : 1.1}" fill="#FFF1DE" opacity=".7"/>`).join('') +
+        `<circle cx="142" cy="98" r="56" fill="url(#cv-mars)"/>` +
+        `<path d="M-4 70C40 40 84 46 118 62S164 84 171 101S172 128 160 131S140 134 127 128S108 114 110 99" fill="none" stroke="#FFB765" stroke-width="5" stroke-opacity=".22" stroke-linecap="round"/><path d="M-4 70C40 40 84 46 118 62S164 84 171 101S172 128 160 131S140 134 127 128S108 114 110 99" fill="none" stroke="#FFE0B0" stroke-width="1.5" stroke-linecap="round"/>` +
+        at.map(([x, y], i) => lit.includes(i) ? `<circle cx="${x}" cy="${y}" r="11" fill="url(#cv-glow)"/>` : `<circle cx="${x}" cy="${y}" r="2.4" fill="#5A2015" stroke="#FFCF95" stroke-width="1"/>`).join('') +
+        `<path d="M0 200V138C60 150 110 158 200 158V200Z" fill="#0F0A0E" fill-opacity=".55"/>` + corner(p, ink) + title(['Still driving', 'on Mars'], ink, 21);
+    },
     /* one short program, stamped yes in blue by Python and no in red by Rust */
     stamps: p => {
       const ink = '#17211F', blue = '#1F4E8C', red = '#A8361A', FORM = SG + ' font-weight="700"';

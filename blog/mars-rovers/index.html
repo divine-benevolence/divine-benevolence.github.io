@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Still Driving on Mars — Karamjot Singh</title>
+<meta name="description" content="Every rover ever sent to Mars: why it was sent, when it landed, how long it lasted, how far it drove and which two are still going. A light travels the whole way with you and writes the story as you scroll.">
+<meta name="author" content="Karamjot Singh">
+<link rel="canonical" href="https://divine-benevolence.github.io/blog/mars-rovers/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Karamjot Singh">
+<meta property="og:url" content="https://divine-benevolence.github.io/blog/mars-rovers/">
+<meta property="og:image" content="https://divine-benevolence.github.io/blog/mars-rovers/cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The words Still driving on Mars, written in light beside the planet.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Still Driving on Mars">
+<meta property="og:description" content="Six rovers have driven on Mars. Two are still going. A light takes you to all of them.">
+<meta property="article:published_time" content="2026-12-29">
+<meta name="theme-color" content="#0D090B">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cstyle%3Epath%7Bstroke:%230E0E0E%7D@media(prefers-color-scheme:dark)%7Bpath%7Bstroke:%23F5F5F5%7D%7D%3C/style%3E%3Cpath d='M33 5Q30 31.5 15.7 54Q40.7 43.7 58.2 23Q32 17 6.3 25Q29.7 35.2 45.8 55' fill='none' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="page.css">
+<script>document.documentElement.className = 'live';</script>
+</head>
+<body>
+<a class="skip" href="#answer">Skip to the short answer</a>
+<canvas id="world" aria-hidden="true"></canvas>
+<div id="labels" aria-hidden="true"></div>
+
+<header class="bar">
+  <a href="../../#blogs">Karamjot Singh</a>
+  <div class="bar-right">
+    <button type="button" id="flat" aria-pressed="false">Text only</button>
+    <details class="jump" id="jump"><summary>Jump to</summary><nav aria-label="Parts of this page"></nav></details>
+  </div>
+</header>
+
+<main>
+<article>
+
+<section class="hero" data-beat="title" data-sky="space">
+  <h1 class="say" data-wide="7.6" data-tall="5.2">Still driving on Mars</h1>
+  <div class="hero-text">
+    <p>Six rovers have driven on Mars, and two of them are still going. Scroll, and a light will take you to every one.</p>
+    <p class="by">Karamjot Singh, 29 December 2026</p>
+  </div>
+</section>
+
+<section class="beat tour" data-beat="tour" data-sky="space" id="map" data-name="The six landing sites">
+  <p class="flat-only">The six landing sites, in order: Ares Vallis, Gusev crater, Meridiani Planum, Gale crater, Jezero crater and Utopia Planitia.</p>
+</section>
+
+<section class="talk" data-beat="talk" data-sky="space" id="answer" data-name="The short answer">
+  <div class="col wide">
+    <h2 data-lamp>The short answer</h2>
+    <p data-lamp>Curiosity and Perseverance are working today. The other four have stopped. Every one of the six outlived its plan.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="The six rovers">
+    <table class="board">
+      <thead><tr><th scope="col">Rover</th><th scope="col">Today</th><th scope="col">Landed</th><th scope="col">Planned</th><th scope="col">Worked for</th><th scope="col">Drove</th></tr></thead>
+      <tbody id="board"></tbody>
+    </table>
+    </div>
+    <p class="note" data-lamp>A sol is a day on Mars: 24 hours and almost 40 minutes. Status checked on 29 December 2026.</p>
+    <p data-lamp>This turned out to be a good week to ask. Opportunity held both rover records for years, the longest drive and the longest life. Perseverance took the first on 11 October. Curiosity took the second on 23 December, <b>six days ago</b>.</p>
+  </div>
+</section>
+
+<section class="beat" data-beat="say" data-sky="space" data-place="signal">
+  <h2 class="say" id="delay" data-wide="12" data-tall="6.6">Mars is minutes away, at the speed of light.</h2>
+</section>
+
+<section class="talk" data-beat="talk" data-sky="space" id="signal" data-name="Nobody holds a joystick">
+  <div class="col">
+    <h2 data-lamp>Nobody holds a joystick</h2>
+    <p data-lamp id="delay-now">A radio signal needs between 3 and 22 minutes to reach Mars, depending on where the two planets are.</p>
+    <p data-lamp>So nobody steers a rover live. A team plans its day, sends the plan while Mars sleeps, and finds out later how it went. In between, the rover looks at the ground and picks its own way around the rocks. Perseverance chose its own path for more than 90 percent of its record distance.</p>
+    <p data-lamp>Landing is worse. The fall from the top of the air to the ground takes about seven minutes, and by the time Earth hears that it has begun, it is over. The rovers got down in three ways:</p>
+    <ul class="ways">
+      <li data-lamp><b>Bounce.</b> Sojourner, Spirit and Opportunity hit the ground wrapped in airbags and bounced until they stopped.</li>
+      <li data-lamp><b>Be lowered.</b> Curiosity and Perseverance were too heavy to bounce. A hovering rocket stage let them down on cables, cut itself loose and flew off to crash elsewhere.</li>
+      <li data-lamp><b>Ride a lander.</b> Zhurong stood on a platform with rockets and legs, then rolled down a ramp.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="beat descent" data-beat="descent" data-sky="propm"></section>
+
+<!-- 1971 -->
+<section class="beat" data-beat="say" data-place="propm" id="propm" data-name="1971: the two on skis">
+  <h2 class="say" data-wide="12.5" data-tall="6.8">The first two never got to move.</h2>
+</section>
+<section class="stop" data-beat="stop" data-place="propm">
+  <div class="block" data-part="skis">
+    <h3>PrOP-M</h3>
+    <p class="fate">Soviet Union, 1971. Lost.</p>
+    <p>Before the famous rovers there were these. Mars 2 and Mars 3 each carried a 4.5 kg box that was meant to <em>walk</em> on two skis, one shuffle at a time.</p>
+  </div>
+  <div class="block" data-part="lead">
+    <p>A 15 metre cable tied it to the lander. Two thin bars at the front would feel for rocks, because a signal to Earth and back was too slow to ask for help.</p>
+    <p>Mars 2 crashed on 27 November 1971. Mars 3 landed five days later, the first soft landing on Mars, and went silent within two minutes. Its rover was probably never let out.</p>
+  </div>
+</section>
+<section class="beat drive" data-beat="drive" data-from="propm" data-to="sojourner"></section>
+
+<!-- Sojourner -->
+<section class="beat" data-beat="say" data-place="sojourner" id="sojourner" data-name="Sojourner">
+  <h2 class="say" data-wide="11" data-tall="6.4">Can you drive on Mars at all?</h2>
+</section>
+<section class="stop" data-beat="stop" data-place="sojourner">
+  <div class="block" data-part="all">
+    <h3>Sojourner</h3>
+    <p class="fate">Worked 83 sols. The plan was 7.</p>
+    <dl data-ledger="sojourner"></dl>
+  </div>
+  <div class="block" data-part="wheels">
+    <h4>Why it was sent</h4>
+    <p>To find out if a rover could be done, and done cheaply. It weighed about as much as a car tyre, was 65 cm long, and at full speed covered one centimetre a second.</p>
+  </div>
+  <div class="block" data-part="nose">
+    <h4>What it found</h4>
+    <p>Rounded stones and a plain that looked washed by a flood. The team named the rocks after cartoons, so the first rocks a rover ever examined on Mars are called Barnacle Bill, Yogi and Scooby-Doo.</p>
+  </div>
+  <div class="block" data-part="antenna">
+    <h4>How it ended</h4>
+    <p>It could only talk to its lander, never straight to Earth. The lander's last good call came on 27 September 1997. Sojourner may have gone on for a while, circling and waiting for orders, with nobody able to hear it.</p>
+    <p class="aside">A 12-year-old, Valerie Ambroise, won the contest to name it. She chose Sojourner Truth, who travelled and spoke against slavery.</p>
+  </div>
+</section>
+<section class="beat drive" data-beat="drive" data-from="sojourner" data-to="spirit"></section>
+
+<!-- Spirit -->
+<section class="beat" data-beat="say" data-place="spirit" id="spirit" data-name="Spirit">
+  <h2 class="say" data-wide="10" data-tall="6">Was there ever water here?</h2>
+</section>
+<section class="stop" data-beat="stop" data-place="spirit">
+  <div class="block" data-part="all">
+    <h3>Spirit</h3>
+    <p class="fate">Worked 2,208 sols. The plan was 90.</p>
+    <dl data-ledger="spirit"></dl>
+  </div>
+  <div class="block" data-part="mast">
+    <h4>Why it was sent</h4>
+    <p>Two twins, two sides of the planet, one question: was Mars ever wet? Spirit got Gusev, a crater with what looks like a dry river running into it. If that was once a lake, the mud should still be there.</p>
+  </div>
+  <div class="block" data-part="wheels">
+    <h4>What it found</h4>
+    <p>Lava, at first. Then in 2006 its right front wheel died, so it drove backwards and dragged the dead wheel behind it like a plough.</p>
+    <p>In 2007 that wheel scraped open a patch of almost pure silica. On Earth you find that around hot springs and steam vents. The best thing Spirit ever found, it found because it was broken.</p>
+  </div>
+  <div class="block" data-part="panels">
+    <h4>How it ended</h4>
+    <p>In May 2009 it broke through a crust into soft sand and never got out. It could not tilt its solar panels to the winter sun. The last message came on 22 March 2010, and NASA stopped calling in May 2011.</p>
+  </div>
+</section>
+<section class="beat drive" data-beat="drive" data-from="spirit" data-to="opportunity"></section>
+
+<!-- Opportunity -->
+<section class="beat" data-beat="say" data-place="opportunity" id="opportunity" data-name="Opportunity">
+  <h2 class="say" data-wide="10" data-tall="6.2">And here, on the other side?</h2>
+</section>
+<section class="stop" data-beat="stop" data-place="opportunity">
+  <div class="block" data-part="all">
+    <h3>Opportunity</h3>
+    <p class="fate">Worked 5,111 sols. The plan was 90.</p>
+    <dl data-ledger="opportunity"></dl>
+  </div>
+  <div class="block" data-part="ground">
+    <h4>What it found</h4>
+    <p>Its airbags happened to roll into a small crater, and the first photo showed layered rock a few metres away. In it were thousands of grey beads of hematite, soon called blueberries, of a kind that grows in wet ground.</p>
+    <p>So the answer was yes. There had been water here, salty and acidic.</p>
+  </div>
+  <div class="block" data-part="wheels">
+    <h4>Then it kept going</h4>
+    <p>Three months became years. It drove from crater to crater, passed the length of a marathon in March 2015, and reached 45.16 km. No machine had gone further on another world until this October.</p>
+  </div>
+  <div class="block" data-part="panels">
+    <h4>How it ended</h4>
+    <p>In June 2018 a storm wrapped the whole planet in dust. At noon the sky over Opportunity was dark. On its last day its panels made 22 watt-hours, enough to run a light bulb for a couple of hours.</p>
+  </div>
+</section>
+<section class="beat long" data-beat="say" data-place="opportunity" data-storm>
+  <p class="say" data-wide="10.5" data-tall="6.6">My battery is low and it’s getting dark.</p>
+</section>
+<section class="stop short" data-beat="stop" data-place="opportunity" data-storm>
+  <div class="block" data-part="mast">
+    <p>It never quite said that. Its last message was a set of numbers: very little power, and the thickest dust ever measured on Mars. A radio reporter, Jacob Margolis, put the numbers into words, and the words went round the world.</p>
+    <p>NASA called it more than a thousand times. On 13 February 2019 it said goodbye.</p>
+  </div>
+</section>
+<section class="beat drive" data-beat="drive" data-from="opportunity" data-to="curiosity"></section>
+
+<!-- Curiosity -->
+<section class="beat" data-beat="say" data-place="curiosity" id="curiosity" data-name="Curiosity">
+  <h2 class="say" data-wide="10.5" data-tall="6.2">Could anything have lived here?</h2>
+</section>
+<section class="stop" data-beat="stop" data-place="curiosity">
+  <div class="block" data-part="all">
+    <h3>Curiosity</h3>
+    <p class="fate on">Still driving, 14 years on</p>
+    <dl data-ledger="curiosity"></dl>
+  </div>
+  <div class="block" data-part="mast">
+    <h4>Why it was sent</h4>
+    <p>There had been water. The next question was whether it was water you could live in. So NASA sent a laboratory the size of a car to Gale crater, where a mountain of old layers can be read from the bottom up like a diary.</p>
+  </div>
+  <div class="block" data-part="arm">
+    <h4>What it found</h4>
+    <p>A lake bed, in its first year. Fresh water, not too salty or too sour, with the chemistry a microbe would need. Yes, something could have lived here.</p>
+    <p>It has drilled 49 holes since. In 2025 came the largest organic molecules yet seen on Mars, and in April 2026 seven more that nobody had seen there before. These are ingredients. Rock and meteorites can make them too, so they do not prove life.</p>
+  </div>
+  <div class="block" data-part="power">
+    <h4>Why it is still alive</h4>
+    <p>It has no solar panels to get dusty. A lump of plutonium at its back stays warm by itself, and the heat makes electricity day and night, in any season. It fades a little every year, so the team now lets Curiosity do several jobs at once and then sleep.</p>
+  </div>
+  <div class="block" data-part="tracks">
+    <h4>What it is doing now</h4>
+    <p>Climbing. On 23 December it became the longest working machine the surface of Mars has had. On 26 December it had climbed a full kilometre up Mount Sharp.</p>
+    <p class="aside">Look at the tracks. The holes in its wheels spell J, P, L in Morse code, for the lab that built it. It counts them to see if it is slipping, and it has now signed its name over 38 km.</p>
+  </div>
+</section>
+<section class="beat drive" data-beat="drive" data-from="curiosity" data-to="perseverance"></section>
+
+<!-- Perseverance -->
+<section class="beat" data-beat="say" data-place="perseverance" id="perseverance" data-name="Perseverance">
+  <h2 class="say" data-wide="9" data-tall="5.8">Did anything live here?</h2>
+</section>
+<section class="stop" data-beat="stop" data-place="perseverance">
+  <div class="block" data-part="all">
+    <h3>Perseverance</h3>
+    <p class="fate on">Still driving, and further than any other</p>
+    <dl data-ledger="perseverance"></dl>
+  </div>
+  <div class="block" data-part="mast">
+    <h4>Why it was sent</h4>
+    <p>To look for signs of life itself, and to pack them for the trip home. Jezero crater held a lake with a river delta, and a delta is where a river drops whatever it was carrying.</p>
+  </div>
+  <div class="block" data-part="arm">
+    <h4>What it found</h4>
+    <p>In July 2024 it drilled a rock called Cheyava Falls, covered in pale spots with dark rims, like a leopard. The minerals in the rims are ones that microbes on Earth leave behind. NASA calls it a possible biosignature.</p>
+    <p>It is the nearest anyone has come to a yes. Chemistry without life can make those minerals too, and the rover cannot settle it. A lab on Earth could.</p>
+  </div>
+  <div class="block" data-part="heli">
+    <h4>It brought a helicopter</h4>
+    <p>Ingenuity was meant to make five short test flights in air one hundredth as thick as ours. It made 72 in almost three years, until a rotor blade broke on 18 January 2024.</p>
+    <p>Another passenger, a box called MOXIE, made 122 grams of oxygen out of Martian air.</p>
+  </div>
+  <div class="block" data-part="wheels">
+    <h4>What it is doing now</h4>
+    <p>Exploring outside the western rim of Jezero. On 11 October it passed Opportunity's 45.16 km. Then its main radio failed on 30 October and it did no science for a month. The radio has been back in normal use since 9 December.</p>
+  </div>
+</section>
+<section class="beat drive" data-beat="drive" data-from="perseverance" data-to="zhurong"></section>
+
+<!-- Zhurong -->
+<section class="beat" data-beat="say" data-place="zhurong" id="zhurong" data-name="Zhurong">
+  <h2 class="say" data-wide="11" data-tall="6.4">What is buried under the plain?</h2>
+</section>
+<section class="stop" data-beat="stop" data-place="zhurong">
+  <div class="block" data-part="all">
+    <h3>Zhurong</h3>
+    <p class="fate">Worked 347 sols. The plan was 90.</p>
+    <dl data-ledger="zhurong"></dl>
+  </div>
+  <div class="block" data-part="mast">
+    <h4>Why it was sent</h4>
+    <p>China's first visit to Mars tried everything in one go: an orbiter, a lander and a rover. All three worked. Zhurong, named after a god of fire, is the only rover on Mars that did not come from NASA.</p>
+  </div>
+  <div class="block" data-part="below">
+    <h4>What it found</h4>
+    <p>It carried a radar that looked straight down, up to 80 metres. Under the sand it saw layers sloping gently the same way, 10 to 35 metres thick. In 2025 a team read them as a buried beach, on the shore of an ocean that is gone.</p>
+  </div>
+  <div class="block" data-part="panels">
+    <h4>How it ended</h4>
+    <p>In May 2022 it went to sleep to wait out the winter. It was due to wake on 26 December. Too much dust had settled on its panels, and it never did.</p>
+  </div>
+</section>
+
+<!-- the figures -->
+<section class="beat" data-beat="say" data-place="plain" id="far" data-name="How far, how long">
+  <h2 class="say" data-wide="11" data-tall="6.4">How far did they get?</h2>
+</section>
+<section class="talk" data-beat="talk" data-place="plain">
+  <div class="col wide">
+    <figure class="chart" id="c-far"><figcaption><h3>Distance driven</h3><p>Kilometres. The upright line is a marathon, 42.2 km.</p></figcaption></figure>
+    <p data-lamp>Look for Sojourner at the top. That dot is its whole trip: about 100 metres, never more than 12 metres from its lander.</p>
+    <figure class="chart" id="c-long"><figcaption><h3>Time at work</h3><p>Sols. The tick on each line is where the plan ended.</p></figcaption></figure>
+    <p data-lamp>Did the engineers guess badly? Partly they were being careful: a 90-day promise is one you can keep. The bigger surprise was the wind. Everyone expected dust to starve Spirit and Opportunity within months, and gusts kept sweeping their panels clean.</p>
+  </div>
+</section>
+
+<!-- the rest of Mars -->
+<section class="beat" data-beat="say" data-place="night" id="orbit" data-name="Who is overhead">
+  <h2 class="say" data-wide="12" data-tall="6.4">They are not alone up there.</h2>
+</section>
+<section class="talk" data-beat="talk" data-place="night">
+  <div class="col">
+    <h2 data-lamp>Five orbiters are listening</h2>
+    <p data-lamp>A rover's own radio is weak. Nearly everything it finds goes up to an orbiter passing overhead, which sends it on to Earth.</p>
+    <ul class="orbiters">
+      <li data-lamp><b>Mars Express</b>, Europe, since 2003. The oldest one still working.</li>
+      <li data-lamp><b>Mars Reconnaissance Orbiter</b>, NASA, since 2006. Its camera can see a rover from orbit.</li>
+      <li data-lamp><b>Trace Gas Orbiter</b>, Europe, since 2016. Sniffs for rare gases, and relays for the rovers.</li>
+      <li data-lamp><b>Hope</b>, United Arab Emirates, since 2021. Watches the weather.</li>
+      <li data-lamp><b>Tianwen-1</b>, China, since 2021. The ship that brought Zhurong.</li>
+    </ul>
+    <p data-lamp>There were seven until last winter. <b>MAVEN</b> went quiet in December 2025 and was given up in June. <b>Mars Odyssey</b> ran out of fuel three weeks ago, on 7 December, after 25 years. That leaves NASA with one orbiter of its own, launched in 2005, to carry the calls.</p>
+  </div>
+</section>
+
+<section class="beat" data-beat="say" data-place="night2" id="next" data-name="What is coming">
+  <h2 class="say" data-wide="11" data-tall="6.4">Three more are on their way.</h2>
+</section>
+<section class="talk" data-beat="talk" data-place="night2">
+  <div class="col">
+    <h2 data-lamp>What is coming</h2>
+    <p data-lamp>Every 26 months the planets line up and the road opens. It has just closed again. This time three spacecraft took it: NASA's twins <b>ESCAPADE</b>, Blue and Gold, and Japan's <b>MMX</b>.</p>
+    <ol class="dates">
+      <li data-lamp><time>19 February 2027</time><span>Mars is opposite the Sun and at its brightest for two years. Look for a steady orange star. Two robots are at work on it.</span></li>
+      <li data-lamp><time>Summer 2027</time><span>MMX arrives in August and ESCAPADE in September. The twins will study how the Sun strips the air off Mars. MMX is going to its moon Phobos, with a small rover, to bring a piece home in 2031.</span></li>
+      <li data-lamp><time>Late 2028</time><span>The road opens again, and it will be busy. Europe plans to send <b>Rosalind Franklin</b>, a rover that drills two metres down, where radiation has not reached. China plans <b>Tianwen-3</b>, to fetch Martian rock. NASA plans <b>SkyFall</b>, three helicopters on a nuclear-powered ship.</span></li>
+      <li data-lamp><time>2030</time><span>Rosalind Franklin should land. If it does, Europe has its first rover on Mars.</span></li>
+      <li data-lamp><time>2031</time><span>If China keeps to its plan, the first rocks from Mars reach Earth.</span></li>
+    </ol>
+    <p data-lamp>They will not be the rocks Perseverance has been collecting. The mission to fetch those was judged too expensive, and in January 2026 the US Congress left it without money. The tubes, leopard spots included, are waiting on Mars. NASA starts looking for another way to get them next month.</p>
+  </div>
+</section>
+
+<section class="beat" data-beat="say" data-place="night3" id="tries" data-name="Every attempt">
+  <h2 class="say" data-wide="10.5" data-tall="6.4">Mars used to win.</h2>
+</section>
+<section class="talk" data-beat="talk" data-place="night3">
+  <div class="col wide">
+    <h2 data-lamp>Forty-nine attempts</h2>
+    <p data-lamp>Every launch meant for Mars, one light each. Eleven of the first fourteen were lost, most of them before they had even left Earth. Of the fifteen that set off between 2001 and 2020, one was.</p>
+    <figure class="tries" id="tries-fig"><figcaption class="key"><span><i class="k w"></i>Worked</span><span><i class="k p"></i>Part of it worked</span><span><i class="k l"></i>Lost</span><span><i class="k g"></i>On the way</span></figcaption><div id="tries-grid"></div><p id="tries-say" aria-live="polite">Pick a light to see which one it was.</p></figure>
+  </div>
+</section>
+
+<!-- the end -->
+<section class="beat long" data-beat="say" data-place="family" id="end" data-name="All six together">
+  <p class="say" data-wide="13" data-tall="6.6">Four have stopped. Two are still driving.</p>
+</section>
+<section class="talk last" data-beat="talk" data-place="family">
+  <div class="col">
+    <p data-lamp>Look at the questions in order. <em>Can you drive there? Was there water? Could anything live in it? Did anything?</em> Each rover was sent with the question the last one left behind. It has taken almost thirty years to get from the first to the fourth, and the fourth is still open.</p>
+    <p data-lamp id="sol-now">When this was written, Curiosity was on its sol 5,118 and Perseverance on its sol 2,083.</p>
+  </div>
+</section>
+
+<section class="talk sources" data-beat="talk" data-place="family">
+  <div class="col">
+    <details id="sources"><summary data-lamp>Sources, and what is drawn from imagination</summary>
+      <p><b>The figures.</b> Dates, distances and fates come from NASA, JPL, ESA, JAXA, CNSA and Wikipedia, as they stood on 29 December 2026. "Worked" counts from landing to the last contact; for Zhurong it counts from the day it drove off its platform. Distances: Curiosity 38.58 km on 20 December, Perseverance 45.28 km on 18 December.</p>
+      <p><b>The planned time</b> is the first mission each rover was approved for. Curiosity and Perseverance were each planned for one Mars year, 668 sols.</p>
+      <p><b>The count of 49</b> follows Wikipedia's list and leaves out ships that only swung past Mars on the way to somewhere else. "Part of it worked" means that something was lost and something was not, such as an orbiter that made it and a lander that did not.</p>
+      <p><b>The scenery is invented.</b> The planet you fly around at the start is a real map with the real landing sites. The ground, the hills and the weather after that are made up by the page. The rovers are simple models at their true size; PrOP-M's lander is smaller than it was. Real rovers do not glow.</p>
+      <ul class="links">
+        <li><a href="https://science.nasa.gov/mission/msl-curiosity/">NASA: Curiosity</a></li>
+        <li><a href="https://science.nasa.gov/blogs/perseverance-mars-rover/2026/10/12/nasas-perseverance-sets-off-world-record-for-total-distance-driven/">NASA: Perseverance sets the distance record</a></li>
+        <li><a href="https://phys.org/news/2026-12-nasa-curiosity-mars-rover-longest.html">Curiosity becomes the longest surface mission</a></li>
+        <li><a href="https://science.nasa.gov/blogs/mars/2026/12/08/nasas-2001-mars-odyssey-ceases-operations-perseverance-returns-to-science/">NASA: Mars Odyssey ends, Perseverance returns to science</a></li>
+        <li><a href="https://science.nasa.gov/mission/maven/">NASA: MAVEN</a></li>
+        <li><a href="https://science.nasa.gov/mission/mer-spirit">NASA: Spirit</a></li>
+        <li><a href="https://en.wikipedia.org/wiki/Opportunity_(rover)">Wikipedia: Opportunity</a></li>
+        <li><a href="https://en.wikipedia.org/wiki/Sojourner_(rover)">Wikipedia: Sojourner</a></li>
+        <li><a href="https://en.wikipedia.org/wiki/Zhurong_(rover)">Wikipedia: Zhurong</a></li>
+        <li><a href="https://en.wikipedia.org/wiki/PrOP-M">Wikipedia: PrOP-M</a></li>
+        <li><a href="https://www.jpl.nasa.gov/news/nasa-says-mars-rover-discovered-potential-biosignature-last-year/">JPL: the Cheyava Falls rock</a></li>
+        <li><a href="https://www.jpl.nasa.gov/news/nasas-curiosity-rover-detects-largest-organic-molecules-found-on-mars/">JPL: the largest organic molecules</a></li>
+        <li><a href="https://www.cnn.com/2026/04/24/science/curiosity-rover-organic-molecules-mars">CNN: seven new organic molecules</a></li>
+        <li><a href="https://news.berkeley.edu/2025/02/24/ancient-beaches-testify-to-long-ago-ocean-on-mars/">Berkeley: Zhurong's buried beach</a></li>
+        <li><a href="https://en.wikipedia.org/wiki/Martian_Moons_eXploration">Wikipedia: MMX</a></li>
+        <li><a href="https://rocketlabcorp.com/updates/twin-satellites-built-by-rocket-lab-for-nasas-escapade-mission-complete-successful-trans-mars-injection-burns-setting-course-for-the-red-planet/">Rocket Lab: ESCAPADE leaves for Mars</a></li>
+        <li><a href="https://www.space.com/astronomy/mars/china-on-track-to-launch-mars-sample-return-mission-in-2028-if-accurate-this-represents-a-sputnik-moment">Space.com: Tianwen-3</a></li>
+        <li><a href="https://en.wikipedia.org/wiki/List_of_missions_to_Mars">Wikipedia: every mission to Mars</a></li>
+      </ul>
+      <p><b>Made with.</b> The writing is <a href="https://github.com/isdat-type/Relief-SingleLine">Relief SingleLine</a>, a typeface of bare pen strokes (<a href="OFL.txt">SIL Open Font License</a>). The map of Mars is by <a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), based on NASA data.</p>
+    </details>
+  </div>
+</section>
+</article>
+</main>
+
+<footer class="foot">
+  <span>&copy; Karamjot Singh &middot; 2026</span>
+  <span class="footer-links"><a href="../../#blogs">&larr; All posts</a><a href="../../">Home</a><a href="https://github.com/divine-benevolence/divine-benevolence.github.io/issues/new?title=Feedback%3A%20Still%20Driving%20on%20Mars&amp;body=Page%3A%20https%3A//divine-benevolence.github.io/blog/mars-rovers/%0A%0AWhat%20is%20wrong%2C%20unclear%20or%20missing%3F%0A%0A" target="_blank" rel="noopener">Correct a fact</a></span>
+</footer>
+
+<script src="pen.js"></script>
+<script src="rovers.js"></script>
+<script src="scene.js"></script>
+<script src="figures.js"></script>
+<script src="page.js"></script>
+<script src="../../assets/footbar.js" defer></script>
+</body>
+</html>
