@@ -40,7 +40,7 @@
   const MOTIFS = ['silk', 'lens', 'chrome', 'trails', 'orbits', 'wafer', 'contour', 'stained',
                   'lattice', 'slabs', 'code', 'roc', 'dial', 'boxes', 'lanes', 'spiral',
                   'steps', 'halftone', 'terrain', 'stream', 'floorplan', 'runs', 'gridworld',
-                  'loom', 'lift', 'guilloche', 'aperture', 'parcels'];
+                  'loom', 'lift', 'guilloche', 'aperture', 'parcels', 'pounce'];
 
   /* id → [motif, c0, c1, c2, c3, c4] */
   const GALLERY = {
@@ -72,6 +72,7 @@
     'security':           ['guilloche', '#FBE4EA', '#F3B8C8', '#A3204A', '#5E0F2B', '#FFF7F2'],
     'computational-photography': ['aperture', '#0C0C0E', '#26262A', '#5B5B62', '#F4B63F', '#F3F3F0'],
     'huggingface':        ['parcels',  '#FBE3A4', '#F2B52E', '#C98312', '#6A4210', '#FFF8E3'],
+    'jepa':               ['pounce',   '#15130F', '#2C3315', '#9DB04A', '#FF8A4A', '#FFE9D2'],
   };
 
   /* ───────────────────────────────────────────────────────── shaders ── */
@@ -906,6 +907,36 @@ vec3 m_parcels(vec2 p, vec2 uv, float t){
   return col;
 }
 
+/* ── 28 pounce · JEPA ── many imagined leaps over the grass, and the one that is taken
+   c0 dusk · c1 deep grass · c2 lit grass · c3 the leap · c4 imagined leaps */
+vec3 m_pounce(vec2 p, vec2 uv, float t){
+  float a = u_res.x/u_res.y; vec2 o = vec2(-.30*a, -.35);
+  vec3 col = mix(mix(u_c1, u_c0, .35), u_c0, sat(uv.y*1.7));
+  col = screen(col, u_c3*exp(-pow(length((p - vec2(.30*a, -.36))*vec2(.8, 1.3))*2.6, 2.))*.30);
+  for (int k = 0; k < 10; k++){
+    float f = float(k), best = step(8.5, f), h = hash1(f*3.1 + u_seed*7.);
+    float L = best > .5 ? .60*a : a*(.16 + .085*f + .02*sin(t*.4 + f)), H = best > .5 ? .50 : .16 + .34*h + .02*sin(t*.5 + f*2.);
+    float u = (p.x - o.x)/L; if (u < 0. || u > 1.) continue;
+    float y = o.y + 4.*H*u*(1. - u), sl = 4.*H*(1. - 2.*u)/L, d = abs(p.y - y)/sqrt(1. + sl*sl);
+    if (best > .5) {
+      float go = fract(t*.16 + .72), dm = length(p - vec2(o.x + L*go, o.y + 4.*H*go*(1. - go)));
+      col = screen(col, u_c3*exp(-d*d*900.)*.5*smoothstep(go - .5, go, u)*step(u, go));
+      col = mix(col, u_c3, (1. - smoothstep(.016, .024, d))*(.45 + .55*step(u, go)));
+      col = screen(col, u_c3*exp(-dm*dm*90.)*.9); col = mix(col, u_c4, 1. - smoothstep(.040, .048, dm));
+    } else col = mix(col, u_c4, (1. - smoothstep(.0025, .006, d))*.42*step(.42, fract(u*(14. + f*3.) - t*.25)));
+  }
+  for (int j = 0; j < 3; j++){
+    float f = float(j), n = 26. + 12.*(2. - f), x = p.x*n + f*7.3, near = f*.5;
+    for (int m = -2; m < 3; m++){
+      float id = floor(x) + float(m), r = hash(vec2(id, f + 3.)), top = -.40 + .15*r - .045*f;
+      float v = sat((p.y + .52)/(top + .52)), sway = (r - .5)*1.6 + .5*sin(t*.9 + id*.35 + f);
+      float w = .34*(1. - v), dx = abs(x - id - .5 - sway*v*v); if (p.y > top) continue;
+      col = mix(col, mix(u_c1, u_c2, (.18 + .55*near + .4*r)*(.35 + .65*v)), 1. - smoothstep(w - .06, w + .06, dx));
+    }
+  }
+  return col;
+}
+
 void main(){
   vec2 uv = v_uv;
   float a = u_res.x/u_res.y;
@@ -940,7 +971,8 @@ void main(){
   else if (u_motif == 24) col = m_lift(p, uv, t);
   else if (u_motif == 25) col = m_guilloche(p, uv, t);
   else if (u_motif == 26) col = m_aperture(p, uv, t);
-  else                    col = m_parcels(p, uv, t);
+  else if (u_motif == 27) col = m_parcels(p, uv, t);
+  else                    col = m_pounce(p, uv, t);
   /* a soft light that follows the pointer while the piece plays */
   vec2 md = vec2((uv.x - u_mouse.x)*a, uv.y - u_mouse.y);
   col = screen(col, u_c4*exp(-dot(md, md)*7.)*.18*u_hover);

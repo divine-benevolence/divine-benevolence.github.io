@@ -3846,6 +3846,40 @@ const repos = [
       ]},
     ]
   },
+  {
+    id:'jepa', label:'JEPA', color:'peach', status:'live', newUntil:'2027-01-29',
+    blurb:'What happens next, and what it means',
+    scope:'I-JEPA, V-JEPA 2, LeJEPA and LeWorldModel: how they predict meaning instead of pixels, why they collapse and how to stop it, how they plan, what they run on, how they compare with LLMs, and whether anybody has solved it',
+    url:'https://divine-benevolence.github.io/jepa/',
+    base:'https://divine-benevolence.github.io/jepa/',
+    groups:[
+      {name:'Start here',chs:[
+        {n:'✦',t:'The Big Picture',u:'big_picture',d:'a fox hears a mouse, and a machine learns to imagine'},
+      ]},
+      {name:'Beginner',chs:[
+        {n:'01',t:'What JEPA is',u:'01_what_is_jepa',d:'predict what it means, not what it looks like'},
+        {n:'02',t:'What a real JEPA sees',u:'02_what_a_jepa_sees',d:'a fox, a mouse, and a map in false colours'},
+        {n:'03',t:'JEPA versus LLMs',u:'03_jepa_vs_llm',d:'seven habits that will mislead you here'},
+      ]},
+      {name:'Intermediate',chs:[
+        {n:'04',t:'Architecture',u:'04_architecture',d:'one clip, 2,048 tokens, forty layers, no loop'},
+        {n:'05',t:'Training',u:'05_training',d:'the model marks its own exam. Stop it from cheating'},
+        {n:'06',t:'Every type of JEPA',u:'06_types',d:'eight members of one family, five questions each'},
+        {n:'07',t:'Evaluation',u:'07_evaluation',d:'how to examine something that cannot answer'},
+      ]},
+      {name:'Advanced',chs:[
+        {n:'08',t:'Planning',u:'08_planning',d:'imagine, choose, take one step, look again'},
+        {n:'09',t:'Theory',u:'09_theory',d:'energy, shadows, and what may be forgotten'},
+        {n:'10',t:'Drawbacks',u:'10_drawbacks',d:'thirteen limits, before they surprise you'},
+      ]},
+      {name:'In practice',chs:[
+        {n:'11',t:'Devices',u:'11_devices',d:'from 24 megabytes to a cluster'},
+        {n:'12',t:'State of the art',u:'12_state_of_the_art',d:'who, what, and why LeCun believes in it'},
+        {n:'13',t:'The “solved JEPA” claim',u:'13_solved',d:'one sentence, seven possible meanings'},
+        {n:'14',t:'The missing pieces',u:'14_missing_pieces',d:'what to ask first, and a plan for four weeks'},
+      ]},
+    ]
+  },
 
   /* ── in progress: README stub only, no published site ── */
   { id:'networking',         label:'Networking',          status:'wip', blurb:'Getting machines to talk, then to talk faster' },
@@ -3935,7 +3969,7 @@ const posts = [
 const directory = [
   [ { title:'Foundations', guides:['math','programming','machine-learning','pytorch-essentials','jax-essentials','metrics'] },
     { title:'Engineering', guides:['software','design-patterns','code','vectorization','security'] } ],
-  [ { title:'Models', guides:['lm','models','huggingface','training','reinforcement-learning','vision','object-detection','computational-photography','evals','agents'] } ],
+  [ { title:'Models', guides:['lm','models','huggingface','training','reinforcement-learning','vision','object-detection','computational-photography','jepa','evals','agents'] } ],
   [ { title:'Efficiency', guides:['quantization','model-optimization','inference','export'] },
     { title:'Hardware', guides:['chips','hardware','nvidia'] },
     { title:'In Progress', list:'wip' } ],
@@ -4101,6 +4135,9 @@ const stops = {
   'sec-base':    { repo:'security', groups:['Think first','Locks and keys'], name:'Security foundations', can:'draw a threat model and use hashes, encryption, signatures, TLS and passkeys properly' },
   'sec-ops':     { repo:'security', groups:['The building'], name:'Securing systems', can:'secure networks, web apps, containers, secrets and the supply chain' },
   'sec-ai':      { repo:'security', groups:['Machine learning','The bad day'], name:'Securing AI', can:'load model files safely, contain prompt injection, notice a break-in and respond to it' },
+  /* jepa */
+  'jp-see':      { repo:'jepa', groups:['Beginner','Intermediate'], name:'Predicting meaning', can:'explain what a JEPA predicts and why it can collapse, tell its types apart, and put a small head on a frozen V-JEPA 2' },
+  'jp-act':      { repo:'jepa', groups:['Advanced','In practice'], name:'World models', can:'plan with a learned world model, name its limits, and decide whether it fits a project and a device' },
   /* computational photography */
   'cp-cam':      { repo:'computational-photography', groups:['Light into numbers','Many frames, one photo'], name:'How a phone takes a photo', can:'follow light from photon to picture, and merge bursts for noise, range, night and zoom' },
   'cp-learn':    { repo:'computational-photography', groups:['Repair and learn','Judge and deliver'], name:'Learned imaging', can:'denoise and deblur, fit a network into the camera, and tell restored from invented' },
@@ -4120,7 +4157,7 @@ const tracks = [
   { id:'mle',   name:'ML Engineering', goal:'Learn from data, then ship the model', color:'#FFC14D',
     stops:['math-la','math-prob','code-data','ml-found','ml-beyond','met-core','ml-further','pt-found','hf-use','tr-loop','code-train','dp-torch','swe-ops','sec-ops','dp-mlops'] },
   { id:'cv',    name:'Computer Vision', goal:'Teach a machine to see', color:'#FF6FB3',
-    stops:['cv-found','cp-cam','code-data','pt-found','cv-tasks','cv-arch','od-found','met-vision','cv-train','tr-gpu','od-land','od-ship','code-deploy','q-cnn','cv-opt','cp-learn','cv-front'] },
+    stops:['cv-found','cp-cam','code-data','pt-found','cv-tasks','cv-arch','od-found','met-vision','cv-train','tr-gpu','od-land','od-ship','code-deploy','q-cnn','cv-opt','cp-learn','jp-see','cv-front'] },
   { id:'train', name:'Model Training', goal:'Build and train language models', color:'#A08CFF',
     stops:['math-la','math-ai','pt-found','tr-loop','pt-arch','tr-gpu','lm-found','lm-arch','models-fam','lm-train','hf-train','tr-llm','rl-llm','evals-bench','pt-perf','lm-hw','pt-scale','tr-dist','lm-scale','lm-reason','tr-deploy','tr-practice','jax-fn','jax-big'] },
   { id:'inf',   name:'Inference Engineering', goal:'Make models fast and cheap to run', color:'#FF8B3D',
@@ -4132,7 +4169,7 @@ const tracks = [
   { id:'job',   name:'Tech Interviews', goal:'Crack the coding, design and ML rounds', color:'#FF5466',
     stops:['prog-exec','code-patterns','dp-core','prog-algo','ml-found','code-ml','code-design','swe-ops','lm-found','lm-inf','code-loops','code-opt'] },
   { id:'rl',    name:'Reinforcement Learning', goal:'Teach a model with rewards', color:'#C9EB55',
-    stops:['math-prob','pt-found','rl-found','rl-deep','rl-robot','tr-llm','rl-llm','rl-vision','rl-practice'] },
+    stops:['math-prob','pt-found','rl-found','rl-deep','rl-robot','jp-see','jp-act','tr-llm','rl-llm','rl-vision','rl-practice'] },
 ];
 
 /* ═══════════════════════════════════════════════════════════════════════
@@ -4249,6 +4286,8 @@ const DRAWINGS = {
     '<path d="M40 2L60 9V22C60 32 51 39 40 42C29 39 20 32 20 22V9Z"/><circle class="s" cx="40" cy="18" r="4.5"/><path d="M40 21V31"/><path class="d" d="M8 12H14M8 22H14M8 32H16M66 12H72M66 22H72M64 32H72"/>',
   'computational-photography':
     '<circle cx="40" cy="22" r="19"/><path d="M40 3L52 22M56.5 12.5L46 32M56.5 31.5L34 32M40 41L28 22M23.5 31.5L34 12M23.5 12.5L46 12"/><circle class="s" cx="40" cy="22" r="3"/>',
+  'jepa':
+    '<path class="d" d="M8 36Q18 6 28 36M8 36Q24 -6 40 36M8 36Q44 -2 76 22"/><path d="M8 36Q34 -26 62 34"/><path class="t" d="M2 41H78"/><circle class="s" cx="8" cy="36" r="3.4"/><path class="s" d="M62 27L64 32L69 32.6L65.3 36L66.4 41L62 38.4L57.6 41L58.7 36L55 32.6L60 32Z"/>',
   'huggingface':
     '<path d="M40 3L64 14V31L40 42L16 31V14Z"/><path d="M16 14L40 25L64 14M40 25V42"/><path class="s" d="M27 8.5L51 19.5V27L55 25V17.5L31 6.6Z"/>',
   'pytorch-essentials':

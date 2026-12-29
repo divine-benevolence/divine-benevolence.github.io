@@ -358,5 +358,17 @@
   ["A tokenizer that has never seen Japanese can still encode it, byte by byte.", "06_tokenizers", "at the bottom lie the 256 bytes"],
   ["You can build a model with eight billion weights on a small laptop, as long as it is on the “meta” device.", "15_accelerate", "without a single weight existing"],
   ["An error in an old tutorial is usually not an error. It was written for version 4.", "b_v5", "Most tutorials on the web were written for version 4"]
+],
+"jepa": [
+  ["The model with the best training score in our lab had learned nothing: it gave every picture the same answer.", "05_training", "0.00006 (best)"],
+  ["V-JEPA 2 learned to see from over a million hours of video. To move a robot arm, it needed 62 hours more.", "06_types", "Learning to act used 62 hours"],
+  ["Asked to predict a coin flip, our small JEPA found a way out: it learned not to see the coin.", "09_theory", "stays blind to it even when the answer is in plain sight"],
+  ["A tiny detector studied a fox that stood still. Then it followed the leap, which it had never seen.", "02_what_a_jepa_sees", "while the fox stands still"],
+  ["A model raised on internet video can still make sense of a horse photographed in 1887.", "02_what_a_jepa_sees", "a mare called Annie G. in 1887"],
+  ["Hide scattered tiles of a photo and I-JEPA scores 17.6%. Hide large blocks instead and it scores 54.2%.", "05_training", "the kind that suits pixel reconstruction, gave 17.6%"],
+  ["How do you inspect a cloud in 192 dimensions? Look at about a thousand of its shadows.", "05_training", "SIGReg checks about 1,000 random shadows per step"],
+  ["V-JEPA 2-AC thinks for 16 seconds before every single move of its robot arm.", "06_types", "It takes 16 seconds per action"],
+  ["A model that rebuilds every frame must spend memory on noise. One that predicts can let it go.", "05_training", "An autoencoder does the reverse"],
+  ["JEPA was proposed in 2022 as one of six parts of a thinking machine. Most of the others have not been built.", "01_what_is_jepa", "describes a full agent with six modules"]
 ]
 }
