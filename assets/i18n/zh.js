@@ -581,6 +581,10 @@ I18N.add('zh', {
 "The brightness of every display you own, in one small panel, on Mac and Windows": "一个小面板，调节你所有显示器的亮度，支持 Mac 和 Windows",
 "Brightness for every display, in one place": "所有显示器的亮度，一处调节",
 "Halflight is a small app for the Mac menu bar and the Windows tray. Drag a bar and that display gets brighter, built in or external. If you like, it follows the sun and the clouds over your city. Free and open source.": "Halflight 是一款小应用，住在 Mac 的菜单栏和 Windows 的托盘里。拖动一根条，对应的显示器就会变亮，内置或外接都可以。如果你愿意，它还能跟随你所在城市的太阳和云。免费且开源。",
+"Longhand": "Longhand",
+"Fifteen minutes of maths a day, for everyone who let the calculator win": "每天十五分钟数学，献给所有输给计算器的人",
+"Mathematics by hand, every day": "每天动手做数学",
+"Longhand is a daily maths trainer: a warm-up, one short lesson and questions with new numbers every time, from multiplying in your head to the mathematics behind AI. It rates eight subjects, names the mistakes that repeat, and has a clock for speed. It works without internet.": "Longhand 是一款每日数学训练应用：先热身，再学一节短课，然后做每次数字都不同的题目，从心算一直到 AI 背后的数学。它为八个科目评分，指出反复出现的错误，还有计时器练速度。无需联网。",
 "Stock Notes": "股票笔记",
 "A watchlist and notes that never leave your computer": "自选股与笔记，永不离开你的电脑",
 /* blog and news */
