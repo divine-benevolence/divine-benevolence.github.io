@@ -1287,6 +1287,7 @@ html[data-theme="dark"] .card.has-art.is-open { box-shadow: none; }
 #app-nihao       { --edge-from: 135deg; }
 #app-halflight   { --edge-from: 225deg; }
 #app-longhand    { --edge-from: 315deg; }
+#app-gre         { --edge-from: 20deg; }
 .app-spark .dot  { fill: var(--glyph, var(--text)); }
 .app-spark .dim  { fill: var(--glyph, var(--text)); opacity: .32; }
 
@@ -2049,9 +2050,9 @@ html[lang="en"] .panel-english { display: none; }
     </div>
     <!-- updates:start (written by scripts/build-feeds.js from assets/updates.json) -->
     <ol class="new-list">
+      <li><time datetime="2026-12-29">29 December</time><a href="https://divine-benevolence.github.io/gre/"><span class="new-dot" style="background:var(--c-butter)"></span><b>The GRE, for the fun of it</b><span class="new-text">GRE, revisited is a practice book that never runs out of maths. It opens with a map of what the exam is made of and why each part is there, and the map fills in as you answer. There are 172 words, essay prompts and test-style rounds, and no streak to keep up.</span></a></li>
       <li><time datetime="2026-12-29">29 December</time><a href="/longhand/"><span class="new-dot" style="background:var(--c-sky)"></span><b>Mathematics by hand, every day</b><span class="new-text">Longhand is a daily maths trainer: a warm-up, one short lesson and questions with new numbers every time, from multiplying in your head to the mathematics behind AI. It rates eight subjects, names the mistakes that repeat, and has a clock for speed. It works without internet.</span></a></li>
       <li><time datetime="2026-12-29">29 December</time><a href="/blog/mars-rovers/"><span class="new-dot" style="background:var(--c-salmon)"></span><b>Still Driving on Mars</b><span class="new-text">Six rovers have driven on Mars and two are still going. Scroll, and a light flies you to every one: why it was sent, how long it lasted, how far it got, and what is on its way there now.</span></a></li>
-      <li><time datetime="2026-12-28">28 December</time><a href="https://github.com/divine-benevolence/halflight"><span class="new-dot" style="background:var(--c-butter)"></span><b>Brightness for every display, in one place</b><span class="new-text">Halflight is a small app for the Mac menu bar and the Windows tray. Drag a bar and that display gets brighter, built in or external. If you like, it follows the sun and the clouds over your city. Free and open source.</span></a></li>
     </ol>
     <!-- updates:end -->
   </section>
@@ -3855,7 +3856,7 @@ const repos = [
 /* ── apps: things to use rather than read. `stage: 'dev'` renders an inert
    "in development" card; give an app a `url` once it ships and it becomes a
    solid card that opens the app. `glyph` picks the foot sketch
-   (spark|pulse|weave|dots|shelf|sunrise|brush|blinds|sum); `color` tints its sketch and heading (hues lifted from a pastel
+   (spark|pulse|weave|dots|shelf|sunrise|brush|blinds|sum|sheet); `color` tints its sketch and heading (hues lifted from a pastel
    iridescent palette that also runs round every live card's edge). `local: true` marks an app that lives inside this
    site: it opens in the same tab, after the page's UI has dissolved and only
    the dotted background is left (see LAUNCH, below). ── */
@@ -3876,6 +3877,8 @@ const apps = [
     blurb:'The brightness of every display you own, in one small panel, on Mac and Windows' },
   { id:'longhand', keys:'math maths mathematics mental arithmetic algebra calculus linear algebra probability statistics quiz mcq questions practice trainer speed tricks times tables daily exercise brain', color:'#4C63D2', label:'Longhand', url:'https://divine-benevolence.github.io/longhand/', glyph:'sum',
     blurb:'Fifteen minutes of maths a day, for everyone who let the calculator win' },
+  { id:'gre', keys:'gre exam test prep graduate record examination quantitative verbal reasoning analytical writing vocabulary words flashcards reading comprehension text completion sentence equivalence essay quiz questions practice revision math maths english', color:'#C2407A', label:'GRE, revisited', url:'https://divine-benevolence.github.io/gre/', glyph:'sheet',
+    blurb:'Maths, words and essays from the exam I once loved, with nobody grading me' },
   { id:'stock-notes', color:'#1FB39A', label:'Stock Notes', stage:'dev',
     blurb:'A watchlist and notes that never leave your computer' },
 ];
@@ -4569,7 +4572,15 @@ const SUM = '<svg class="app-spark g-brush" viewBox="0 0 112 40" aria-hidden="tr
    ['M60 17.500 H70', 1.2], ['M60 23 H70', 1.4], ['M79.500 9.500 L78.500 18 C83 15.500 88 18.500 87.500 24 C87 30 81 32 77 29', 2.4], ['M79.500 9.500 H87', 2.7],
    ['M104 9 C99 11.500 95.500 18 95.800 25 C96 32 105.500 32.500 105.800 25.500 C106 19.500 98.500 19 96 24', 3]
   ].map(([d, at]) => '<path class="line pen" pathLength="100" style="animation-delay:' + at + 's" d="' + d + '"/>').join('') + '</svg>';
-const GLYPHS = { spark: SPARK, pulse: PULSE, weave: WEAVE, dots: DOTS, shelf: SHELF, sunrise: SUNRISE, brush: BRUSH, blinds: BLINDS, sum: SUM };
+/* GRE, revisited: an answer sheet, one bubble pencilled in per question. It
+   borrows the pen of Ni Hao too. */
+const SHEET = '<svg class="app-spark g-brush" viewBox="0 0 112 40" aria-hidden="true">' +
+  [1, 0, 2, 1, 0].map((pick, i) => {
+    const x = 14 + i * 21;
+    return [6.5, 20, 33.5].map(y => '<ellipse class="grid" cx="' + x + '" cy="' + y + '" rx="7.5" ry="4.8"/>').join('') +
+      '<path class="line pen" pathLength="100" style="animation-delay:' + (i * .6).toFixed(1) + 's" transform="translate(' + x + ' ' + (6.5 + pick * 13.5) + ')" d="M-5.5 1.5 L-3.5 -2.5 L-3 3 L-1 -3.5 L-.5 3.5 L1.500 -3.5 L2 3.300 L4 -2.700 L5.500 1.500"/>';
+  }).join('') + '</svg>';
+const GLYPHS = { spark: SPARK, pulse: PULSE, weave: WEAVE, dots: DOTS, shelf: SHELF, sunrise: SUNRISE, brush: BRUSH, blinds: BLINDS, sum: SUM, sheet: SHEET };
 
 apps.forEach(a => {
   const live = Boolean(a.url);

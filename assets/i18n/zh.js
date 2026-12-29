@@ -585,6 +585,10 @@ I18N.add('zh', {
 "Fifteen minutes of maths a day, for everyone who let the calculator win": "每天十五分钟数学，献给所有输给计算器的人",
 "Mathematics by hand, every day": "每天动手做数学",
 "Longhand is a daily maths trainer: a warm-up, one short lesson and questions with new numbers every time, from multiplying in your head to the mathematics behind AI. It rates eight subjects, names the mistakes that repeat, and has a clock for speed. It works without internet.": "Longhand 是一款每日数学训练应用：先热身，再学一节短课，然后做每次数字都不同的题目，从心算一直到 AI 背后的数学。它为八个科目评分，指出反复出现的错误，还有计时器练速度。无需联网。",
+"GRE, revisited": "重温 GRE",
+"Maths, words and essays from the exam I once loved, with nobody grading me": "曾经喜欢的那场考试：数学、单词和作文，这次没有人打分",
+"The GRE, for the fun of it": "GRE，只为好玩",
+"GRE, revisited is a practice book that never runs out of maths. It opens with a map of what the exam is made of and why each part is there, and the map fills in as you answer. There are 172 words, essay prompts and test-style rounds, and no streak to keep up.": "《重温 GRE》是一本数学题永远做不完的练习册。开篇是一张地图，画出这场考试由哪些部分组成、每一部分为什么存在；你每答一题，地图就多填一点。还有 172 个单词、作文题目和仿真测试，也没有需要维持的连续打卡。",
 "Stock Notes": "股票笔记",
 "A watchlist and notes that never leave your computer": "自选股与笔记，永不离开你的电脑",
 /* blog and news */

@@ -585,6 +585,10 @@ I18N.add('pa', {
 "Fifteen minutes of maths a day, for everyone who let the calculator win": "ਰੋਜ਼ ਪੰਦਰਾਂ ਮਿੰਟ ਗਣਿਤ, ਉਨ੍ਹਾਂ ਸਭ ਲਈ ਜਿਨ੍ਹਾਂ ਨੇ ਕੈਲਕੁਲੇਟਰ ਨੂੰ ਜਿੱਤਣ ਦਿੱਤਾ",
 "Mathematics by hand, every day": "ਹੱਥ ਨਾਲ ਗਣਿਤ, ਹਰ ਰੋਜ਼",
 "Longhand is a daily maths trainer: a warm-up, one short lesson and questions with new numbers every time, from multiplying in your head to the mathematics behind AI. It rates eight subjects, names the mistakes that repeat, and has a clock for speed. It works without internet.": "Longhand ਗਣਿਤ ਦਾ ਰੋਜ਼ਾਨਾ ਅਭਿਆਸ ਹੈ: ਪਹਿਲਾਂ ਕੁਝ ਸੌਖੇ ਸਵਾਲ, ਫਿਰ ਇੱਕ ਛੋਟਾ ਪਾਠ, ਅਤੇ ਹਰ ਵਾਰ ਨਵੇਂ ਅੰਕਾਂ ਵਾਲੇ ਸਵਾਲ, ਮਨ ਵਿੱਚ ਗੁਣਾ ਕਰਨ ਤੋਂ ਲੈ ਕੇ AI ਦੇ ਪਿੱਛੇ ਦੇ ਗਣਿਤ ਤੱਕ। ਇਹ ਅੱਠ ਵਿਸ਼ਿਆਂ ਨੂੰ ਅੰਕ ਦਿੰਦਾ ਹੈ, ਵਾਰ-ਵਾਰ ਹੋਣ ਵਾਲੀਆਂ ਗਲਤੀਆਂ ਦੱਸਦਾ ਹੈ, ਅਤੇ ਰਫ਼ਤਾਰ ਲਈ ਇੱਕ ਘੜੀ ਵੀ ਹੈ। ਇੰਟਰਨੈੱਟ ਤੋਂ ਬਿਨਾਂ ਚੱਲਦਾ ਹੈ।",
+"GRE, revisited": "GRE, ਇੱਕ ਵਾਰ ਫਿਰ",
+"Maths, words and essays from the exam I once loved, with nobody grading me": "ਉਸ ਇਮਤਿਹਾਨ ਦਾ ਗਣਿਤ, ਸ਼ਬਦ ਅਤੇ ਲੇਖ ਜੋ ਮੈਨੂੰ ਕਦੇ ਬਹੁਤ ਪਸੰਦ ਸੀ, ਤੇ ਹੁਣ ਨੰਬਰ ਦੇਣ ਵਾਲਾ ਕੋਈ ਨਹੀਂ",
+"The GRE, for the fun of it": "GRE, ਸਿਰਫ਼ ਮਜ਼ੇ ਲਈ",
+"GRE, revisited is a practice book that never runs out of maths. It opens with a map of what the exam is made of and why each part is there, and the map fills in as you answer. There are 172 words, essay prompts and test-style rounds, and no streak to keep up.": "‘GRE, ਇੱਕ ਵਾਰ ਫਿਰ’ ਅਭਿਆਸ ਦੀ ਅਜਿਹੀ ਕਿਤਾਬ ਹੈ ਜਿਸ ਵਿੱਚ ਗਣਿਤ ਦੇ ਸਵਾਲ ਕਦੇ ਨਹੀਂ ਮੁੱਕਦੇ। ਇਹ ਇੱਕ ਨਕਸ਼ੇ ਨਾਲ ਖੁੱਲ੍ਹਦੀ ਹੈ ਜੋ ਦੱਸਦਾ ਹੈ ਕਿ ਇਮਤਿਹਾਨ ਕਿਹੜੇ ਹਿੱਸਿਆਂ ਤੋਂ ਬਣਿਆ ਹੈ ਅਤੇ ਹਰ ਹਿੱਸਾ ਕਿਉਂ ਹੈ, ਅਤੇ ਤੁਹਾਡੇ ਜਵਾਬਾਂ ਨਾਲ ਨਕਸ਼ਾ ਭਰਦਾ ਜਾਂਦਾ ਹੈ। ਨਾਲ 172 ਸ਼ਬਦ, ਲੇਖਾਂ ਦੇ ਵਿਸ਼ੇ ਅਤੇ ਅਸਲ ਇਮਤਿਹਾਨ ਵਰਗੇ ਦੌਰ ਹਨ, ਅਤੇ ਰੋਜ਼ ਆਉਣ ਦੀ ਕੋਈ ਮਜਬੂਰੀ ਨਹੀਂ।",
 "Stock Notes": "ਸਟਾਕ ਨੋਟਸ",
 "A watchlist and notes that never leave your computer": "ਵਾਚਲਿਸਟ ਅਤੇ ਨੋਟਸ ਜੋ ਕਦੇ ਤੁਹਾਡੇ ਕੰਪਿਊਟਰ ਤੋਂ ਬਾਹਰ ਨਹੀਂ ਜਾਂਦੇ",
 /* blog and news */

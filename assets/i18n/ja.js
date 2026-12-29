@@ -585,6 +585,10 @@ I18N.add('ja', {
 "Fifteen minutes of maths a day, for everyone who let the calculator win": "電卓に負けてしまったすべての人へ、1日15分の数学",
 "Mathematics by hand, every day": "毎日、手で解く数学",
 "Longhand is a daily maths trainer: a warm-up, one short lesson and questions with new numbers every time, from multiplying in your head to the mathematics behind AI. It rates eight subjects, names the mistakes that repeat, and has a clock for speed. It works without internet.": "Longhand は毎日の数学トレーナーです。ウォーミングアップ、短いレッスンをひとつ、そして毎回数字が変わる問題。暗算から AI を支える数学まで扱います。8つの分野を採点し、くり返す間違いを名指しし、速さを測る時計もあります。インターネットなしで使えます。",
+"GRE, revisited": "GRE、もう一度",
+"Maths, words and essays from the exam I once loved, with nobody grading me": "かつて大好きだった試験の数学と単語と小論文を、採点されずに",
+"The GRE, for the fun of it": "GRE を、ただ楽しむために",
+"GRE, revisited is a practice book that never runs out of maths. It opens with a map of what the exam is made of and why each part is there, and the map fills in as you answer. There are 172 words, essay prompts and test-style rounds, and no streak to keep up.": "「GRE、もう一度」は、数学の問題が尽きることのない練習帳です。最初に開くのは、試験が何でできていて、それぞれの部分がなぜあるのかを示す地図。答えるたびに地図が埋まっていきます。172 の単語、小論文の課題、本番形式のラウンドもあり、連続記録を守る必要はありません。",
 "Stock Notes": "株ノート",
 "A watchlist and notes that never leave your computer": "あなたのパソコンから出ることのないウォッチリストとメモ",
 /* blog and news */

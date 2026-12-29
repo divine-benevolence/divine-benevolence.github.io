@@ -585,6 +585,10 @@ I18N.add('nl', {
 "Fifteen minutes of maths a day, for everyone who let the calculator win": "Vijftien minuten wiskunde per dag, voor iedereen die de rekenmachine liet winnen",
 "Mathematics by hand, every day": "Wiskunde met de hand, elke dag",
 "Longhand is a daily maths trainer: a warm-up, one short lesson and questions with new numbers every time, from multiplying in your head to the mathematics behind AI. It rates eight subjects, names the mistakes that repeat, and has a clock for speed. It works without internet.": "Longhand is een dagelijkse wiskundetrainer: een warming-up, één korte les en vragen met steeds nieuwe getallen, van hoofdrekenen tot de wiskunde achter AI. Hij beoordeelt acht vakken, noemt de fouten die terugkomen en heeft een klok voor de snelheid. Werkt zonder internet.",
+"GRE, revisited": "GRE, nog een keer",
+"Maths, words and essays from the exam I once loved, with nobody grading me": "Wiskunde, woorden en essays uit het examen waar ik ooit van hield, en niemand die me een cijfer geeft",
+"The GRE, for the fun of it": "De GRE, gewoon voor de lol",
+"GRE, revisited is a practice book that never runs out of maths. It opens with a map of what the exam is made of and why each part is there, and the map fills in as you answer. There are 172 words, essay prompts and test-style rounds, and no streak to keep up.": "‘GRE, nog een keer’ is een oefenboek waarvan de wiskundevragen nooit opraken. Het begint met een kaart van waaruit het examen bestaat en waarom elk deel erin zit, en die kaart vult zich met je antwoorden. Er zijn 172 woorden, essayonderwerpen en rondes zoals op het echte examen, en geen reeks die je moet volhouden.",
 "Stock Notes": "Beursnotities",
 "A watchlist and notes that never leave your computer": "Een volglijst en notities die je computer nooit verlaten",
 /* blog and news */

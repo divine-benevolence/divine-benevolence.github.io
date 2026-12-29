@@ -585,6 +585,10 @@ I18N.add('de', {
 "Fifteen minutes of maths a day, for everyone who let the calculator win": "Fünfzehn Minuten Mathe am Tag, für alle, bei denen der Taschenrechner gewonnen hat",
 "Mathematics by hand, every day": "Mathematik von Hand, jeden Tag",
 "Longhand is a daily maths trainer: a warm-up, one short lesson and questions with new numbers every time, from multiplying in your head to the mathematics behind AI. It rates eight subjects, names the mistakes that repeat, and has a clock for speed. It works without internet.": "Longhand ist ein täglicher Mathetrainer: zum Aufwärmen ein paar schnelle Aufgaben, eine kurze Lektion und Fragen mit immer neuen Zahlen, vom Kopfrechnen bis zur Mathematik hinter der KI. Er bewertet acht Fächer, nennt die Fehler, die sich wiederholen, und hat eine Uhr für das Tempo. Funktioniert ohne Internet.",
+"GRE, revisited": "GRE, noch einmal",
+"Maths, words and essays from the exam I once loved, with nobody grading me": "Mathe, Wörter und Essays aus der Prüfung, die ich einst mochte, und niemand benotet mich",
+"The GRE, for the fun of it": "Der GRE, einfach zum Spaß",
+"GRE, revisited is a practice book that never runs out of maths. It opens with a map of what the exam is made of and why each part is there, and the map fills in as you answer. There are 172 words, essay prompts and test-style rounds, and no streak to keep up.": "„GRE, noch einmal“ ist ein Übungsbuch, dem die Matheaufgaben nie ausgehen. Es beginnt mit einer Karte, die zeigt, woraus die Prüfung besteht und wozu jeder Teil da ist, und die Karte füllt sich mit deinen Antworten. Dazu gibt es 172 Wörter, Essaythemen und Runden wie in der echten Prüfung, und keine Serie, die du halten musst.",
 "Stock Notes": "Aktiennotizen",
 "A watchlist and notes that never leave your computer": "Eine Watchlist und Notizen, die deinen Computer nie verlassen",
 /* blog and news */
