@@ -173,7 +173,7 @@ section:focus { outline: none; }
 .live .typed .t1 { color: color-mix(in srgb, var(--warm) 72%, var(--hot)); text-shadow: 0 0 .25em var(--night), 0 0 .6em var(--warm); }
 .live .typed .t2 { color: color-mix(in srgb, var(--warm) 45%, var(--text)); text-shadow: 0 0 .5em color-mix(in srgb, var(--warm) 50%, transparent); }
 .live .typed .t3 { color: color-mix(in srgb, var(--warm) 20%, var(--text)); }
-.live .typed .w { transition: color .5s, text-shadow .7s; }
+.live .block, .live .col { contain: layout style; }
 .live .typed .k { opacity: 0; transition: opacity .3s; }
 .live .typed .k.on { opacity: 1; }
 .live .plan, .live .marathon { opacity: 0; transition: opacity .5s; }
@@ -184,4 +184,20 @@ html:not(.live) .ruler { display: none; }
 .live .typed { transition: border-color .4s; }
 .live .typed:not(.go), .live tr.typed:not(.go) > * { border-color: transparent; }
 .live .board .typed > * { transition: border-color .4s; }
-.live .block, .live .col, .live .hero-text { text-shadow: 0 0 .25em var(--night), 0 0 .5em var(--night), 0 0 1.1em var(--night); }
+@media (min-aspect-ratio: 85/100) { .live .block, .live .col, .live .hero-text { text-shadow: 0 0 .3em var(--night), 0 0 .8em var(--night); } }
+/* on a phone, glow costs more than it gives */
+@media (max-aspect-ratio: 85/100) { .live .typed .t0, .live .typed .t1 { text-shadow: 0 0 .5em var(--warm); } .live .typed .t2 { text-shadow: none; } .on .fill, .k.w::before { box-shadow: 0 0 6px rgba(255, 170, 80, .6); } }
+
+/* the cursor while it is in running text: part of the page */
+.caret { position: absolute; left: 0; top: 0; width: 2px; height: 100px; transform-origin: 0 0; background: var(--hot); box-shadow: 0 0 10px 1px var(--warm), 0 0 26px 4px color-mix(in srgb, var(--warm) 55%, transparent); opacity: 0; pointer-events: none; will-change: transform; z-index: 1; }
+.live .caret.on { opacity: 1; }
+.live .caret.on.blink { animation: blink 1.12s steps(1) infinite; }
+@keyframes blink { 60% { opacity: .15; } }
+/* while everything is being made ready: a blank, filling up */
+.wait #world { opacity: 0; }
+#world { transition: opacity .5s; }
+html.live.wait { overflow: hidden; }
+div.wait { position: fixed; left: 50%; top: 50%; width: min(15rem, 60vw); height: 2px; margin-left: calc(-1 * min(7.5rem, 30vw)); }
+div.wait i { position: absolute; inset: 0; background: var(--warm); transform: scaleX(0); transform-origin: 0 50%; box-shadow: 0 0 12px var(--warm); transition: transform .15s linear; }
+html:not(.live) .caret { display: none; }
+.wait main, .wait .caret { visibility: hidden; }
