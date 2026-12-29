@@ -581,6 +581,10 @@ I18N.add('ko', {
 "The brightness of every display you own, in one small panel, on Mac and Windows": "가진 모든 디스플레이의 밝기를 작은 패널 하나에서, Mac과 Windows 모두",
 "Brightness for every display, in one place": "모든 디스플레이의 밝기를 한곳에서",
 "Halflight is a small app for the Mac menu bar and the Windows tray. Drag a bar and that display gets brighter, built in or external. If you like, it follows the sun and the clouds over your city. Free and open source.": "Halflight는 Mac 메뉴 막대와 Windows 알림 영역에 들어가는 작은 앱입니다. 막대를 끌면 내장이든 외장이든 그 디스플레이가 밝아집니다. 원한다면 당신이 사는 도시의 해와 구름을 따라가기도 합니다. 무료 오픈 소스입니다.",
+"Longhand": "Longhand",
+"Fifteen minutes of maths a day, for everyone who let the calculator win": "계산기에게 져 버린 모두를 위한 하루 15분 수학",
+"Mathematics by hand, every day": "매일, 손으로 푸는 수학",
+"Longhand is a daily maths trainer: a warm-up, one short lesson and questions with new numbers every time, from multiplying in your head to the mathematics behind AI. It rates eight subjects, names the mistakes that repeat, and has a clock for speed. It works without internet.": "Longhand는 매일 하는 수학 트레이너입니다. 준비 운동, 짧은 수업 하나, 그리고 매번 숫자가 바뀌는 문제로 이루어져 있고, 암산에서 AI를 떠받치는 수학까지 다룹니다. 여덟 과목을 평가하고, 되풀이되는 실수를 짚어 주며, 속도를 재는 시계도 있습니다. 인터넷 없이도 됩니다.",
 "Stock Notes": "주식 노트",
 "A watchlist and notes that never leave your computer": "내 컴퓨터를 절대 떠나지 않는 관심 종목과 메모",
 /* blog and news */

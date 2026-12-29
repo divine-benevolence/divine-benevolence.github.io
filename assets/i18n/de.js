@@ -581,6 +581,10 @@ I18N.add('de', {
 "The brightness of every display you own, in one small panel, on Mac and Windows": "Die Helligkeit all deiner Bildschirme in einem kleinen Fenster, auf Mac und Windows",
 "Brightness for every display, in one place": "Helligkeit für jeden Bildschirm, an einem Ort",
 "Halflight is a small app for the Mac menu bar and the Windows tray. Drag a bar and that display gets brighter, built in or external. If you like, it follows the sun and the clouds over your city. Free and open source.": "Halflight ist eine kleine App für die Menüleiste am Mac und den Infobereich von Windows. Zieh an einem Balken, und dieser Bildschirm wird heller, ob eingebaut oder extern. Wenn du magst, folgt sie der Sonne und den Wolken über deiner Stadt. Kostenlos und Open Source.",
+"Longhand": "Longhand",
+"Fifteen minutes of maths a day, for everyone who let the calculator win": "Fünfzehn Minuten Mathe am Tag, für alle, bei denen der Taschenrechner gewonnen hat",
+"Mathematics by hand, every day": "Mathematik von Hand, jeden Tag",
+"Longhand is a daily maths trainer: a warm-up, one short lesson and questions with new numbers every time, from multiplying in your head to the mathematics behind AI. It rates eight subjects, names the mistakes that repeat, and has a clock for speed. It works without internet.": "Longhand ist ein täglicher Mathetrainer: zum Aufwärmen ein paar schnelle Aufgaben, eine kurze Lektion und Fragen mit immer neuen Zahlen, vom Kopfrechnen bis zur Mathematik hinter der KI. Er bewertet acht Fächer, nennt die Fehler, die sich wiederholen, und hat eine Uhr für das Tempo. Funktioniert ohne Internet.",
 "Stock Notes": "Aktiennotizen",
 "A watchlist and notes that never leave your computer": "Eine Watchlist und Notizen, die deinen Computer nie verlassen",
 /* blog and news */

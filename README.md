@@ -38,7 +38,7 @@ Each link opens a route through the guides, with the chapters in reading order.
 - **Search every chapter.** Press <kbd>/</kbd> on the home page.
 - **Tilt the map.** [Pathways](https://divine-benevolence.github.io/#pathways) can be seen flat, in 3D, as constellations, as a metro map or as a plain list.
 - **Turn a card over.** Every guide has odd facts on its back, each taken from one of its chapters.
-- **Use an app.** They range from [Ni Hao](https://divine-benevolence.github.io/nihao/), first words for a trip, to [Halflight](https://github.com/divine-benevolence/halflight), brightness for every display on Mac and Windows.
+- **Use an app.** They range from [Ni Hao](https://divine-benevolence.github.io/nihao/), first words for a trip, and [Longhand](https://divine-benevolence.github.io/longhand/), maths by hand, to [Halflight](https://github.com/divine-benevolence/halflight), brightness for every display on Mac and Windows.
 - **Read an essay.** [The blogs](https://divine-benevolence.github.io/#blogs) range from [Python Said Yes](https://divine-benevolence.github.io/blog/rust-for-python-devs/), Rust for Python developers, to every Marvel film in order.
 - **Change the language.** The home page also speaks Chinese, Japanese, Korean, Dutch, German and Punjabi. The guides are in English.
 - **Make it yours.** The palette button sets the theme, the accent colour and the card art.

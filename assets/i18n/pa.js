@@ -581,6 +581,10 @@ I18N.add('pa', {
 "The brightness of every display you own, in one small panel, on Mac and Windows": "ਤੁਹਾਡੀਆਂ ਸਾਰੀਆਂ ਸਕ੍ਰੀਨਾਂ ਦੀ ਚਮਕ ਇੱਕ ਛੋਟੇ ਪੈਨਲ ਵਿੱਚ, Mac ਅਤੇ Windows ਉੱਤੇ",
 "Brightness for every display, in one place": "ਹਰ ਸਕ੍ਰੀਨ ਦੀ ਚਮਕ, ਇੱਕੋ ਥਾਂ",
 "Halflight is a small app for the Mac menu bar and the Windows tray. Drag a bar and that display gets brighter, built in or external. If you like, it follows the sun and the clouds over your city. Free and open source.": "Halflight ਇੱਕ ਛੋਟੀ ਐਪ ਹੈ ਜੋ Mac ਦੀ ਮੀਨੂ ਬਾਰ ਅਤੇ Windows ਦੀ ਟ੍ਰੇ ਵਿੱਚ ਰਹਿੰਦੀ ਹੈ। ਇੱਕ ਪੱਟੀ ਖਿੱਚੋ ਤਾਂ ਉਹ ਸਕ੍ਰੀਨ ਵੱਧ ਚਮਕਦੀ ਹੈ, ਭਾਵੇਂ ਅੰਦਰਲੀ ਹੋਵੇ ਜਾਂ ਬਾਹਰੀ। ਜੇ ਤੁਸੀਂ ਚਾਹੋ ਤਾਂ ਇਹ ਤੁਹਾਡੇ ਸ਼ਹਿਰ ਦੇ ਸੂਰਜ ਅਤੇ ਬੱਦਲਾਂ ਦੇ ਨਾਲ ਚੱਲਦੀ ਹੈ। ਮੁਫ਼ਤ ਅਤੇ ਓਪਨ ਸੋਰਸ।",
+"Longhand": "Longhand",
+"Fifteen minutes of maths a day, for everyone who let the calculator win": "ਰੋਜ਼ ਪੰਦਰਾਂ ਮਿੰਟ ਗਣਿਤ, ਉਨ੍ਹਾਂ ਸਭ ਲਈ ਜਿਨ੍ਹਾਂ ਨੇ ਕੈਲਕੁਲੇਟਰ ਨੂੰ ਜਿੱਤਣ ਦਿੱਤਾ",
+"Mathematics by hand, every day": "ਹੱਥ ਨਾਲ ਗਣਿਤ, ਹਰ ਰੋਜ਼",
+"Longhand is a daily maths trainer: a warm-up, one short lesson and questions with new numbers every time, from multiplying in your head to the mathematics behind AI. It rates eight subjects, names the mistakes that repeat, and has a clock for speed. It works without internet.": "Longhand ਗਣਿਤ ਦਾ ਰੋਜ਼ਾਨਾ ਅਭਿਆਸ ਹੈ: ਪਹਿਲਾਂ ਕੁਝ ਸੌਖੇ ਸਵਾਲ, ਫਿਰ ਇੱਕ ਛੋਟਾ ਪਾਠ, ਅਤੇ ਹਰ ਵਾਰ ਨਵੇਂ ਅੰਕਾਂ ਵਾਲੇ ਸਵਾਲ, ਮਨ ਵਿੱਚ ਗੁਣਾ ਕਰਨ ਤੋਂ ਲੈ ਕੇ AI ਦੇ ਪਿੱਛੇ ਦੇ ਗਣਿਤ ਤੱਕ। ਇਹ ਅੱਠ ਵਿਸ਼ਿਆਂ ਨੂੰ ਅੰਕ ਦਿੰਦਾ ਹੈ, ਵਾਰ-ਵਾਰ ਹੋਣ ਵਾਲੀਆਂ ਗਲਤੀਆਂ ਦੱਸਦਾ ਹੈ, ਅਤੇ ਰਫ਼ਤਾਰ ਲਈ ਇੱਕ ਘੜੀ ਵੀ ਹੈ। ਇੰਟਰਨੈੱਟ ਤੋਂ ਬਿਨਾਂ ਚੱਲਦਾ ਹੈ।",
 "Stock Notes": "ਸਟਾਕ ਨੋਟਸ",
 "A watchlist and notes that never leave your computer": "ਵਾਚਲਿਸਟ ਅਤੇ ਨੋਟਸ ਜੋ ਕਦੇ ਤੁਹਾਡੇ ਕੰਪਿਊਟਰ ਤੋਂ ਬਾਹਰ ਨਹੀਂ ਜਾਂਦੇ",
 /* blog and news */
