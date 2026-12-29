@@ -53,6 +53,7 @@ I18N.add('de', {
 ". The guides and apps here are open source.": ". Die Leitfäden und Apps hier sind Open Source.",
 "GitHub: divine-benevolence (previously karam-nus)": "GitHub: divine-benevolence (früher karam-nus)",
 "Evolution": "Entwicklung",
+"How it’s made": "So ist es gemacht",
 "Give feedback": "Feedback geben",
 "Profiles": "Profile",
 "Site directory": "Seitenverzeichnis",

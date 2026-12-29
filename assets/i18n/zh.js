@@ -53,6 +53,7 @@ I18N.add('zh', {
 ". The guides and apps here are open source.": "。这里的指南和应用都是开源的。",
 "GitHub: divine-benevolence (previously karam-nus)": "GitHub：divine-benevolence（原 karam-nus）",
 "Evolution": "网站演变",
+"How it’s made": "制作揭秘",
 "Give feedback": "提供反馈",
 "Profiles": "个人主页",
 "Site directory": "网站目录",

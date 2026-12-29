@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How it’s made — Karamjot Singh</title>
+<meta name="description" content="How the pages on this site move when you scroll, for someone who last used HTML, forms and a little CSS: one Mars rover built six times, from plain HTML to WebGL.">
+<link rel="canonical" href="https://divine-benevolence.github.io/how-its-made.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Karamjot Singh">
+<meta property="og:url" content="https://divine-benevolence.github.io/how-its-made.html">
+<meta property="og:title" content="How it’s made">
+<meta property="og:description" content="How the pages on this site move when you scroll, for someone who last used HTML, forms and a little CSS: one Mars rover built six times, from plain HTML to WebGL.">
+<meta property="og:image" content="https://divine-benevolence.github.io/assets/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Karamjot Singh">
+<script>
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'dark' || t === 'sepia') document.documentElement.dataset.theme = t;
+    /* Sepia warmth (Night Shift-style slider, assets/warmth.js): cached colours, applied before paint */
+    (function () { var w = JSON.parse(localStorage.getItem('warmth') || 'null'), D = document.documentElement; if (w && w.v && D.dataset.theme === 'sepia') for (var p in w.v) D.style.setProperty(p, w.v[p]); })();
+    var a = localStorage.getItem('accent');   /* set on the home page */
+    if (/^(terracotta|indigo|teal|moss|plum|ochre|rose)$/.test(a || '')) document.documentElement.dataset.accent = a;
+  } catch (e) { /* localStorage unavailable — default to light */ }
+</script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cstyle%3Epath%7Bstroke:%230E0E0E%7D@media(prefers-color-scheme:dark)%7Bpath%7Bstroke:%23F5F5F5%7D%7D%3C/style%3E%3Cpath d='M33 5Q30 31.5 15.7 54Q40.7 43.7 58.2 23Q32 17 6.3 25Q29.7 35.2 45.8 55' fill='none' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap">
+<style>
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+/* Tokens: the same palette and three themes as index.html, shared with evolution.html. */
+:root {
+  --font-script: 'Dancing Script', cursive;
+  --font-sans:   'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono:   'JetBrains Mono', 'SF Mono', ui-monospace, monospace;
+
+  --bg:     #FAF8F5;
+  --text:   #0E0E0E;
+  --text-2: #5A564F;
+  --text-3: #605C55;
+  --rule:   #DCD6CC;
+  --focus:  #0E0E0E;
+  --bar-bg: rgba(250,248,245,.8);
+  --dot:    #CBC3B4;
+  --code:   #F3EFE8;
+
+  --c-mint:#C3E8C9; --c-sand:#EDD9AE; --c-periwinkle:#C9C6F9;
+
+  --ease: cubic-bezier(.4,0,.2,1);
+}
+html[data-theme="sepia"] {
+  --bg: #F9EBBE; --text: #33281A; --text-2: #67552F; --text-3: #655336;
+  --rule: #E6D296; --focus: #33281A; --bar-bg: rgba(249,235,190,.8); --dot: #DCC183; --code: #F3E2AE;
+}
+html[data-theme="dark"] {
+  --bg: #0C0C0E; --text: #EDEDED; --text-2: #A8A29A; --text-3: #A5A098;
+  --rule: #2A2A2E; --focus: #F5F5F5; --bar-bg: rgba(12,12,14,.8); --dot: #2E2E38; --code: #151518;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--bg); color: var(--text); font-family: var(--font-sans);
+  font-size: 16px; line-height: 1.5; min-height: 100vh; overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+.dots {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image: radial-gradient(circle at center, var(--dot) 1.9px, transparent 2px);
+  background-size: 26px 26px;
+}
+main, footer.wrap { position: relative; z-index: 1; }
+.wrap { max-width: 1200px; margin: 0 auto; padding-left: max(24px, env(safe-area-inset-left)); padding-right: max(24px, env(safe-area-inset-right)); }
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+
+/* top bar — same structure as the home page */
+.topbar { position: sticky; top: 0; z-index: 50; background: var(--bar-bg); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.topbar-inner { max-width: 1200px; margin: 0 auto; padding: 12px max(24px, env(safe-area-inset-right)) 12px max(24px, env(safe-area-inset-left)); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 16px; }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; text-decoration: none; color: inherit; }
+.brand-mark { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--text); display: grid; place-items: center; }
+.brand-mark svg { width: 19px; height: 19px; display: block; }
+.brand-mark path { stroke: var(--bg); }
+.topbar-name { font-size: 15px; font-weight: 500; color: var(--text); white-space: nowrap; }
+.topbar-right { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+.topbar-links { display: flex; gap: 20px; flex-wrap: wrap; }
+.topbar-links a { font-size: 14px; color: var(--text-2); text-decoration: none; transition: color .18s var(--ease); white-space: nowrap; }
+.topbar-links a:hover { color: var(--text); }
+/* appearance: the same palette button and panel as the home page (theme only here) */
+.prefs-btn { display: grid; place-items: center; width: 36px; height: 36px; flex-shrink: 0; border: 1px solid var(--rule); border-radius: 50%; background: transparent; color: var(--text); cursor: pointer; transition: background .2s var(--ease), border-color .2s var(--ease); }
+.prefs-btn:hover, .prefs-btn[aria-expanded="true"] { background: color-mix(in srgb, var(--text) 7%, transparent); border-color: var(--text-2); }
+.prefs-btn svg { width: 18px; height: 18px; display: block; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+.prefs { position: fixed; z-index: 60; width: min(340px, calc(100vw - 32px)); padding: 14px 16px 10px; background: var(--bg); border: 1px solid var(--rule); border-radius: 16px; box-shadow: 0 18px 50px -18px rgba(0,0,0,.35), 0 2px 6px rgba(0,0,0,.06); font-size: 13px; color: var(--text-2); }
+.prefs[hidden] { display: none; }
+.pf-row { display: flex; align-items: center; gap: 12px; padding: 10px 0; }
+.pf-k { width: 68px; flex: none; font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-2); }
+.pf-note { margin: 6px 0 2px; font-size: 12px; color: var(--text-2); }
+.seg { display: inline-flex; gap: 2px; padding: 2px; border-radius: 10px; background: color-mix(in srgb, var(--text) 6%, transparent); }
+.seg input { position: absolute; opacity: 0; width: 0; height: 0; }
+.seg label { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 8px; cursor: pointer; font-size: 13px; color: var(--text-2); white-space: nowrap; }
+.seg label:hover { color: var(--text); }
+.seg input:checked + label { background: var(--bg); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.14); }
+.seg input:focus-visible + label { outline: 3px solid var(--focus); outline-offset: 1px; }
+.sw { width: 11px; height: 11px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--text) 30%, transparent); }
+.sw-light { background: #FAF8F5; } .sw-sepia { background: #F2DFA4; } .sw-dark { background: #1A1A1E; }
+
+/* accent for the hero line, chosen on the home page (same values) */
+:root { --accent: var(--text); }
+html[data-accent="terracotta"] { --acc-l: #B04A26; --acc-s: #A1401F; --acc-d: #F0895F; }
+html[data-accent="indigo"]     { --acc-l: #4A4CC8; --acc-s: #4240B4; --acc-d: #A3A6FF; }
+html[data-accent="teal"]       { --acc-l: #0B766E; --acc-s: #09675F; --acc-d: #45CFBF; }
+html[data-accent="moss"]       { --acc-l: #4C7522; --acc-s: #43681D; --acc-d: #9AD268; }
+html[data-accent="plum"]       { --acc-l: #8C3584; --acc-s: #7E2F78; --acc-d: #E58ADB; }
+html[data-accent="ochre"]      { --acc-l: #93640A; --acc-s: #7E5508; --acc-d: #F0BE4C; }
+html[data-accent="rose"]       { --acc-l: #B8325A; --acc-s: #A62B50; --acc-d: #FF8FAF; }
+html[data-accent]                     { --accent: var(--acc-l); }
+html[data-theme="sepia"][data-accent] { --accent: var(--acc-s); }
+html[data-theme="dark"][data-accent]  { --accent: var(--acc-d); }
+
+/* the thin line along the top: how far down the page you are. CSS alone, no script */
+.read { display: none; }
+@supports (animation-timeline: scroll()) {
+  .read { display: block; position: fixed; z-index: 70; top: 0; left: 0; width: 100%; height: 3px; background: var(--accent); transform-origin: 0 50%; animation: read linear both; animation-timeline: scroll(root); }
+  @keyframes read { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+}
+
+/* hero */
+.hero { text-align: center; padding-top: clamp(48px, 9vh, 110px); padding-bottom: clamp(48px, 8vh, 88px); }
+.hero-title { color: var(--accent); font-family: var(--font-script); font-weight: 700; font-size: clamp(56px, 10vw, 124px); line-height: 1.05; padding-bottom: .12em; }
+.hero-sub { font-size: 19px; color: var(--text); max-width: 58ch; margin: 14px auto 0; text-wrap: pretty; }
+.hero-sub { width: fit-content; background: var(--bg); box-shadow: 0 0 0 8px var(--bg); }
+.hero-sub + .hero-sub { color: var(--text-2); font-size: 17px; }
+.formula { display: inline-block; margin-top: 26px; font: 500 clamp(17px, 2.4vw, 24px) var(--font-mono); color: var(--text); background: var(--bg); padding: 4px 10px; }
+
+/* running text */
+section.part { padding-top: clamp(72px, 12vh, 128px); }
+h2 { font-size: clamp(27px, 3.4vw, 40px); font-weight: 600; letter-spacing: -.025em; line-height: 1.12; text-wrap: balance; }
+h3 { font-size: 19px; font-weight: 600; letter-spacing: -.01em; line-height: 1.3; }
+.text p, .text li { font-size: 17px; line-height: 1.6; color: var(--text); text-wrap: pretty; }
+.text p + p, .text p + pre, .text pre + p { margin-top: 14px; }
+.text { max-width: 64ch; background: var(--bg); box-shadow: 0 0 0 14px var(--bg); border-radius: 2px; }
+.text h2 + p { margin-top: 18px; }
+.quiet { color: var(--text-2) !important; }
+.text a, .list a, .files a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: var(--text-3); }
+.text a:hover, .list a:hover, .files a:hover { text-decoration-color: currentColor; }
+code { font-family: var(--font-mono); font-size: .9em; }
+pre { font: 400 13.5px/1.62 var(--font-mono); color: var(--text); background: var(--code); border: 1px solid var(--rule); border-radius: 10px; padding: 14px 16px; overflow-x: auto; tab-size: 2; }
+pre code { font-size: 1em; }
+pre i { font-style: normal; color: var(--text-3); }
+.btn { font: 500 15px var(--font-sans); color: var(--bg); background: var(--text); border: 1px solid var(--text); border-radius: 999px; padding: 9px 18px; min-height: 40px; cursor: pointer; }
+.btn:hover { opacity: .86; }
+.btn.line { color: var(--text); background: transparent; border-color: var(--text-3); }
+.btn[disabled] { opacity: .5; cursor: default; }
+
+/* two columns: words, and the thing they are about */
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 64px; align-items: start; }
+.try { background: var(--bg); border: 1px solid var(--rule); border-radius: 14px; padding: 22px; display: grid; gap: 18px; justify-items: start; }
+.try pre { width: 100%; }
+
+/* ── one rover, six ways ──
+   The steps scroll; the stage beside them sticks. The script below turns the scroll position into one
+   number, P, and everything on the stage is worked out from P. */
+.build { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 0 56px; margin-top: 12px; }
+.step { min-height: 110vh; }
+.step:last-child { min-height: 150vh; }
+.step-in { position: sticky; top: 92px; padding: 8px 0; background: var(--bg); box-shadow: 0 0 0 12px var(--bg); }
+.step h3 { font-size: 25px; letter-spacing: -.02em; line-height: 1.18; margin-bottom: 12px; }
+.step h3 b { font: 500 14px var(--font-mono); letter-spacing: 0; color: var(--text-2); display: block; margin-bottom: 6px; }
+.step p { font-size: 16px; line-height: 1.58; text-wrap: pretty; }
+.step p + p, .step p + pre, .step pre + p { margin-top: 12px; }
+.step pre { font-size: 12.5px; padding: 12px 14px; }
+.stage-col { min-width: 0; }
+.stage { position: sticky; top: 84px; height: min(calc(100vh - 116px), 680px); border-radius: 14px; overflow: hidden; border: 1px solid var(--rule); background: #fff; box-shadow: 0 18px 50px -28px rgba(0,0,0,.45); isolation: isolate; }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.box { position: absolute; left: 0; top: 0; color: #000; font-family: 'Times New Roman', Times, serif; white-space: nowrap; }
+.box::before { content: ''; position: absolute; inset: 0; border-radius: inherit; opacity: var(--k, 0); background: var(--fill); clip-path: var(--cut, none); box-shadow: var(--glow, none); }
+.box span { position: absolute; left: 0; top: 0; opacity: var(--t, 1); }
+.box.ghost { opacity: var(--g, 0); }
+.box.ghost::before { opacity: 1; background: none; border: 1.5px dashed #40221A; box-shadow: none; }
+.tag { position: absolute; z-index: 3; padding: 5px 10px; border-radius: 999px; font: 500 12px var(--font-mono); background: var(--bg); color: var(--text); border: 1px solid var(--rule); white-space: nowrap; pointer-events: none; font-variant-numeric: tabular-nums; }
+.stage .tag { bottom: 12px; } .tag.l { left: 12px; } .tag.r { right: 12px; }
+.stage noscript p { padding: 24px; color: #000; font: 17px/1.5 'Times New Roman', Times, serif; }
+
+/* ── the film ── */
+.film { margin-top: 32px; }
+.screen { position: relative; border-radius: 14px; overflow: hidden; border: 1px solid var(--rule); aspect-ratio: 21 / 9; background: #C98A5E; }
+.screen canvas { display: block; width: 100%; height: 100%; }
+.strip { position: relative; margin-top: 10px; height: 74px; border-radius: 10px; overflow: hidden; background: #1d1512; }
+.strip canvas { display: block; width: 100%; height: 100%; }
+.strip input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.head { position: absolute; top: 0; bottom: 0; left: 0; width: 4px; margin-left: -2px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.6); pointer-events: none; }
+.strip:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
+.film-bar { display: flex; align-items: center; gap: 10px 18px; flex-wrap: wrap; margin-top: 14px; }
+.film-bar code { font-size: 15px; background: var(--bg); padding: 2px 6px; }
+
+/* plain lists with a heading on the left */
+.list { margin-top: 40px; border-top: 1px solid var(--rule); background: var(--bg); }
+.list > div { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 6px 48px; padding: 20px 0; border-bottom: 1px solid var(--rule); }
+.list p { font-size: 16px; line-height: 1.6; max-width: 66ch; text-wrap: pretty; }
+.list p + p { margin-top: 10px; }
+
+/* the Mars page with and without its scripts */
+.cmp { position: relative; margin-top: 32px; border-radius: 14px; overflow: hidden; border: 1px solid var(--rule); background: #070405; --pos: 50%; }
+.cmp img { display: block; width: 100%; height: auto; }
+.cmp img + img { position: absolute; inset: 0; height: 100%; clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+.cmp input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.cmp-line { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: #F5F5F5; pointer-events: none; }
+.cmp-line::after { content: '⇔'; position: absolute; top: 50%; left: 1px; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: #F5F5F5; color: #0E0E0E; display: grid; place-items: center; font: 600 14px var(--font-mono); box-shadow: 0 4px 14px rgba(0,0,0,.35); }
+.cmp input:focus-visible ~ .cmp-line::after { outline: 3px solid #F5F5F5; outline-offset: 3px; }
+.cmp .tag { bottom: 12px; }
+.hint { width: fit-content; font-size: 14px; color: var(--text-2); margin-top: 10px; background: var(--bg); }
+
+.frame-steps { list-style: none; counter-reset: s; margin-top: 18px; display: grid; gap: 16px; }
+.frame-steps li { counter-increment: s; display: grid; grid-template-columns: 26px minmax(0, 1fr); font-size: 16px; line-height: 1.5; }
+.frame-steps li::before { content: counter(s) '.'; color: var(--text-2); }
+.frame-steps code { display: block; margin-top: 4px; font-size: 13.5px; color: var(--text-2); overflow-wrap: anywhere; }
+.files { width: 100%; border-collapse: collapse; margin-top: 18px; font-size: 16px; }
+.files th, .files td { text-align: left; vertical-align: top; padding: 9px 16px 9px 0; border-bottom: 1px solid var(--rule); line-height: 1.45; font-weight: 400; }
+.files th { font: 500 14px/1.65 var(--font-mono); white-space: nowrap; }
+.files td:last-child { text-align: right; padding-right: 0; white-space: nowrap; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.files thead th { font: 400 14px var(--font-sans); color: var(--text-2); }
+.files thead th:last-child { text-align: right; padding-right: 0; }
+
+/* two wheels, one thread */
+.wheels { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 28px; margin: 18px 0; max-width: 460px; }
+.wheels figure { display: grid; justify-items: start; gap: 10px; }
+.wheels figcaption { font-size: 14px; color: var(--text-2); }
+.wheel { width: 72px; height: 72px; border-radius: 50%; border: 7px dashed var(--text); background: linear-gradient(var(--text), var(--text)) 50% / 4px 100% no-repeat, linear-gradient(var(--text), var(--text)) 50% / 100% 4px no-repeat; }
+.wheel.css { animation: roll 3s linear infinite; }
+@keyframes roll { to { transform: rotate(1turn); } }
+
+/* the workshop */
+.bench { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px; margin-top: 32px; }
+.bench textarea { width: 100%; height: 560px; resize: vertical; font: 400 13.5px/1.6 var(--font-mono); color: var(--text); background: var(--code); border: 1px solid var(--rule); border-radius: 12px; padding: 16px; white-space: pre; overflow: auto; tab-size: 2; }
+.bench iframe { width: 100%; height: 560px; border: 1px solid var(--rule); border-radius: 12px; background: #fff; }
+.bench-bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 14px; }
+
+.footer { border-top: 1px solid var(--rule); margin-top: clamp(72px, 12vh, 128px); padding: 22px 0 40px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.footer-note { font-size: 14px; color: var(--text-2); }
+.footer-note a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--rule); transition: color .18s var(--ease), border-color .18s var(--ease); }
+.footer-note a:hover { color: var(--text); border-color: currentColor; }
+
+@media (max-width: 860px) {
+  .topbar { position: relative; }
+  .pair, .bench { grid-template-columns: minmax(0, 1fr); }
+  .build { display: flex; flex-direction: column; }
+  .stage-col { order: -1; position: sticky; top: 0; z-index: 5; margin: 0 calc(50% - 50vw); padding: 10px 16px; background: var(--bg); }
+  .stage { position: relative; top: 0; height: 40vh; height: 40svh; }
+  .step { min-height: 85vh; padding-top: 28px; }
+  .step:last-child { min-height: 100vh; }
+  .step-in { position: static; }
+  .list > div { grid-template-columns: minmax(0, 1fr); }
+  .screen { aspect-ratio: 4 / 3; }
+  .strip { height: 56px; }
+  .bench textarea { height: 420px; } .bench iframe { height: 380px; }
+  .topbar-links { gap: 14px; }
+}
+@media (max-width: 480px) { .stage .tag { font-size: 11px; padding: 4px 8px; bottom: 8px; } .tag.l { left: 8px; } .tag.r { right: 8px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } .wheel.css { animation-play-state: paused; } }
+</style>
+</head>
+<body>
+
+<div class="read" aria-hidden="true"></div>
+<div class="dots" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="./" aria-label="Back to the home page">
+      <span class="brand-mark">
+        <svg viewBox="0 0 64 64" fill="none" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M33 5Q30 31.5 15.7 54Q40.7 43.7 58.2 23Q32 17 6.3 25Q29.7 35.2 45.8 55"/>
+        </svg>
+      </span>
+      <span class="topbar-name">Karamjot Singh</span>
+    </a>
+    <div class="topbar-right">
+      <nav class="topbar-links" aria-label="Site">
+        <a href="./">All guides</a>
+        <a href="https://github.com/divine-benevolence" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
+      <button class="prefs-btn" id="prefs-open" type="button" title="Appearance" aria-haspopup="dialog" aria-expanded="false" aria-controls="prefs">
+        <span class="sr-only">Appearance: theme</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".6"/><circle cx="17.5" cy="10.5" r=".6"/><circle cx="8.5" cy="7.5" r=".6"/><circle cx="6.5" cy="12.5" r=".6"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.83-.44-1.12-.29-.29-.44-.65-.44-1.12a1.64 1.64 0 0 1 1.67-1.67h2c3.05 0 5.55-2.5 5.55-5.55C21.97 6.01 17.46 2 12 2z"/></svg>
+      </button>
+      <div class="prefs" id="prefs" role="dialog" aria-label="Appearance" hidden>
+        <div class="pf-row">
+          <span class="pf-k" id="pf-theme">Theme</span>
+          <div class="seg" role="radiogroup" aria-labelledby="pf-theme">
+            <input type="radio" name="theme" id="th-light" value="light"><label for="th-light"><i class="sw sw-light"></i>Light</label>
+            <input type="radio" name="theme" id="th-sepia" value="sepia"><label for="th-sepia"><i class="sw sw-sepia"></i>Sepia</label>
+            <input type="radio" name="theme" id="th-dark" value="dark"><label for="th-dark"><i class="sw sw-dark"></i>Dark</label>
+          </div>
+        </div>
+        <div class="pf-row" data-warmth="warmth" hidden>
+          <span class="pf-k">Warmth</span>
+        </div>
+        <p class="pf-note">Accent, card art and blur are set on the home page. Saved in this browser only.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <h1 class="hero-title">How it’s made</h1>
+    <p class="hero-sub">You scroll, and a page on this site moves like a film. There is no film. A small program inside the page looks at how far you have scrolled, works out what the picture should be at that point, and draws it, about sixty times a second.</p>
+    <p class="hero-sub">This page takes that apart. It is for anyone who last built a web page out of HTML, a form and some CSS.</p>
+    <p class="formula">picture = draw(scroll position)</p>
+  </section>
+
+  <section class="wrap pair" id="javascript">
+    <div class="text">
+      <h2>What JavaScript is</h2>
+      <p>It is the programming language that every browser can run. It dates from 1995 and, despite the name, has little to do with Java.</p>
+      <p>HTML and CSS describe a page. JavaScript is the part that <em>runs</em>. You send it as plain text next to the HTML, and the reader’s own browser compiles it and executes it.</p>
+      <p>On a server, your code changes rows in a database. Here it changes the page. The browser keeps the page in memory as a tree of objects, called the DOM, and a script can read or change any of them. Whatever it changes is redrawn at once.</p>
+    </div>
+    <div class="try">
+      <button class="btn" type="button" id="counter">Click me</button>
+      <pre tabindex="0" aria-label="The code of the button above"><code>let count = 0;
+
+button.addEventListener('click', () =&gt; {
+  count += 1;
+  button.textContent = `Clicked ${count} times`;
+});</code></pre>
+      <p class="quiet">This is the whole idea: wait for something to happen, then change the page. For the rest of this story, the thing that happens is scrolling.</p>
+    </div>
+  </section>
+
+  <section class="part wrap" id="build">
+    <div class="text">
+      <h2>One rover, built six times</h2>
+      <p>Keep scrolling. The picture stays where it is while each step adds one more layer; the code beside it is shortened to the lines that matter.</p>
+    </div>
+    <div class="build">
+      <div class="steps">
+        <div class="step"><div class="step-in">
+          <h3><b>1. HTML</b>What is there</h3>
+          <p>You know this one. The scene is twenty-one boxes, and each has a name. Nobody has said yet what they look like, so the browser lists them in Times, top to bottom.</p>
+          <pre tabindex="0" aria-label="HTML example"><code>&lt;div class="sky"&gt;sky&lt;/div&gt;
+&lt;div class="sun"&gt;sun&lt;/div&gt;
+&lt;div class="mast"&gt;mast&lt;/div&gt;
+&lt;div class="wheel"&gt;wheel&lt;/div&gt;</code></pre>
+        </div></div>
+        <div class="step"><div class="step-in">
+          <h3><b>2. CSS</b>Where it goes and how it looks</h3>
+          <p>The same twenty-one boxes. CSS gives each a place, a size and a colour. A wheel is a square whose corners are rounded until it is a circle.</p>
+          <pre tabindex="0" aria-label="CSS example"><code>.wheel {
+  position: absolute;
+  left: 40%;  bottom: 20%;
+  width: 60px;  height: 60px;
+  border-radius: 50%;
+}</code></pre>
+          <p>It is a picture now, but it holds still.</p>
+        </div></div>
+        <div class="step"><div class="step-in">
+          <h3><b>3. JavaScript</b>It answers you</h3>
+          <p>A script listens for scrolling, reads how far down you are, and moves the rover to match. Watch the numbers at the foot of the picture.</p>
+          <pre tabindex="0" aria-label="JavaScript example"><code>addEventListener('scroll', () =&gt; {
+  const x = scrollY * 0.5;
+  rover.style.transform =
+    `translateX(${x}px)`;
+});</code></pre>
+          <p>Scroll back up and it reverses. No code was written for that: a smaller number simply gives an earlier picture. The hills move less than the ground, which is all it takes to look deep. That trick is called parallax.</p>
+        </div></div>
+        <div class="step"><div class="step-in">
+          <h3><b>4. The frame loop</b>It glides</h3>
+          <p>Scrolling arrives in jumps, a notch of the wheel at a time. So the picture does not follow you exactly. Before every repaint it covers a tenth of the distance that is left.</p>
+          <pre tabindex="0" aria-label="Frame loop example"><code>function frame() {
+  shown += (scrollY - shown) * 0.1;
+  draw(shown);
+  requestAnimationFrame(frame);
+}</code></pre>
+          <p><code>requestAnimationFrame</code> means “call me just before you repaint”, which on most screens is sixty times a second. Flick the page quickly: the dashed outline is where you asked the rover to be, and the rover is on its way there.</p>
+        </div></div>
+        <div class="step"><div class="step-in">
+          <h3><b>5. Canvas</b>Paint, not boxes</h3>
+          <p>Dust needs thousands of grains, and thousands of boxes are slow. A <code>&lt;canvas&gt;</code> is one box that a script paints on. It paints a picture, wipes it, and paints the next.</p>
+          <pre tabindex="0" aria-label="Canvas example"><code>for (const g of grains) {
+  <i>// how long ago did the wheels pass?</i>
+  const h = height(rover.x - g.x);
+  ctx.fillRect(g.x, ground - h, 2, 2);
+}</code></pre>
+          <p>Stop, and the dust hangs in the air. Scroll back, and it settles into the ground it came from. Each grain is worked out from where the rover is; nothing is remembered.</p>
+        </div></div>
+        <div class="step"><div class="step-in">
+          <h3><b>6. WebGL</b>Ask the graphics chip</h3>
+          <p>Light and shadow mean working out every pixel by itself, far too much for the main processor. WebGL hands the job to the graphics chip, which does a great many pixels at once.</p>
+          <pre tabindex="0" aria-label="Shader example"><code>void main() {        <i>// once per pixel</i>
+  vec3 ray  = through(pixel);
+  vec3 spot = march(eye, ray);
+  colour = paint(spot) * light(spot);
+}</code></pre>
+          <p>That is not JavaScript. It is a small program in GLSL, a language close to C, and it is called a shader. If you think in backend terms, it is <code>pixels.map(shade)</code>. The rover is solid now, so you can walk round it and wait for the night.</p>
+        </div></div>
+      </div>
+      <div class="stage-col">
+        <div class="stage" id="stage" role="img" aria-label="A Mars rover that starts as a list of words, becomes a flat drawing, drives across the desert, raises dust, and ends as a solid model with its lamp on at night. Scrolling controls all of it.">
+          <noscript><p>JavaScript is switched off in this browser, so this picture was never drawn. The words beside it are HTML, and they are still here.</p></noscript>
+          <canvas id="paint"></canvas><canvas id="gpu"></canvas>
+          <span class="tag l" id="tag-l" hidden></span><span class="tag r" id="tag-r" hidden></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="part wrap" id="video">
+    <div class="text">
+      <h2>So why does it feel like a video?</h2>
+      <p>A video is a stack of pictures and a clock that turns them. Take the clock away, let the reader’s finger turn them, and you have a page that plays as you scroll. Try both on the same pictures: press Play, or drag along the strip.</p>
+    </div>
+    <div class="film">
+      <div class="screen"><canvas id="screen" role="img" aria-label="The rover crossing the desert from afternoon to night"></canvas></div>
+      <div class="strip"><canvas id="strip" aria-hidden="true"></canvas><input type="range" id="scrub" min="0" max="1000" value="300" aria-label="Move through the film"><i class="head" id="head"></i></div>
+      <div class="film-bar"><button class="btn" type="button" id="play">Play</button><code id="who">picture = draw(your hand)</code></div>
+    </div>
+    <div class="list">
+      <div><h3>Draw every picture live</h3><p>What you have seen so far, and what the Mars page does. The download is small, it is sharp on any screen, and it can react to the reader. Somebody has to write the scene as code.</p></div>
+      <div><h3>Flip through photos</h3><p>Film or render a hundred or so stills, then show number <code>Math.round(p * 100)</code> as the reader scrolls. Many product pages that spin a phone or a pair of headphones work like this. It can look like anything, and it weighs megabytes.</p></div>
+      <div><h3>Scrub a real video</h3><p>One line: <code>video.currentTime = p * video.duration</code>. It can stutter, because a video file stores a whole picture only now and then and just the changes in between, so every jump has to be decoded from the last whole one.</p></div>
+      <div><h3>Press Play for the reader</h3><p>An ordinary <code>&lt;video&gt;</code> that starts when it comes into view. The browser tells the script when that happens, through a tool called <code>IntersectionObserver</code>. Unless the reader has clicked something first, browsers only allow this with the sound off.</p></div>
+    </div>
+  </section>
+
+  <section class="part wrap" id="mars">
+    <div class="text">
+      <h2>Inside the Mars page</h2>
+      <p><a href="blog/mars-rovers/">Still Driving on Mars</a> is made of the same six layers. There is no video in it and no framework. It is not quite one file, though: it is seven, and six of them are text.</p>
+    </div>
+    <div class="cmp" id="cmp">
+      <img src="how-its-made/mars-with-js.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="The Mars page at Curiosity: a lit three-dimensional rover beside the paragraph “Why it was sent”.">
+      <img src="how-its-made/mars-without-js.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="The same place in the same page without its scripts: only the text, on black.">
+      <input type="range" min="0" max="100" value="43" aria-label="Divider: left of it the page without its scripts, right of it the page with them">
+      <span class="cmp-line"></span><span class="tag l">HTML and CSS</span><span class="tag r">With JavaScript</span>
+    </div>
+    <p class="hint">Drag the divider. You can do this on the real page too: its “Text only” button switches the scene off.</p>
+
+    <div class="pair" style="margin-top:44px">
+      <div class="text">
+        <h3>One frame, in order</h3>
+        <ol class="frame-steps">
+          <li><div>Ask how far down the reader is.<code>want = scrollY</code></div></li>
+          <li><div>Glide towards it, as in step 4.<code>q += gap * (1 - Math.exp(-dt * 8))</code></div></li>
+          <li><div>The page has 47 sections. Find the one in the middle of the window, and how far through it we are, from 0 to 1.<code>p = cl((y - b.top) / b.h)</code></div></li>
+          <li><div>Each of the nine kinds of section is a function that answers one question: at this p, where are the camera and the lamp?<code>KIND[b.type](b, p, sy, true, time)</code></div></li>
+          <li><div>Hand the answer to the graphics chip.<code>S.draw({ cam: o.cam, look: o.look, light: L, … })</code></div></li>
+        </ol>
+        <p class="quiet" style="margin-top:16px">Then again, for the next frame. The typing works the same way. Every word is in the HTML from the start, and the script uncovers it when the cursor gets there.</p>
+      </div>
+      <div class="text">
+        <h3>The seven files</h3>
+        <table class="files">
+          <thead><tr><th scope="col">File</th><th scope="col">Job</th><th scope="col">Zipped</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">index.html</th><td>The whole story, as text</td><td>10 KB</td></tr>
+            <tr><th scope="row">page.css</th><td>Type, colour, layout</td><td>4 KB</td></tr>
+            <tr><th scope="row">page.js</th><td>Scroll position to camera and cursor</td><td>19 KB</td></tr>
+            <tr><th scope="row">scene.js</th><td>Ground, dust, light and shadow: the shaders</td><td>16 KB</td></tr>
+            <tr><th scope="row">rovers.js</th><td>Every rover, as boxes and tubes with sizes</td><td>6 KB</td></tr>
+            <tr><th scope="row">figures.js</th><td>The facts and the charts</td><td>5 KB</td></tr>
+            <tr><th scope="row">mars.webp</th><td>A map, wrapped round the globe</td><td>219 KB</td></tr>
+          </tbody>
+        </table>
+        <p class="quiet" style="margin-top:16px">So the code for the whole journey is about 60 KB, about a quarter of the size of its one image. A minute of ordinary HD video, at 5 megabits a second, would be about 37 MB.</p>
+      </div>
+    </div>
+
+    <div class="list">
+      <div><h3>The other pages here</h3><p>Most of them stop earlier. <a href="blog/road-to-doomsday/">Road to Doomsday</a> and <a href="blog/harry-potter-year-by-year/">Harry Potter</a> change the scenery when a new chapter reaches the middle of the screen, and leave the rest to CSS. <a href="blog/battle-of-chamkaur/">The Battle of Chamkaur</a> sews its flowers on canvas, stitch by stitch, and turns the light on the silk as you scroll. On the <a href="./">home page</a>, the moving card pictures come from one shader, and Pathways is a 3D map painted on a canvas.</p></div>
+      <div><h3>And this one</h3><p>One HTML file, the two screenshots above, and two small scripts that the whole site shares. Right-click, choose View Page Source, and all of it is there, comments included.</p></div>
+    </div>
+  </section>
+
+  <section class="part wrap" id="missing">
+    <div class="text">
+      <h2>What you didn’t ask</h2>
+      <p>The things that surprise people who come back to the front end after some years.</p>
+    </div>
+    <div class="list">
+      <div><h3>There is one thread, and it is shared</h3><div>
+        <p>Your script, the scrolling events and the page layout take turns on a single thread, like the event loop in Node or asyncio. At sixty pictures a second, all of it has to fit in about 16 milliseconds. If one function takes longer, the page freezes until it is done.</p>
+        <div class="wheels">
+          <figure><i class="wheel" id="js-wheel"></i><figcaption>Turned by JavaScript</figcaption></figure>
+          <figure><i class="wheel css"></i><figcaption>Turned by CSS</figcaption></figure>
+        </div>
+        <button class="btn line" type="button" id="jam">Block the thread for one second</button>
+        <p style="margin-top:14px">In most browsers the CSS wheel keeps turning, because simple movement is passed on to another thread. That is why good animations move things with <code>transform</code> and <code>opacity</code>, and leave widths and margins alone.</p></div></div>
+      <div><h3>JavaScript is not the only answer</h3><p>CSS can now tie an animation to scrolling by itself, with <code>animation-timeline: scroll()</code>. The thin line at the very top of this window is made that way, without a script. Shaders are written in GLSL. And WebAssembly lets a browser run code compiled from Rust, C++ or Go. JavaScript is what holds them together.</p></div>
+      <div><h3>There is no backend</h3><p>GitHub Pages hands out files, and that is all the server does. The drawing happens on the reader’s own computer. A page that needs live data asks for it with <code>fetch('/api/…')</code> and gets JSON back. That part is still your side of the fence.</p></div>
+      <div><h3>The words must survive without the show</h3><p>Search engines and screen readers read HTML and cannot see a canvas. A page that paints its text is blank to them. Write the page as plain text first, as the Mars page does, and let the script decorate it.</p></div>
+      <div><h3>Movement makes some people ill</h3><p>Phones and computers have a “reduce motion” setting, and a page can read it. This one then drops the glide and shows each step as a still.</p></div>
+      <div><h3>Phones are the real test</h3><p>They have less power, a small screen, and an address bar that changes the window’s height while you scroll. The Mars page times itself before it opens and draws fewer pixels on a slow device.</p></div>
+      <div><h3>You rarely start from zero</h3><p><a href="https://threejs.org/">Three.js</a> does 3D without hand-written shaders, <a href="https://gsap.com/scroll/">GSAP ScrollTrigger</a> ties timelines to scrolling, and <a href="https://d3js.org/">D3</a> turns data into charts. React and its relatives solve another problem: keeping a large app’s screen in step with its data. A page that tells a story does not need them.</p></div>
+      <div><h3>What browsers learned while you were away</h3><div><p>The year each of these worked in Chrome, Firefox and Safari alike:</p>
+        <table class="files">
+          <thead><tr><th scope="col">Feature</th><th scope="col">What it is for</th><th scope="col">Year</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">canvas</th><td>Painting with a script</td><td>2008</td></tr>
+          <tr><th scope="row">WebGL</th><td>The graphics chip, in 3D (on iPhones since 2014)</td><td>2011</td></tr>
+          <tr><th scope="row">requestAnimationFrame</th><td>A call before every repaint</td><td>2013</td></tr>
+          <tr><th scope="row">CSS grid</th><td>Real layout, no more floats and tables</td><td>2017</td></tr>
+          <tr><th scope="row">WebAssembly</th><td>Compiled code in the browser</td><td>2017</td></tr>
+          <tr><th scope="row">position: sticky</th><td>The picture that stays while text scrolls past</td><td>2019</td></tr>
+          <tr><th scope="row">IntersectionObserver</th><td>“Tell me when this comes into view”</td><td>2019</td></tr>
+          <tr><th scope="row">WebGL 2</th><td>What the Mars page is drawn with</td><td>2021</td></tr>
+          <tr><th scope="row">animation-timeline</th><td>Scroll animations in CSS alone</td><td>2026</td></tr>
+          </tbody>
+        </table></div></div>
+    </div>
+  </section>
+
+  <section class="part wrap" id="try">
+    <div class="text">
+      <h2>Build one now</h2>
+      <p>This is a complete page that moves when you scroll: steps 1 to 4 in about thirty lines. Edit the code, then scroll inside the picture next to it. To keep it, save it as <code>wheel.html</code> and open that file. There is nothing to install.</p>
+    </div>
+    <div class="bench">
+      <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="The code of the small page. Edit it and the preview follows."></textarea>
+      <iframe id="preview" title="Preview of the small page. Scroll inside it." sandbox="allow-scripts"></iframe>
+    </div>
+    <div class="bench-bar"><button class="btn" type="button" id="copy">Copy the code</button><button class="btn line" type="button" id="reset">Start over</button><span class="hint" id="copied" role="status" style="margin:0"></span></div>
+    <div class="list">
+      <div><h3>Three things to change</h3><div>
+        <p>Set <code>0.1</code> to <code>0.02</code>, and then to <code>1</code>. That one number is the whole feel of a page.</p>
+        <p>Set <code>height: 400vh</code> to <code>1200vh</code>. The same film, now three times slower: the height of the page is its running time.</p>
+        <p>After the line that moves the wheel, add <code>document.body.style.background = `hsl(${30 - p * 60} 60% ${75 - p * 60}%)`;</code> and it gets dark as you go.</p></div></div>
+      <div><h3>Where to go next</h3><div>
+        <p><a href="https://developer.mozilla.org/docs/Web/API/Window/requestAnimationFrame">requestAnimationFrame</a>, <a href="https://developer.mozilla.org/docs/Web/API/IntersectionObserver">IntersectionObserver</a> and <a href="https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/animation-timeline">animation-timeline</a> on MDN, the reference that front-end developers keep open all day.</p>
+        <p><a href="https://thebookofshaders.com/">The Book of Shaders</a>, for step 6, from the very beginning.</p>
+        <p>And the <a href="https://github.com/divine-benevolence/divine-benevolence.github.io/tree/main/blog/mars-rovers">source of the Mars page</a>. Begin with the comment at the top of <code>page.js</code>.</p></div></div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <div class="footer">
+    <span class="footer-note">&copy; Karamjot Singh &middot; 2026</span>
+    <span class="footer-note"><a href="./">&larr; Home</a> &nbsp; <a href="https://github.com/divine-benevolence/divine-benevolence.github.io/issues/new?title=Feedback%3A%20How%20it%27s%20made&amp;body=Page%3A%20https%3A//divine-benevolence.github.io/how-its-made.html%0A%0AWhat%20is%20wrong%2C%20unclear%20or%20missing%3F%0A%0A" target="_blank" rel="noopener">Give feedback</a></span>
+  </div>
+</footer>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════════════
+   HOW IT'S MADE — everything that moves on this page.
+
+     1. the scene     one description of the rover and the desert, in units of
+                      the stage's height, used by all three ways of drawing it
+     2. boxes()       draws it with 21 <div>s             (steps 1 to 4)
+     3. paint()       draws it on a 2D canvas             (step 5, and the film)
+     4. gpu           draws it in 3D with a shader        (step 6)
+     5. the stage     scroll position → P → which of those, and with what
+     6. the small demos: counter, film, divider, blocked thread, workshop
+   ═══════════════════════════════════════════════════════════════════════ */
+const $ = id => document.getElementById(id);
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = t => { t = clamp(t); return t * t * (3 - 2 * t); };
+const mix = (a, b, t) => a + (b - a) * t;
+/* how far x has come from a to b, from 0 to 1, starting and stopping gently */
+const from = (a, b, x) => ease((x - a) / (b - a));
+
+/* ── 1. the scene ──────────────────────────────────────────────────────
+   One unit is the height of the stage. The horizon is at .68 of the way down
+   and the rover stands a little lower, at .80, 2.2 units from the camera. */
+const HORIZON = .68, EYE = .12, DIST = 2.2, WHEEL = .052;
+const COLOUR = { top: [201, 138, 94], low: [243, 207, 162], far: [203, 143, 101], near: [172, 101, 65], soil: [156, 79, 46], deep: [122, 57, 33], cream: [242, 234, 223], deck: [214, 201, 184], dark: [54, 43, 39], leg: [128, 112, 101], sun: [255, 247, 232] };
+const NIGHT = { top: [10, 9, 20], low: [70, 38, 50], far: [40, 24, 34], near: [26, 15, 21], soil: [44, 23, 19], deep: [20, 11, 11], cream: [128, 116, 116], deck: [98, 88, 92], dark: [18, 14, 16], leg: [60, 52, 54], sun: [255, 214, 176] };
+const rgb = (name, night = 0, a = 1) => `rgba(${COLOUR[name].map((v, i) => Math.round(mix(v, NIGHT[name][i], night))).join(',')},${a})`;
+
+/* the rover, side on: name, centre x, centre y above the ground, width, height, corner, turn, colour */
+const ROVER = [
+  ['power', -.213, .178, .066, .052, .008, .42, 'dark'],
+  ['body', -.018, .158, .286, .1, .012, 0, 'cream'],
+  ['deck', -.02, .216, .34, .018, .005, 0, 'deck'],
+  ['mast', .092, .292, .016, .15, .004, 0, 'cream'],
+  ['head', .103, .392, .082, .056, .01, 0, 'cream'],
+  ['eye', .126, .392, .026, .026, .013, 0, 'dark'],
+  ['leg', .088, .092, .15, .013, .006, .56, 'leg'],
+  ['leg', -.062, .092, .196, .013, .006, -.42, 'leg'],
+  ['wheel', -.15, WHEEL, .104, .104, .052, 0, 'dark'],
+  ['wheel', 0, WHEEL, .104, .104, .052, 0, 'dark'],
+  ['wheel', .15, WHEEL, .104, .104, .052, 0, 'dark'],
+];
+/* rocks: where along the road, how far behind (−) or in front (+) of the rover, how big. The row repeats. */
+const ROCKS = [[.32, -.9, .06], [.95, -.45, .036], [1.42, .42, .045], [1.9, -1.4, .085], [2.35, .5, .028]], ROW = 2.6;
+const wrap = (x, w) => x - w * Math.round(x / w);
+const rocksAt = cam => ROCKS.map(([x, z, r]) => { const dx = wrap(x - cam, ROW), s = DIST / (DIST - z); return { dx, z, r: r * clamp((ROW / 2 - Math.abs(dx)) * 9), s }; });
+/* two rows of hills. The shader has the same two lines */
+const farHill = x => .13 + .035 * Math.sin(x * 2.3 + .6) + .018 * Math.sin(x * 5.9 + 2) + .007 * Math.sin(x * 13 + 1);
+const nearHill = x => .055 + .028 * Math.sin(x * 3.1 + 4) + .014 * Math.sin(x * 7.7 + 1) + .005 * Math.sin(x * 17);
+const FAR = .12, NEAR = .3;                         /* parallax: how much of the camera's movement each row takes part in */
+
+/* ── 2. the scene as boxes ─────────────────────────────────────────── */
+const stage = $('stage'), boxes = [];
+function makeBoxes() {
+  const add = (name, ghost) => {
+    const e = document.createElement('div'); e.className = ghost ? 'box ghost' : 'box';
+    if (!ghost) { const t = document.createElement('span'); t.textContent = name; e.append(t); }
+    stage.insertBefore(e, $('paint')); return { e, name };
+  };
+  ['sky', 'sun', 'hills', 'hills', 'ground', ...ROCKS.map(() => 'rock'), ...ROVER.map(r => r[0])].forEach(n => boxes.push(add(n)));
+  boxes.ghost = ROVER.map(r => add(r[0], true));
+  const fill = (b, css) => b.e.style.setProperty('--fill', css);
+  fill(boxes[0], `linear-gradient(${rgb('top')}, ${rgb('low')} ${HORIZON * 100}%)`);
+  fill(boxes[1], rgb('sun'));
+  fill(boxes[2], rgb('far')); fill(boxes[3], rgb('near'));
+  fill(boxes[4], `linear-gradient(${rgb('soil')}, ${rgb('deep')})`);
+  ROCKS.forEach((_, i) => fill(boxes[5 + i], rgb('deep')));
+  ROVER.forEach((r, i) => fill(boxes[10 + i], r[0] === 'wheel'
+    ? `radial-gradient(circle, ${rgb('leg')} 18%, transparent 19% 56%, ${rgb('dark')} 57%), repeating-conic-gradient(${rgb('dark')} 0 14deg, ${rgb('deep')} 14deg 60deg)` : rgb(r[7])));
+}
+const cut = (hill, off, W, H, top) => { let s = 'polygon(0 100%'; for (let i = 0; i <= 48; i++) s += `,${(i / 48 * 100).toFixed(2)}% ${((1 - hill((i / 48 - .5) * W / H + off) / top) * 100).toFixed(2)}%`; return s + ',100% 100%)'; };
+/* `styled` runs from 0, the bare list, to 1, the finished picture; each box leaves the list a little after the one before */
+function drawBoxes({ W, H, cam, x, asked, styled }) {
+  const line = Math.min(26, (H - 58) / boxes.length), size = line * .72;
+  const place = (b, i, cx, cy, w, h, r, turn, css) => {
+    const k = ease(styled * 2.1 - i / boxes.length * 1.1), s = b.e.style;
+    const lx = 16, ly = 12 + i * line, X = mix(lx, cx - w / 2, k), Y = mix(ly, cy - h / 2, k);
+    const key = [X, Y, k, turn, w].map(v => v.toFixed(3)).join(); if (b.key === key && !css) return; b.key = key;
+    s.width = mix(60, w, k).toFixed(2) + 'px'; s.height = mix(line, h, k).toFixed(2) + 'px'; s.borderRadius = (r * k).toFixed(2) + 'px';
+    s.transform = `translate(${X.toFixed(2)}px,${Y.toFixed(2)}px) rotate(${(turn * k).toFixed(4)}rad)`;
+    s.setProperty('--k', k.toFixed(3)); s.setProperty('--t', clamp(1 - k * 3).toFixed(3)); s.fontSize = size + 'px'; s.lineHeight = line + 'px';
+    if (css) s.setProperty('--cut', k > .02 ? css : 'none');
+  };
+  place(boxes[0], 0, W / 2, H / 2, W, H, 0, 0);
+  boxes[1].e.style.setProperty('--glow', `0 0 ${(.06 * H).toFixed(1)}px ${(.02 * H).toFixed(1)}px rgba(214,232,244,.75)`);
+  place(boxes[1], 1, W / 2 + .24 * W, .2 * H, .09 * H, .09 * H, .045 * H, 0);
+  place(boxes[2], 2, W / 2, (HORIZON - .1) * H, W, .2 * H, 0, 0, cut(farHill, cam * FAR, W, H, .2));
+  place(boxes[3], 3, W / 2, (HORIZON - .055) * H, W, .11 * H, 0, 0, cut(nearHill, cam * NEAR, W, H, .11));
+  place(boxes[4], 4, W / 2, (1 + HORIZON) / 2 * H, W, (1 - HORIZON) * H + 1, 0, 0);
+  rocksAt(cam).forEach((o, i) => { const r = o.r * o.s * H; place(boxes[5 + i], 5 + i, W / 2 + o.dx * o.s * H, (HORIZON + EYE * o.s) * H - r * .3, r * 2, r * 1.3, r * .7, 0); });
+  const rover = (list, at, first) => ROVER.forEach(([name, px, py, w, h, r, turn], i) => place(list[i], first + i, W / 2 + (at - cam + px) * H, (HORIZON + EYE - py) * H, w * H, h * H, r * H, name === 'wheel' ? at / WHEEL : turn));
+  rover(boxes.slice(10), x, 10);
+  const gap = asked == null ? 0 : clamp((Math.abs(asked - x) - .015) * 14); stage.style.setProperty('--g', gap.toFixed(2)); if (gap) rover(boxes.ghost, asked, 0);
+}
+
+/* ── 3. the scene as paint ─────────────────────────────────────────── */
+const GRAINS = 2600, DUST = 3.2, grains = [];
+{ /* the same "random" numbers on every visit */
+  let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  for (let i = 0; i < GRAINS; i++) { const track = i % 4 !== 0; grains.push({ x: rnd() * DUST, z: track ? (rnd() < .5 ? -.135 : .135) + (rnd() - .5) * .07 : mix(-1.6, .95, Math.pow(rnd(), .6)), high: track ? .02 + .2 * Math.pow(rnd(), 2.2) : 0, long: .16 + rnd() * .75, back: rnd() * .1, size: .8 + rnd() * 1.5, light: rnd() }); }
+}
+let aloft = 0;
+function paint(c, { W, H, cam, x, dust = 1, night = 0, lamp = 0 }) {
+  const X = v => W / 2 + (v - cam) * H, base = (HORIZON + EYE) * H, hor = HORIZON * H;
+  let g = c.createLinearGradient(0, 0, 0, hor); g.addColorStop(0, rgb('top', night)); g.addColorStop(1, rgb('low', night)); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  if (night > .3) { c.fillStyle = `rgba(255,244,230,${(night - .3) * .9})`; for (let i = 0; i < 70; i++) { const s = 1 + (i * 7 % 3) * .4; c.fillRect((i * .618 % 1) * W, (i * .377 % 1) * hor * .8, s * H / 640, s * H / 640); } }
+  const sy = mix(.2, .8, night) * H, sx = W * .74; g = c.createRadialGradient(sx, sy, .04 * H, sx, sy, .115 * H); g.addColorStop(0, `rgba(214,232,244,${.8 - night * .4})`); g.addColorStop(1, 'rgba(214,232,244,0)'); c.fillStyle = g; c.fillRect(sx - .2 * H, sy - .2 * H, .4 * H, .4 * H);
+  c.fillStyle = rgb('sun', night); c.beginPath(); c.arc(sx, sy, .045 * H, 0, 7); c.fill();
+  for (const [hill, rate, col] of [[farHill, FAR, 'far'], [nearHill, NEAR, 'near']]) { c.fillStyle = rgb(col, night); c.beginPath(); c.moveTo(0, hor + 1); for (let i = 0; i <= 90; i++) c.lineTo(i / 90 * W, hor - hill((i / 90 - .5) * W / H + cam * rate) * H); c.lineTo(W, hor + 1); c.fill(); }
+  g = c.createLinearGradient(0, hor, 0, H); g.addColorStop(0, rgb('soil', night)); g.addColorStop(1, rgb('deep', night)); c.fillStyle = g; c.fillRect(0, hor, W, H - hor);
+  const stones = front => rocksAt(cam).forEach(o => { if (o.z > 0 !== front || o.r <= 0) return; const r = o.r * o.s * H; c.fillStyle = rgb('deep', night); c.beginPath(); c.ellipse(W / 2 + o.dx * o.s * H, (HORIZON + EYE * o.s) * H - r * .3, r, r * .65, 0, 0, 7); c.fill(); });
+  stones(false);
+  if (lamp > 0) { const lx = X(x + .15), ly = base - .392 * H; g = c.createRadialGradient(lx, ly, 0, lx, ly, 1.5 * H); g.addColorStop(0, `rgba(255,226,176,${.75 * lamp})`); g.addColorStop(1, 'rgba(255,200,130,0)'); c.fillStyle = g; c.beginPath(); c.moveTo(lx, ly); c.lineTo(lx + 1.6 * H, ly + .28 * H); c.lineTo(lx + 1.05 * H, ly + .62 * H); c.lineTo(lx + .42 * H, ly + .47 * H); c.fill(); }
+  /* the rover */
+  c.fillStyle = `rgba(30,12,8,${.35 * (1 - night)})`; c.beginPath(); c.ellipse(X(x - .02), base + .006 * H, .24 * H, .016 * H, 0, 0, 7); c.fill();
+  ROVER.forEach(([name, px, py, w, h, r, turn, col]) => {
+    c.save(); c.translate(X(x + px), base - py * H); const R = w / 2 * H;
+    if (name === 'wheel') { c.rotate(x / WHEEL); c.fillStyle = rgb('deep', night); c.beginPath(); c.arc(0, 0, R, 0, 7); c.fill(); c.strokeStyle = rgb('dark', night); c.lineWidth = R * .4; c.beginPath(); c.arc(0, 0, R * .8, 0, 7); c.stroke(); c.lineWidth = R * .16; c.beginPath(); for (let k = 0; k < 3; k++) { const a = k * Math.PI / 3; c.moveTo(-Math.cos(a) * R, -Math.sin(a) * R); c.lineTo(Math.cos(a) * R, Math.sin(a) * R); } c.stroke(); c.fillStyle = rgb('leg', night); c.beginPath(); c.arc(0, 0, R * .24, 0, 7); c.fill(); }
+    else { c.rotate(turn); c.fillStyle = name === 'eye' && lamp > 0 ? `rgba(255,236,200,${.4 + .6 * lamp})` : rgb(col, night * (1 - .35 * lamp)); c.beginPath(); c.roundRect(-w / 2 * H, -h / 2 * H, w * H, h * H, r * H); c.fill(); }
+    c.restore();
+  });
+  /* the dust. A grain rises when the front wheel has passed it and is back down after `long` units of road */
+  let up = 0; if (dust > 0) for (const q of grains) {
+    const rel = wrap(q.x - x, DUST), s = .15 - rel, u = s / q.long, h = q.high && u > 0 && u < 1 ? q.high * 4 * u * (1 - u) : 0, k = DIST / (DIST - q.z); if (h) up++;
+    const px = W / 2 + (x + rel - cam - (h ? q.back * u : 0)) * k * H, py = (HORIZON + EYE * k) * H - h * k * H; if (px < -4 || px > W + 4) continue;
+    const d = q.size * k * H / 330; c.fillStyle = h ? rgb('low', night, (.35 + .5 * q.light) * dust) : q.light > .5 ? rgb('far', night, .55 * dust) : rgb('deep', night, .8 * dust); c.fillRect(px, py, d, d);
+  }
+  aloft = up; stones(true);
+}
+
+/* ── 4. the scene as a shader ──────────────────────────────────────── */
+const SHADER = `#version 300 es
+precision highp float;
+uniform vec2 size; uniform vec3 eye; uniform mat3 view; uniform float road, night;
+uniform vec4 rock[12];                     /* x, z, radius, seed; x counts from the rover */
+out vec4 colour;
+
+/* noise, for sand and stone */
+float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+float noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f); return mix(mix(hash(i), hash(i+vec2(1,0)), f.x), mix(hash(i+vec2(0,1)), hash(i+vec2(1,1)), f.x), f.y); }
+vec3 lin(float r, float g, float b){ return pow(vec3(r, g, b) / 255., vec3(2.2)); }
+
+/* ── the rover, as distances: how far is p from the nearest part, and which part is it? ── */
+float box(vec3 p, vec3 b, float r){ vec3 q = abs(p) - b + r; return length(max(q, 0.)) + min(max(q.x, max(q.y, q.z)), 0.) - r; }
+float rod(vec3 p, vec3 a, vec3 b, float r){ vec3 k = b - a, q = p - a; return length(q - k * clamp(dot(q, k) / dot(k, k), 0., 1.)) - r; }
+float wheel(vec3 p){
+  float r = length(p.xy), a = atan(p.y, p.x) - road / ${WHEEL}, z = abs(p.z);   /* rolls forward */
+  float cleat = .0022 * smoothstep(.2, .5, abs(fract(a * 18. / 6.28318) - .5));
+  float rim = max(abs(r - .0445) - .0055 - cleat, z - .03), hub = max(r - .013, z - .022);
+  float s = mod(a, 1.0472) - .5236, spoke = max(max(abs(r * sin(s)) - .0035, r - .043), z - .01);
+  return min(rim, min(hub, spoke));
+}
+vec2 near(vec2 a, vec2 b){ return a.x < b.x ? a : b; }
+vec2 rover(vec3 p){
+  vec3 q = vec3(p.xy, abs(p.z));           /* left and right are the same, so work out one side */
+  vec2 d = vec2(box(p - vec3(-.018,.158,0), vec3(.143,.05,.085), .008), 0.);
+  d = near(d, vec2(box(p - vec3(-.02,.216,0), vec3(.17,.008,.122), .004), 1.));
+  d = near(d, vec2(rod(p, vec3(.092,.22,-.05), vec3(.092,.366,-.05), .0085), 0.));
+  d = near(d, vec2(box(p - vec3(.103,.392,-.05), vec3(.036,.027,.05), .008), 0.));
+  d = near(d, vec2(max(length(p.yz - vec2(.392,-.05)) - .017, abs(p.x - .141) - .006), 3.));
+  float c = cos(.42), s = sin(.42); vec3 t = p - vec3(-.213,.178,0); t.xy = vec2(c*t.x - s*t.y, s*t.x + c*t.y);
+  d = near(d, vec2(box(t, vec3(.034,.024,.045), .006), 2.));
+  d = near(d, vec2(min(rod(q, vec3(.15,.052,.1), vec3(.026,.131,.1), .0068), rod(q, vec3(-.15,.052,.1), vec3(.026,.131,.1), .0068)), 4.));
+  d = near(d, vec2(rod(q, vec3(.026,.131,.08), vec3(.026,.131,.11), .012), 4.));
+  d = near(d, vec2(rod(p, vec3(-.12,.22,.07), vec3(-.12,.275,.07), .005), 4.));
+  d = near(d, vec2(rod(p, vec3(-.06,.232,-.06), vec3(-.06,.238,-.06), .034), 1.));
+  float k = clamp(floor(p.x / .15 + .5), -1., 1.); d = near(d, vec2(wheel(q - vec3(k * .15, ${WHEEL}, .137)), 2.));
+  return d;
+}
+/* the rover fits in a ball; a ray that misses the ball is not worth following */
+vec2 ball(vec3 o, vec3 d){ o -= vec3(-.03,.2,0); float b = dot(o, d), h = b*b - dot(o, o) + .121; if (h < 0.) return vec2(1., -1.); h = sqrt(h); return vec2(max(-b - h, 0.), -b + h); }
+float stone(vec3 o, vec3 d, vec4 k){       /* where a ray meets a flattened ball */
+  if (k.z < .002) return -1.; vec3 r = vec3(k.z, k.z * .68, k.z), a = (o - vec3(k.x, k.z * .28, k.y)) / r, e = d / r;
+  float A = dot(e, e), B = dot(a, e), C = dot(a, a) - 1., h = B*B - A*C; return h < 0. ? -1. : (-B - sqrt(h)) / A;
+}
+/* can light come from there? 1 yes, 0 no */
+float open(vec3 p, vec3 d, float far, bool self){
+  float s = 1.;
+  for (int i = 0; i < 12; i++) { float t = stone(p, d, rock[i]); if (t > .002 && t < far) return 0.; }
+  if (self) { vec2 b = ball(p, d); float t = max(b.x, .006); for (int i = 0; i < 34 && t < min(b.y, far); i++) { float h = rover(p + d * t).x; if (h < .0007) return 0.; s = min(s, 14. * h / t); t += clamp(h, .005, .05); } }
+  return clamp(s, 0., 1.);
+}
+
+float farHill(float x){ return .13 + .035*sin(x*2.3+.6) + .018*sin(x*5.9+2.) + .007*sin(x*13.+1.); }
+float nearHill(float x){ return .055 + .028*sin(x*3.1+4.) + .014*sin(x*7.7+1.) + .005*sin(x*17.); }
+vec3 top(){ return mix(lin(201.,138.,94.), lin(10.,9.,20.), night); }
+vec3 low(){ return mix(lin(243.,207.,162.), lin(70.,38.,50.), night) + vec3(.5,.03,.0) * night * (1. - night); }
+vec3 sky(vec3 d, vec3 sun, bool hills){
+  float el = d.y / length(d.xz) * 2.2, az = atan(d.x, -d.z) * 2.2;
+  vec3 c = mix(low(), top(), clamp(el / .68, 0., 1.)); float s = max(dot(d, sun), 0.);
+  c = mix(c, lin(214.,232.,244.) * (1. - .75 * night), clamp(pow(s, 500.) * .75 + pow(s, 80.) * .2, 0., 1.)); c = mix(c, vec3(1.,.93,.8), smoothstep(.99977, .99982, s));
+  if (night > .55) { vec2 u = vec2(az, el) * 26., i = floor(u), f = fract(u) - .5; float h = hash(i); c += vec3(1.,.93,.85) * step(.86, h) * smoothstep(.09, .0, length(f - (vec2(hash(i+3.), hash(i+7.)) - .5) * .7)) * (night - .55) * 2. * fract(h * 57.); }
+  if (hills) { float w = .004;
+    c = mix(c, mix(lin(203.,143.,101.), lin(40.,24.,34.), night), smoothstep(w, 0., el - farHill(az + road * ${FAR.toFixed(2)})));
+    c = mix(c, mix(lin(172.,101.,65.), lin(26.,15.,21.), night), smoothstep(w, 0., el - nearHill(az + road * ${NEAR.toFixed(2)}))); }
+  return c;
+}
+
+void main(){
+  /* the ray that goes from the eye through this pixel */
+  vec2 uv = gl_FragCoord.xy / size; float aspect = size.x / size.y;
+  vec3 ray = normalize(view * vec3((uv.x - .5) * aspect, uv.y - ${(1 - HORIZON).toFixed(2)}, -${DIST.toFixed(1)}));
+  vec3 sun = normalize(vec3(.24 * aspect, mix(.48, -.16, night), -2.2));
+  vec3 lamp = vec3(.155, .392, -.05), aim = normalize(vec3(1., -.74, .02));
+
+  /* march: step along the ray, each time by the distance to the nearest part, until that is nothing */
+  float t = 60.; int what = -1; vec3 n = vec3(0,1,0); float part = 0.;
+  if (ray.y < -.0005) { t = -eye.y / ray.y; what = 0; }
+  for (int i = 0; i < 12; i++) { float h = stone(eye, ray, rock[i]); if (h > 0. && h < t) { t = h; what = 1; vec4 k = rock[i]; vec3 p = eye + ray * h; n = normalize((p - vec3(k.x, k.z * .28, k.y)) / vec3(1., .46, 1.)); part = k.w; } }
+  vec2 b = ball(eye, ray); float s = b.x;
+  for (int i = 0; i < 90 && s < min(b.y, t); i++) { vec2 h = rover(eye + ray * s); if (h.x < .0005) { t = s; what = 2; part = h.y; break; } s += h.x * .9; }
+
+  vec3 p = eye + ray * t, c;
+  if (what < 0) c = sky(ray, sun, true);
+  else {
+    vec3 paint; float shine = 0., glow = 0.; vec2 g = vec2(p.x + road, p.z);          /* the same place on the road, however far we have driven */
+    if (what == 0) {
+      float fine = 1. / (1. + t * t * .12), e = .01; vec2 k = g * 9.;
+      float a = noise(k) * .6 + noise(k * 3.7) * .3 * fine; vec2 slope = vec2(noise(k + vec2(e * 9., 0)) - noise(k - vec2(e * 9., 0)), noise(k + vec2(0, e * 9.)) - noise(k - vec2(0, e * 9.))) * 1.1;
+      slope += (vec2(noise(k * 7.), noise(k * 7. + 9.)) - .5) * .5 * fine;
+      float in_ = smoothstep(.034, .026, abs(abs(p.z) - .137)) * smoothstep(.16, .14, p.x) * step(0., g.x), bar = sin(g.x * 150.);
+      slope.x += in_ * bar * .55 * fine; n = normalize(vec3(-slope.x, 1.6, -slope.y));
+      paint = mix(lin(122.,57.,33.), lin(178.,98.,58.), a * 1.1) * (1. - .35 * in_ * (.6 + .4 * bar));
+    } else if (what == 1) { vec3 m = p * 38. + part * 9.; n = normalize(n + (vec3(noise(m.xy), noise(m.yz), noise(m.zx)) - .5) * .9); paint = lin(132.,70.,46.) * (.7 + .5 * noise(m.xz * .5)); }
+    else {
+      vec2 e = vec2(.0006, -.0006); n = normalize(e.xyy * rover(p + e.xyy).x + e.yyx * rover(p + e.yyx).x + e.yxy * rover(p + e.yxy).x + e.xxx * rover(p + e.xxx).x);
+      paint = part < .5 ? lin(242.,234.,223.) : part < 1.5 ? lin(206.,190.,170.) : part < 2.5 ? lin(66.,54.,50.) : part < 3.5 ? lin(30.,24.,24.) : lin(150.,134.,122.);
+      paint = mix(paint, lin(176.,104.,66.), .35 * smoothstep(.12, .0, p.y)); shine = part > 1.5 ? .5 : .25; if (part > 2.5 && part < 3.5) glow = night;
+    }
+    vec3 q = p + n * .002; bool self = length(p - vec3(0,.2,0)) < 2.4;
+    /* light from the sky, from the sun, and from the rover's own lamp */
+    vec3 light = mix(low(), top(), .5 + .5 * n.y) * mix(.95, .8, night) * (what == 0 ? 1. - .55 * exp(-dot(p.xz * vec2(3.6, 6.5), p.xz * vec2(3.6, 6.5))) : .62 + .38 * n.y);
+    light += mix(vec3(.62,.55,.46), vec3(.05,.06,.1), night) * max(dot(n, normalize(vec3(.25, .5, 1.))), 0.) * (what == 2 ? 1. : .3) + night * (vec3(.16,.09,.1) * max(dot(n, normalize(vec3(-.5, .5, -1.))), 0.) + (what == 2 ? vec3(.24,.13,.07) * max(dot(n, normalize(vec3(1., -.3, .1))), 0.) : vec3(0.)));
+    float up = max(dot(n, sun), 0.) * smoothstep(-.02, .1, sun.y); if (up > 0.) light += vec3(1.5,1.22,.92) * up * open(q, sun, 9., self);
+    vec3 l = lamp - p; float r2 = dot(l, l), r = sqrt(r2); l /= r; float cone = smoothstep(.9, .985, dot(-l, aim)) * night;
+    if (cone > 0.) { float k = cone * (max(dot(n, l), 0.) * .9 + .1) / (.25 + r2) * 2.8; light += vec3(1.,.9,.74) * k * open(q, l, r - .03, false); }
+    vec3 h = normalize(sun - ray); c = paint * light + shine * pow(max(dot(n, h), 0.), 40.) * (1. - night) * vec3(1.,.9,.75);
+    c += pow(1. - max(dot(n, -ray), 0.), 4.) * low() * (what == 2 ? .5 : .06) + glow * vec3(3.,2.5,1.7);
+    if (what < 2) c = mix(c, mix(low(), mix(lin(172.,101.,65.), lin(26.,15.,21.), night), mix(.55, .8, night)), 1. - exp(-max(t - 2.4, 0.) * .13));
+  }
+  /* the lamp's beam in the dusty air */
+  if (night > .02) { float d = hash(gl_FragCoord.xy) * .075, sum = 0.; for (int i = 0; i < 26; i++) { float a = 1.1 + float(i) * .075 + d; if (a > t) break; vec3 v = eye + ray * a - lamp; float r = length(v); sum += smoothstep(.93, .985, dot(v / r, aim)) / (.05 + r * r); } c += vec3(1.,.8,.55) * sum * .0022 * night; }
+  c = pow(max(c, 0.), vec3(1. / 2.2)); float over = max(max(c.r, max(c.g, c.b)) - .92, 0.); c = c / (1. + over) + over * vec3(.05, .16, .2);   /* back to screen colours, bright ones kept in range */
+  colour = vec4(c + (hash(gl_FragCoord.xy + 3.) - .5) / 255., 1.);
+}`;
+const gpu = {
+  state: 'cold', scale: 1, slow: 0,
+  start() {
+    this.state = 'none'; const gl = $('gpu').getContext('webgl2', { antialias: false, alpha: false }); if (!gl) return;
+    const part = (type, text) => { const s = gl.createShader(type); gl.shaderSource(s, text); gl.compileShader(s); return s; }, prog = gl.createProgram();
+    gl.attachShader(prog, part(gl.VERTEX_SHADER, '#version 300 es\nvoid main(){ vec2 p = vec2(gl_VertexID == 1 ? 3 : -1, gl_VertexID == 2 ? 3 : -1); gl_Position = vec4(p, 0, 1); }'));   /* one triangle that covers the stage */
+    const f = part(gl.FRAGMENT_SHADER, SHADER); gl.attachShader(prog, f); gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { console.error(gl.getShaderInfoLog(f) || gl.getProgramInfoLog(prog)); return; }
+    gl.useProgram(prog); this.gl = gl; this.at = Object.fromEntries(['size', 'eye', 'view', 'road', 'night', 'rock'].map(n => [n, gl.getUniformLocation(prog, n)])); this.state = 'ready';
+    $('gpu').addEventListener('webglcontextlost', e => { e.preventDefault(); this.state = 'none'; wake(); });
+  },
+  draw({ W, H, x, turn, night }) {
+    const gl = this.gl, cv = $('gpu'), dpr = Math.min(devicePixelRatio || 1, 2), most = matchMedia('(pointer: coarse)').matches ? 4.2e5 : 9e5, k = Math.min(dpr, Math.sqrt(most / (W * H))) * this.scale, w = Math.round(W * k), h = Math.round(H * k);
+    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } gl.viewport(0, 0, w, h);
+    /* the camera walks round to the front and climbs, and keeps looking at the same spot */
+    const a = turn * .62, r = mix(DIST, 2.1, turn), to = [.2 * turn, EYE + .02 * turn, 0], eye = [to[0] + Math.sin(a) * r, mix(EYE, .44, turn), Math.cos(a) * r], norm = v => { const l = Math.hypot(...v); return v.map(n => n / l); };
+    const z = norm(eye.map((v, i) => v - to[i])), X = norm([z[2], 0, -z[0]]), Y = [z[1] * X[2] - z[2] * X[1], z[2] * X[0] - z[0] * X[2], z[0] * X[1] - z[1] * X[0]];
+    const rocks = rocksAt(x).flatMap((o, i) => [o.dx, o.z, o.r, i]); [[.62, .34, .03], [1.1, -.2, .05], [1.55, .16, .07], [1.95, -.55, .1], [2.5, .5, .12], [.8, .62, .02], [1.3, .75, .045]].forEach(([q, zz, rr], i) => { const d = wrap(q + .4 - x, 4.4); rocks.push(d, zz * 1.25, rr * turn * clamp((2.2 - Math.abs(d)) * 4), i + 6); });
+    gl.uniform2f(this.at.size, w, h); gl.uniform3f(this.at.eye, ...eye); gl.uniformMatrix3fv(this.at.view, false, [...X, ...Y, ...z]); gl.uniform1f(this.at.road, x); gl.uniform1f(this.at.night, night); gl.uniform4fv(this.at.rock, rocks); gl.drawArrays(gl.TRIANGLES, 0, 3); this.pixels = w * h;
+  },
+  /* too slow for this device? fewer pixels, and nothing but fewer pixels */
+  time(ms) { this.slow = clamp(this.slow + (ms > 24 ? 1 : -.5), 0, 20); if (this.slow > 9 && this.scale > .4) { this.scale *= .8; this.slow = 0; } }
+};
+
+/* ── 5. the stage ──────────────────────────────────────────────────────
+   P is the one number behind the stage: 2.5 means half way through step 3. */
+const steps = [...document.querySelectorAll('.step')], tagL = $('tag-l'), tagR = $('tag-r'), num = n => Math.round(n).toLocaleString('en');
+const narrow = matchMedia('(max-width: 860px)');   /* on a phone the picture is on top, and the words arrive lower down */
+let shown = null, last = 0, running = false, inView = false;
+function whereAreWe() {
+  const line = innerHeight * (narrow.matches ? .8 : .5), tops = steps.map(s => s.getBoundingClientRect().top); tops.push(tops[5] + innerHeight * 1.05);
+  let i = 0; while (i < 5 && tops[i + 1] <= line) i++; return i + clamp((line - tops[i]) / (tops[i + 1] - tops[i]));
+}
+const road = P => Math.max(0, P - 2.12) * 1.25;                         /* how far the rover has driven at P */
+const camera = (P, x, A) => x - mix(Math.min(0, .27 - A / 2), 0, from(2.1, 2.8, P));    /* the rover starts at the left, and then the camera keeps up with it */
+function render(P, asked) {
+  const W = stage.clientWidth, H = stage.clientHeight, x = road(P), cam = camera(P, x, W / H), step = Math.min(6, Math.floor(P) + 1), night = from(5.35, 5.88, P), turn = from(5.12, 5.92, P);
+  if (P > 3.6 && gpu.state === 'cold') gpu.start();
+  const solid = gpu.state === 'ready' ? from(5, 5.12, P) : 0, wet = P < 4 ? 0 : clamp((P - 4) / .08);
+  if (P < 4.1) drawBoxes({ W, H, cam, x, styled: calm.matches ? +(P >= 1) : clamp((P - 1.08) / .66), asked: P >= 3 && P < 4 ? road(asked) : null });
+  const cv = $('paint'); cv.style.opacity = wet;
+  if (wet && solid < 1) { const k = Math.min(devicePixelRatio || 1, 2), w = Math.round(W * k), h = Math.round(H * k); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } paint(cv.getContext('2d'), { W: w, H: h, cam, x, dust: clamp((P - 4) / .15), night: gpu.state === 'none' ? night : 0, lamp: gpu.state === 'none' ? night : 0 }); }
+  $('gpu').style.opacity = solid; if (solid) gpu.draw({ W, H, x, turn, night });
+  /* what the script knows at this moment */
+  const px = v => num(v * H) + ' px', left = step < 5 || P < 4.04 ? `${boxes.length} boxes` : solid < .5 ? `1 canvas, ${num(GRAINS)} grains` : 'graphics chip';
+  const right = step === 1 ? 'no styles' : step === 2 ? 'styled' : step === 3 ? `scrollY ${num(scrollY)} → rover ${px(x)}` : step === 4 ? `asked ${px(road(asked))}, shown ${px(x)}` : solid >= .5 ? `${num(gpu.pixels)} pixels a picture` : `${num(aloft)} in the air`;
+  if (tagL.textContent !== left) tagL.textContent = left; if (tagR.textContent !== right) tagR.textContent = right;
+}
+function frame(now) {
+  const want = whereAreWe(), dt = Math.min(.05, (now - last) / 1000), ms = now - last; last = now;
+  if (calm.matches) shown = Math.floor(want) + [.5, .9, .8, .8, .8, .95][Math.floor(Math.min(want, 5))] - (want >= 6 ? 1 : 0);   /* reduced motion: one still per step */
+  /* steps 1 to 3 follow the scroll exactly; from step 4 the picture glides after it, slowly enough to see */
+  else if (shown == null || (want < 3 && shown < 3.02) || Math.abs(want - shown) > 1.2) shown = want;
+  else shown += (want - shown) * (1 - Math.exp(-dt * (want < 4 ? 4.5 : 8)));
+  const done = calm.matches || Math.abs(want - shown) < .0006; if (done && !calm.matches) shown = want;
+  render(shown, calm.matches ? shown : want); if (shown > 5.1 && ms < 200) gpu.time(ms);
+  if (done && shown > 5.1 && gpu.state === 'ready' && gpu.scale < 1) { const s = gpu.scale; gpu.scale = 1; render(shown, want); gpu.scale = s; }   /* at rest there is time for all the pixels */
+  if (done || !inView) running = false; else requestAnimationFrame(frame);    /* nothing left to do: sleep until the next scroll */
+}
+const wake = () => { if (!running && inView) { running = true; last = performance.now(); requestAnimationFrame(frame); } };
+makeBoxes(); tagL.hidden = tagR.hidden = false;
+new IntersectionObserver(e => { inView = e[e.length - 1].isIntersecting; wake(); }, { rootMargin: '200px' }).observe($('build'));
+addEventListener('scroll', wake, { passive: true }); new ResizeObserver(() => { boxes.forEach(b => { b.key = ''; }); wake(); }).observe(stage); calm.addEventListener('change', wake);
+
+/* ── 6. the small demos ────────────────────────────────────────────── */
+{ let count = 0; const b = $('counter'); b.addEventListener('click', () => { count += 1; b.textContent = `Clicked ${count} time${count === 1 ? '' : 's'}`; }); }
+
+/* the film: one function, scene(p), and two ways to choose p */
+{
+  const screen = $('screen'), strip = $('strip'), scrub = $('scrub'), play = $('play'), LENGTH = 7;
+  const scene = (c, W, H, p, dust) => { const A = W / H, x = mix(-.5 * A - .1, .5 * A - .15, p) + 3; const night = from(.3, .85, p); paint(c, { W, H, cam: 3 + p * .001, x, night, lamp: from(.5, .8, p), dust }); };
+  const fit = cv => { const k = Math.min(devicePixelRatio || 1, 2), w = Math.round(cv.clientWidth * k), h = Math.round(cv.clientHeight * k); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } return [cv.getContext('2d'), w, h]; };
+  let p = .3, clock = 0, was = 0;
+  const show = () => { const [c, w, h] = fit(screen); scene(c, w, h, p, 1); $('head').style.left = p * 100 + '%'; scrub.value = p * 1000; scrub.setAttribute('aria-valuetext', Math.round(p * 100) + ' percent'); };
+  const frames = () => { const [c, w, h] = fit(strip), n = Math.max(5, Math.round(w / h / 1.7)), fw = w / n, gap = 2 * w / strip.clientWidth; c.fillStyle = '#1d1512'; c.fillRect(0, 0, w, h); const one = document.createElement('canvas'); one.width = Math.round(fw - gap); one.height = Math.round(h * .74); for (let i = 0; i < n; i++) { scene(one.getContext('2d'), one.width, one.height, (i + .5) / n, 0); c.drawImage(one, i * fw + gap / 2, h * .13); } c.fillStyle = 'rgba(255,255,255,.75)'; for (let y = 0, k = h * .13; y < w; y += k * 1.7) { c.fillRect(y, k * .28, k * .8, k * .44); c.fillRect(y, h - k * .72, k * .8, k * .44); } };
+  const stop = () => { if (clock) cancelAnimationFrame(clock); clock = 0; play.textContent = 'Play'; $('who').textContent = 'picture = draw(your hand)'; };
+  const tick = now => { p = Math.min(1, p + (now - was) / 1000 / LENGTH); was = now; show(); if (p >= 1) stop(); else clock = requestAnimationFrame(tick); };
+  play.addEventListener('click', () => { if (clock) { stop(); return; } if (p >= 1) p = 0; play.textContent = 'Pause'; $('who').textContent = 'picture = draw(the clock)'; was = performance.now(); clock = requestAnimationFrame(tick); });
+  scrub.addEventListener('input', () => { stop(); p = scrub.value / 1000; show(); });
+  new ResizeObserver(() => { frames(); show(); }).observe(screen);
+}
+
+/* the divider over the two screenshots */
+{ const box = $('cmp'), r = box.querySelector('input'), set = () => box.style.setProperty('--pos', r.value + '%'); r.addEventListener('input', set); set(); }
+
+/* the wheel that depends on the thread, and a way to block it */
+{
+  const wheel = $('js-wheel'), jam = $('jam'); let on = false;
+  const turn = now => { wheel.style.transform = `rotate(${now / 3000 % 1}turn)`; if (on && !calm.matches) requestAnimationFrame(turn); };
+  new IntersectionObserver(e => { const was = on; on = e[e.length - 1].isIntersecting; if (on && !was) requestAnimationFrame(turn); }).observe(wheel);
+  jam.addEventListener('click', () => { const end = performance.now() + 1000; while (performance.now() < end) { /* a thousand milliseconds of nothing, and nobody else gets a turn */ } });
+}
+
+/* the workshop: the text goes into the frame a moment after the last key */
+{
+  const START = `<!doctype html>
+<style>
+  body    { height: 400vh; margin: 0; background: #f3cfa2; }
+  .ground { position: fixed; bottom: 0; width: 100%;
+            height: 25vh; background: #9c4f2e; }
+  .wheel  { position: fixed; bottom: 25vh; left: 0;
+            width: 90px; height: 90px; box-sizing: border-box;
+            border: 12px dashed #362b27; border-radius: 50%; }
+</style>
+
+<div class="ground"></div>
+<div class="wheel"></div>
+
+<script>
+  const wheel = document.querySelector('.wheel');
+  let shown = 0;
+
+  function frame() {
+    // 1. glide towards where the reader is
+    shown += (scrollY - shown) * 0.1;
+
+    // 2. how far through the page is that, from 0 to 1?
+    const p = shown / (document.body.scrollHeight - innerHeight);
+
+    // 3. draw the picture for p
+    const x = p * (innerWidth - 90);
+    wheel.style.transform =
+      \`translateX(\${x}px) rotate(\${x / 45}rad)\`;
+
+    requestAnimationFrame(frame);
+  }
+  frame();
+</scr` + `ipt>
+`;
+  const code = $('code'), view = $('preview'), say = $('copied'); let wait = 0;
+  const run = () => { view.srcdoc = code.value; };
+  code.value = START; code.addEventListener('input', () => { clearTimeout(wait); wait = setTimeout(run, 400); });
+  new IntersectionObserver((e, me) => { if (e.some(x => x.isIntersecting)) { me.disconnect(); run(); } }, { rootMargin: '400px' }).observe(view);
+  $('reset').addEventListener('click', () => { code.value = START; run(); say.textContent = ''; });
+  $('copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(code.value); say.textContent = 'Copied.'; } catch (e) { code.focus(); code.select(); say.textContent = 'Press Ctrl or Cmd + C.'; } });
+}
+
+/* ═══════════════════════════════════════════════════════ theme switch ══
+   Same storage key and values as the home page, so the choice carries over. */
+(function () {
+  const html = document.documentElement;
+  const apply = theme => { if (theme === 'light') delete html.dataset.theme; else html.dataset.theme = theme; };
+  let stored = 'light';
+  try { stored = localStorage.getItem('theme') || 'light'; } catch (e) { /* no-op */ }
+  document.querySelectorAll('.prefs input[name="theme"]').forEach(i => {
+    if (i.value === stored) i.checked = true;
+    i.addEventListener('change', () => { apply(i.value); try { localStorage.setItem('theme', i.value); } catch (e) { /* no-op */ } });
+  });
+  /* the panel under the palette button */
+  const btn = document.getElementById('prefs-open'), box = document.getElementById('prefs');
+  const place = () => {
+    const r = btn.getBoundingClientRect();
+    box.style.left = Math.max(16, Math.min(r.right - box.offsetWidth, window.innerWidth - box.offsetWidth - 16)) + 'px';
+    box.style.top = (r.bottom + 10) + 'px';
+  };
+  const open = show => {
+    box.hidden = !show;
+    btn.setAttribute('aria-expanded', String(show));
+    if (show) { place(); const c = box.querySelector('input:checked'); if (c) c.focus({ preventScroll: true }); }
+  };
+  btn.addEventListener('click', e => { e.stopPropagation(); open(box.hidden); });
+  document.addEventListener('click', e => { if (!box.hidden && !box.contains(e.target) && !btn.contains(e.target)) open(false); });
+  document.addEventListener('focusin', e => { if (!box.hidden && !box.contains(e.target) && e.target !== btn) open(false); });
+  box.addEventListener('keydown', e => { if (e.key === 'Escape') { open(false); btn.focus(); } });
+  window.addEventListener('resize', () => { if (!box.hidden) place(); });
+})();
+</script>
+<script src="assets/warmth.js" defer></script>
+<script src="assets/footbar.js" defer></script>
+</body>
+</html>

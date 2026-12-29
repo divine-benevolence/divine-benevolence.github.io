@@ -53,6 +53,7 @@ I18N.add('ko', {
 ". The guides and apps here are open source.": "입니다. 이곳의 가이드와 앱은 오픈 소스입니다.",
 "GitHub: divine-benevolence (previously karam-nus)": "GitHub: divine-benevolence(이전 karam-nus)",
 "Evolution": "사이트 변천사",
+"How it’s made": "어떻게 만들었나",
 "Give feedback": "의견 보내기",
 "Profiles": "프로필",
 "Site directory": "사이트 목록",

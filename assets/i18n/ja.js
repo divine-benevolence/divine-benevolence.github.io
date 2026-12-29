@@ -53,6 +53,7 @@ I18N.add('ja', {
 ". The guides and apps here are open source.": "です。ここにあるガイドとアプリはオープンソースです。",
 "GitHub: divine-benevolence (previously karam-nus)": "GitHub: divine-benevolence（旧 karam-nus）",
 "Evolution": "サイトの歩み",
+"How it’s made": "サイトの作り方",
 "Give feedback": "フィードバックを送る",
 "Profiles": "プロフィールリンク",
 "Site directory": "サイト一覧",

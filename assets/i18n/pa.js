@@ -53,6 +53,7 @@ I18N.add('pa', {
 ". The guides and apps here are open source.": " ਨਾਲ ਖੇਡਣਾ ਪਸੰਦ ਹੈ। ਇੱਥੋਂ ਦੀਆਂ ਗਾਈਡਾਂ ਅਤੇ ਐਪਾਂ ਓਪਨ ਸੋਰਸ ਹਨ।",
 "GitHub: divine-benevolence (previously karam-nus)": "GitHub: divine-benevolence (ਪਹਿਲਾਂ karam-nus)",
 "Evolution": "ਸਾਈਟ ਦਾ ਸਫ਼ਰ",
+"How it’s made": "ਇਹ ਕਿਵੇਂ ਬਣਿਆ",
 "Give feedback": "ਆਪਣੀ ਰਾਇ ਦਿਓ",
 "Profiles": "ਪ੍ਰੋਫਾਈਲ",
 "Site directory": "ਸਾਈਟ ਦੀ ਸੂਚੀ",
