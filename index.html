@@ -4620,15 +4620,14 @@ const COVERS = (() => {
   const title = (lines, ink, size = 17, extra = '') => lines.map((l, i) =>
     `<text x="14" y="${186 - (lines.length - 1 - i) * size * 1.08}" ${SG} font-size="${size}" font-weight="600" letter-spacing="-.4" fill="${ink}" ${extra}>${l}</text>`).join('');
   return {
-    /* the planet at dusk; one light has come round it past six landing sites, and two of them still glow */
+    /* a planet written in its own place names, and the cursor that stands on it as a lamp */
     mars: p => {
-      const ink = '#FFF1DE', at = [[118, 62], [150, 76], [171, 101], [160, 131], [127, 128], [110, 99]], lit = [3, 4];
-      return `<defs><radialGradient id="cv-mars" cx=".3" cy=".28" r=".85"><stop stop-color="#F08A4B"/><stop offset=".42" stop-color="#B4431F"/><stop offset=".8" stop-color="#3A130E"/><stop offset="1" stop-color="#160A0B"/></radialGradient><radialGradient id="cv-glow"><stop stop-color="#FFF6E8"/><stop offset=".22" stop-color="#FFD9A0" stop-opacity=".85"/><stop offset="1" stop-color="#FF9A45" stop-opacity="0"/></radialGradient></defs>` +
-        `<rect width="200" height="200" fill="#0F0A0E"/>` + [[24, 48], [52, 36], [38, 92], [80, 44], [66, 120], [20, 128], [186, 40], [92, 30]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i % 3 ? .7 : 1.1}" fill="#FFF1DE" opacity=".7"/>`).join('') +
-        `<circle cx="142" cy="98" r="56" fill="url(#cv-mars)"/>` +
-        `<path d="M-4 70C40 40 84 46 118 62S164 84 171 101S172 128 160 131S140 134 127 128S108 114 110 99" fill="none" stroke="#FFB765" stroke-width="5" stroke-opacity=".22" stroke-linecap="round"/><path d="M-4 70C40 40 84 46 118 62S164 84 171 101S172 128 160 131S140 134 127 128S108 114 110 99" fill="none" stroke="#FFE0B0" stroke-width="1.5" stroke-linecap="round"/>` +
-        at.map(([x, y], i) => lit.includes(i) ? `<circle cx="${x}" cy="${y}" r="11" fill="url(#cv-glow)"/>` : `<circle cx="${x}" cy="${y}" r="2.4" fill="#5A2015" stroke="#FFCF95" stroke-width="1"/>`).join('') +
-        `<path d="M0 200V138C60 150 110 158 200 158V200Z" fill="#0F0A0E" fill-opacity=".55"/>` + corner(p, ink) + title(['Still driving', 'on Mars'], ink, 21);
+      const ink = '#F3E2CC', cx = 128, cy = 92, r = 58, N = ['Terra Sabaea Arabia Terra', 'Olympus Mons Tharsis Jezero', 'Syrtis Major Isidis Planitia', 'Valles Marineris Gale Holden', 'Meridiani Planum Gusev Aeolis', 'Hellas Planitia Terra Sirenum', 'Utopia Planitia Elysium Mons', 'Acidalia Chryse Ares Vallis', 'Noachis Terra Argyre Planitia', 'Hesperia Planum Solis Planum', 'Mawrth Vallis Nili Fossae'];
+      const rows = N.map((t, i) => { const y = cy - r + 9 + i * 10.6, w = 2 * Math.sqrt(Math.max(0, r * r - (y - 3 - cy) ** 2)); return `<text x="${(cx - w / 2).toFixed(1)}" y="${y.toFixed(1)}" textLength="${w.toFixed(1)}" lengthAdjust="spacingAndGlyphs">${t}</text>`; }).join('');
+      return `<defs><radialGradient id="cv-mars" gradientUnits="userSpaceOnUse" cx="88" cy="50" r="120"><stop stop-color="#FFE0B4"/><stop offset=".28" stop-color="#FF9A52"/><stop offset=".62" stop-color="#D95A2A"/><stop offset="1" stop-color="#5E2013"/></radialGradient><radialGradient id="cv-glow"><stop stop-color="#FFB070" stop-opacity=".75"/><stop offset=".4" stop-color="#FF7A35" stop-opacity=".22"/><stop offset="1" stop-color="#FF7A35" stop-opacity="0"/></radialGradient></defs>` +
+        `<rect width="200" height="200" fill="#0A0605"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="#1C0C08"/><g fill="url(#cv-mars)" font-family="Georgia, serif" font-weight="700" font-size="9.6">${rows}</g>` +
+        `<circle cx="78" cy="42" r="44" fill="url(#cv-glow)"/><path d="M88 52L70 34" stroke="#FF8A45" stroke-width="6" stroke-opacity=".45" stroke-linecap="round"/><path d="M88 52L70 34" stroke="#FFF0DC" stroke-width="2.6" stroke-linecap="round"/>` +
+        corner(p, ink) + title(['Still driving', 'on Mars'], ink, 21);
     },
     /* one short program, stamped yes in blue by Python and no in red by Rust */
     stamps: p => {

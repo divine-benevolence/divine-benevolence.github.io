@@ -1,13 +1,14 @@
-/* One look, on purpose: this page takes place at dusk. The colours are those of something hot cooling down. */
+/* One look, on purpose: a dark room, and a cursor that is its only lamp. Fresh words are hot and cool down to cream.
+   page.js sets --hot and --warm, because the cursor changes temperature on the way. */
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 :root {
-  --night: #0D090B; --dust: #1A1113; --line: rgba(255, 214, 170, .2);
-  --text: #F1E4D6; --text-2: #C4AE9D; --gold: #FFC27A; --hot: #FFF4E6; --ember: #C4573A;
-  --sans: 'Golos Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --night: #070405; --dust: #150D0D; --line: rgba(255, 214, 170, .16);
+  --text: #EBD8C2; --text-2: #B39C88; --gold: #FFB46A; --hot: #FFE3C0; --warm: #FF7A35; --ember: #B8492E;
+  --sans: 'Young Serif', Georgia, 'Times New Roman', serif;
   color-scheme: dark;
 }
 html { background: var(--night); scroll-behavior: auto; -webkit-text-size-adjust: 100%; }
-body { background: var(--night); color: var(--text); font: 400 1.0625rem/1.62 var(--sans); overflow-x: hidden; }
+body { background: var(--night); color: var(--text); font: 400 1.09rem/1.62 var(--sans); overflow-x: hidden; }
 a { color: var(--gold); text-underline-offset: .2em; text-decoration-thickness: 1px; }
 a:hover { color: var(--hot); }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 2px; }
@@ -18,13 +19,13 @@ em { font-style: normal; color: var(--gold); }
 
 #world { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100lvh; display: block; }
 #labels { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
-#labels div { position: absolute; left: 0; top: 0; padding-left: 1rem; line-height: 1.25; font-weight: 500; opacity: 0; transition: opacity .35s; white-space: nowrap; text-shadow: 0 0 10px #0D090B, 0 0 4px #0D090B; }
+#labels div { position: absolute; left: 0; top: 0; padding-left: 1rem; line-height: 1.25; opacity: 0; transition: opacity .35s; white-space: nowrap; text-shadow: 0 0 10px #070405, 0 0 4px #070405; }
 #labels small { display: block; font-size: .82rem; font-weight: 400; color: var(--text-2); }
 #labels .on { opacity: 1; }
 #labels .live { color: var(--hot); }
 main { position: relative; }
 
-.bar { position: fixed; inset: 0 0 auto; z-index: 5; display: flex; justify-content: space-between; align-items: center; padding: .9rem clamp(1.1rem, 4vw, 3rem); font-size: .95rem; font-weight: 500; background: linear-gradient(rgba(13, 9, 11, .94), rgba(13, 9, 11, .78) 52%, transparent); padding-bottom: 1.8rem; }
+.bar { position: fixed; inset: 0 0 auto; z-index: 5; display: flex; justify-content: space-between; align-items: center; padding: .9rem clamp(1.1rem, 4vw, 3rem); font-size: .95rem; background: linear-gradient(rgba(7, 4, 5, .94), rgba(7, 4, 5, .78) 52%, transparent); padding-bottom: 1.8rem; }
 .bar > a, .bar button, .bar summary { color: var(--text); text-decoration: none; text-shadow: 0 0 12px var(--night), 0 0 4px var(--night); }
 .bar-right { display: flex; gap: 1.4rem; align-items: center; }
 .bar button { font: inherit; background: none; border: 0; cursor: pointer; padding: .4rem 0; }
@@ -42,6 +43,8 @@ main { position: relative; }
 .hero-text p + p { margin-top: .8rem; }
 .by { font-size: .95rem; color: var(--text-2); }
 .live .beat { height: 190vh; }
+.live .ans { height: 150vh; }
+.live .ruler { height: 420vh; }
 .live .tour { height: 520vh; }
 .live .drive { height: 120vh; }
 .live .descent { height: 200vh; }
@@ -53,22 +56,23 @@ main { position: relative; }
 .col.wide { max-width: 58rem; margin: 0 auto; }
 .col > * + *, .block > * + * { margin-top: 1rem; }
 .wide > p { max-width: 38rem; }
-h2, h3 { font-weight: 600; line-height: 1.15; letter-spacing: -.01em; text-wrap: balance; }
+h2, h3, h4, b { font-weight: 400; }
+h2, h3 { line-height: 1.15; text-wrap: balance; }
 .col h2 { font-size: clamp(1.7rem, 3.4vw, 2.5rem); }
-.col b, .block b { font-weight: 600; color: var(--hot); }
+.col b, .block b { color: var(--hot); }
 .note { font-size: .95rem; color: var(--text-2); }
 ul, ol { list-style: none; }
 .ways li + li, .orbiters li + li { margin-top: .75rem; }
 .dates li { display: grid; grid-template-columns: 9.6rem 1fr; gap: 1rem; padding: .85rem 0; border-top: 1px solid var(--line); }
-.dates time { font-weight: 600; color: var(--gold); }
+.dates time { color: var(--gold); }
 
 .stop { padding: 45vh clamp(1.1rem, 6vw, 6rem) 50vh; }
 .stop.short { padding-block: 30vh 40vh; }
 .block { max-width: 27rem; }
 .live .block + .block { margin-top: 62vh; }
 .block h3 { font-size: clamp(2rem, 4.2vw, 3.1rem); }
-.block h4 { font-size: 1.3rem; font-weight: 600; line-height: 1.25; }
-.fate { color: var(--text-2); font-size: 1.15rem; font-weight: 500; }
+.block h4 { font-size: 1.3rem; line-height: 1.25; }
+.fate { color: var(--text-2); font-size: 1.15rem; }
 .block > .fate { margin-top: .35rem; }
 .fate.on { color: var(--gold); }
 .aside { color: var(--text-2); font-size: 1rem; }
@@ -79,9 +83,9 @@ dt { color: var(--text-2); }
 .board { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .board th, .board td { text-align: left; padding: .72rem 1rem .72rem 0; border-top: 1px solid var(--line); white-space: nowrap; font-weight: 400; color: var(--text-2); }
 .board thead th { border: 0; font-size: .95rem; }
-.board tbody th a { color: var(--text); font-weight: 600; text-decoration-color: var(--line); }
+.board tbody th a { color: var(--text); text-decoration-color: var(--line); }
 .board .on td { color: var(--text); }
-.board .on th a, .board .on .now { color: var(--gold); font-weight: 600; }
+.board .on th a, .board .on .now { color: var(--gold); }
 
 /* the two line figures */
 .chart { padding-top: 1.5rem; }
@@ -91,12 +95,12 @@ p + .chart { margin-top: 14vh; }
 figcaption p { color: var(--text-2); }
 .lines { position: relative; margin-top: 1.4rem; --name: 8.4rem; }
 .line { display: grid; grid-template-columns: var(--name) 1fr; align-items: center; height: 3.1rem; }
-.line b { font-weight: 500; color: var(--text-2); }
+.line b { color: var(--text-2); }
 .line.on b { color: var(--hot); }
 .run { position: relative; display: block; height: 100%; }
 .fill { position: absolute; left: 0; top: calc(50% - 1.5px); height: 3px; width: max(var(--v), 5px); border-radius: 3px; background: var(--ember); transform-origin: 0 50%; }
 .on .fill { background: var(--gold); box-shadow: 0 0 14px rgba(255, 170, 80, .75), 0 0 3px #FFE9CC; }
-.run em { position: absolute; top: 50%; transform: translateY(-50%); white-space: nowrap; color: var(--text); font-variant-numeric: tabular-nums; transition: opacity .3s; z-index: 1; padding: 0 .35rem; margin-left: -.35rem; background: rgba(13, 9, 11, .82); border-radius: 3px; }
+.run em { position: absolute; top: 50%; transform: translateY(-50%); white-space: nowrap; color: var(--text); font-variant-numeric: tabular-nums; transition: opacity .3s; z-index: 1; padding: 0 .35rem; margin-left: -.35rem; background: rgba(7, 4, 5, .82); border-radius: 3px; }
 .plan { position: absolute; top: calc(50% - .55rem); height: 1.1rem; width: 2px; margin-left: -1px; background: var(--hot); }
 .marathon { position: absolute; top: 0; bottom: -.3rem; left: calc(var(--name) + (100% - var(--name)) * var(--m) / 100); width: 1px; background: rgba(255, 214, 170, .45); font-style: normal; }
 .marathon span { position: absolute; bottom: 100%; right: -.1rem; font-size: .9rem; color: var(--text-2); padding-bottom: .1rem; }
@@ -119,7 +123,7 @@ figcaption p { color: var(--text-2); }
 .lot .k[aria-pressed="true"]::after { content: ''; position: absolute; inset: calc(50% - .85rem); border-radius: 50%; border: 1.5px solid var(--hot); }
 #tries-say { min-height: 5rem; margin-top: 1.2rem; max-width: 36rem; }
 
-details#sources summary { cursor: pointer; font-weight: 600; color: var(--gold); }
+details#sources summary { cursor: pointer; color: var(--gold); }
 #sources p, #sources ul { margin-top: 1rem; font-size: 1rem; }
 .links { columns: 2; column-gap: 2rem; }
 .links li { break-inside: avoid; padding: .2rem 0; }
@@ -128,7 +132,7 @@ details#sources summary { cursor: pointer; font-weight: 600; color: var(--gold);
 
 /* words over scenery need their own dark on a phone, where they pass in front of the rover */
 @media (max-aspect-ratio: 85/100) {
-  .live .block { margin-inline: calc(-1 * clamp(1.1rem, 6vw, 6rem)); max-width: none; padding: 2.6rem clamp(1.1rem, 6vw, 6rem); background: linear-gradient(transparent, rgba(13, 9, 11, .84) 2.4rem calc(100% - 2.4rem), transparent); }
+  .live .block { margin-inline: calc(-1 * clamp(1.1rem, 6vw, 6rem)); max-width: none; padding: 2.6rem clamp(1.1rem, 6vw, 6rem); background: linear-gradient(transparent, rgba(7, 4, 5, .84) 2.4rem calc(100% - 2.4rem), transparent); }
   .live .block + .block { margin-top: 58vh; }
   .stop { padding-top: 62vh; }
   .hero-text { font-size: 1.05rem; right: 1.1rem; }
@@ -161,3 +165,23 @@ html:not(.live) .block + .block { margin-top: 2rem; }
 html:not(.live) .foot { margin-top: 4rem; }
 @media print { #world, #labels, .bar, .skip { display: none !important; } body, html { background: #fff; color: #000; } }
 section:focus { outline: none; }
+
+/* typed words: nothing is there until the cursor has been */
+.live .typed .w { opacity: 0; }
+.live .typed .w.on { opacity: 1; }
+.live .typed .t0 { color: var(--hot); text-shadow: 0 0 .12em var(--warm), 0 0 .7em var(--warm), 0 0 1em var(--night); }
+.live .typed .t1 { color: color-mix(in srgb, var(--warm) 72%, var(--hot)); text-shadow: 0 0 .25em var(--night), 0 0 .6em var(--warm); }
+.live .typed .t2 { color: color-mix(in srgb, var(--warm) 45%, var(--text)); text-shadow: 0 0 .5em color-mix(in srgb, var(--warm) 50%, transparent); }
+.live .typed .t3 { color: color-mix(in srgb, var(--warm) 20%, var(--text)); }
+.live .typed .w { transition: color .5s, text-shadow .7s; }
+.live .typed .k { opacity: 0; transition: opacity .3s; }
+.live .typed .k.on { opacity: 1; }
+.live .plan, .live .marathon { opacity: 0; transition: opacity .5s; }
+.live .go .plan, .live .lines:has(.go) .marathon { opacity: .9; }
+.guesses li { list-style: none; }
+html:not(.live) .ans { padding-top: 2.5rem; }
+html:not(.live) .ruler { display: none; }
+.live .typed { transition: border-color .4s; }
+.live .typed:not(.go), .live tr.typed:not(.go) > * { border-color: transparent; }
+.live .board .typed > * { transition: border-color .4s; }
+.live .block, .live .col, .live .hero-text { text-shadow: 0 0 .25em var(--night), 0 0 .5em var(--night), 0 0 1.1em var(--night); }

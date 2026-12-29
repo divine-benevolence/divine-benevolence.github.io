@@ -1,5 +1,5 @@
 /* The facts, and the figures made from them. Status checked on 29 December 2026.
-   window.MARS = { rovers, marks }; a mark is something the light can stand on: () => [x, y] on the screen. */
+   window.MARS = { rovers, tries }. A row of a line figure has draw(p), which draws its line up to p (0 to 1). */
 (function () {
   'use strict';
   const rovers = [
@@ -12,7 +12,6 @@
   ];
   const n = x => x.toLocaleString('en-GB');
   const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
-  const marks = new Map();
 
   /* the card of each rover, and the table */
   document.querySelectorAll('[data-ledger]').forEach(d => {
@@ -20,19 +19,18 @@
     [['Launched', r.launch], ['Landed', `${r.land}, ${r.where}`], ['Drove', r.drove + (r.on ? ' so far' : '')], ['Sent by', r.who]].forEach(([a, b]) => { const w = el('div'); w.append(el('dt', '', a), el('dd', '', b)); d.append(w); });
   });
   const body = document.getElementById('board');
-  rovers.forEach(r => { const tr = el('tr', r.on ? 'on' : ''); tr.dataset.lamp = ''; tr.innerHTML = `<th scope="row"><a href="#${r.id}">${r.name}</a></th><td class="now">${r.now}</td><td>${r.year}</td><td>${n(r.plan)} sols</td><td>${n(r.sols)} sols${r.on ? '<span class="so"> so far</span>' : ''}</td><td>${r.drove}</td>`; body.append(tr); });
+  rovers.forEach(r => { const tr = el('tr', r.on ? 'on' : ''); tr.innerHTML = `<th scope="row"><a href="#${r.id}">${r.name}</a></th><td class="now">${r.now}</td><td>${r.year}</td><td>${n(r.plan)} sols</td><td>${n(r.sols)} sols${r.on ? '<span class="so"> so far</span>' : ''}</td><td>${r.drove}</td>`; body.append(tr); });
 
-  /* one line per rover, drawn from the left as it scrolls into view; the light is the pen */
+  /* one line per rover, drawn from the left by the cursor */
   const NS = 'http://www.w3.org/2000/svg';
   function lines(id, max, value, label, extra) {
     const fig = document.getElementById(id), box = el('div', 'lines'); fig.append(box);
     rovers.forEach(r => {
-      const row = el('div', 'line' + (r.on ? ' on' : '')), v = value(r) / max; row.dataset.lamp = '';
+      const row = el('div', 'line' + (r.on ? ' on' : '')), v = value(r) / max;
       row.innerHTML = `<b>${r.name}</b><span class="run"><i class="fill" style="--v:${(v * 100).toFixed(3)}%"></i>${extra ? extra(r, max) : ''}<em style="left:calc(${(v * 100).toFixed(3)}% + .6rem)">${label(r)}</em></span>`;
-      box.append(row); const fill = row.querySelector('.fill'), run = row.querySelector('.run'), em = row.querySelector('em');
-      /* p from 0 to 1 draws the line; it answers where its end is */
+      box.append(row); const fill = row.querySelector('.fill'), em = row.querySelector('em');
       row.draw = p => { fill.style.transform = `scaleX(${p})`; em.style.opacity = p > .97 ? 1 : 0; };
-      marks.set(row, p => { const b = run.getBoundingClientRect(); return [b.left + b.width * v * p, b.top + b.height / 2]; });
+      row.v = v;
     });
     return box;
   }
@@ -54,7 +52,7 @@
   const grid = document.getElementById('tries-grid'), say = document.getElementById('tries-say'); let on = null;
   const pick = (b, t) => { if (on) on.setAttribute('aria-pressed', 'false'); on = b; b.setAttribute('aria-pressed', 'true'); say.innerHTML = `<b>${t[0]}</b> ${t[1]}, ${t[2]}. ${WORD[t[3]]}. ${t[4]}`; };
   const rows = {}; T.forEach(t => { const d = t[2].slice(-4, -1) + '0s'; (rows[d] = rows[d] || []).push(t); });
-  Object.keys(rows).sort().forEach(d => { const row = el('div', 'decade'); row.dataset.lamp = ''; row.append(el('span', '', d)); const lot = el('div', 'lot'); rows[d].forEach(t => { const b = el('button', 'k ' + t[3]); b.type = 'button'; b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', `${t[0]}, ${t[2]}: ${WORD[t[3]]}`); ['pointerenter', 'focus', 'click'].forEach(e => b.addEventListener(e, () => pick(b, t))); lot.append(b); }); row.append(lot); grid.append(row); });
+  Object.keys(rows).sort().forEach(d => { const row = el('div', 'decade'); row.append(el('span', '', d)); const lot = el('div', 'lot'); rows[d].forEach(t => { const b = el('button', 'k ' + t[3]); b.type = 'button'; b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', `${t[0]}, ${t[2]}: ${WORD[t[3]]}`); ['pointerenter', 'focus', 'click'].forEach(e => b.addEventListener(e, () => pick(b, t))); lot.append(b); }); row.append(lot); grid.append(row); });
 
   /* how long a signal takes at this moment: both orbits from JPL's approximate elements, good to a few seconds */
   function delay(when) {
@@ -70,5 +68,5 @@
     document.getElementById('delay-now').innerHTML = `A radio signal sent as you opened this page will need <b>${Math.floor(s / 60)} minutes and ${Math.round(s % 60)} seconds</b> to reach Mars. That is today's distance. It can be as little as 3 minutes and as much as 22, depending on where the two planets are.`;
   }
   const later = sol(CUR, now); if (later > 5118) document.getElementById('sol-now').textContent += ` If both are still going as you read this, they are on sols ${n(later)} and ${n(sol(PER, now))}.`;
-  window.MARS = { rovers, marks, delay, tries: T };
+  window.MARS = { rovers, tries: T };
 })();
