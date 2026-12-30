@@ -55,7 +55,7 @@ I18N.add('de', {
 "Evolution": "Entwicklung",
 "How it’s made": "So ist es gemacht",
 "Give feedback": "Feedback geben",
-"Profiles": "Profile",
+"Connect": "Vernetzen",
 "Site directory": "Seitenverzeichnis",
 "Search every chapter": "Alle Kapitel durchsuchen",
 "Search every chapter (/)": "Alle Kapitel durchsuchen (/)",

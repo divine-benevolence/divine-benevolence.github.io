@@ -55,7 +55,7 @@ I18N.add('nl', {
 "Evolution": "Ontwikkeling",
 "How it’s made": "Hoe het gemaakt is",
 "Give feedback": "Feedback geven",
-"Profiles": "Profielen",
+"Connect": "Verbinden",
 "Site directory": "Overzicht van de site",
 "Search every chapter": "Alle hoofdstukken doorzoeken",
 "Search every chapter (/)": "Alle hoofdstukken doorzoeken (/)",

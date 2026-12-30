@@ -55,7 +55,7 @@ I18N.add('pa', {
 "Evolution": "ਸਾਈਟ ਦਾ ਸਫ਼ਰ",
 "How it’s made": "ਇਹ ਕਿਵੇਂ ਬਣਿਆ",
 "Give feedback": "ਆਪਣੀ ਰਾਇ ਦਿਓ",
-"Profiles": "ਪ੍ਰੋਫਾਈਲ",
+"Connect": "ਜੁੜੋ",
 "Site directory": "ਸਾਈਟ ਦੀ ਸੂਚੀ",
 "Search every chapter": "ਹਰ ਅਧਿਆਇ ਵਿੱਚ ਖੋਜੋ",
 "Search every chapter (/)": "ਹਰ ਅਧਿਆਇ ਵਿੱਚ ਖੋਜੋ (/)",

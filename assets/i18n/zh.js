@@ -55,7 +55,7 @@ I18N.add('zh', {
 "Evolution": "网站演变",
 "How it’s made": "制作揭秘",
 "Give feedback": "提供反馈",
-"Profiles": "个人主页",
+"Connect": "联系我",
 "Site directory": "网站目录",
 "Search every chapter": "搜索所有章节",
 "Search every chapter (/)": "搜索所有章节 (/)",
