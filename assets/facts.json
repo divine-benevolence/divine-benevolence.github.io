@@ -386,5 +386,17 @@
   ["When somebody speaks quietly, the skin in your phone’s microphone moves by less than the width of an atom.", "mic", "less than an atom is wide"],
   ["A smartwatch reads your pulse with green light, because blood swallows green.", "watch", "Blood is red because it swallows green"],
   ["Plug in a USB-C cable, and at first there is no power on it. The two ends have to talk first.", "ports", "At first there is no power on the plug at all"]
+],
+"beyond-language": [
+  ["Whisper hears every mumbled “um”. It leaves them out because the people who wrote its captions did.", "05_hearing", "Nobody wrote a rule"],
+  ["Dictation wrote “gooey for the pie torch model”. Told three words the user often says, it wrote “GUI for the PyTorch model”.", "05_hearing", "a list of three words that this person often uses"],
+  ["Three seconds of your voice are enough for a machine to read a whole book in it.", "06_speaking", "Qwen3-TTS needs three seconds"],
+  ["A vision model with 256 million numbers looked at our red paper boat and saw no boat. It is an odd thing to find on a road.", "07_seeing", "overlooks the boat"],
+  ["Ask an image model for a picture in one step and you get the average of all pictures: a red blur.", "04_making", "one step gives an average"],
+  ["A film model does not draw frame after frame. All pictures become clear at the same time, as one block.", "09_filming", "The solution was to stop thinking in pictures"],
+  ["Put a paper boat into a desert, and it still wears the evening light of its street. That is why it looks glued on.", "10_changing", "It does not know the new light"],
+  ["Music models got better when they learned to write a score before playing.", "11_composing", "Experts preferred the version"],
+  ["A terminal never learns that you let go of a key. Voice input guesses it from a pause of 300 milliseconds.", "14_terminal_voice", "reports a key press, but never a release"],
+  ["The same model solved 34% of the jobs in one program and 50% in another. Nothing inside it had changed.", "13_orchestration", "How much does the surrounding program matter"]
 ]
 }

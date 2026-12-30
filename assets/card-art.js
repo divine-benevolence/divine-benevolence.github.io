@@ -40,7 +40,7 @@
   const MOTIFS = ['silk', 'lens', 'chrome', 'trails', 'orbits', 'wafer', 'contour', 'stained',
                   'lattice', 'slabs', 'code', 'roc', 'dial', 'boxes', 'lanes', 'spiral',
                   'steps', 'halftone', 'terrain', 'stream', 'floorplan', 'runs', 'gridworld',
-                  'loom', 'lift', 'guilloche', 'aperture', 'parcels', 'pounce', 'skyline'];
+                  'loom', 'lift', 'guilloche', 'aperture', 'parcels', 'pounce', 'skyline', 'paperboat'];
 
   /* id → [motif, c0, c1, c2, c3, c4] */
   const GALLERY = {
@@ -73,6 +73,7 @@
     'computational-photography': ['aperture', '#0C0C0E', '#26262A', '#5B5B62', '#F4B63F', '#F3F3F0'],
     'huggingface':        ['parcels',  '#FBE3A4', '#F2B52E', '#C98312', '#6A4210', '#FFF8E3'],
     'jepa':               ['pounce',   '#15130F', '#2C3315', '#9DB04A', '#FF8A4A', '#FFE9D2'],
+    'beyond-language':    ['paperboat', '#0E0910', '#4A1218', '#8E1712', '#F0402E', '#FFB04A'],
     'components':         ['skyline',  '#05050F', '#17126B', '#4238F2', '#FF8A4F', '#FFEBD3'],
   };
 
@@ -970,6 +971,39 @@ vec3 m_skyline(vec2 p, vec2 uv, float t){
   col = screen(col, u_c3*exp(-dm*dm*60.)*.55); return mix(col, u_c4, 1. - smoothstep(.010, .017, dm));
 }
 
+/* ── 30 paperboat · Beyond Language ── a paper boat on a wet street at night, among the lights of the lamps
+   c0 night · c1 wet stone · c2 shaded paper · c3 lit paper · c4 lamps */
+float hull(vec2 v){ float e = .035;
+  float h = smoothstep(-.75 - e, -.75 + e, v.y)*(1. - smoothstep(.25 - e, .25 + e, v.y))*(1. - smoothstep(-e, e, abs(v.x) - (1. + .7*(v.y + .75))));
+  float s = smoothstep(.25 - e, .25 + e, v.y)*(1. - smoothstep(-e, e, abs(v.x) - .62*(1.45 - v.y)/1.2));
+  return max(h, s);
+}
+vec3 paper(vec2 v){
+  float left = smoothstep(.03, -.03, v.x), fold = step(v.y, .25)*smoothstep(.03, -.03, abs(v.x) - .62*(v.y + .75));
+  vec3 c = mix(mix(u_c3, u_c2, .55), u_c3, left);
+  if (v.y > .25) c = mix(mix(u_c3, u_c2, .35), mix(u_c3, u_c4, .28), left);
+  return mix(c, mix(mix(u_c3, u_c2, .2), mix(u_c3, u_c4, .16), left), fold);
+}
+vec3 m_paperboat(vec2 p, vec2 uv, float t){
+  float a = u_res.x/u_res.y, z = .135; vec2 b = vec2(.17*a, -.13 + .006*sin(t*.9));
+  vec3 col = mix(u_c1, u_c0, smoothstep(-.1, .85, uv.y));
+  float depth = 1. - uv.y, wave = sin(p.y*mix(150., 60., depth) + 2.6*sin(p.x*7. + t*.5) + t*1.5)*.5 + .5;
+  for (int k = 0; k < 5; k++){
+    float f = float(k), lx = (-.52 + .27*f + .05*sin(f*4.1))*a, dx = p.x - lx + (.018 + .05*depth)*sin(p.y*34. + t*1.2 + f*2.3);
+    float s = exp(-dx*dx*mix(700., 120., depth))*smoothstep(1.05, .55, uv.y)*(.16 + .84*wave*wave)*(.45 + .55*hash1(f + 3. + u_seed));
+    col = screen(col, mix(u_c4, u_c3, step(.55, hash1(f*2.7 + 1.)))*s*.62*smoothstep(.05, .75, zone + .25));
+  }
+  vec2 q = (p - b - vec2(0., -.75*z))*vec2(1., 2.9); float r = length(q);
+  float ring = pow(.5 + .5*sin(r*62. - t*2.6), 6.)*exp(-r*4.4)*smoothstep(.10, .2, r); col = screen(col, u_c4*ring*.55);
+  float lean = .07*sin(t*.8); vec2 v = rot(lean)*(p - b)/z;
+  vec2 m = vec2(v.x + .10*sin(p.y*120. + t*2.), -1.5 - v.y*1.02); col = mix(col, paper(m)*.55, hull(m)*.62*(.45 + .55*wave)*smoothstep(-3.1, -.75, v.y));
+  col = screen(col, u_c3*exp(-dot(v, v)*.32)*.16);
+  col = mix(col, paper(v), hull(v));
+  vec2 g = vec2(p.x + p.y*.12, p.y + t*1.1)*vec2(46., 5.); vec2 id = floor(g), fr = fract(g); float h = hash(id + u_seed);
+  col = screen(col, u_c4*step(.93, h)*smoothstep(.10, 0., abs(fr.x - .5))*smoothstep(0., .5, fr.y)*smoothstep(1., .6, fr.y)*.20);
+  return col;
+}
+
 void main(){
   vec2 uv = v_uv;
   float a = u_res.x/u_res.y;
@@ -1006,7 +1040,8 @@ void main(){
   else if (u_motif == 26) col = m_aperture(p, uv, t);
   else if (u_motif == 27) col = m_parcels(p, uv, t);
   else if (u_motif == 28) col = m_pounce(p, uv, t);
-  else                    col = m_skyline(p, uv, t);
+  else if (u_motif == 29) col = m_skyline(p, uv, t);
+  else                    col = m_paperboat(p, uv, t);
   /* a soft light that follows the pointer while the piece plays */
   vec2 md = vec2((uv.x - u_mouse.x)*a, uv.y - u_mouse.y);
   col = screen(col, u_c4*exp(-dot(md, md)*7.)*.18*u_hover);

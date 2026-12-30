@@ -2084,9 +2084,9 @@ html[lang="en"] .panel-english { display: none; }
     </div>
     <!-- updates:start (written by scripts/build-feeds.js from assets/updates.json) -->
     <ol class="new-list">
+      <li><time datetime="2026-12-30">30 December</time><a href="https://divine-benevolence.github.io/beyond-language/"><span class="new-dot" style="background:var(--c-salmon)"></span><b>Where do the ums go?</b><span class="new-text">A guide to the models that hear, speak, see, paint, film and compose. One sentence about a paper boat goes through all of them, with 14 chapters, 39 live labs, and a film to scroll through about the harness around the model.</span></a></li>
       <li><time datetime="2026-12-30">30 December</time><a href="https://divine-benevolence.github.io/components/"><span class="new-dot" style="background:var(--c-sky)"></span><b>The whole board is open</b><span class="new-text">Eight more parts to take apart in Components: the battery and its charger, the SSD, the touchscreen, the motherboard, ports, microphones, speakers, and the whole computer inside a watch. That makes eighteen.</span></a></li>
       <li><time datetime="2026-12-30">30 December</time><a href="https://divine-benevolence.github.io/components/"><span class="new-dot" style="background:var(--c-sky)"></span><b>Take it apart</b><span class="new-text">Components opens the technology around you, one part at a time. Scroll through a real processor that stands up as a city, the machine that prints chips with a tiny sun, and eight more. Every page compares at least two real products and ends with what to remember.</span></a></li>
-      <li><time datetime="2026-12-29">29 December</time><a href="https://divine-benevolence.github.io/jepa/"><span class="new-dot" style="background:var(--c-peach)"></span><b>What does the fox expect?</b><span class="new-text">A guide to JEPA, the other road to machines that understand the world. Watch a real V-JEPA 2 follow a pounce, catch a small one cheating, and let a tiny world model plan in your browser. 14 chapters, 18 live labs.</span></a></li>
     </ol>
     <!-- updates:end -->
   </section>
@@ -3959,6 +3959,41 @@ const repos = [
       ]},
     ]
   },
+  {
+    id:'beyond-language', label:'Beyond Language', color:'salmon', status:'live', newUntil:'2027-01-30',
+    blurb:'How machines hear, speak, see, paint and film',
+    scope:'speech to text, voices, vision, images, video, changing a film, music, tool use, orchestration and the harness around it all: how each one works inside, with model cards, scoreboards by generation, and what runs offline',
+    url:'https://divine-benevolence.github.io/beyond-language/',
+    base:'https://divine-benevolence.github.io/beyond-language/',
+    groups:[
+      {name:'Start here',chs:[
+        {n:'✦',t:'The Big Picture',u:'big_picture',d:'one sentence, from a voice to a film and into a terminal'},
+      ]},
+      {name:'One idea underneath',chs:[
+        {n:'01',t:'Everything becomes a sequence',u:'01_sequences',d:'chop, embed, transform, undo'},
+        {n:'02',t:'Embeddings, side by side',u:'02_embeddings',d:'what a word, a sound and a picture look like inside'},
+        {n:'03',t:'Context: fitting the world in',u:'03_context',d:'an hour of film in one window, and what is thrown away'},
+        {n:'04',t:'Two ways to make something',u:'04_making',d:'word by word, or out of noise'},
+      ]},
+      {name:'The senses',chs:[
+        {n:'05',t:'Hearing: speech to text',u:'05_hearing',d:'where the ums go, and what happens when you press Enter'},
+        {n:'06',t:'Speaking: text to speech',u:'06_speaking',d:'three seconds of a voice, and thirty-two code books'},
+        {n:'07',t:'Seeing: models that look',u:'07_seeing',d:'what a picture costs, and what a small model overlooks'},
+        {n:'08',t:'Painting: images',u:'08_painting',d:'thirty steps from noise to a paper boat'},
+        {n:'09',t:'Filming: video',u:'09_filming',d:'why a film is one block, not a row of pictures'},
+        {n:'10',t:'Changing a film',u:'10_changing',d:'another figure, another street, the same movement'},
+        {n:'11',t:'Composing: music and sound',u:'11_composing',d:'write the score first, then play it'},
+      ]},
+      {name:'Acting',chs:[
+        {n:'12',t:'Is it all just tool use?',u:'12_tools',d:'what sits in the weights, and what gets called'},
+        {n:'13',t:'Orchestration',u:'13_orchestration',d:'when one of the tools is another agent'},
+        {n:'14',t:'A voice in the terminal',u:'14_terminal_voice',d:'microphones, space bars and pasted pictures, in the source code'},
+      ]},
+      {name:'Bonus',chs:[
+        {n:'✦',t:'The Harness',u:'harness/',d:'one cursor, and everything around it: a film to scroll through'},
+      ]},
+    ]
+  },
 
   /* ── in progress: README stub only, no published site ── */
   { id:'networking',         label:'Networking',          status:'wip', blurb:'Getting machines to talk, then to talk faster' },
@@ -4048,7 +4083,7 @@ const posts = [
 const directory = [
   [ { title:'Foundations', guides:['math','programming','machine-learning','pytorch-essentials','jax-essentials','metrics'] },
     { title:'Engineering', guides:['software','design-patterns','code','vectorization','security'] } ],
-  [ { title:'Models', guides:['lm','models','huggingface','training','reinforcement-learning','vision','object-detection','computational-photography','jepa','evals','agents'] } ],
+  [ { title:'Models', guides:['lm','models','huggingface','training','reinforcement-learning','vision','object-detection','computational-photography','jepa','beyond-language','evals','agents'] } ],
   [ { title:'Efficiency', guides:['quantization','model-optimization','inference','export'] },
     { title:'Hardware', guides:['components','chips','hardware','nvidia'] } ],
   [ { title:'Pathways', list:'tracks' } ],
@@ -4211,6 +4246,10 @@ const stops = {
   /* components */
   'co-chip':     { repo:'components', groups:['Inside the computer'], name:'Chips, taken apart', can:'say what every part of a processor, a graphics card and an AI chip is for, and how they are printed' },
   'co-sense':    { repo:'components', groups:['What it senses','What it shows and sends'], name:'Senses and signals', can:'explain how a phone sees, feels a turn, knows a face and sends a message' },
+  /* beyond language */
+  'bl-idea':    { repo:'beyond-language', groups:['One idea underneath'], name:'One engine, all senses', can:'explain how sound, pictures and films become tokens, what a window holds, and how noise turns into a picture' },
+  'bl-sense':   { repo:'beyond-language', groups:['The senses'], name:'Hear, see, paint, film', can:'say how speech, vision, image, video and music models work, compare them, and pick one that runs offline' },
+  'bl-act':     { repo:'beyond-language', groups:['Acting','Bonus'], name:'Tools and the harness', can:'tell what a model does itself from what it calls, and read the source of a coding harness' },
   /* jepa */
   'jp-see':      { repo:'jepa', groups:['Beginner','Intermediate'], name:'Predicting meaning', can:'explain what a JEPA predicts and why it can collapse, tell its types apart, and put a small head on a frozen V-JEPA 2' },
   'jp-act':      { repo:'jepa', groups:['Advanced','In practice'], name:'World models', can:'plan with a learned world model, name its limits, and decide whether it fits a project and a device' },
@@ -4233,7 +4272,7 @@ const tracks = [
   { id:'mle',   name:'ML Engineering', goal:'Learn from data, then ship the model', color:'#FFC14D',
     stops:['math-la','math-prob','code-data','ml-found','ml-beyond','met-core','ml-further','pt-found','hf-use','tr-loop','code-train','dp-torch','swe-ops','sec-ops','dp-mlops'] },
   { id:'cv',    name:'Computer Vision', goal:'Teach a machine to see', color:'#FF6FB3',
-    stops:['cv-found','co-sense','cp-cam','code-data','pt-found','cv-tasks','cv-arch','od-found','met-vision','cv-train','tr-gpu','od-land','od-ship','code-deploy','q-cnn','cv-opt','cp-learn','jp-see','cv-front'] },
+    stops:['cv-found','co-sense','cp-cam','code-data','pt-found','cv-tasks','cv-arch','od-found','met-vision','cv-train','tr-gpu','od-land','od-ship','code-deploy','q-cnn','cv-opt','cp-learn','bl-idea','bl-sense','jp-see','cv-front'] },
   { id:'train', name:'Model Training', goal:'Build and train language models', color:'#A08CFF',
     stops:['math-la','math-ai','pt-found','tr-loop','pt-arch','tr-gpu','lm-found','lm-arch','models-fam','lm-train','hf-train','tr-llm','rl-llm','evals-bench','pt-perf','lm-hw','pt-scale','tr-dist','lm-scale','lm-reason','tr-deploy','tr-practice','jax-fn','jax-big'] },
   { id:'inf',   name:'Inference Engineering', goal:'Make models fast and cheap to run', color:'#FF8B3D',
@@ -4241,7 +4280,7 @@ const tracks = [
   { id:'hw',    name:'Hardware & Systems', goal:'Know the machine under the model', color:'#7CE27B',
     stops:['co-chip','co-sense','chips-found','chips-mem','vec-mental','vec-legal','chips-zoo','hw-switch','hw-chip','hw-room','hw-rtl','hw-budget','nv-found','vec-tools','vec-accel','chips-dt','hw-exact','lm-hw','nv-scale','chips-usage','vec-prac','hw-arch','chips-ind','hw-verify','hw-system','wip-net'] },
   { id:'ai',    name:'AI Engineering', goal:'Build products and agents on LLMs', color:'#5AB1FF',
-    stops:['prog-exec','lm-found','hf-use','ag-found','ag-core','evals-bench','lm-reason','dp-agentic','ag-scale','met-rank','ag-prod','sec-ai'] },
+    stops:['prog-exec','lm-found','hf-use','ag-found','ag-core','bl-idea','bl-sense','evals-bench','lm-reason','bl-act','dp-agentic','ag-scale','met-rank','ag-prod','sec-ai'] },
   { id:'job',   name:'Tech Interviews', goal:'Crack the coding, design and ML rounds', color:'#FF5466',
     stops:['prog-exec','code-patterns','dp-core','prog-algo','ml-found','code-ml','code-design','swe-ops','lm-found','lm-inf','code-loops','code-opt'] },
   { id:'rl',    name:'Reinforcement Learning', goal:'Teach a model with rewards', color:'#C9EB55',
@@ -4364,6 +4403,8 @@ const DRAWINGS = {
     '<circle cx="40" cy="22" r="19"/><path d="M40 3L52 22M56.5 12.5L46 32M56.5 31.5L34 32M40 41L28 22M23.5 31.5L34 12M23.5 12.5L46 12"/><circle class="s" cx="40" cy="22" r="3"/>',
   'components':
     '<path d="M40 1L66 9L40 17L14 9Z"/><path class="s" d="M40 5.5L51 9L40 12.5L29 9Z"/><path d="M14 21L40 29L66 21M14 21V24L40 32L66 24V21M40 29V32"/><path d="M14 34L40 42L66 34"/><path class="d" d="M14 11V19M66 11V19M40 19V27M14 26V33M66 26V33M40 33V40"/>',
+  'beyond-language':
+    '<path d="M6 17H29L40 2L51 17H74L61 34H19Z"/><path class="s" d="M29 17H51L40 34Z"/><path d="M40 2V17"/><path class="t" d="M4 40Q11 36.500 18 40T32 40T46 40T60 40T76 40"/>',
   'jepa':
     '<path class="d" d="M8 36Q18 6 28 36M8 36Q24 -6 40 36M8 36Q44 -2 76 22"/><path d="M8 36Q34 -26 62 34"/><path class="t" d="M2 41H78"/><circle class="s" cx="8" cy="36" r="3.4"/><path class="s" d="M62 27L64 32L69 32.6L65.3 36L66.4 41L62 38.4L57.6 41L58.7 36L55 32.6L60 32Z"/>',
   'huggingface':
