@@ -55,7 +55,7 @@ I18N.add('ja', {
 "Evolution": "サイトの歩み",
 "How it’s made": "サイトの作り方",
 "Give feedback": "フィードバックを送る",
-"Profiles": "プロフィールリンク",
+"Connect": "つながる",
 "Site directory": "サイト一覧",
 "Search every chapter": "すべての章を検索",
 "Search every chapter (/)": "すべての章を検索 (/)",

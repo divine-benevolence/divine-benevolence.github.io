@@ -55,7 +55,7 @@ I18N.add('ko', {
 "Evolution": "사이트 변천사",
 "How it’s made": "어떻게 만들었나",
 "Give feedback": "의견 보내기",
-"Profiles": "프로필",
+"Connect": "연결하기",
 "Site directory": "사이트 목록",
 "Search every chapter": "모든 장 검색",
 "Search every chapter (/)": "모든 장 검색 (/)",
