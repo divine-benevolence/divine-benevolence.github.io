@@ -135,6 +135,7 @@ I18N.add('ko', {
 "Share: copy the link to this page, or send it to LinkedIn, X, WhatsApp, Reddit, Hacker News or email.": "공유: 이 페이지의 링크를 복사하거나 LinkedIn, X, WhatsApp, Reddit, Hacker News, 이메일로 보냅니다.",
 "Cite: a ready-made reference to this page, as APA text or BibTeX.": "인용: 이 페이지의 참고문헌을 APA 텍스트나 BibTeX로 제공합니다.",
 "My bookmarks: everything you have saved across the guides, blog posts and apps, in one list.": "내 북마크: 가이드, 블로그 글, 앱에서 저장한 모든 것을 한 목록에 모아 봅니다.",
+"Gold Mine": "금광",
 "Close search": "검색 닫기",
 "Results": "결과",
 "central limit theorem, KV cache, im2col…": "양자화, KV cache, central limit theorem…",

@@ -2070,7 +2070,7 @@ html[lang="en"] .panel-english { display: none; }
 
   <section class="section wrap" aria-labelledby="kb-title">
     <div class="section-head">
-      <h2 class="section-title" id="kb-title">Knowledge Base</h2>
+      <h2 class="section-title" id="kb-title">Gold Mine</h2>
       <a class="section-link" href="#pathways">New here? Find your path <span aria-hidden="true">→</span></a>
     </div>
     <div class="grid" id="grid-live"></div>
@@ -5023,7 +5023,7 @@ document.getElementById('blog-stage').textContent = posts.length + (posts.length
       out.push(a);
     });
     if (sec.list === 'apps') apps.forEach(a => {
-      if (a.url) { const l = link(a.label, a.url, !a.local); if (a.local) l.dataset.launch = ''; out.push(l); }
+      if (a.url) { const l = link(a.label, a.url, !a.local); if (a.local) { l.dataset.launch = ''; l.textContent += ' ↗'; } out.push(l); }   /* these open here, but every app has the arrow */
       else { const sp = el('span', 'dir-off', a.label); sp.appendChild(el('span', 'dir-tag', 'soon')); out.push(sp); }
     });
     return out;

@@ -135,6 +135,7 @@ I18N.add('zh', {
 "Share: copy the link to this page, or send it to LinkedIn, X, WhatsApp, Reddit, Hacker News or email.": "分享：复制本页链接，或发送到 LinkedIn、X、WhatsApp、Reddit、Hacker News 或电子邮件。",
 "Cite: a ready-made reference to this page, as APA text or BibTeX.": "引用：本页的现成参考文献，提供 APA 文本和 BibTeX。",
 "My bookmarks: everything you have saved across the guides, blog posts and apps, in one list.": "我的收藏：你在指南、博客文章和应用中保存的所有内容，汇总在一个列表里。",
+"Gold Mine": "金矿",
 "Close search": "关闭搜索",
 "Results": "结果",
 "central limit theorem, KV cache, im2col…": "量化、KV cache、central limit theorem…",

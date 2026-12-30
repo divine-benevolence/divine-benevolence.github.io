@@ -135,6 +135,7 @@ I18N.add('pa', {
 "Share: copy the link to this page, or send it to LinkedIn, X, WhatsApp, Reddit, Hacker News or email.": "ਸਾਂਝਾ ਕਰੋ: ਇਸ ਪੰਨੇ ਦਾ ਲਿੰਕ ਕਾਪੀ ਕਰੋ, ਜਾਂ LinkedIn, X, WhatsApp, Reddit, Hacker News ਜਾਂ ਈਮੇਲ ਰਾਹੀਂ ਭੇਜੋ।",
 "Cite: a ready-made reference to this page, as APA text or BibTeX.": "ਹਵਾਲਾ ਦਿਓ: ਇਸ ਪੰਨੇ ਦਾ ਤਿਆਰ ਹਵਾਲਾ, APA ਲਿਖਤ ਜਾਂ BibTeX ਰੂਪ ਵਿੱਚ।",
 "My bookmarks: everything you have saved across the guides, blog posts and apps, in one list.": "ਮੇਰੇ ਬੁੱਕਮਾਰਕ: ਗਾਈਡਾਂ, ਬਲੌਗ ਲਿਖਤਾਂ ਅਤੇ ਐਪਾਂ ਵਿੱਚ ਸਾਂਭਿਆ ਸਭ ਕੁਝ, ਇੱਕ ਸੂਚੀ ਵਿੱਚ।",
+"Gold Mine": "ਸੋਨੇ ਦੀ ਖਾਣ",
 "Close search": "ਖੋਜ ਬੰਦ ਕਰੋ",
 "Results": "ਨਤੀਜੇ",
 "central limit theorem, KV cache, im2col…": "ਕੁਆਂਟਾਈਜ਼ੇਸ਼ਨ, KV cache, central limit theorem…",

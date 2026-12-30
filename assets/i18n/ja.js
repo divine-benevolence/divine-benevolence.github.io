@@ -135,6 +135,7 @@ I18N.add('ja', {
 "Share: copy the link to this page, or send it to LinkedIn, X, WhatsApp, Reddit, Hacker News or email.": "共有：このページのリンクをコピーするか、LinkedIn、X、WhatsApp、Reddit、Hacker News、メールで送ります。",
 "Cite: a ready-made reference to this page, as APA text or BibTeX.": "引用：このページの参考文献を APA 形式と BibTeX で用意します。",
 "My bookmarks: everything you have saved across the guides, blog posts and apps, in one list.": "マイブックマーク：ガイド、ブログ記事、アプリで保存したものを一つのリストにまとめて表示します。",
+"Gold Mine": "宝の山",
 "Close search": "検索を閉じる",
 "Results": "検索結果",
 "central limit theorem, KV cache, im2col…": "量子化、KV cache、central limit theorem…",

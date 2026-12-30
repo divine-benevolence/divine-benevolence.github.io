@@ -135,6 +135,7 @@ I18N.add('de', {
 "Share: copy the link to this page, or send it to LinkedIn, X, WhatsApp, Reddit, Hacker News or email.": "Teilen: den Link zu dieser Seite kopieren oder an LinkedIn, X, WhatsApp, Reddit, Hacker News oder per E-Mail senden.",
 "Cite: a ready-made reference to this page, as APA text or BibTeX.": "Zitieren: eine fertige Quellenangabe zu dieser Seite, als APA-Text oder BibTeX.",
 "My bookmarks: everything you have saved across the guides, blog posts and apps, in one list.": "Meine Lesezeichen: alles, was du in Guides, Blogbeiträgen und Apps gespeichert hast, in einer Liste.",
+"Gold Mine": "Goldgrube",
 "Close search": "Suche schließen",
 "Results": "Ergebnisse",
 "central limit theorem, KV cache, im2col…": "Quantisierung, KV cache, central limit theorem…",

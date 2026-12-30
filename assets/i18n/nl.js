@@ -135,6 +135,7 @@ I18N.add('nl', {
 "Share: copy the link to this page, or send it to LinkedIn, X, WhatsApp, Reddit, Hacker News or email.": "Delen: kopieer de link naar deze pagina, of stuur hem via LinkedIn, X, WhatsApp, Reddit, Hacker News of e-mail.",
 "Cite: a ready-made reference to this page, as APA text or BibTeX.": "Citeren: een kant-en-klare verwijzing naar deze pagina, als APA-tekst of BibTeX.",
 "My bookmarks: everything you have saved across the guides, blog posts and apps, in one list.": "Mijn bladwijzers: alles wat je in de gidsen, blogberichten en apps hebt bewaard, in één lijst.",
+"Gold Mine": "Goudmijn",
 "Close search": "Zoeken sluiten",
 "Results": "Resultaten",
 "central limit theorem, KV cache, im2col…": "kwantisatie, KV cache, central limit theorem…",
