@@ -51,7 +51,7 @@ I18N.add('pa', {
 "I like playing with algorithms, clean software design, machine learning experimentation and": "ਮੈਨੂੰ ਐਲਗੋਰਿਦਮਾਂ, ਸਾਫ਼-ਸੁਥਰੇ ਸਾਫ਼ਟਵੇਅਰ ਡਿਜ਼ਾਈਨ, ਮਸ਼ੀਨ ਲਰਨਿੰਗ ਦੇ ਤਜਰਬਿਆਂ ਅਤੇ",
 "math": "ਗਣਿਤ",
 ". The guides and apps here are open source.": " ਨਾਲ ਖੇਡਣਾ ਪਸੰਦ ਹੈ। ਇੱਥੋਂ ਦੀਆਂ ਗਾਈਡਾਂ ਅਤੇ ਐਪਾਂ ਓਪਨ ਸੋਰਸ ਹਨ।",
-"divine-benevolence (previously karam-nus)": "divine-benevolence (ਪਹਿਲਾਂ karam-nus)",
+"divine-benevolence (made by karam and claude)": "divine-benevolence (karam ਅਤੇ claude ਵੱਲੋਂ ਬਣਾਇਆ)",
 "Evolution": "ਸਾਈਟ ਦਾ ਸਫ਼ਰ",
 "How it’s made": "ਇਹ ਕਿਵੇਂ ਬਣਿਆ",
 "Give feedback": "ਆਪਣੀ ਰਾਇ ਦਿਓ",
