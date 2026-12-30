@@ -51,7 +51,7 @@ I18N.add('nl', {
 "I like playing with algorithms, clean software design, machine learning experimentation and": "Ik speel graag met algoritmen, helder softwareontwerp, experimenten in machine learning en",
 "math": "wiskunde",
 ". The guides and apps here are open source.": ". De gidsen en apps hier zijn open source.",
-"divine-benevolence (previously karam-nus)": "divine-benevolence (voorheen karam-nus)",
+"divine-benevolence (made by karam and claude)": "divine-benevolence (gemaakt door karam en claude)",
 "Evolution": "Ontwikkeling",
 "How it’s made": "Hoe het gemaakt is",
 "Give feedback": "Feedback geven",

@@ -51,7 +51,7 @@ I18N.add('zh', {
 "I like playing with algorithms, clean software design, machine learning experimentation and": "我喜欢琢磨算法、简洁的软件设计、机器学习实验和",
 "math": "数学",
 ". The guides and apps here are open source.": "。这里的指南和应用都是开源的。",
-"divine-benevolence (previously karam-nus)": "divine-benevolence（原 karam-nus）",
+"divine-benevolence (made by karam and claude)": "divine-benevolence（由 karam 和 claude 制作）",
 "Evolution": "网站演变",
 "How it’s made": "制作揭秘",
 "Give feedback": "提供反馈",
