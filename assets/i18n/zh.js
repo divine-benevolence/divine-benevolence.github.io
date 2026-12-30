@@ -3198,6 +3198,10 @@ I18N.add('zh', {
 "Music models got better when they learned to write a score before playing.": "音乐模型学会先写乐谱再演奏之后，水平提高了。",
 "A terminal never learns that you let go of a key. Voice input guesses it from a pause of 300 milliseconds.": "终端永远不知道你松开了按键。语音输入靠 300 毫秒的停顿来猜。",
 "The same model solved 34% of the jobs in one program and 50% in another. Nothing inside it had changed.": "同一个模型在一个程序里完成了 34% 的任务，在另一个里完成了 50%。它内部什么都没变。",
+"Safety": "安全",
+"Everything people built to feel safe, from a bronze sword to a stealth bomber, each at the height it can reach": "人类为了安心而造的一切，从青铜剑到隐形轰炸机，每一件都在它能到达的高度",
+"Come down from orbit": "从轨道上下来",
+"Safety shows 74 machines in 3D, each at the height it can reach: fighters, stealth bombers, airliners, helicopters, swords, bullets and submarines. Scroll past them one by one, sort them, see them as a family tree, or pick a country and see what it has.": "Safety 用 3D 展示 74 种机器，每一种都在它能到达的高度：战斗机、隐形轰炸机、客机、直升机、刀剑、子弹和潜艇。可以一件件滚动浏览、排序、看它们的家族树，也可以选一个国家，看看它拥有什么。",
 "Where do the ums go?": "“嗯”去了哪里？",
 "A guide to the models that hear, speak, see, paint, film and compose. One sentence about a paper boat goes through all of them, with 14 chapters, 39 live labs, and a film to scroll through about the harness around the model.": "一份关于会听、会说、会看、会画、会拍、会作曲的模型的指南。一句关于纸船的话贯穿始终，共 14 章、39 个实时实验，还有一部边滚动边看的影片，讲述模型外面的外壳。",
 }, {"stop": "。", "script": "Ma Shan Zheng"});

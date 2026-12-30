@@ -3198,6 +3198,10 @@ I18N.add('ko', {
 "Music models got better when they learned to write a score before playing.": "음악 모델은 연주하기 전에 악보 쓰는 법을 배우면서 더 좋아졌다.",
 "A terminal never learns that you let go of a key. Voice input guesses it from a pause of 300 milliseconds.": "터미널은 키에서 손을 뗀 것을 알지 못한다. 음성 입력은 300밀리초의 멈춤으로 짐작한다.",
 "The same model solved 34% of the jobs in one program and 50% in another. Nothing inside it had changed.": "같은 모델이 한 프로그램에서는 작업의 34%, 다른 프로그램에서는 50%를 풀었다. 모델 안은 그대로였다.",
+"Safety": "안전",
+"Everything people built to feel safe, from a bronze sword to a stealth bomber, each at the height it can reach": "사람이 안심하려고 만든 모든 것, 청동 검부터 스텔스 폭격기까지, 저마다 닿을 수 있는 높이에서",
+"Come down from orbit": "궤도에서 내려오세요",
+"Safety shows 74 machines in 3D, each at the height it can reach: fighters, stealth bombers, airliners, helicopters, swords, bullets and submarines. Scroll past them one by one, sort them, see them as a family tree, or pick a country and see what it has.": "Safety는 74가지 기계를 3D로, 저마다 닿을 수 있는 높이에서 보여 줍니다. 전투기, 스텔스 폭격기, 여객기, 헬리콥터, 검, 총알, 잠수함입니다. 스크롤하며 하나씩 보고, 정렬하고, 가계도로 보거나, 나라를 골라 무엇을 가졌는지 볼 수 있습니다.",
 "Where do the ums go?": "‘음’은 어디로 갈까?",
 "A guide to the models that hear, speak, see, paint, film and compose. One sentence about a paper boat goes through all of them, with 14 chapters, 39 live labs, and a film to scroll through about the harness around the model.": "듣고, 말하고, 보고, 그리고, 찍고, 작곡하는 모델 안내서. 종이배에 관한 한 문장이 그 모두를 지나간다. 14개 장, 39개의 라이브 랩, 그리고 모델을 둘러싼 하네스를 스크롤하며 보는 영상.",
 }, {"script": "Nanum Pen Script"});

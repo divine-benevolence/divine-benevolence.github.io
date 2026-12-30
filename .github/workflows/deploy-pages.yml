@@ -98,6 +98,18 @@ jobs:
             grep -q "assets/css/site.css" "$site/$r/index.html"
           done
 
+      # Safety is plain files, so it needs no build. It is served from here until its own
+      # Pages site is switched on (Settings → Pages), and then this step does nothing.
+      - name: Bring in Safety while it has no site of its own
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ ! -e safety ] && [ "$(gh api repos/divine-benevolence/safety --jq .has_pages)" = false ]; then
+            git clone -q --depth 1 https://github.com/divine-benevolence/safety safety
+            rm -rf safety/.git safety/tools
+            grep -q "<title>Safety" safety/index.html
+          fi
+
       - name: Setup Pages
         uses: actions/configure-pages@v4
 

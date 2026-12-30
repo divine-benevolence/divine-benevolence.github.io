@@ -3198,6 +3198,10 @@ I18N.add('ja', {
 "Music models got better when they learned to write a score before playing.": "音楽モデルは、演奏の前に楽譜を書くことを覚えて上達した。",
 "A terminal never learns that you let go of a key. Voice input guesses it from a pause of 300 milliseconds.": "ターミナルは、キーが離されたことを知らされない。音声入力は 300 ミリ秒の間から推測する。",
 "The same model solved 34% of the jobs in one program and 50% in another. Nothing inside it had changed.": "同じモデルが、あるプログラムでは課題の 34%、別のプログラムでは 50% を解いた。中身は何も変わっていない。",
+"Safety": "安全",
+"Everything people built to feel safe, from a bronze sword to a stealth bomber, each at the height it can reach": "人が安心するために作ってきたすべて。青銅の剣からステルス爆撃機まで、それぞれが届く高さで",
+"Come down from orbit": "軌道から降りてこよう",
+"Safety shows 74 machines in 3D, each at the height it can reach: fighters, stealth bombers, airliners, helicopters, swords, bullets and submarines. Scroll past them one by one, sort them, see them as a family tree, or pick a country and see what it has.": "Safety は 74 の機械を 3D で、それぞれが届く高さに置いて見せます。戦闘機、ステルス爆撃機、旅客機、ヘリコプター、剣、弾丸、潜水艦。スクロールして順に見たり、並べ替えたり、系統図で眺めたり、国を選んで何を持っているかを見たりできます。",
 "Where do the ums go?": "「えーと」はどこへ行くのか",
 "A guide to the models that hear, speak, see, paint, film and compose. One sentence about a paper boat goes through all of them, with 14 chapters, 39 live labs, and a film to scroll through about the harness around the model.": "聞き、話し、見て、描き、撮り、作曲するモデルのガイド。紙の舟についてのひとつの文が、そのすべてを通り抜ける。14 章、39 のライブラボ、そしてモデルを包むハーネスをスクロールでたどる映像。",
 }, {"stop": "。", "script": "Yomogi"});

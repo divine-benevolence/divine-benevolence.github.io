@@ -3198,6 +3198,10 @@ I18N.add('pa', {
 "Music models got better when they learned to write a score before playing.": "ਸੰਗੀਤ ਮਾਡਲ ਉਦੋਂ ਬਿਹਤਰ ਹੋਏ ਜਦੋਂ ਉਨ੍ਹਾਂ ਵਜਾਉਣ ਤੋਂ ਪਹਿਲਾਂ ਸੁਰਲਿਪੀ ਲਿਖਣੀ ਸਿੱਖੀ।",
 "A terminal never learns that you let go of a key. Voice input guesses it from a pause of 300 milliseconds.": "ਟਰਮੀਨਲ ਨੂੰ ਕਦੇ ਪਤਾ ਨਹੀਂ ਲੱਗਦਾ ਕਿ ਤੁਸੀਂ ਬਟਨ ਛੱਡ ਦਿੱਤਾ। ਆਵਾਜ਼ ਇਨਪੁੱਟ 300 ਮਿਲੀਸਕਿੰਟ ਦੇ ਵਕਫ਼ੇ ਤੋਂ ਅੰਦਾਜ਼ਾ ਲਾਉਂਦਾ ਹੈ।",
 "The same model solved 34% of the jobs in one program and 50% in another. Nothing inside it had changed.": "ਉਸੇ ਮਾਡਲ ਨੇ ਇੱਕ ਪ੍ਰੋਗਰਾਮ ਵਿੱਚ 34% ਕੰਮ ਹੱਲ ਕੀਤੇ ਅਤੇ ਦੂਜੇ ਵਿੱਚ 50%। ਉਸਦੇ ਅੰਦਰ ਕੁਝ ਨਹੀਂ ਬਦਲਿਆ ਸੀ।",
+"Safety": "ਸੁਰੱਖਿਆ",
+"Everything people built to feel safe, from a bronze sword to a stealth bomber, each at the height it can reach": "ਉਹ ਸਭ ਕੁਝ ਜੋ ਲੋਕਾਂ ਨੇ ਸੁਰੱਖਿਅਤ ਮਹਿਸੂਸ ਕਰਨ ਲਈ ਬਣਾਇਆ, ਕਾਂਸੀ ਦੀ ਤਲਵਾਰ ਤੋਂ ਸਟੈਲਥ ਬੰਬਾਰ ਤੱਕ, ਹਰ ਇੱਕ ਉਸ ਉਚਾਈ ’ਤੇ ਜਿੱਥੇ ਉਹ ਪਹੁੰਚ ਸਕਦਾ ਹੈ",
+"Come down from orbit": "ਪੁਲਾੜ ਤੋਂ ਹੇਠਾਂ ਆਓ",
+"Safety shows 74 machines in 3D, each at the height it can reach: fighters, stealth bombers, airliners, helicopters, swords, bullets and submarines. Scroll past them one by one, sort them, see them as a family tree, or pick a country and see what it has.": "Safety 74 ਮਸ਼ੀਨਾਂ 3D ਵਿੱਚ ਵਿਖਾਉਂਦੀ ਹੈ, ਹਰ ਇੱਕ ਉਸ ਉਚਾਈ ’ਤੇ ਜਿੱਥੇ ਉਹ ਪਹੁੰਚ ਸਕਦੀ ਹੈ: ਲੜਾਕੂ ਜਹਾਜ਼, ਸਟੈਲਥ ਬੰਬਾਰ, ਯਾਤਰੀ ਜਹਾਜ਼, ਹੈਲੀਕਾਪਟਰ, ਤਲਵਾਰਾਂ, ਗੋਲੀਆਂ ਅਤੇ ਪਣਡੁੱਬੀਆਂ। ਸਕ੍ਰੋਲ ਕਰਕੇ ਇੱਕ-ਇੱਕ ਵੇਖੋ, ਤਰਤੀਬ ਬਦਲੋ, ਵੰਸ਼-ਰੁੱਖ ਵਜੋਂ ਵੇਖੋ, ਜਾਂ ਕੋਈ ਦੇਸ਼ ਚੁਣੋ ਤੇ ਵੇਖੋ ਉਸ ਕੋਲ ਕੀ ਹੈ।",
 "Where do the ums go?": "“ਅੰਮ” ਕਿੱਥੇ ਜਾਂਦੇ ਹਨ?",
 "A guide to the models that hear, speak, see, paint, film and compose. One sentence about a paper boat goes through all of them, with 14 chapters, 39 live labs, and a film to scroll through about the harness around the model.": "ਸੁਣਨ, ਬੋਲਣ, ਵੇਖਣ, ਚਿੱਤਰ ਬਣਾਉਣ, ਫ਼ਿਲਮਾਉਣ ਅਤੇ ਸੰਗੀਤ ਰਚਣ ਵਾਲੇ ਮਾਡਲਾਂ ਦੀ ਗਾਈਡ। ਕਾਗ਼ਜ਼ ਦੀ ਕਿਸ਼ਤੀ ਬਾਰੇ ਇੱਕ ਵਾਕ ਸਭ ਵਿੱਚੋਂ ਲੰਘਦਾ ਹੈ, 14 ਅਧਿਆਇ, 39 ਲਾਈਵ ਲੈਬਾਂ, ਅਤੇ ਮਾਡਲ ਦੁਆਲੇ ਦੇ ਹਾਰਨੈੱਸ ਬਾਰੇ ਸਕ੍ਰੋਲ ਕਰਕੇ ਵੇਖਣ ਵਾਲੀ ਫ਼ਿਲਮ।",
 }, {"stop": "।", "script": "Baloo Paaji 2"});

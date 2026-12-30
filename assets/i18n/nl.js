@@ -3198,6 +3198,10 @@ I18N.add('nl', {
 "Music models got better when they learned to write a score before playing.": "Muziekmodellen werden beter toen ze leerden een partituur te schrijven voordat ze speelden.",
 "A terminal never learns that you let go of a key. Voice input guesses it from a pause of 300 milliseconds.": "Een terminal hoort nooit dat je een toets loslaat. Spraakinvoer raadt het uit een pauze van 300 milliseconden.",
 "The same model solved 34% of the jobs in one program and 50% in another. Nothing inside it had changed.": "Hetzelfde model loste in het ene programma 34% van de taken op en in het andere 50%. Vanbinnen was er niets veranderd.",
+"Safety": "Veiligheid",
+"Everything people built to feel safe, from a bronze sword to a stealth bomber, each at the height it can reach": "Alles wat mensen bouwden om zich veilig te voelen, van een bronzen zwaard tot een stealthbommenwerper, elk op de hoogte die het haalt",
+"Come down from orbit": "Kom naar beneden uit de ruimte",
+"Safety shows 74 machines in 3D, each at the height it can reach: fighters, stealth bombers, airliners, helicopters, swords, bullets and submarines. Scroll past them one by one, sort them, see them as a family tree, or pick a country and see what it has.": "Safety toont 74 machines in 3D, elk op de hoogte die ze halen: straaljagers, stealthbommenwerpers, verkeersvliegtuigen, helikopters, zwaarden, kogels en onderzeeërs. Scrol erlangs, sorteer ze, bekijk ze als stamboom, of kies een land en zie wat het heeft.",
 "Where do the ums go?": "Waar blijven de uhms?",
 "A guide to the models that hear, speak, see, paint, film and compose. One sentence about a paper boat goes through all of them, with 14 chapters, 39 live labs, and a film to scroll through about the harness around the model.": "Een gids over de modellen die horen, spreken, zien, schilderen, filmen en componeren. Eén zin over een papieren bootje loopt door alles heen, met 14 hoofdstukken, 39 live labs en een film om doorheen te scrollen over het harnas om het model.",
 }, {});

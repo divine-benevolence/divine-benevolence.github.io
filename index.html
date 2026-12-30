@@ -1281,6 +1281,7 @@ html[data-theme="dark"] .card.has-art.is-open { box-shadow: none; }
 #app-halflight   { --edge-from: 225deg; }
 #app-longhand    { --edge-from: 315deg; }
 #app-gre         { --edge-from: 20deg; }
+#app-safety      { --edge-from: 200deg; }
 
 /* No Sleep's card runs Trio behind its words (assets/nosleep/card.js): dark in
    every theme, as the app starts, with white ink and a shade under the text */
@@ -2084,9 +2085,9 @@ html[lang="en"] .panel-english { display: none; }
     </div>
     <!-- updates:start (written by scripts/build-feeds.js from assets/updates.json) -->
     <ol class="new-list">
+      <li><time datetime="2026-12-30">30 December</time><a href="https://divine-benevolence.github.io/safety/"><span class="new-dot" style="background:var(--c-sky)"></span><b>Come down from orbit</b><span class="new-text">Safety shows 74 machines in 3D, each at the height it can reach: fighters, stealth bombers, airliners, helicopters, swords, bullets and submarines. Scroll past them one by one, sort them, see them as a family tree, or pick a country and see what it has.</span></a></li>
       <li><time datetime="2026-12-30">30 December</time><a href="https://divine-benevolence.github.io/beyond-language/"><span class="new-dot" style="background:var(--c-salmon)"></span><b>Where do the ums go?</b><span class="new-text">A guide to the models that hear, speak, see, paint, film and compose. One sentence about a paper boat goes through all of them, with 14 chapters, 39 live labs, and a film to scroll through about the harness around the model.</span></a></li>
       <li><time datetime="2026-12-30">30 December</time><a href="https://divine-benevolence.github.io/components/"><span class="new-dot" style="background:var(--c-sky)"></span><b>The whole board is open</b><span class="new-text">Eight more parts to take apart in Components: the battery and its charger, the SSD, the touchscreen, the motherboard, ports, microphones, speakers, and the whole computer inside a watch. That makes eighteen.</span></a></li>
-      <li><time datetime="2026-12-30">30 December</time><a href="https://divine-benevolence.github.io/components/"><span class="new-dot" style="background:var(--c-sky)"></span><b>Take it apart</b><span class="new-text">Components opens the technology around you, one part at a time. Scroll through a real processor that stands up as a city, the machine that prints chips with a tiny sun, and eight more. Every page compares at least two real products and ends with what to remember.</span></a></li>
     </ol>
     <!-- updates:end -->
   </section>
@@ -4027,6 +4028,8 @@ const apps = [
     blurb:'Fifteen minutes of maths a day, for everyone who let the calculator win' },
   { id:'gre', keys:'gre exam test prep graduate record examination quantitative verbal reasoning analytical writing vocabulary words flashcards reading comprehension text completion sentence equivalence essay quiz questions practice revision math maths english', color:'#C2407A', label:'GRE, revisited', url:'https://divine-benevolence.github.io/gre/', glyph:'sheet',
     blurb:'Maths, words and essays from the exam I once loved, with nobody grading me' },
+  { id:'safety', keys:'fighter jet jets plane planes aircraft aviation stealth bomber f-16 f-22 f-35 b-2 airliner boeing airbus 737 747 a380 concorde helicopter apache chinook submarine submarines sword swords katana talwar bullet bullets cartridge weapon weapons warfare military defence defense peace treaties history 3d countries flags', color:'#54809A', label:'Safety', url:'https://divine-benevolence.github.io/safety/', glyph:'heights',
+    blurb:'Everything people built to feel safe, from a bronze sword to a stealth bomber, each at the height it can reach' },
   { id:'stock-notes', color:'#1FB39A', label:'Stock Notes', stage:'dev',
     blurb:'A watchlist and notes that never leave your computer' },
 ];
@@ -4738,7 +4741,14 @@ const SHEET = '<svg class="app-spark g-brush" viewBox="0 0 112 40" aria-hidden="
     return [6.5, 20, 33.5].map(y => '<ellipse class="grid" cx="' + x + '" cy="' + y + '" rx="7.5" ry="4.8"/>').join('') +
       '<path class="line pen" pathLength="100" style="animation-delay:' + (i * .6).toFixed(1) + 's" transform="translate(' + x + ' ' + (6.5 + pick * 13.5) + ')" d="M-5.5 1.5 L-3.5 -2.5 L-3 3 L-1 -3.5 L-.5 3.5 L1.500 -3.5 L2 3.300 L4 -2.700 L5.500 1.500"/>';
   }).join('') + '</svg>';
-const GLYPHS = { spark: SPARK, pulse: PULSE, weave: WEAVE, dots: DOTS, shelf: SHELF, sunrise: SUNRISE, brush: BRUSH, blinds: BLINDS, sum: SUM, sheet: SHEET };
+/* Safety: a submarine, a jet and a space station, each at its height above or
+   below the sea. It borrows the pen of Ni Hao too. */
+const HEIGHTS = '<svg class="app-spark g-brush" viewBox="0 0 112 40" aria-hidden="true">' +
+  '<path class="grid" d="M2 27.500H110"/>' +
+  [['M12 34 C12 31.500 15 31 18 31 H33 C37 31 40 32.500 41.500 34 C40 35.500 37 37 33 37 H18 C15 37 12 36.500 12 34', 0], ['M25 31 V28.500 H29.500 V31', .5], ['M12 34 L8 31 M12 34 L8 37', .7],
+   ['M46 20.500 L75 12.500 L61 23 L58 18.800 Z', 1.1], ['M61 23 L58 18.800 L75 12.500', 1.6], ['M88 7 H106', 2.2], ['M90 3 V11', 2.5], ['M93.500 3 V11', 2.7], ['M100.500 3 V11', 2.9], ['M104 3 V11', 3.1]
+  ].map(([d, at]) => '<path class="line pen" pathLength="100" style="animation-delay:' + at + 's" d="' + d + '"/>').join('') + '</svg>';
+const GLYPHS = { spark: SPARK, pulse: PULSE, weave: WEAVE, dots: DOTS, shelf: SHELF, sunrise: SUNRISE, brush: BRUSH, blinds: BLINDS, sum: SUM, sheet: SHEET, heights: HEIGHTS };
 
 apps.forEach(a => {
   const live = Boolean(a.url);

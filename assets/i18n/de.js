@@ -3198,6 +3198,10 @@ I18N.add('de', {
 "Music models got better when they learned to write a score before playing.": "Musikmodelle wurden besser, als sie lernten, vor dem Spielen eine Partitur zu schreiben.",
 "A terminal never learns that you let go of a key. Voice input guesses it from a pause of 300 milliseconds.": "Ein Terminal erfährt nie, dass du eine Taste loslässt. Die Spracheingabe errät es aus einer Pause von 300 Millisekunden.",
 "The same model solved 34% of the jobs in one program and 50% in another. Nothing inside it had changed.": "Dasselbe Modell löste in einem Programm 34 % der Aufgaben, in einem anderen 50 %. In ihm hatte sich nichts geändert.",
+"Safety": "Sicherheit",
+"Everything people built to feel safe, from a bronze sword to a stealth bomber, each at the height it can reach": "Alles, was Menschen gebaut haben, um sich sicher zu fühlen, vom Bronzeschwert bis zum Tarnkappenbomber, jedes auf der Höhe, die es erreicht",
+"Come down from orbit": "Komm herunter aus der Umlaufbahn",
+"Safety shows 74 machines in 3D, each at the height it can reach: fighters, stealth bombers, airliners, helicopters, swords, bullets and submarines. Scroll past them one by one, sort them, see them as a family tree, or pick a country and see what it has.": "Safety zeigt 74 Maschinen in 3D, jede auf der Höhe, die sie erreicht: Jagdflugzeuge, Tarnkappenbomber, Verkehrsflugzeuge, Hubschrauber, Schwerter, Patronen und U-Boote. Scrolle an ihnen vorbei, sortiere sie, sieh sie als Stammbaum, oder wähle ein Land und sieh, was es hat.",
 "Where do the ums go?": "Wohin verschwinden die Ähms?",
 "A guide to the models that hear, speak, see, paint, film and compose. One sentence about a paper boat goes through all of them, with 14 chapters, 39 live labs, and a film to scroll through about the harness around the model.": "Ein Leitfaden zu den Modellen, die hören, sprechen, sehen, malen, filmen und komponieren. Ein Satz über ein Papierboot zieht sich durch alle, mit 14 Kapiteln, 39 Live-Laboren und einem Film zum Scrollen über den Harness um das Modell.",
 }, {});
