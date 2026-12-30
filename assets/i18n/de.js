@@ -51,7 +51,7 @@ I18N.add('de', {
 "I like playing with algorithms, clean software design, machine learning experimentation and": "Ich spiele gern mit Algorithmen, sauberem Softwaredesign, Machine-Learning-Experimenten und",
 "math": "Mathematik",
 ". The guides and apps here are open source.": ". Die Leitfäden und Apps hier sind Open Source.",
-"GitHub: divine-benevolence (previously karam-nus)": "GitHub: divine-benevolence (früher karam-nus)",
+"divine-benevolence (previously karam-nus)": "divine-benevolence (früher karam-nus)",
 "Evolution": "Entwicklung",
 "How it’s made": "So ist es gemacht",
 "Give feedback": "Feedback geben",

@@ -51,7 +51,7 @@ I18N.add('ja', {
 "I like playing with algorithms, clean software design, machine learning experimentation and": "好きなのは、アルゴリズム、きれいなソフトウェア設計、機械学習の実験、そして",
 "math": "数学",
 ". The guides and apps here are open source.": "です。ここにあるガイドとアプリはオープンソースです。",
-"GitHub: divine-benevolence (previously karam-nus)": "GitHub: divine-benevolence（旧 karam-nus）",
+"divine-benevolence (previously karam-nus)": "divine-benevolence（旧 karam-nus）",
 "Evolution": "サイトの歩み",
 "How it’s made": "サイトの作り方",
 "Give feedback": "フィードバックを送る",

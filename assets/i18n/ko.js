@@ -51,7 +51,7 @@ I18N.add('ko', {
 "I like playing with algorithms, clean software design, machine learning experimentation and": "제가 즐기는 것은 알고리즘, 깔끔한 소프트웨어 설계, 머신러닝 실험, 그리고",
 "math": "수학",
 ". The guides and apps here are open source.": "입니다. 이곳의 가이드와 앱은 오픈 소스입니다.",
-"GitHub: divine-benevolence (previously karam-nus)": "GitHub: divine-benevolence(이전 karam-nus)",
+"divine-benevolence (previously karam-nus)": "divine-benevolence(이전 karam-nus)",
 "Evolution": "사이트 변천사",
 "How it’s made": "어떻게 만들었나",
 "Give feedback": "의견 보내기",
