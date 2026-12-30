@@ -2,7 +2,7 @@
    CARD ART — generative artwork for the Knowledge Base cards.
 
    Every live card gets its own piece, drawn by one fragment shader that
-   knows twenty-eight motifs. Each motif is a picture of its guide's subject:
+   knows thirty motifs. Each motif is a picture of its guide's subject:
    attention as warped silk, Vision as an iris, Chips as an iridescent
    wafer, Quantization as a smooth field crushed into steps, Hardware as a die
    floorplan on blueprint paper, Training as a sweep of loss curves, and so on.
@@ -40,7 +40,7 @@
   const MOTIFS = ['silk', 'lens', 'chrome', 'trails', 'orbits', 'wafer', 'contour', 'stained',
                   'lattice', 'slabs', 'code', 'roc', 'dial', 'boxes', 'lanes', 'spiral',
                   'steps', 'halftone', 'terrain', 'stream', 'floorplan', 'runs', 'gridworld',
-                  'loom', 'lift', 'guilloche', 'aperture', 'parcels', 'pounce'];
+                  'loom', 'lift', 'guilloche', 'aperture', 'parcels', 'pounce', 'skyline'];
 
   /* id → [motif, c0, c1, c2, c3, c4] */
   const GALLERY = {
@@ -73,6 +73,7 @@
     'computational-photography': ['aperture', '#0C0C0E', '#26262A', '#5B5B62', '#F4B63F', '#F3F3F0'],
     'huggingface':        ['parcels',  '#FBE3A4', '#F2B52E', '#C98312', '#6A4210', '#FFF8E3'],
     'jepa':               ['pounce',   '#15130F', '#2C3315', '#9DB04A', '#FF8A4A', '#FFE9D2'],
+    'components':         ['skyline',  '#05050F', '#17126B', '#4238F2', '#FF8A4F', '#FFEBD3'],
   };
 
   /* ───────────────────────────────────────────────────────── shaders ── */
@@ -937,6 +938,38 @@ vec3 m_pounce(vec2 p, vec2 uv, float t){
   return col;
 }
 
+/* Components: a chip as a city at night, seen from above, with one light that walks its streets
+   and is the only lamp. c0 the night, c1 walls, c2 roofs, c3 a few warm towers, c4 the light */
+vec3 m_skyline(vec2 p, vec2 uv, float t){
+  vec3 col = mix(u_c0, u_c1, .22*sat(1. - uv.y));
+  float walk = t*.9 + 3.4, leg = floor(walk), f = fract(walk), k = mod(leg, 4.);
+  vec2 lamp = k < .5 ? vec2(mix(0., 5., f), 0.) : k < 1.5 ? vec2(5., mix(0., -5., f)) : k < 2.5 ? vec2(mix(5., 0., f), -5.) : vec2(0., mix(-5., 0., f));
+  lamp += vec2(3., -2.);
+  float last = 1.; vec2 d = p + vec2(.02, .20);
+  for (int i = 0; i < 44; i++){
+    float z = .36*(1. - float(i)/43.);
+    vec2 g = vec2(d.x, (d.y - z*.80)*1.8); g = vec2(g.x - g.y, g.x + g.y)*.7071*10.;
+    vec2 id = floor(g), c = g - id, plot = mod(id, 5.);
+    if (max(abs(id.x - 1.), abs(id.y + 1.)) > 9.) continue;
+    float road = step(plot.x, .5) + step(plot.y, .5), r = hash(id + u_seed*13.), q = hash(floor(id/5.)*1.7 + 3.1);
+    float field = step(.62, q), h = road > .5 ? .004 : field > .5 ? .035 + .012*r : .03 + .27*r*r*r + .02*sin(t*.7 + r*30.)*step(.9, r);
+    float in_ = road > .5 ? 1. : step(.07, c.x)*step(c.x, .93)*step(.07, c.y)*step(c.y, .93);
+    if (z > h || in_ < .5) { last = z; continue; }
+    float top = step(h, last + .0001)*step(h - .0095, z), side = step(.93 - c.x, c.y - .07), warm = step(.82, r)*(1. - field);
+    float far = length(g - lamp), glow = exp(-far*far*.10), wide = exp(-far*.22);
+    if (road > .5) { col = u_c0*1.5 + u_c3*glow*.9 + u_c1*wide*.5; }
+    else {
+      vec3 base = mix(mix(u_c1, u_c2, .35 + .65*r), u_c3, warm); if (field > .5) base = mix(u_c1, u_c2, .25 + .3*step(.5, fract(c.x*3.)));
+      float win = (1. - top)*step(.55, fract((side > .5 ? c.y : c.x)*4.))*step(.5, fract(z*70.))*step(.45, hash(id + floor(z*70.)));
+      col = base*(mix(side > .5 ? .30 : .17, .62, top) + 1.1*glow*(.35 + .65*top) + .32*wide) + u_c4*win*(.10 + .55*glow) + u_c4*glow*top*.22;
+    }
+    break;
+  }
+  vec2 s = vec2(lamp.x + lamp.y, lamp.y - lamp.x)*.7071/10.; s = vec2(s.x, s.y/1.8 + .045) - vec2(.02, .20);
+  float dm = length((p - s)*vec2(1., 1.15));
+  col = screen(col, u_c3*exp(-dm*dm*60.)*.55); return mix(col, u_c4, 1. - smoothstep(.010, .017, dm));
+}
+
 void main(){
   vec2 uv = v_uv;
   float a = u_res.x/u_res.y;
@@ -972,7 +1005,8 @@ void main(){
   else if (u_motif == 25) col = m_guilloche(p, uv, t);
   else if (u_motif == 26) col = m_aperture(p, uv, t);
   else if (u_motif == 27) col = m_parcels(p, uv, t);
-  else                    col = m_pounce(p, uv, t);
+  else if (u_motif == 28) col = m_pounce(p, uv, t);
+  else                    col = m_skyline(p, uv, t);
   /* a soft light that follows the pointer while the piece plays */
   vec2 md = vec2((uv.x - u_mouse.x)*a, uv.y - u_mouse.y);
   col = screen(col, u_c4*exp(-dot(md, md)*7.)*.18*u_hover);

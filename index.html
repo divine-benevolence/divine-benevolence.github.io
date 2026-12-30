@@ -3917,6 +3917,31 @@ const repos = [
       ]},
     ]
   },
+  {
+    id:'components', label:'Components', color:'sky', status:'live', newUntil:'2027-01-30',
+    blurb:'Everyday technology, taken apart as you scroll',
+    scope:'processors, graphics cards, AI accelerators, memory, the machine that prints chips, cameras, motion sensors, Face ID and LiDAR, screens, and the radios in a phone: what every part inside is for, in 3D, with at least two real products on each page',
+    url:'https://divine-benevolence.github.io/components/',
+    base:'https://divine-benevolence.github.io/components/',
+    groups:[
+      {name:'Inside the computer',chs:[
+        {n:'01',t:'Processor',u:'cpu',d:'a city on your thumbnail, and one keypress that crosses it'},
+        {n:'02',t:'Graphics card',u:'gpu',d:'eight million dots, right now'},
+        {n:'03',t:'AI accelerator',u:'ai',d:'a machine that guesses the next word'},
+        {n:'04',t:'Memory (RAM)',u:'memory',d:'billions of leaking buckets, filled again and again'},
+        {n:'05',t:'The machine that prints chips',u:'euv',d:'drops of tin, a laser, and a tiny sun'},
+      ]},
+      {name:'What it senses',chs:[
+        {n:'06',t:'Camera',u:'camera',d:'it counts the light and guesses the colours'},
+        {n:'07',t:'Motion sensors',u:'motion',d:'a weight on springs, smaller than a grain of rice'},
+        {n:'08',t:'Face ID and LiDAR',u:'face',d:'dots you never see, and a clock that times light'},
+      ]},
+      {name:'What it shows and sends',chs:[
+        {n:'09',t:'Monitor',u:'screen',d:'go close enough, and there is no white'},
+        {n:'10',t:'Wi-Fi, 5G and GPS',u:'radio',d:'the air is full of voices'},
+      ]},
+    ]
+  },
 
   /* ── in progress: README stub only, no published site ── */
   { id:'networking',         label:'Networking',          status:'wip', blurb:'Getting machines to talk, then to talk faster' },
@@ -4008,7 +4033,7 @@ const directory = [
     { title:'Engineering', guides:['software','design-patterns','code','vectorization','security'] } ],
   [ { title:'Models', guides:['lm','models','huggingface','training','reinforcement-learning','vision','object-detection','computational-photography','jepa','evals','agents'] } ],
   [ { title:'Efficiency', guides:['quantization','model-optimization','inference','export'] },
-    { title:'Hardware', guides:['chips','hardware','nvidia'] },
+    { title:'Hardware', guides:['components','chips','hardware','nvidia'] },
     { title:'In Progress', list:'wip' } ],
   [ { title:'Pathways', list:'tracks' } ],
   [ { title:'Apps', list:'apps' } ],
@@ -4167,6 +4192,9 @@ const stops = {
   'sec-base':    { repo:'security', groups:['Think first','Locks and keys'], name:'Security foundations', can:'draw a threat model and use hashes, encryption, signatures, TLS and passkeys properly' },
   'sec-ops':     { repo:'security', groups:['The building'], name:'Securing systems', can:'secure networks, web apps, containers, secrets and the supply chain' },
   'sec-ai':      { repo:'security', groups:['Machine learning','The bad day'], name:'Securing AI', can:'load model files safely, contain prompt injection, notice a break-in and respond to it' },
+  /* components */
+  'co-chip':     { repo:'components', groups:['Inside the computer'], name:'Chips, taken apart', can:'say what every part of a processor, a graphics card and an AI chip is for, and how they are printed' },
+  'co-sense':    { repo:'components', groups:['What it senses','What it shows and sends'], name:'Senses and signals', can:'explain how a phone sees, feels a turn, knows a face and sends a message' },
   /* jepa */
   'jp-see':      { repo:'jepa', groups:['Beginner','Intermediate'], name:'Predicting meaning', can:'explain what a JEPA predicts and why it can collapse, tell its types apart, and put a small head on a frozen V-JEPA 2' },
   'jp-act':      { repo:'jepa', groups:['Advanced','In practice'], name:'World models', can:'plan with a learned world model, name its limits, and decide whether it fits a project and a device' },
@@ -4189,13 +4217,13 @@ const tracks = [
   { id:'mle',   name:'ML Engineering', goal:'Learn from data, then ship the model', color:'#FFC14D',
     stops:['math-la','math-prob','code-data','ml-found','ml-beyond','met-core','ml-further','pt-found','hf-use','tr-loop','code-train','dp-torch','swe-ops','sec-ops','dp-mlops'] },
   { id:'cv',    name:'Computer Vision', goal:'Teach a machine to see', color:'#FF6FB3',
-    stops:['cv-found','cp-cam','code-data','pt-found','cv-tasks','cv-arch','od-found','met-vision','cv-train','tr-gpu','od-land','od-ship','code-deploy','q-cnn','cv-opt','cp-learn','jp-see','cv-front'] },
+    stops:['cv-found','co-sense','cp-cam','code-data','pt-found','cv-tasks','cv-arch','od-found','met-vision','cv-train','tr-gpu','od-land','od-ship','code-deploy','q-cnn','cv-opt','cp-learn','jp-see','cv-front'] },
   { id:'train', name:'Model Training', goal:'Build and train language models', color:'#A08CFF',
     stops:['math-la','math-ai','pt-found','tr-loop','pt-arch','tr-gpu','lm-found','lm-arch','models-fam','lm-train','hf-train','tr-llm','rl-llm','evals-bench','pt-perf','lm-hw','pt-scale','tr-dist','lm-scale','lm-reason','tr-deploy','tr-practice','jax-fn','jax-big'] },
   { id:'inf',   name:'Inference Engineering', goal:'Make models fast and cheap to run', color:'#FF8B3D',
     stops:['lm-found','lm-inf','lm-prec','chips-dt','q-found','met-tensor','hw-exact','mo-found','q-methods','q-llm','mo-ptq','tr-deploy','mo-sparse','inf-run','hf-ship','inf-serve','nv-stack','q-kern','mo-comp','ex-graph','ex-run','hw-system','lm-eco'] },
   { id:'hw',    name:'Hardware & Systems', goal:'Know the machine under the model', color:'#7CE27B',
-    stops:['chips-found','chips-mem','vec-mental','vec-legal','chips-zoo','hw-switch','hw-chip','hw-room','hw-rtl','hw-budget','nv-found','vec-tools','vec-accel','chips-dt','hw-exact','lm-hw','nv-scale','chips-usage','vec-prac','hw-arch','chips-ind','hw-verify','hw-system','wip-net'] },
+    stops:['co-chip','co-sense','chips-found','chips-mem','vec-mental','vec-legal','chips-zoo','hw-switch','hw-chip','hw-room','hw-rtl','hw-budget','nv-found','vec-tools','vec-accel','chips-dt','hw-exact','lm-hw','nv-scale','chips-usage','vec-prac','hw-arch','chips-ind','hw-verify','hw-system','wip-net'] },
   { id:'ai',    name:'AI Engineering', goal:'Build products and agents on LLMs', color:'#5AB1FF',
     stops:['prog-exec','lm-found','hf-use','ag-found','ag-core','evals-bench','lm-reason','dp-agentic','ag-scale','met-rank','ag-prod','sec-ai'] },
   { id:'job',   name:'Tech Interviews', goal:'Crack the coding, design and ML rounds', color:'#FF5466',
@@ -4318,6 +4346,8 @@ const DRAWINGS = {
     '<path d="M40 2L60 9V22C60 32 51 39 40 42C29 39 20 32 20 22V9Z"/><circle class="s" cx="40" cy="18" r="4.5"/><path d="M40 21V31"/><path class="d" d="M8 12H14M8 22H14M8 32H16M66 12H72M66 22H72M64 32H72"/>',
   'computational-photography':
     '<circle cx="40" cy="22" r="19"/><path d="M40 3L52 22M56.5 12.5L46 32M56.5 31.5L34 32M40 41L28 22M23.5 31.5L34 12M23.5 12.5L46 12"/><circle class="s" cx="40" cy="22" r="3"/>',
+  'components':
+    '<path d="M40 1L66 9L40 17L14 9Z"/><path class="s" d="M40 5.5L51 9L40 12.5L29 9Z"/><path d="M14 21L40 29L66 21M14 21V24L40 32L66 24V21M40 29V32"/><path d="M14 34L40 42L66 34"/><path class="d" d="M14 11V19M66 11V19M40 19V27M14 26V33M66 26V33M40 33V40"/>',
   'jepa':
     '<path class="d" d="M8 36Q18 6 28 36M8 36Q24 -6 40 36M8 36Q44 -2 76 22"/><path d="M8 36Q34 -26 62 34"/><path class="t" d="M2 41H78"/><circle class="s" cx="8" cy="36" r="3.4"/><path class="s" d="M62 27L64 32L69 32.6L65.3 36L66.4 41L62 38.4L57.6 41L58.7 36L55 32.6L60 32Z"/>',
   'huggingface':

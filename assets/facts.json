@@ -370,5 +370,17 @@
   ["V-JEPA 2-AC thinks for 16 seconds before every single move of its robot arm.", "06_types", "It takes 16 seconds per action"],
   ["A model that rebuilds every frame must spend memory on noise. One that predicts can let it go.", "05_training", "An autoencoder does the reverse"],
   ["JEPA was proposed in 2022 as one of six parts of a thinking machine. Most of the others have not been built.", "01_what_is_jepa", "describes a full agent with six modules"]
+],
+"components": [
+  ["One processor sold with six cores has eight on it. Two are switched off, often because one had a flaw.", "cpu", "Count them again: eight"],
+  ["In one tick of a fast processor, light itself travels only 5 centimetres.", "cpu", "light itself travels only 5 centimetres"],
+  ["The “2 nm” in a chip’s name measures nothing on the chip. It is the name of a generation.", "cpu", "measures nothing on the chip"],
+  ["The light that prints chips comes from drops of tin, hit by a laser 50,000 times a second.", "euv", "50,000 every second"],
+  ["In every photo you have taken with a phone, two thirds of the colour was a guess.", "camera", "two thirds of the colour was a guess"],
+  ["Computer memory would forget everything in a fraction of a second. So it fills itself up again, all the time.", "memory", "In a fraction of a second they would all be empty"],
+  ["There is a machine in your phone with real weights on real springs. It is smaller than a grain of rice.", "motion", "smaller than a grain of rice"],
+  ["Clocks on GPS satellites run too fast, just as Einstein said they would. So they are set slow before launch.", "radio", "they are set slightly slow before launch"],
+  ["A patch of plain white on your screen holds no white light at all. Only red, green and blue.", "screen", "there is no white light anywhere"],
+  ["To tell you from a photograph of you, an iPhone throws more than 30,000 invisible dots at your face.", "face", "more than 30,000 dots"]
 ]
 }
