@@ -381,6 +381,10 @@
   ["There is a machine in your phone with real weights on real springs. It is smaller than a grain of rice.", "motion", "smaller than a grain of rice"],
   ["Clocks on GPS satellites run too fast, just as Einstein said they would. So they are set slow before launch.", "radio", "they are set slightly slow before launch"],
   ["A patch of plain white on your screen holds no white light at all. Only red, green and blue.", "screen", "there is no white light anywhere"],
-  ["To tell you from a photograph of you, an iPhone throws more than 30,000 invisible dots at your face.", "face", "more than 30,000 dots"]
+  ["To tell you from a photograph of you, an iPhone throws more than 30,000 invisible dots at your face.", "face", "more than 30,000 dots"],
+  ["Shout into a loudspeaker, and a little current comes out. It is a microphone the other way round.", "speaker", "a little current comes out"],
+  ["When somebody speaks quietly, the skin in your phone’s microphone moves by less than the width of an atom.", "mic", "less than an atom is wide"],
+  ["A smartwatch reads your pulse with green light, because blood swallows green.", "watch", "Blood is red because it swallows green"],
+  ["Plug in a USB-C cable, and at first there is no power on it. The two ends have to talk first.", "ports", "At first there is no power on the plug at all"]
 ]
 }

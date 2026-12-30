@@ -67,7 +67,7 @@
   } catch (e) { /* no-op */ }
 </script>
 <!-- Languages: the saved one is applied before first paint too (assets/i18n.js). -->
-<script src="assets/i18n.js?v=13"></script>
+<script src="assets/i18n.js?v=14"></script>
 
 <!-- Tab icon: the bare signature mark on a transparent ground. A disc would
      leave the square's four corners transparent, which browsers paint white —
@@ -2084,9 +2084,9 @@ html[lang="en"] .panel-english { display: none; }
     </div>
     <!-- updates:start (written by scripts/build-feeds.js from assets/updates.json) -->
     <ol class="new-list">
+      <li><time datetime="2026-12-30">30 December</time><a href="https://divine-benevolence.github.io/components/"><span class="new-dot" style="background:var(--c-sky)"></span><b>The whole board is open</b><span class="new-text">Eight more parts to take apart in Components: the battery and its charger, the SSD, the touchscreen, the motherboard, ports, microphones, speakers, and the whole computer inside a watch. That makes eighteen.</span></a></li>
       <li><time datetime="2026-12-30">30 December</time><a href="https://divine-benevolence.github.io/components/"><span class="new-dot" style="background:var(--c-sky)"></span><b>Take it apart</b><span class="new-text">Components opens the technology around you, one part at a time. Scroll through a real processor that stands up as a city, the machine that prints chips with a tiny sun, and eight more. Every page compares at least two real products and ends with what to remember.</span></a></li>
       <li><time datetime="2026-12-29">29 December</time><a href="https://divine-benevolence.github.io/jepa/"><span class="new-dot" style="background:var(--c-peach)"></span><b>What does the fox expect?</b><span class="new-text">A guide to JEPA, the other road to machines that understand the world. Watch a real V-JEPA 2 follow a pounce, catch a small one cheating, and let a tiny world model plan in your browser. 14 chapters, 18 live labs.</span></a></li>
-      <li><time datetime="2026-12-29">29 December</time><a href="https://divine-benevolence.github.io/gre/"><span class="new-dot" style="background:var(--c-butter)"></span><b>The GRE, for the fun of it</b><span class="new-text">GRE, revisited is a practice book that never runs out of maths. It opens with a map of what the exam is made of and why each part is there, and the map fills in as you answer. There are 172 words, essay prompts and test-style rounds, and no streak to keep up.</span></a></li>
     </ol>
     <!-- updates:end -->
   </section>
@@ -3929,7 +3929,7 @@ const repos = [
   {
     id:'components', label:'Components', color:'sky', status:'live', newUntil:'2027-01-30',
     blurb:'Everyday technology, taken apart as you scroll',
-    scope:'processors, graphics cards, AI accelerators, memory, the machine that prints chips, cameras, motion sensors, Face ID and LiDAR, screens, and the radios in a phone: what every part inside is for, in 3D, with at least two real products on each page',
+    scope:'processors, graphics cards, memory, SSDs, batteries, motherboards, the machine that prints chips, cameras, microphones, speakers, touch, Face ID, screens, ports, radios, and the whole computer in a watch: what every part inside is for, in 3D, with at least two real products on each page',
     url:'https://divine-benevolence.github.io/components/',
     base:'https://divine-benevolence.github.io/components/',
     groups:[
@@ -3938,16 +3938,24 @@ const repos = [
         {n:'02',t:'Graphics card',u:'gpu',d:'eight million dots, right now'},
         {n:'03',t:'AI accelerator',u:'ai',d:'a machine that guesses the next word'},
         {n:'04',t:'Memory (RAM)',u:'memory',d:'billions of leaking buckets, filled again and again'},
-        {n:'05',t:'The machine that prints chips',u:'euv',d:'drops of tin, a laser, and a tiny sun'},
+        {n:'05',t:'SSD',u:'ssd',d:'a tower full of electrons in traps'},
+        {n:'06',t:'Motherboard',u:'board',d:'the land under the city'},
+        {n:'07',t:'Battery and charger',u:'battery',d:'lithium that rocks back and forth'},
+        {n:'08',t:'System in a package',u:'watch',d:'a whole computer in one lump, on your wrist'},
+        {n:'09',t:'The machine that prints chips',u:'euv',d:'drops of tin, a laser, and a tiny sun'},
       ]},
       {name:'What it senses',chs:[
-        {n:'06',t:'Camera',u:'camera',d:'it counts the light and guesses the colours'},
-        {n:'07',t:'Motion sensors',u:'motion',d:'a weight on springs, smaller than a grain of rice'},
-        {n:'08',t:'Face ID and LiDAR',u:'face',d:'dots you never see, and a clock that times light'},
+        {n:'10',t:'Camera',u:'camera',d:'it counts the light and guesses the colours'},
+        {n:'11',t:'Microphone',u:'mic',d:'a skin that trembles'},
+        {n:'12',t:'Touch and fingerprint',u:'touch',d:'it feels you coming'},
+        {n:'13',t:'Motion sensors',u:'motion',d:'a weight on springs, smaller than a grain of rice'},
+        {n:'14',t:'Face ID and LiDAR',u:'face',d:'dots you never see, and a clock that times light'},
       ]},
       {name:'What it shows and sends',chs:[
-        {n:'09',t:'Monitor',u:'screen',d:'go close enough, and there is no white'},
-        {n:'10',t:'Wi-Fi, 5G and GPS',u:'radio',d:'the air is full of voices'},
+        {n:'15',t:'Monitor',u:'screen',d:'go close enough, and there is no white'},
+        {n:'16',t:'Speaker',u:'speaker',d:'it pushes the air'},
+        {n:'17',t:'Wi-Fi, 5G and GPS',u:'radio',d:'the air is full of voices'},
+        {n:'18',t:'Ports',u:'ports',d:'twenty-four pins, either way up'},
       ]},
     ]
   },
