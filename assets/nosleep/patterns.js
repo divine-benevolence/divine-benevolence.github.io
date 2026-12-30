@@ -704,6 +704,18 @@ void main() {
         draw(id, w, h, w / 460, { t: 60 + clock, seed: 11.3, hue: hue + 1, fade: 1, even: 0, ...look, dim: 1, pic: 10 + Math.floor(clock / 7), since: clock % 7 - 4, hold: 4 });
         ctx.drawImage(canvas, 0, canvas.height - h, w, h, 0, 0, w, h);
       },
+      /* The current pattern, live and small, into a 2D context: for its card on the home page.
+         It keeps the time as frame() does, and leaves out the dimming and the wear correction.
+         set() first; use it instead of frame(), not beside it. False if nothing was drawn. */
+      live(secs, ctx, look) {
+        if (lost || !cur) return false;
+        t += secs * look.speed; pace(secs, look.hold || HOLD); frame++;
+        const w = ctx.canvas.width, h = ctx.canvas.height;
+        if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+        draw(cur, w, h, Math.min(w, h) / 700, { t, seed, hue, pic, since, fade: 1, even: 0, dim: 1, ...look, hold });
+        ctx.drawImage(canvas, 0, 0);
+        return true;
+      },
       gl,
     };
   }

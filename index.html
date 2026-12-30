@@ -1288,6 +1288,25 @@ html[data-theme="dark"] .card.has-art.is-open { box-shadow: none; }
 #app-halflight   { --edge-from: 225deg; }
 #app-longhand    { --edge-from: 315deg; }
 #app-gre         { --edge-from: 20deg; }
+
+/* No Sleep's card runs Trio behind its words (assets/nosleep/card.js): dark in
+   every theme, as the app starts, with white ink and a shade under the text */
+#app-nosleep { isolation: isolate; }
+.card-trio { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; border-radius: 14px; pointer-events: none; }
+#app-nosleep.has-trio::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(rgba(0,0,0,.56) 0 58%, rgba(0,0,0,.12));
+}
+#app-nosleep.has-trio .card-title,
+#app-nosleep.has-trio .card-desc { color: #fff; text-shadow: 0 1px 10px rgba(0,0,0,.45); }
+#app-nosleep.has-trio:not(.is-turned) > .card-tools { color: #fff; }
+#app-nosleep.has-trio .app-spark { --glyph: #fff; filter: drop-shadow(0 1px 3px rgba(0,0,0,.6)); }
+html[data-cards="basic"] #app-nosleep .card-trio,
+html[data-cards="basic"] #app-nosleep::before { display: none; }
+html[data-cards="basic"] #app-nosleep .card-title { color: var(--glyph); text-shadow: none; }
+html[data-cards="basic"] #app-nosleep .card-desc { color: var(--text-2); text-shadow: none; }
+html[data-cards="basic"] #app-nosleep:not(.is-turned) > .card-tools { color: var(--text); }
+html[data-cards="basic"] #app-nosleep .app-spark { --glyph: inherit; filter: none; }
 .app-spark .dot  { fill: var(--glyph, var(--text)); }
 .app-spark .dim  { fill: var(--glyph, var(--text)); opacity: .32; }
 
@@ -5515,6 +5534,7 @@ const arrival = (() => {
 </script>
 <script src="assets/card-art.js?v=6" defer></script>
 <script src="assets/facts.js?v=4" defer></script>
+<script src="assets/nosleep/card.js?v=1" defer></script>
 <script src="assets/search.js?v=3" defer></script>
 <script src="assets/lang-menu.js?v=1" defer></script>
 <script src="assets/warmth.js" defer></script>
