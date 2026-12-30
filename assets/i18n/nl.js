@@ -589,7 +589,7 @@ I18N.add('nl', {
 "Halflight": "Halflight",
 "The brightness of every display you own, in one small panel, on Mac and Windows": "De helderheid van al je beeldschermen in één klein paneel, op Mac en Windows",
 "Brightness for every display, in one place": "Helderheid voor elk beeldscherm, op één plek",
-"Halflight is a small app for the Mac menu bar and the Windows tray. Drag a bar and that display gets brighter, built in or external. If you like, it follows the sun and the clouds over your city. Free and open source.": "Halflight is een kleine app voor de menubalk van de Mac en het systeemvak van Windows. Sleep aan een balk en dat beeldscherm wordt helderder, ingebouwd of extern. Als je wilt, volgt de app de zon en de wolken boven je stad. Gratis en open source.",
+"Halflight is a small app for the Mac menu bar and the Windows tray. Drag a bar and that display gets brighter, built in or external. If you like, it follows the sun and the clouds over your city. Open source.": "Halflight is een kleine app voor de menubalk van de Mac en het systeemvak van Windows. Sleep aan een balk en dat beeldscherm wordt helderder, ingebouwd of extern. Als je wilt, volgt de app de zon en de wolken boven je stad. Open source.",
 "Longhand": "Longhand",
 "Fifteen minutes of maths a day, for everyone who let the calculator win": "Vijftien minuten wiskunde per dag, voor iedereen die de rekenmachine liet winnen",
 "Mathematics by hand, every day": "Wiskunde met de hand, elke dag",

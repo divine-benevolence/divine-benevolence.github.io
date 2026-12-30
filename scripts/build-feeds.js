@@ -57,7 +57,7 @@ ${pages.map(([u, d]) => `<url><loc>${SITE}${u}</loc>${d ? `<lastmod>${d}</lastmo
 const NONE = ['vision']; /* guides that do not publish a sitemap yet */
 const guides = list('repos').filter(r => r.status === 'live' && r.url.startsWith(SITE)).map(r => r.url.slice(SITE.length).replace(/\//g, '')).filter(g => g && !NONE.includes(g));
 out['sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['sitemap-home.xml', ...guides.map(g => g + '/sitemap.xml')].map(u => `<sitemap><loc>${SITE}/${u}</loc></sitemap>`).join('\n')}\n</sitemapindex>\n`;
-out['robots.txt'] = `# Everything here is free to read, search and index.\nUser-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n${guides.map(g => `Sitemap: ${SITE}/${g}/sitemap.xml`).join('\n')}\n`;
+out['robots.txt'] = `# Everything here is open to read, search and index.\nUser-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n${guides.map(g => `Sitemap: ${SITE}/${g}/sitemap.xml`).join('\n')}\n`;
 
 const stale = Object.keys(out).filter(f => !fs.existsSync(path.join(ROOT, f)) || read(f) !== out[f]);
 if (process.argv.includes('--check')) { if (stale.length) { console.error('out of date: ' + stale.join(', ') + '. Run node scripts/build-feeds.js'); process.exit(1); } }

@@ -11,7 +11,7 @@ This repository is the site's source code. The guides, maps, labs and search onl
   </picture>
 </a>
 
-Free, chaptered guides to the models, hardware and engineering behind modern AI, written by [Karamjot Singh](https://github.com/divine-benevolence). For everything else I make, see [my GitHub profile](https://github.com/divine-benevolence).
+Chaptered guides to the models, hardware and engineering behind modern AI, written by [Karamjot Singh](https://github.com/divine-benevolence). For everything else I make, see [my GitHub profile](https://github.com/divine-benevolence).
 
 ## What do you want to do?
 

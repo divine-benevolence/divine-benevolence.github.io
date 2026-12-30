@@ -1,4 +1,4 @@
-# Everything here is free to read, search and index.
+# Everything here is open to read, search and index.
 User-agent: *
 Allow: /
 
@@ -30,3 +30,5 @@ Sitemap: https://divine-benevolence.github.io/export/sitemap.xml
 Sitemap: https://divine-benevolence.github.io/huggingface/sitemap.xml
 Sitemap: https://divine-benevolence.github.io/computational-photography/sitemap.xml
 Sitemap: https://divine-benevolence.github.io/security/sitemap.xml
+Sitemap: https://divine-benevolence.github.io/jepa/sitemap.xml
+Sitemap: https://divine-benevolence.github.io/components/sitemap.xml

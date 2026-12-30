@@ -97,8 +97,8 @@ Some of my work knowledge is available at **[divine-benevolence.github.io](https
 
 ## Apps
 
-- 🌅 **[Daybreak](https://github.com/divine-benevolence/daybreak)** — new: your Claude usage in the Mac menu bar, and a ping the moment the limit resets. Free and open source
-- 🔆 **[Halflight](https://github.com/divine-benevolence/halflight)** — new: brightness for every display, built in or external, from the Mac menu bar or the Windows tray, by hand or following the sun and clouds over your city. Free and open source
+- 🌅 **[Daybreak](https://github.com/divine-benevolence/daybreak)** — new: your Claude usage in the Mac menu bar, and a ping the moment the limit resets. Open source
+- 🔆 **[Halflight](https://github.com/divine-benevolence/halflight)** — new: brightness for every display, built in or external, from the Mac menu bar or the Windows tray, by hand or following the sun and clouds over your city. Open source
 - ✏️ **[Longhand](https://divine-benevolence.github.io/longhand/)** — new: maths by hand, every day: 45 short lessons from mental arithmetic to the mathematics of AI, questions with fresh numbers, 21 speed tricks against the clock, and a report that names the mistakes you repeat. Works offline ([source](https://github.com/divine-benevolence/longhand))
 - 🫧 **[GRE, revisited](https://divine-benevolence.github.io/gre/)** — new: the GRE for the fun of it: a map of what the exam is made of, maths questions with fresh numbers, original English questions and essay prompts, 172 words, and progress without streaks ([source](https://github.com/divine-benevolence/gre))
 - 👋 **[Ni Hao](https://divine-benevolence.github.io/nihao/)** — new: Mandarin, Cantonese, Korean, Japanese, Vietnamese, Spanish, Dutch, German and Punjabi for travellers who know none of them: the writing, the sounds, the phrases, the signs and a test, all offline ([source](https://github.com/divine-benevolence/divine-benevolence.github.io/tree/main/nihao))

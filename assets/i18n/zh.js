@@ -589,7 +589,7 @@ I18N.add('zh', {
 "Halflight": "Halflight",
 "The brightness of every display you own, in one small panel, on Mac and Windows": "一个小面板，调节你所有显示器的亮度，支持 Mac 和 Windows",
 "Brightness for every display, in one place": "所有显示器的亮度，一处调节",
-"Halflight is a small app for the Mac menu bar and the Windows tray. Drag a bar and that display gets brighter, built in or external. If you like, it follows the sun and the clouds over your city. Free and open source.": "Halflight 是一款小应用，住在 Mac 的菜单栏和 Windows 的托盘里。拖动一根条，对应的显示器就会变亮，内置或外接都可以。如果你愿意，它还能跟随你所在城市的太阳和云。免费且开源。",
+"Halflight is a small app for the Mac menu bar and the Windows tray. Drag a bar and that display gets brighter, built in or external. If you like, it follows the sun and the clouds over your city. Open source.": "Halflight 是一款小应用，住在 Mac 的菜单栏和 Windows 的托盘里。拖动一根条，对应的显示器就会变亮，内置或外接都可以。如果你愿意，它还能跟随你所在城市的太阳和云。开源。",
 "Longhand": "Longhand",
 "Fifteen minutes of maths a day, for everyone who let the calculator win": "每天十五分钟数学，献给所有输给计算器的人",
 "Mathematics by hand, every day": "每天动手做数学",

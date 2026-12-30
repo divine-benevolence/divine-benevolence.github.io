@@ -589,7 +589,7 @@ I18N.add('pa', {
 "Halflight": "Halflight",
 "The brightness of every display you own, in one small panel, on Mac and Windows": "ਤੁਹਾਡੀਆਂ ਸਾਰੀਆਂ ਸਕ੍ਰੀਨਾਂ ਦੀ ਚਮਕ ਇੱਕ ਛੋਟੇ ਪੈਨਲ ਵਿੱਚ, Mac ਅਤੇ Windows ਉੱਤੇ",
 "Brightness for every display, in one place": "ਹਰ ਸਕ੍ਰੀਨ ਦੀ ਚਮਕ, ਇੱਕੋ ਥਾਂ",
-"Halflight is a small app for the Mac menu bar and the Windows tray. Drag a bar and that display gets brighter, built in or external. If you like, it follows the sun and the clouds over your city. Free and open source.": "Halflight ਇੱਕ ਛੋਟੀ ਐਪ ਹੈ ਜੋ Mac ਦੀ ਮੀਨੂ ਬਾਰ ਅਤੇ Windows ਦੀ ਟ੍ਰੇ ਵਿੱਚ ਰਹਿੰਦੀ ਹੈ। ਇੱਕ ਪੱਟੀ ਖਿੱਚੋ ਤਾਂ ਉਹ ਸਕ੍ਰੀਨ ਵੱਧ ਚਮਕਦੀ ਹੈ, ਭਾਵੇਂ ਅੰਦਰਲੀ ਹੋਵੇ ਜਾਂ ਬਾਹਰੀ। ਜੇ ਤੁਸੀਂ ਚਾਹੋ ਤਾਂ ਇਹ ਤੁਹਾਡੇ ਸ਼ਹਿਰ ਦੇ ਸੂਰਜ ਅਤੇ ਬੱਦਲਾਂ ਦੇ ਨਾਲ ਚੱਲਦੀ ਹੈ। ਮੁਫ਼ਤ ਅਤੇ ਓਪਨ ਸੋਰਸ।",
+"Halflight is a small app for the Mac menu bar and the Windows tray. Drag a bar and that display gets brighter, built in or external. If you like, it follows the sun and the clouds over your city. Open source.": "Halflight ਇੱਕ ਛੋਟੀ ਐਪ ਹੈ ਜੋ Mac ਦੀ ਮੀਨੂ ਬਾਰ ਅਤੇ Windows ਦੀ ਟ੍ਰੇ ਵਿੱਚ ਰਹਿੰਦੀ ਹੈ। ਇੱਕ ਪੱਟੀ ਖਿੱਚੋ ਤਾਂ ਉਹ ਸਕ੍ਰੀਨ ਵੱਧ ਚਮਕਦੀ ਹੈ, ਭਾਵੇਂ ਅੰਦਰਲੀ ਹੋਵੇ ਜਾਂ ਬਾਹਰੀ। ਜੇ ਤੁਸੀਂ ਚਾਹੋ ਤਾਂ ਇਹ ਤੁਹਾਡੇ ਸ਼ਹਿਰ ਦੇ ਸੂਰਜ ਅਤੇ ਬੱਦਲਾਂ ਦੇ ਨਾਲ ਚੱਲਦੀ ਹੈ। ਓਪਨ ਸੋਰਸ।",
 "Longhand": "Longhand",
 "Fifteen minutes of maths a day, for everyone who let the calculator win": "ਰੋਜ਼ ਪੰਦਰਾਂ ਮਿੰਟ ਗਣਿਤ, ਉਨ੍ਹਾਂ ਸਭ ਲਈ ਜਿਨ੍ਹਾਂ ਨੇ ਕੈਲਕੁਲੇਟਰ ਨੂੰ ਜਿੱਤਣ ਦਿੱਤਾ",
 "Mathematics by hand, every day": "ਹੱਥ ਨਾਲ ਗਣਿਤ, ਹਰ ਰੋਜ਼",
