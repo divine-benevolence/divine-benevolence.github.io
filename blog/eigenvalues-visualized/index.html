@@ -1,0 +1,2068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eigenvalues, Visualized — Karamjot Singh</title>
+<meta name="description" content="What eigenvalues, eigenvectors, the trace and the determinant of a matrix mean, in eight interactive figures and twelve small matrices, then rank, null space, norms, the SVD and other common words, with every derivation worked out by hand on real numbers and folded away until you want it.">
+<meta name="author" content="Karamjot Singh">
+<link rel="canonical" href="https://divine-benevolence.github.io/blog/eigenvalues-visualized/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Karamjot Singh">
+<meta property="og:url" content="https://divine-benevolence.github.io/blog/eigenvalues-visualized/">
+<meta property="og:image" content="https://divine-benevolence.github.io/blog/eigenvalues-visualized/cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Eigenvalues, visualized: a ring of arrows pushed out into an ellipse by a matrix. Most are turned; the green ones stay on their lines.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Eigenvalues, Visualized">
+<meta property="og:description" content="Eigenvectors, eigenvalues, trace and determinant: eight figures to play with, twelve small matrices, and every derivation by hand.">
+<meta property="article:published_time" content="2026-12-31">
+<script>
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'dark' || t === 'sepia') document.documentElement.dataset.theme = t;
+    /* Sepia warmth (Night Shift-style slider, assets/warmth.js): cached colours, applied before paint */
+    (function () { var w = JSON.parse(localStorage.getItem('warmth') || 'null'), D = document.documentElement; if (w && w.v && D.dataset.theme === 'sepia') for (var p in w.v) D.style.setProperty(p, w.v[p]); })();
+    var a = localStorage.getItem('accent');   /* set on the home page */
+    if (/^(terracotta|indigo|teal|moss|plum|ochre|rose)$/.test(a || '')) document.documentElement.dataset.accent = a;
+  } catch (e) { /* localStorage unavailable — default to light */ }
+  /* hide the raw TeX until KaTeX has typeset it (see MATH, below) */
+  document.documentElement.classList.add('math-wait');
+</script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cstyle%3Epath%7Bstroke:%230E0E0E%7D@media(prefers-color-scheme:dark)%7Bpath%7Bstroke:%23F5F5F5%7D%7D%3C/style%3E%3Cpath d='M33 5Q30 31.5 15.7 54Q40.7 43.7 58.2 23Q32 17 6.3 25Q29.7 35.2 45.8 55' fill='none' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap">
+<!-- KaTeX is served from this site (assets/katex), so the maths never waits on a CDN -->
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<script defer src="../../assets/katex/katex.min.js" onload="typeset()" onerror="typeset()"></script>
+<style>
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+/* Tokens: the same palette, themes and accents as index.html. */
+:root {
+  --font-script: 'Dancing Script', cursive;
+  --font-sans:   'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono:   'JetBrains Mono', 'SF Mono', ui-monospace, monospace;
+
+  --bg:     #FAF8F5;
+  --text:   #0E0E0E;
+  --text-2: #5A564F;
+  --text-3: #605C55;
+  --rule:   #DCD6CC;
+  --focus:  #0E0E0E;
+  --bar-bg: rgba(250,248,245,.8);
+  --dot:    #CBC3B4;
+  --sheet-edge: rgba(14,14,14,.07);
+
+  /* card palette: identical in every theme, as on the home page */
+  --c-mint:#C3E8C9;        --t-mint:#0F1A11;
+  --c-teal:#A8DED2;        --t-teal:#06201A;
+  --c-sky:#B8E4F0;         --t-sky:#0C1A1F;
+  --c-periwinkle:#C9C6F9;  --t-periwinkle:#12102A;
+  --c-pink:#F6BFE9;        --t-pink:#20101C;
+  --c-salmon:#F3BCAF;      --t-salmon:#21100C;
+  --c-peach:#F6CFB2;       --t-peach:#20140A;
+  --c-sand:#EDD9AE;        --t-sand:#1E1808;
+  --c-butter:#F0E5A6;      --t-butter:#1E1A04;
+  --c-ink:#0E0E0E;         --t-ink:#F5F5F5;
+  --ink-border: transparent;
+
+  --ease: cubic-bezier(.4,0,.2,1);
+}
+html[data-theme="sepia"] {
+  --bg: #F9EBBE; --text: #33281A; --text-2: #67552F; --text-3: #655336;
+  --rule: #E6D296; --focus: #33281A; --bar-bg: rgba(249,235,190,.8); --dot: #DCC183;
+  --sheet-edge: rgba(51,40,26,.10);
+}
+html[data-theme="dark"] {
+  --bg: #0C0C0E; --text: #EDEDED; --text-2: #A8A29A; --text-3: #A5A098;
+  --rule: #2A2A2E; --focus: #F5F5F5; --bar-bg: rgba(12,12,14,.8); --dot: #2E2E38;
+  --sheet-edge: rgba(255,255,255,.09);
+  --c-ink: #1A1A1E; --ink-border: #333333;
+}
+
+:root { --accent: var(--text); }
+html[data-accent="terracotta"] { --acc-l: #B04A26; --acc-s: #A1401F; --acc-d: #F0895F; }
+html[data-accent="indigo"]     { --acc-l: #4A4CC8; --acc-s: #4240B4; --acc-d: #A3A6FF; }
+html[data-accent="teal"]       { --acc-l: #0B766E; --acc-s: #09675F; --acc-d: #45CFBF; }
+html[data-accent="moss"]       { --acc-l: #4C7522; --acc-s: #43681D; --acc-d: #9AD268; }
+html[data-accent="plum"]       { --acc-l: #8C3584; --acc-s: #7E2F78; --acc-d: #E58ADB; }
+html[data-accent="ochre"]      { --acc-l: #93640A; --acc-s: #7E5508; --acc-d: #F0BE4C; }
+html[data-accent="rose"]       { --acc-l: #B8325A; --acc-s: #A62B50; --acc-d: #FF8FAF; }
+html[data-accent]                     { --accent: var(--acc-l); }
+html[data-theme="sepia"][data-accent] { --accent: var(--acc-s); }
+html[data-theme="dark"][data-accent]  { --accent: var(--acc-d); }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--bg); color: var(--text); font-family: var(--font-sans);
+  font-size: 16px; line-height: 1.5; min-height: 100vh; overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+.dots {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image: radial-gradient(circle at center, var(--dot) 1.9px, transparent 2px);
+  background-size: 26px 26px;
+}
+main, footer.wrap { position: relative; z-index: 1; }
+.wrap { max-width: 1200px; margin: 0 auto; padding-left: max(24px, env(safe-area-inset-left)); padding-right: max(24px, env(safe-area-inset-right)); }
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+
+/* top bar — same structure as the home page */
+.topbar { position: sticky; top: 0; z-index: 50; background: var(--bar-bg); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.topbar-inner { max-width: 1200px; margin: 0 auto; padding: 12px max(24px, env(safe-area-inset-right)) 12px max(24px, env(safe-area-inset-left)); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 16px; }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; text-decoration: none; color: inherit; }
+.brand-mark { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--text); display: grid; place-items: center; }
+.brand-mark svg { width: 19px; height: 19px; display: block; }
+.brand-mark path { stroke: var(--bg); }
+.topbar-name { font-size: 15px; font-weight: 500; color: var(--text); white-space: nowrap; }
+.topbar-right { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+.topbar-links { display: flex; gap: 20px; flex-wrap: wrap; }
+.topbar-links a { font-size: 14px; color: var(--text-2); text-decoration: none; transition: color .18s var(--ease); white-space: nowrap; }
+.topbar-links a:hover { color: var(--text); }
+.prefs-btn { display: grid; place-items: center; width: 36px; height: 36px; flex-shrink: 0; border: 1px solid var(--rule); border-radius: 50%; background: transparent; color: var(--text); cursor: pointer; transition: background .2s var(--ease), border-color .2s var(--ease); }
+.prefs-btn:hover, .prefs-btn[aria-expanded="true"] { background: color-mix(in srgb, var(--text) 7%, transparent); border-color: var(--text-2); }
+.prefs-btn svg { width: 18px; height: 18px; display: block; }
+.prefs { position: fixed; z-index: 60; width: min(340px, calc(100vw - 32px)); padding: 14px 16px 10px; background: var(--bg); border: 1px solid var(--rule); border-radius: 16px; box-shadow: 0 18px 50px -18px rgba(0,0,0,.35), 0 2px 6px rgba(0,0,0,.06); font-size: 13px; color: var(--text-2); }
+.prefs[hidden] { display: none; }
+.pf-row { display: flex; align-items: center; gap: 12px; padding: 10px 0; }
+.pf-k { width: 68px; flex: none; font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-2); }
+.pf-note { margin: 6px 0 2px; font-size: 12px; color: var(--text-2); }
+.seg { display: inline-flex; gap: 2px; padding: 2px; border-radius: 10px; background: color-mix(in srgb, var(--text) 6%, transparent); }
+.seg input { position: absolute; opacity: 0; width: 0; height: 0; }
+.seg label { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 8px; cursor: pointer; font-size: 13px; color: var(--text-2); white-space: nowrap; }
+.seg label:hover { color: var(--text); }
+.seg input:checked + label { background: var(--bg); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.14); }
+.seg input:focus-visible + label { outline: 3px solid var(--focus); outline-offset: 1px; }
+.sw { width: 11px; height: 11px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--text) 30%, transparent); }
+.sw-light { background: #FAF8F5; } .sw-sepia { background: #F2DFA4; } .sw-dark { background: #1A1A1E; }
+/* ══════════════════════════════════════ post header ═════════════════ */
+.post-hero { max-width: 880px; padding-top: clamp(48px, 9vh, 110px); padding-bottom: clamp(28px, 5vh, 52px); }
+.kicker { font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--text-2); }
+.kicker a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--rule); }
+.kicker a:hover { color: var(--text); border-color: currentColor; }
+.post-title { margin-top: 18px; font-size: clamp(38px, 6.4vw, 72px); font-weight: 600; letter-spacing: -.035em; line-height: 1.02; }
+.post-title .script { display: block; font-family: var(--font-script); font-weight: 700; font-size: 1.22em; letter-spacing: 0; line-height: 1.05; color: var(--accent); padding-bottom: .06em; }
+.dek { margin-top: 18px; max-width: 62ch; font-size: 19px; line-height: 1.55; color: var(--text-2); }
+.dek code { font-size: .86em; }
+
+/* ══════════════════════════════════════ the sheet ═══════════════════ */
+.sheet {
+  max-width: 880px; margin: 0 auto 72px;
+  padding: clamp(24px, 5vw, 56px);
+  background: var(--bg); border: 1px solid var(--sheet-edge); border-radius: 24px;
+  box-shadow: 0 30px 80px -50px rgba(0,0,0,.35);
+}
+
+/* ── colours ── the same hues as the einsum and Hutchinson posts. --op*: the bars of the 3D figures. */
+:root {
+  --lk0:#1C66B8; --lk1:#0A766A; --lk2:#6B45C4; --lk3:#3A6B17; --lk4:#A02F78; --lk5:#3A4FAE;
+  --ls0:#C2410C; --ls1:#BE1E52; --ls2:#8A5A00;
+  --op0:#3B8FD9; --op1:#E0567A; --op2:#D9932B; --op3:#8A63E0; --op4:#13A0A0;
+  --opout:#2FA36B; --opprod:#8A63E0;
+}
+html[data-theme="sepia"] {
+  --lk0:#18599F; --lk1:#08665B; --lk2:#5E3AB0; --lk3:#325C12; --lk4:#8C2868; --lk5:#334597;
+  --ls0:#A93708; --ls1:#A51846; --ls2:#764C00;
+}
+html[data-theme="dark"] {
+  --lk0:#7DB5F5; --lk1:#4FD1BE; --lk2:#B79BF5; --lk3:#93CF6A; --lk4:#EE8ACB; --lk5:#9AA9F5;
+  --ls0:#FF9A5C; --ls1:#FF85A8; --ls2:#F2C14E;
+}
+
+/* ── type inside the sheet ── */
+/* only the article's own paragraphs and lists: cards, captions and panels keep their own sizes */
+.prose > p, .prose > ul > li, .prose > ol > li { font-size: 17px; line-height: 1.66; }
+.prose > p { margin: 14px 0; }
+.prose > ul, .prose > ol { margin: 12px 0 14px 22px; }
+.prose > ul > li, .prose > ol > li { margin: 6px 0; }
+.prose li::marker { color: var(--text-2); }
+.prose p { margin-top: 0; margin-bottom: 0; }
+.prose > p { margin: 14px 0; }
+.prose a, .src a { color: inherit; text-decoration-color: color-mix(in srgb, var(--text) 35%, transparent); text-underline-offset: 3px; }
+.prose a:hover, .src a:hover { text-decoration-color: currentColor; }
+.prose b, .prose strong { font-weight: 600; }
+.prose em { font-style: italic; }
+code, pre, .live, .plot svg, canvas, .mono { font-variant-ligatures: none !important; font-feature-settings: "calt" 0, "liga" 0 !important; }
+code { font-family: var(--font-mono); font-size: .84em; padding: .08em .36em; border-radius: 5px; background: color-mix(in srgb, var(--text) 6.5%, transparent); white-space: nowrap; }
+.muted { color: var(--text-2); }
+
+/* section heads */
+.era {
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px;
+  margin-top: 64px; padding-bottom: 12px; border-bottom: 1.5px solid var(--text);
+  font-size: clamp(22px, 2.6vw, 28px); font-weight: 600; letter-spacing: -.02em; line-height: 1.15; color: var(--accent);
+  scroll-margin-top: 80px;
+}
+.era:first-of-type { margin-top: 36px; }
+.era-n { font-family: var(--font-mono); font-size: 13px; font-weight: 500; letter-spacing: .1em; color: var(--text-2); }
+.sub { margin-top: 40px; font-size: 20px; font-weight: 600; letter-spacing: -.015em; line-height: 1.25; scroll-margin-top: 80px; }
+.sub-n { font-family: var(--font-mono); font-size: 12px; font-weight: 500; color: var(--accent); margin-right: 10px; letter-spacing: .08em; }
+
+/* contents */
+.toc { margin: 4px 0 8px; padding: 18px 20px; border: 1px solid var(--rule); border-radius: 16px; }
+.toc-k { font-family: var(--font-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--text-2); }
+.toc ol { list-style: none; margin-top: 10px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 24px; counter-reset: toc; }
+.toc li { counter-increment: toc; font-size: 15px; line-height: 1.4; display: flex; gap: 10px; }
+.toc li::before { content: counter(toc, upper-roman); font-family: var(--font-mono); font-size: 11px; color: var(--accent); min-width: 2.2em; padding-top: 3px; }
+.toc a { color: var(--text); text-decoration: none; border-bottom: 1px solid transparent; }
+.toc a:hover { border-color: currentColor; }
+
+.rules { list-style: none; margin: 22px 0 0; counter-reset: r; display: grid; gap: 0; }
+.rules li { counter-increment: r; position: relative; padding: 14px 0 14px 46px; border-bottom: 1px solid var(--rule); font-size: 17px; line-height: 1.6; }
+.rules li:last-child { border-bottom: 0; }
+.rules li::before { content: counter(r, decimal-leading-zero); position: absolute; left: 0; top: 17px; font-family: var(--font-mono); font-size: 12px; color: var(--accent); letter-spacing: .1em; }
+.rules b { font-weight: 600; }
+
+/* Body text is justified, with hyphenation so the spacing stays even. Code,
+   headings, captions and the small gallery cards stay ragged-right. */
+.dek, .prose > p, .prose > ul > li, .prose > ol > li, .rules li, .note p, .threads li {
+  text-align: justify; -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 6 3 2; text-wrap: pretty;
+}
+@media (max-width: 480px) {   /* a phone column is too narrow to justify without gaps */
+  .dek, .prose > p, .prose > ul > li, .prose > ol > li, .rules li, .note p, .threads li { text-align: left; }
+}
+
+/* maths */
+.tex { margin: 18px 0; font-size: 1.22em; overflow-x: auto; overflow-y: hidden; padding: 4px 2px 6px; scrollbar-width: thin; text-align: center; }
+.tex .katex { font-size: 1em; }
+.math-wait .tex { visibility: hidden; }
+.tex.raw { font-family: var(--font-mono); font-size: 14px; color: var(--text-2); white-space: pre-wrap; text-align: left; }
+
+/* code */
+pre.code {
+  margin: 18px 0; padding: 14px 16px; border-radius: 14px; overflow-x: auto;
+  background: color-mix(in srgb, var(--text) 4%, var(--bg)); border: 1px solid var(--rule);
+  font-family: var(--font-mono); font-size: 13px; line-height: 1.65; color: var(--text); tab-size: 4;
+}
+pre.code .c { color: var(--text-2); }
+pre.code .s { color: var(--lk2); }
+pre.code .kw { color: var(--text-2); }
+pre.code .bad { color: var(--ls1); font-weight: 600; }
+pre.code .good { color: var(--lk1); font-weight: 600; }
+
+/* callouts */
+.note { margin: 22px 0; padding: 16px 18px 16px 20px; border-radius: 14px; border: 1px solid var(--rule); border-left: 3px solid var(--accent); background: color-mix(in srgb, var(--text) 2.5%, var(--bg)); }
+.note p { margin: 0; font-size: 16px; line-height: 1.6; }
+.note p + p { margin-top: 10px; }
+.note .k { display: block; font-family: var(--font-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+.quote { margin: 24px 0; padding: 4px 0 4px 22px; border-left: 2px solid var(--text); }
+.quote p { font-size: 19px; line-height: 1.55; font-style: italic; }
+.quote cite { display: block; margin-top: 8px; font-style: normal; font-size: 13.5px; color: var(--text-2); }
+
+/* tables */
+.tbl-wrap { overflow-x: auto; margin: 18px 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 1.45; }
+table.t th { text-align: left; font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--text-2); padding: 8px 10px; border-bottom: 1.5px solid var(--text); white-space: nowrap; }
+table.t td { padding: 9px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+table.t td.num { font-family: var(--font-mono); text-align: right; white-space: nowrap; }
+table.t td .sp, table.t td code { font-size: 13px; }
+table.t tr.hl td { background: color-mix(in srgb, var(--text) 4%, transparent); }
+.role { display: inline-block; font-family: var(--font-mono); font-size: 11.5px; padding: 2px 8px; border-radius: 99px; border: 1px solid currentColor; white-space: nowrap; }
+
+/* history */
+.hist { list-style: none; margin: 22px 0 6px; }
+.hist li { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+.hist li:last-child { border-bottom: 0; }
+.hist .yr { font-family: var(--font-mono); font-size: 14px; font-weight: 500; color: var(--accent); padding-top: 2px; }
+.hist .who { font-weight: 600; }
+.hist p { margin: 0; font-size: 16px; line-height: 1.6; }
+
+/* ══════════════════════════════════════ 3D stages ═══════════════════ */
+.stage { margin: 26px 0 30px; border: 1px solid var(--rule); border-radius: 20px; overflow: hidden; background: color-mix(in srgb, var(--text) 2.2%, var(--bg)); }
+.stage-head { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; padding: 12px 14px 0; }
+.stage-title { font-family: var(--font-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--text-2); }
+.stage canvas { display: block; width: 100%; height: 440px; touch-action: pan-y; cursor: grab; outline: none; }
+.stage canvas.grabbing { cursor: grabbing; }
+.stage canvas:focus-visible { box-shadow: inset 0 0 0 3px var(--focus); }
+.stage-bar { display: flex; align-items: center; gap: 8px 10px; flex-wrap: wrap; padding: 10px 12px 12px; border-top: 1px solid var(--rule); }
+.stage-cap { padding: 0 14px 14px; font-size: 14.5px; line-height: 1.55; color: var(--text-2); }
+.stage-cap b { color: var(--text); font-weight: 600; }
+.live { min-height: 1.6em; padding: 10px 14px 0; font-family: var(--font-mono); font-size: 13px; line-height: 1.55; color: var(--text); overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+.live b { font-weight: 600; }
+.live .dim { color: var(--text-2); }
+
+.btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 99px; border: 1px solid var(--rule); background: var(--bg); color: var(--text); font: 500 13px var(--font-sans); cursor: pointer; transition: border-color .15s var(--ease), background .15s var(--ease); white-space: nowrap; }
+.btn:hover { border-color: var(--text-2); }
+.btn[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+.btn svg { width: 13px; height: 13px; display: block; }
+.seg2 { display: inline-flex; gap: 2px; padding: 2px; border-radius: 99px; background: color-mix(in srgb, var(--text) 7%, transparent); }
+.seg2 .btn { border-color: transparent; background: transparent; padding: 5px 12px; }
+.seg2 .btn[aria-pressed="true"] { background: var(--bg); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.16); border-color: transparent; }
+.hint { font-size: 12px; color: var(--text-2); }
+
+/* ── coda ── */
+.coda { margin-top: 56px; }
+.coda h2 { font-size: clamp(22px, 2.6vw, 28px); font-weight: 600; letter-spacing: -.02em; color: var(--accent); padding-bottom: 12px; border-bottom: 1.5px solid var(--text); }
+.threads { list-style: none; counter-reset: t; }
+.threads li { counter-increment: t; position: relative; padding: 16px 0 16px 44px; border-bottom: 1px solid var(--rule); font-size: 17px; line-height: 1.6; color: var(--text-2); }
+.threads li::before { content: counter(t, decimal-leading-zero); position: absolute; left: 0; top: 19px; font-family: var(--font-mono); font-size: 12px; color: var(--accent); letter-spacing: .1em; }
+.threads b { color: var(--text); font-weight: 600; }
+.src p { font-size: 13.5px; }
+.src { margin-top: 40px; font-size: 13.5px; line-height: 1.65; color: var(--text-2); }
+.src h3 { font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--text-2); margin-bottom: 8px; }
+.src ol { margin-left: 20px; }
+.src li { margin: 4px 0; }
+.src i { font-style: italic; }
+
+.footer { border-top: 1px solid var(--rule); padding: 22px 0 40px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.footer-note { font-size: 14px; color: var(--text-2); }
+.footer-note a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--rule); transition: color .18s var(--ease), border-color .18s var(--ease); }
+.footer-note a:hover { color: var(--text); border-color: currentColor; }
+.footer-links { display: inline-flex; gap: 20px; }
+
+/* maths inside a sentence, and in the cards */
+.tx { white-space: nowrap; }
+.tx .katex { font-size: 1.06em; }
+.math-wait .tx { visibility: hidden; }
+.tx.raw { font-family: var(--font-mono); font-size: .84em; white-space: normal; }
+
+/* ── charts: drawn as SVG at the width they are shown, so text never shrinks ── */
+.plot { position: relative; padding: 8px 12px 10px; }
+.plot svg { display: block; width: 100%; overflow: visible; font-family: var(--font-mono); touch-action: pan-y; }
+.plot text { fill: var(--text-2); font-size: 11px; }
+.plot text.k { fill: var(--text); font-weight: 500; paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
+.plot .gl { stroke: var(--rule); stroke-width: 1; }
+.plot .ax { stroke: var(--text-2); stroke-width: 1; }
+.plot .ref { stroke: var(--text-2); stroke-width: 1.5; stroke-dasharray: 6 4; fill: none; }
+.plot .s1 { stroke: var(--lk0); } .plot .s2 { stroke: var(--ls0); }
+.plot .ln { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.plot .f1 { fill: var(--lk0); } .plot .f2 { fill: var(--ls0); }
+.plot .ring { stroke: var(--bg); stroke-width: 2; }
+.plot .hair { stroke: var(--text-2); stroke-width: 1; }
+.tip { position: absolute; z-index: 5; pointer-events: none; padding: 7px 10px; border-radius: 9px; background: var(--bg); border: 1px solid var(--rule); box-shadow: 0 8px 24px -12px rgba(0,0,0,.4); font: 12px/1.5 var(--font-mono); color: var(--text); white-space: nowrap; }
+.tip[hidden] { display: none; }
+.keys { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 10px 14px 0; font-size: 12.5px; color: var(--text-2); }
+.keys span { display: inline-flex; align-items: center; gap: 7px; }
+.keys i { width: 16px; height: 3px; border-radius: 2px; background: var(--kc); }
+.keys i.dot { width: 9px; height: 9px; border-radius: 50%; }
+.keys i.wash { height: 11px; opacity: .22; }
+.keys i.faint { opacity: .4; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); gap: 8px; padding: 10px 12px 12px; }
+.tile { padding: 10px 12px; border-radius: 12px; border: 1px solid var(--rule); background: var(--bg); min-width: 0; }
+.tile span { display: block; font-size: 12px; line-height: 1.35; color: var(--text-2); }
+.tile b { display: block; margin-top: 3px; font-size: 20px; font-weight: 600; letter-spacing: -.01em; }
+.tile small { display: block; font-size: 11.5px; color: var(--text-2); }
+.ctl { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-2); flex: 1 1 200px; }
+.ctl input { flex: 1; min-width: 80px; accent-color: var(--accent, var(--text)); }
+.ctl output { font-family: var(--font-mono); color: var(--text); min-width: 4.4em; }
+.ctl.fix { flex: 0 0 auto; }
+.seg2 { flex-wrap: wrap; border-radius: 18px; }
+.duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.duo h4, .plot-h { padding: 12px 14px 0; font-size: 13.5px; font-weight: 600; }
+.tview { padding: 0 14px 12px; font-size: 13.5px; color: var(--text-2); }
+.tview summary { cursor: pointer; }
+.stage .stage-cap { padding-top: 12px; border-top: 1px solid var(--rule); }
+
+/* ── the cards of Part X ── */
+.uses { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 18px 0 8px; }
+.use { display: flex; flex-direction: column; gap: 7px; padding: 15px 16px 14px; border: 1px solid var(--rule); border-radius: 18px; min-width: 0; }
+.use:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.use.star { border-color: color-mix(in srgb, var(--accent) 55%, var(--rule)); }
+.use h4 { font-size: 16.5px; font-weight: 600; letter-spacing: -.01em; line-height: 1.3; }
+.use .eqn { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; padding: 5px 0; font-size: 15.5px; }
+.use p { font-size: 14.5px; line-height: 1.55; color: var(--text-2); }
+.use .mv { margin-top: auto; padding-top: 9px; border-top: 1px solid var(--rule); font-size: 13px; line-height: 1.5; }
+.use .mv b { font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--accent); margin-right: 8px; }
+
+/* the footer's links wrap on a phone */
+.footer-links { flex-wrap: wrap; gap: 10px 20px; }
+
+@media (max-width: 640px) {
+  .uses, .duo { grid-template-columns: minmax(0, 1fr); }
+  .tx { white-space: normal; }
+}
+
+@media (max-width: 640px) {
+  .sheet { border-radius: 0; border-left: 0; border-right: 0; margin-left: 0; margin-right: 0; padding: 24px max(18px, env(safe-area-inset-left)) 32px; box-shadow: none; }
+  .post-hero { padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right)); }
+  .dek { font-size: 17px; }
+  .toc ol { grid-template-columns: minmax(0, 1fr); }
+  .prose > p, .prose > ul > li, .prose > ol > li, .rules li { font-size: 16px; }
+  .stage canvas { height: 340px; }
+  .hist li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .topbar-links { gap: 14px; }
+  .stage { margin-left: -6px; margin-right: -6px; }
+  .prose code { white-space: normal; overflow-wrap: anywhere; }
+  .stage .live { min-height: 7em; }
+}
+/* ── this post's own colours: what goes in, what comes out, and what keeps its line ── */
+:root { --in: var(--lk0); --go: var(--ls0); --eg: #1F7A4D; --c2: var(--lk2); }
+html[data-theme="sepia"] { --eg: #17663F; }
+html[data-theme="dark"] { --eg: #6FD6A0; }
+.k-in { color: var(--in); font-weight: 600; } .k-go { color: var(--go); font-weight: 600; } .k-eg { color: var(--eg); font-weight: 600; }
+
+/* ── derivations: folded away until asked for ── */
+.derive { margin: 18px 0 22px; border: 1px solid var(--rule); border-radius: 14px; background: color-mix(in srgb, var(--text) 2.2%, var(--bg)); }
+.derive > summary { display: flex; align-items: baseline; gap: 6px 12px; padding: 12px 16px; cursor: pointer; list-style: none; font-size: 15.5px; font-weight: 500; line-height: 1.4; border-radius: 14px; }
+.derive > summary::-webkit-details-marker { display: none; }
+.derive > summary::before { content: ''; flex: none; align-self: center; width: 7px; height: 7px; margin: 0 3px 0 1px; border-right: 1.7px solid var(--text-2); border-bottom: 1.7px solid var(--text-2); transform: rotate(-45deg); transition: transform .2s var(--ease); }
+.derive[open] > summary::before { transform: translateY(-2px) rotate(45deg); }
+.derive > summary:hover { background: color-mix(in srgb, var(--text) 4%, transparent); }
+.derive > summary .dk { flex: none; font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+.derive .in { padding: 4px 18px 16px; border-top: 1px solid var(--rule); }
+.derive .in p { margin: 12px 0 0; font-size: 15.5px; line-height: 1.6; }
+.derive .in .tex { margin: 8px 0; font-size: 1.08em; }
+.steps { list-style: none; counter-reset: s; }
+.steps > li { counter-increment: s; position: relative; padding: 12px 0 2px 30px; font-size: 15.5px; line-height: 1.6; }
+.steps > li::before { content: counter(s); position: absolute; left: 0; top: 14px; font: 500 12px/1.6 var(--font-mono); color: var(--accent); }
+.fold-all { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 16px; }
+
+/* ── a matrix inside a line of text ── */
+.mx { display: inline-grid; grid-template-columns: repeat(2, auto); gap: 0 10px; padding: 1px 7px; vertical-align: middle; line-height: 1.35; border: solid var(--text); border-width: 0 1.4px; border-radius: 5px; text-align: right; }
+.live { min-height: 3.5em; display: flex; align-items: center; flex-wrap: wrap; gap: 2px 10px; white-space: normal; }
+
+/* ── the plane ── */
+.board { padding: 10px 12px; }
+.board svg { overflow: hidden; border-radius: 12px; touch-action: pan-y; }
+.board .hd { cursor: grab; touch-action: none; fill: transparent; }
+.board .hd:focus { outline: none; }
+.board .hd:focus-visible { stroke: var(--focus); stroke-width: 3; }
+.plot .g0 { stroke: var(--rule); stroke-width: 1; fill: none; }
+.plot .g1 { stroke: var(--in); stroke-opacity: .34; stroke-width: 1; fill: none; }
+.plot .axis { stroke: var(--text-2); stroke-opacity: .6; stroke-width: 1; }
+.plot .sq { fill: var(--in); fill-opacity: .15; stroke: var(--in); stroke-opacity: .6; }
+.plot .sq.neg { fill: var(--ls1); stroke: var(--ls1); }
+.plot .ef { fill: var(--in); fill-opacity: .55; } .plot .neg + .ef { fill: var(--ls1); }
+.ar { fill: currentColor; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.ar.thin { stroke-width: 1.4; }
+.c-in { color: var(--in); } .c-go { color: var(--go); } .c-eg { color: var(--eg); } .c-c2 { color: var(--c2); } .c-no { color: var(--text-2); }
+.eline { stroke: var(--eg); stroke-width: 1.6; stroke-dasharray: 6 5; fill: none; }
+.path { fill: none; stroke: currentColor; stroke-width: 1.5; }
+.plot text.tc { fill: currentColor; font-weight: 600; font-size: 12.5px; paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
+.plot .fe { fill: var(--eg); } .plot .fg { fill: var(--go); } .plot .fi { fill: var(--in); }
+.plot .le { stroke: var(--eg); } .plot .lg { stroke: var(--go); } .plot .li { stroke: var(--in); }
+.plot .pt { fill: var(--in); fill-opacity: .5; }
+.run { fill: none; stroke: var(--in); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 5 21; animation: run 1.1s linear infinite; }
+@keyframes run { to { stroke-dashoffset: -26; } }
+.duo > div { min-width: 0; }
+
+/* ── twelve matrices ── */
+.dozen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 20px 0 8px; align-items: start; }
+.m12 { border: 1px solid var(--rule); border-radius: 18px; overflow: hidden; min-width: 0; }
+.m12 .plot { padding: 0; background: color-mix(in srgb, var(--text) 2.2%, var(--bg)); border-bottom: 1px solid var(--rule); }
+.m12 .plot svg { overflow: hidden; }
+.m12 .tx-in { padding: 13px 16px 15px; }
+.m12 h4 { font-size: 16.5px; font-weight: 600; letter-spacing: -.01em; }
+.m12 .vals { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 14px; margin: 8px 0; font-family: var(--font-mono); font-size: 12.5px; color: var(--text-2); }
+.m12 .vals b { color: var(--text); font-weight: 600; }
+.m12 .vals .mx { color: var(--text); font-size: 13.5px; }
+.m12 p { font-size: 14.5px; line-height: 1.55; color: var(--text-2); }
+.m12 p b { color: var(--text); font-weight: 600; }
+.m12 .aka { margin: 1px 0 7px; font-family: var(--font-mono); font-size: 12px; }
+.m12 .derive .in p:empty { display: none; }
+.m12 .derive { margin: 12px 0 0; }
+.m12 .derive > summary { padding: 9px 12px; font-size: 14px; }
+.m12 .derive .in { padding: 0 13px 12px; }
+.m12 .derive .in p { font-size: 14px; color: var(--text); }
+.m12 .derive .in .tex { font-size: .98em; text-align: left; }
+
+@media (max-width: 640px) {
+  .dozen { grid-template-columns: minmax(0, 1fr); }
+  .derive .in { padding: 2px 14px 14px; }
+  .derive .in .tex { font-size: 1em; text-align: left; }
+  .derive > summary { flex-wrap: wrap; }
+  .derive > summary .dk { font-size: 10.5px; }
+  .steps > li { padding-left: 24px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+
+<div class="dots" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../" aria-label="Back to the home page">
+      <span class="brand-mark">
+        <svg viewBox="0 0 64 64" fill="none" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M33 5Q30 31.5 15.7 54Q40.7 43.7 58.2 23Q32 17 6.3 25Q29.7 35.2 45.8 55"/>
+        </svg>
+      </span>
+      <span class="topbar-name">Karamjot Singh</span>
+    </a>
+    <div class="topbar-right">
+      <nav class="topbar-links" aria-label="Site">
+        <a href="../../#blogs">Blogs</a>
+        <a href="../../">All guides</a>
+      </nav>
+      <button class="prefs-btn" id="prefs-open" type="button" title="Appearance" aria-haspopup="dialog" aria-expanded="false" aria-controls="prefs">
+        <span class="sr-only">Appearance: theme</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".6"/><circle cx="17.5" cy="10.5" r=".6"/><circle cx="8.5" cy="7.5" r=".6"/><circle cx="6.5" cy="12.5" r=".6"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.83-.44-1.12-.29-.29-.44-.65-.44-1.12a1.64 1.64 0 0 1 1.67-1.67h2c3.05 0 5.55-2.5 5.55-5.55C21.97 6.01 17.46 2 12 2z"/></svg>
+      </button>
+      <div class="prefs" id="prefs" role="dialog" aria-label="Appearance" hidden>
+        <div class="pf-row">
+          <span class="pf-k" id="pf-theme">Theme</span>
+          <div class="seg" role="radiogroup" aria-labelledby="pf-theme">
+            <input type="radio" name="theme" id="th-light" value="light"><label for="th-light"><i class="sw sw-light"></i>Light</label>
+            <input type="radio" name="theme" id="th-sepia" value="sepia"><label for="th-sepia"><i class="sw sw-sepia"></i>Sepia</label>
+            <input type="radio" name="theme" id="th-dark" value="dark"><label for="th-dark"><i class="sw sw-dark"></i>Dark</label>
+          </div>
+        </div>
+        <div class="pf-row" data-warmth="warmth" hidden>
+          <span class="pf-k">Warmth</span>
+        </div>
+        <p class="pf-note">The accent colour is set on the home page. Saved in this browser only.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<article>
+
+  <header class="post-hero wrap">
+    <p class="kicker"><a href="../../#blogs">Blogs</a> · <time datetime="2026-12-31">31 Dec 2026</time> · 30 min read</p>
+    <h1 class="post-title">Eigenvalues, <span class="script">visualized</span></h1>
+    <p class="dek">
+      A matrix pushes every arrow in the plane somewhere new, except for a few that stay on their own line. Those few
+      explain almost everything the matrix does. Here are eigenvectors, eigenvalues, the trace and the determinant in
+      pictures you can drag, with the arithmetic done by hand on small matrices.
+    </p>
+  </header>
+
+  <div class="sheet prose">
+
+    <nav class="toc" aria-label="Contents">
+      <span class="toc-k">Contents</span>
+      <ol>
+        <li><a href="#moves">What a matrix does</a></li>
+        <li><a href="#vectors">Eigenvectors: the lines that hold still</a></li>
+        <li><a href="#values">Eigenvalues: finding them</a></li>
+        <li><a href="#trace">Trace: a sum that survives any turn</a></li>
+        <li><a href="#map">Trace and determinant, together</a></li>
+        <li><a href="#twelve">Twelve matrices worth knowing</a></li>
+        <li><a href="#powers">Do it again: powers of a matrix</a></li>
+        <li><a href="#shapes">Symmetric matrices are shapes</a></li>
+        <li><a href="#data">Eigenvectors of data</a></li>
+        <li><a href="#words">Eighteen more words</a></li>
+        <li><a href="#places">Ten places you meet them</a></li>
+        <li><a href="#code">In code, and what goes wrong</a></li>
+      </ol>
+    </nav>
+
+    <noscript><div class="note"><p>The figures on this page are drawn with JavaScript. The text and the derivations read fine without it.</p></div></noscript>
+
+    <div class="note"><div class="fold-all"><p>Every derivation is folded away, so you can read straight through and open only the ones you want.</p><button class="btn" type="button" id="fold-all">Open all</button></div></div>
+
+    <!-- ═══════════════════════════════════════════════════════════ I ═══ -->
+    <h2 class="era" id="moves"><span class="era-n">I</span>What a matrix does</h2>
+
+    <p>
+      Think of a matrix as a move. It takes every point of the plane and puts it somewhere else, all at once, keeping
+      straight lines straight and the origin where it is. To write the move down you only need to say where two arrows
+      go: the one that points one step right and the one that points one step up. <b>Their landing places are the two
+      columns.</b>
+    </p>
+    <div class="tex">A = \begin{bmatrix} 2 &amp; 1 \\ 1 &amp; 2 \end{bmatrix}
+      \qquad \begin{bmatrix}1\\0\end{bmatrix} \to \begin{bmatrix}2\\1\end{bmatrix}
+      \qquad \begin{bmatrix}0\\1\end{bmatrix} \to \begin{bmatrix}1\\2\end{bmatrix}</div>
+    <p>This small matrix will stay with us for most of the page.</p>
+
+    <section class="stage" aria-labelledby="f1-t">
+      <div class="stage-head"><span class="stage-title" id="f1-t">Figure 1 · a matrix moves the whole plane</span></div>
+      <div class="live" id="f1-live"></div>
+      <div class="plot board" id="f1"></div>
+      <div class="tiles" id="f1-tiles"></div>
+      <div class="stage-bar">
+        <button class="btn" type="button" id="f1-play">Play the move</button>
+        <div class="seg2" role="group" aria-label="Which matrix" id="f1-set">
+          <button class="btn" type="button" data-m="2,1,1,2" aria-pressed="true">Our matrix</button>
+          <button class="btn" type="button" data-m="1,1,0,1" aria-pressed="false">Shear</button>
+          <button class="btn" type="button" data-m="0,-1,1,0" aria-pressed="false">Quarter turn</button>
+          <button class="btn" type="button" data-m="-1,0,0,1" aria-pressed="false">Mirror</button>
+          <button class="btn" type="button" data-m="1,1,0.5,0.5" aria-pressed="false">Flatten</button>
+        </div>
+      </div>
+      <p class="stage-cap"><b>Drag the two arrow tips.</b> They are the columns of the matrix, and the grid follows them. The shaded square starts with
+        area 1. The three numbers below the picture are what this post is about: each says something about the move that does not depend on how you wrote it down.</p>
+    </section>
+
+    <details class="derive"><summary><span class="dk">By hand</span><span>Where does the point (3, 1) go?</span></summary><div class="in">
+      <p>Take 3 of the first column and 1 of the second. That is all a matrix–vector product is.</p>
+      <div class="tex">\begin{bmatrix}2&amp;1\\1&amp;2\end{bmatrix}\begin{bmatrix}3\\1\end{bmatrix}
+        = 3\begin{bmatrix}2\\1\end{bmatrix} + 1\begin{bmatrix}1\\2\end{bmatrix}
+        = \begin{bmatrix}7\\5\end{bmatrix}</div>
+      <p>The usual “row times column” recipe gives the same thing: <span class="tx">2\cdot3+1\cdot1=7</span> and <span class="tx">1\cdot3+2\cdot1=5</span>.</p>
+    </div></details>
+
+    <!-- ═══════════════════════════════════════════════════════════ II ══ -->
+    <h2 class="era" id="vectors"><span class="era-n">II</span>Eigenvectors: the lines that hold still</h2>
+
+    <p>
+      Most arrows are knocked off their line by the move. They come out pointing somewhere new. A few come out on the
+      very line they went in on, only longer, shorter or reversed. Those are the <em>eigenvectors</em>, and the factor
+      they are stretched by is the <em>eigenvalue</em>, written <span class="tx">\lambda</span>:
+    </p>
+    <div class="tex">A\,v \;=\; \lambda\, v \qquad\qquad v \neq 0</div>
+    <p>On the left, a whole matrix acts on <span class="tx">v</span>. On the right, a single number does the same job. Along these lines the matrix is as simple as multiplication.</p>
+
+    <section class="stage" aria-labelledby="f2-t">
+      <div class="stage-head"><span class="stage-title" id="f2-t">Figure 2 · find the lines</span></div>
+      <div class="live" id="f2-live"></div>
+      <div class="duo">
+        <div><h4>The arrow, before and after</h4><div class="plot board" id="f2"></div></div>
+        <div><h4>How far its line was turned</h4><div class="plot" id="f2-turn"></div></div>
+      </div>
+      <div class="keys"><span><i style="--kc:var(--in)"></i>v, going in</span><span><i style="--kc:var(--go)"></i>Av, coming out</span><span><i style="--kc:var(--eg)"></i>an eigenvector</span></div>
+      <div class="stage-bar">
+        <button class="btn" type="button" id="f2-play">Pause</button>
+        <label class="ctl">Direction <input type="range" id="f2-a" min="0" max="180" step="0.5" value="10"><output id="f2-ao"></output></label>
+        <div class="seg2" role="group" aria-label="Which matrix" id="f2-set">
+          <button class="btn" type="button" data-m="2,1,1,2" aria-pressed="true">Our matrix</button>
+          <button class="btn" type="button" data-m="4,1,2,3" aria-pressed="false">Lopsided</button>
+          <button class="btn" type="button" data-m="1,1,0,1" aria-pressed="false">Shear</button>
+          <button class="btn" type="button" data-m="0.866,-0.5,0.5,0.866" aria-pressed="false">Turn by 30°</button>
+        </div>
+      </div>
+      <p class="stage-cap"><b>Drag the blue arrow round the circle and watch the orange one.</b> When both lie on one line they turn green: that is an eigenvector.
+        In the chart these are the places where the curve crosses zero. Our matrix has two of them, a shear only touches zero once, and a turn never gets there.</p>
+    </section>
+
+    <p>
+      Two things to notice. Length does not matter: if <span class="tx">v</span> is an eigenvector, so is every multiple of it, so what you really
+      find is a <em>line</em>. And our matrix has its two lines at right angles, while the lopsided one does not. That is no
+      accident: a symmetric matrix, one that equals its own mirror image across the diagonal, always has perpendicular eigenvectors.
+    </p>
+
+    <details class="derive"><summary><span class="dk">By hand</span><span>Test three arrows on our matrix</span></summary><div class="in">
+      <p>You never have to trust that something is an eigenvector. Multiply and look.</p>
+      <div class="tex">\begin{bmatrix}2&amp;1\\1&amp;2\end{bmatrix}\begin{bmatrix}1\\0\end{bmatrix}=\begin{bmatrix}2\\1\end{bmatrix}
+        \qquad\text{not a multiple of }\begin{bmatrix}1\\0\end{bmatrix}\text{: no}</div>
+      <div class="tex">\begin{bmatrix}2&amp;1\\1&amp;2\end{bmatrix}\begin{bmatrix}1\\1\end{bmatrix}=\begin{bmatrix}3\\3\end{bmatrix}
+        = 3\begin{bmatrix}1\\1\end{bmatrix}\text{: yes, with }\lambda=3</div>
+      <div class="tex">\begin{bmatrix}2&amp;1\\1&amp;2\end{bmatrix}\begin{bmatrix}1\\-1\end{bmatrix}=\begin{bmatrix}1\\-1\end{bmatrix}
+        = 1\begin{bmatrix}1\\-1\end{bmatrix}\text{: yes, with }\lambda=1</div>
+    </div></details>
+    <details class="derive"><summary><span class="dk">Derivation</span><span>Why a symmetric matrix has perpendicular eigenvectors</span></summary><div class="in">
+      <p>Take two eigenvectors with different eigenvalues, <span class="tx">Av=\lambda v</span> and <span class="tx">Aw=\mu w</span>, and work out <span class="tx">w^\top A v</span> twice. Because <span class="tx">A^\top=A</span>, the matrix may act to the right or to the left:</p>
+      <div class="tex">w^\top (A v) = \lambda\, w^\top v \qquad\qquad (A w)^\top v = \mu\, w^\top v</div>
+      <p>Both are the same number, so <span class="tx">(\lambda-\mu)\,w^\top v=0</span>. The eigenvalues differ, so <span class="tx">w^\top v=0</span>: a right angle. In our example <span class="tx">(1,1)\cdot(1,-1)=1-1=0</span>.</p>
+    </div></details>
+
+    <!-- ═══════════════════════════════════════════════════════════ III ═ -->
+    <h2 class="era" id="values"><span class="era-n">III</span>Eigenvalues: finding them</h2>
+
+    <p>
+      Hunting with an arrow is fun but slow. Here is the trick that finds them directly. Move everything to one side:
+    </p>
+    <div class="tex">A v = \lambda v \quad\Longleftrightarrow\quad (A-\lambda I)\,v = 0</div>
+    <p>
+      So <span class="tx">\lambda</span> is an eigenvalue exactly when the matrix <span class="tx">A-\lambda I</span> sends some arrow to zero.
+      A matrix that loses an arrow has flattened the plane, and a flattened plane has no area. Area is what the
+      <em>determinant</em> measures, so the test is one equation:
+    </p>
+    <div class="tex">\det(A-\lambda I) = 0</div>
+
+    <section class="stage" aria-labelledby="f3-t">
+      <div class="stage-head"><span class="stage-title" id="f3-t">Figure 3 · until the square goes flat</span></div>
+      <div class="live" id="f3-live"></div>
+      <div class="duo">
+        <div><h4>The unit square after A − λI</h4><div class="plot board" id="f3"></div></div>
+        <div><h4>Its area, det(A − λI)</h4><div class="plot" id="f3-p"></div></div>
+      </div>
+      <div class="stage-bar">
+        <label class="ctl">λ <input type="range" id="f3-l" min="-1" max="5" step="0.05" value="0"><output id="f3-lo"></output></label>
+        <button class="btn" type="button" id="f3-next">Go to a root</button>
+        <div class="seg2" role="group" aria-label="Which matrix" id="f3-set">
+          <button class="btn" type="button" data-m="2,1,1,2" aria-pressed="true">Our matrix</button>
+          <button class="btn" type="button" data-m="4,1,2,3" aria-pressed="false">Lopsided</button>
+          <button class="btn" type="button" data-m="1,-1,1,1" aria-pressed="false">Turn and grow</button>
+        </div>
+      </div>
+      <p class="stage-cap"><b>Slide λ.</b> Subtracting it from the diagonal squeezes the square. At an eigenvalue the square folds into a line and the curve crosses zero. The green arrow
+        is the direction that was crushed: the eigenvector. A negative area means the square has been turned over. For “turn and grow” the curve never reaches zero, so there is no real eigenvalue.</p>
+    </section>
+
+    <p>
+      The curve is called the <em>characteristic polynomial</em>. For an <span class="tx">n\times n</span> matrix it has degree <span class="tx">n</span>, so there are always
+      <span class="tx">n</span> eigenvalues, if you count repeats and allow complex numbers.
+    </p>
+
+    <details class="derive"><summary><span class="dk">Derivation</span><span>Both eigenvalues and eigenvectors of our 2×2</span></summary><div class="in">
+      <ol class="steps">
+        <li>Subtract <span class="tx">\lambda</span> along the diagonal and take the determinant, <span class="tx">ad-bc</span>.
+          <div class="tex">\det\begin{bmatrix}2-\lambda&amp;1\\1&amp;2-\lambda\end{bmatrix} = (2-\lambda)^2-1 = \lambda^2-4\lambda+3</div></li>
+        <li>Factor it. The roots are the eigenvalues.
+          <div class="tex">\lambda^2-4\lambda+3 = (\lambda-3)(\lambda-1) \quad\Rightarrow\quad \lambda_1=3,\;\; \lambda_2=1</div></li>
+        <li>Put <span class="tx">\lambda=3</span> back in. Both rows say <span class="tx">x=y</span>.
+          <div class="tex">\begin{bmatrix}-1&amp;1\\1&amp;-1\end{bmatrix}\begin{bmatrix}x\\y\end{bmatrix}=\begin{bmatrix}0\\0\end{bmatrix} \quad\Rightarrow\quad v_1=\begin{bmatrix}1\\1\end{bmatrix}</div></li>
+        <li>Put <span class="tx">\lambda=1</span> back in. Both rows say <span class="tx">x=-y</span>.
+          <div class="tex">\begin{bmatrix}1&amp;1\\1&amp;1\end{bmatrix}\begin{bmatrix}x\\y\end{bmatrix}=\begin{bmatrix}0\\0\end{bmatrix} \quad\Rightarrow\quad v_2=\begin{bmatrix}1\\-1\end{bmatrix}</div></li>
+      </ol>
+    </div></details>
+    <details class="derive"><summary><span class="dk">Derivation</span><span>The same for a 3×3</span></summary><div class="in">
+      <p>This matrix comes back in the next part.</p>
+      <div class="tex">S=\begin{bmatrix}3&amp;-1&amp;0\\-1&amp;2&amp;-1\\0&amp;-1&amp;3\end{bmatrix}</div>
+      <ol class="steps">
+        <li>Expand the determinant along the first row.
+          <div class="tex">\begin{aligned}\det(S-\lambda I) &amp;= (3-\lambda)\bigl[(2-\lambda)(3-\lambda)-1\bigr] - (3-\lambda)\\ &amp;= (3-\lambda)\bigl[(2-\lambda)(3-\lambda)-2\bigr]\end{aligned}</div></li>
+        <li>Tidy the bracket and factor.
+          <div class="tex">(3-\lambda)(\lambda^2-5\lambda+4) = (3-\lambda)(\lambda-1)(\lambda-4)</div>
+          The eigenvalues are 4, 3 and 1.</li>
+        <li>For <span class="tx">\lambda=4</span> solve <span class="tx">(S-4I)v=0</span>. Row 1 says <span class="tx">-x-y=0</span>, row 3 says <span class="tx">-y-z=0</span>, so <span class="tx">x=z=-y</span>.
+          <div class="tex">v_1=\begin{bmatrix}1\\-1\\1\end{bmatrix}\qquad\text{and the same way}\qquad v_2=\begin{bmatrix}1\\0\\-1\end{bmatrix}\;(\lambda=3)\qquad v_3=\begin{bmatrix}1\\2\\1\end{bmatrix}\;(\lambda=1)</div></li>
+        <li>Check one.
+          <div class="tex">S\begin{bmatrix}1\\2\\1\end{bmatrix}=\begin{bmatrix}3-2\\-1+4-1\\-2+3\end{bmatrix}=\begin{bmatrix}1\\2\\1\end{bmatrix}</div></li>
+      </ol>
+    </div></details>
+
+    <h3 class="sub">What the number tells you</h3>
+    <div class="tbl-wrap"><table class="t">
+      <thead><tr><th>Eigenvalue</th><th>What happens on that line</th></tr></thead>
+      <tbody>
+        <tr><td>λ &gt; 1</td><td>Stretched. Repeat the move and it runs away.</td></tr>
+        <tr><td>λ = 1</td><td>Nothing at all. Every point on the line stays put.</td></tr>
+        <tr><td>0 &lt; λ &lt; 1</td><td>Shrunk. Repeat the move and it fades to zero.</td></tr>
+        <tr><td>λ = 0</td><td>Crushed to the origin. The matrix has no inverse.</td></tr>
+        <tr><td>λ &lt; 0</td><td>Flipped to the other side, and stretched by |λ|.</td></tr>
+        <tr><td>a ± b<i>i</i></td><td>No line holds still: the plane turns. The size √(a² + b²) is the growth per step.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 class="sub">Where the words come from</h3>
+    <ol class="hist">
+      <li><span class="yr">1751</span><p><span class="who">Leonhard Euler</span> shows that every solid body, whatever its shape, has an axis it can spin around freely. Those principal axes are eigenvectors, a century before anyone wrote a matrix.</p></li>
+      <li><span class="yr">1829</span><p><span class="who">Augustin-Louis Cauchy</span> proves that the eigenvalues of a symmetric matrix are real. He later calls them <i>racines caractéristiques</i>, which is where “characteristic polynomial” comes from.</p></li>
+      <li><span class="yr">1904</span><p><span class="who">David Hilbert</span> brings in the German <i>eigen</i>, meaning “own”. An eigenvector is a matrix’s own direction. (German calls the trace <i>Spur</i>, the track something leaves behind.)</p></li>
+      <li><span class="yr">1929</span><p><span class="who">Richard von Mises and Hilda Pollaczek-Geiringer</span> publish power iteration, the method of Part VII.</p></li>
+      <li><span class="yr">1961</span><p><span class="who">John Francis</span> and <span class="who">Vera Kublanovskaya</span>, working apart, publish the QR algorithm. Descendants of it still run when you call <code>eig</code>.</p></li>
+    </ol>
+
+    <!-- ═══════════════════════════════════════════════════════════ IV ══ -->
+    <h2 class="era" id="trace"><span class="era-n">IV</span>Trace: a sum that survives any turn</h2>
+
+    <p>
+      The <em>trace</em> is the easiest thing you can compute from a square matrix. Add up the diagonal and ignore the rest:
+    </p>
+    <div class="tex">\operatorname{tr}(A)=\sum_i A_{ii} \qquad\qquad \operatorname{tr}\begin{bmatrix}2&amp;1\\1&amp;2\end{bmatrix}=2+2=4</div>
+    <p>
+      It looks too crude to mean anything. But the eigenvalues were 3 and 1, and <span class="tx">3+1=4</span>. This always works:
+      <b>the trace is the sum of the eigenvalues</b>, and you get it without finding a single one. Here is why it has to be so. Describe the
+      same move from differently turned axes and every entry of the matrix changes, but the diagonal keeps its sum. Turn the
+      axes until they line up with the eigenvectors, and the diagonal <em>is</em> the eigenvalues.
+    </p>
+
+    <section class="stage" aria-labelledby="f4-t">
+      <div class="stage-head">
+        <span class="stage-title" id="f4-t">Figure 4 · turn the axes, keep the sum</span>
+        <span class="hint" id="f4-h"></span>
+      </div>
+      <div class="live" id="f4-live"></div>
+      <canvas id="f4-cv" tabindex="0" role="img" aria-label="A 3 by 3 matrix as a field of bars. As the axes turn towards the eigenvectors the bars off the diagonal shrink to nothing, the three on the diagonal become 4, 3 and 1, and their sum stays 8."></canvas>
+      <div class="plot" id="f4-sum"></div>
+      <div class="stage-bar">
+        <button class="btn" type="button" id="f4-play">Pause</button>
+        <label class="ctl">Axes <input type="range" id="f4-s" min="0" max="1000" value="0"><output id="f4-so"></output></label>
+        <button class="btn" type="button" id="f4-rand">Start from random axes</button>
+      </div>
+      <p class="stage-cap"><b>One matrix, seen from different axes.</b> The green bars are the diagonal, the blue and pink ones are the positive and negative entries around it. As the axes swing round to the
+        eigenvectors, everything off the diagonal drains away. The green bars trade height with each other, yet the strip below never changes length. Drag to turn it, double-click to reset.</p>
+    </section>
+
+    <details class="derive"><summary><span class="dk">Derivation</span><span>Why the trace is the sum of the eigenvalues</span></summary><div class="in">
+      <ol class="steps">
+        <li>Write the characteristic polynomial of any 2×2.
+          <div class="tex">\det\begin{bmatrix}a-\lambda&amp;b\\c&amp;d-\lambda\end{bmatrix}=\lambda^2-(a+d)\,\lambda+(ad-bc)</div></li>
+        <li>Write it again from its two roots.
+          <div class="tex">(\lambda-\lambda_1)(\lambda-\lambda_2)=\lambda^2-(\lambda_1+\lambda_2)\,\lambda+\lambda_1\lambda_2</div></li>
+        <li>They are the same polynomial, so the coefficients match, one by one.
+          <div class="tex">\lambda_1+\lambda_2=a+d=\operatorname{tr}A \qquad\qquad \lambda_1\lambda_2=ad-bc=\det A</div></li>
+        <li>Check with the 3×3 from above, where the same argument holds.
+          <div class="tex">\operatorname{tr}S=3+2+3=8=4+3+1 \qquad\qquad \det S=12=4\cdot3\cdot1</div></li>
+      </ol>
+    </div></details>
+    <details class="derive"><summary><span class="dk">Derivation</span><span>Why turning the axes keeps the trace: tr(AB) = tr(BA)</span></summary><div class="in">
+      <p>Both traces add the same products, only in a different order: <span class="tx">\sum_i\sum_j A_{ij}B_{ji}</span>. The matrices need not even be square. Take a 2×3 and a 3×2:</p>
+      <div class="tex">A=\begin{bmatrix}1&amp;2&amp;0\\0&amp;1&amp;3\end{bmatrix}\qquad B=\begin{bmatrix}2&amp;1\\0&amp;1\\1&amp;0\end{bmatrix}</div>
+      <div class="tex">AB=\begin{bmatrix}\mathbf 2&amp;3\\3&amp;\mathbf 1\end{bmatrix}\qquad BA=\begin{bmatrix}\mathbf 2&amp;5&amp;3\\0&amp;\mathbf 1&amp;3\\1&amp;2&amp;\mathbf 0\end{bmatrix}\qquad 2+1=3=2+1+0</div>
+      <p>Seen from axes <span class="tx">Q</span>, the matrix <span class="tx">A</span> reads <span class="tx">Q^{-1}AQ</span>. Swap the order once and the axes cancel:</p>
+      <div class="tex">\operatorname{tr}(Q^{-1}A\,Q)=\operatorname{tr}(A\,Q\,Q^{-1})=\operatorname{tr}(A)</div>
+      <p>In einsum this is <code>ij,ji-&gt;</code>: two letters, both summed, and no order between them. (See <a href="../einsum-visualized/">Einsum, Visualized</a>.)</p>
+    </div></details>
+
+    <h3 class="sub">What the trace measures</h3>
+    <p>
+      Nudge the plane by a tiny amount of <span class="tx">A</span>, that is, apply <span class="tx">I+\varepsilon A</span>. Areas grow by a factor of
+      <span class="tx">1+\varepsilon\operatorname{tr}A</span>. So the determinant is how much a move changes area, and the trace is how <em>fast</em> area starts to change
+      when you flow along <span class="tx">A</span>. A fluid whose velocity field has trace zero neither swells nor shrinks.
+    </p>
+    <details class="derive"><summary><span class="dk">By hand</span><span>Nudge our matrix by one percent</span></summary><div class="in">
+      <div class="tex">I+0.01A=\begin{bmatrix}1.02&amp;0.01\\0.01&amp;1.02\end{bmatrix}\qquad \det = 1.02^2-0.01^2 = 1.0403</div>
+      <p>The trace predicts <span class="tx">1+0.01\cdot4=1.04</span>. The leftover 0.0003 is <span class="tx">\varepsilon^2\det A</span>, and it vanishes faster than the rest as the nudge gets smaller.</p>
+    </div></details>
+    <div class="note"><span class="k">When you cannot read the diagonal</span><p>Some matrices are too big to write down, such as the Hessian of a neural network. You can still estimate their trace with a few random vectors: that is <a href="../hutchinson-visualized/">Hutchinson’s method</a>, which has a post of its own.</p></div>
+
+    <!-- ═══════════════════════════════════════════════════════════ V ═══ -->
+    <h2 class="era" id="map"><span class="era-n">V</span>Trace and determinant, together</h2>
+
+    <p>
+      The trace is the sum of the eigenvalues and the determinant is their product. For a 2×2, a sum and a product are enough to get both
+      numbers back:
+    </p>
+    <div class="tex">\lambda=\frac{\operatorname{tr}A}{2}\pm\sqrt{\Bigl(\frac{\operatorname{tr}A}{2}\Bigr)^{2}-\det A}</div>
+    <p>
+      So every 2×2 matrix is a point on a map, trace across and determinant up, and its place on the map tells you how it behaves. To see the
+      behaviour, let points flow: at every spot, <span class="tx">A</span> times the position is the velocity, <span class="tx">\dot x=Ax</span>.
+    </p>
+
+    <section class="stage" aria-labelledby="f5-t">
+      <div class="stage-head"><span class="stage-title" id="f5-t">Figure 5 · a map of every 2×2 matrix</span></div>
+      <div class="live" id="f5-live"></div>
+      <div class="duo">
+        <div><h4>The map: drag the dot</h4><div class="plot board" id="f5"></div></div>
+        <div><h4>The flow it makes</h4><div class="plot board" id="f5-flow"></div></div>
+      </div>
+      <div class="stage-bar">
+        <div class="seg2" role="group" aria-label="Go to" id="f5-set">
+          <button class="btn" type="button" data-p="0.6,-1.6">Saddle</button>
+          <button class="btn" type="button" data-p="-2.8,1.3">Sink</button>
+          <button class="btn" type="button" data-p="2.8,1.3">Source</button>
+          <button class="btn" type="button" data-p="-0.9,2.6">Spiral</button>
+          <button class="btn" type="button" data-p="0,2">Orbit</button>
+        </div>
+      </div>
+      <p class="stage-cap"><b>The curve is det = tr² / 4.</b> Above it the square root is of a negative number, the eigenvalues are complex and everything turns. Below it they are real, and the green lines
+        are the eigenvectors. Left of the middle, area shrinks; right of it, area grows. In a flow it is the sign of λ that decides: negative comes home, positive leaves.</p>
+    </section>
+
+    <details class="derive"><summary><span class="dk">By hand</span><span>Eigenvalues of the lopsided matrix in one line</span></summary><div class="in">
+      <div class="tex">\begin{bmatrix}4&amp;1\\2&amp;3\end{bmatrix}\qquad \operatorname{tr}=7\qquad \det=12-2=10</div>
+      <div class="tex">\lambda=\tfrac72\pm\sqrt{\tfrac{49}{4}-10}=\tfrac72\pm\tfrac32 \quad\Rightarrow\quad 5\text{ and }2</div>
+      <p>Or without the formula: which two numbers add to 7 and multiply to 10?</p>
+    </div></details>
+
+    <!-- ═══════════════════════════════════════════════════════════ VI ══ -->
+    <h2 class="era" id="twelve"><span class="era-n">VI</span>Twelve matrices worth knowing</h2>
+
+    <p>
+      Each picture plays the move over and over. The green lines are the real eigenvectors; watch how nothing ever leaves them. The arithmetic
+      is folded under each card.
+    </p>
+    <div class="dozen" id="dozen"></div>
+
+    <!-- ═══════════════════════════════════════════════════════════ VII ═ -->
+    <h2 class="era" id="powers"><span class="era-n">VII</span>Do it again: powers of a matrix</h2>
+
+    <p>
+      Eigenvectors pay off when you apply a matrix many times. On an eigenvector, a hundred multiplications by <span class="tx">A</span> are one
+      multiplication by <span class="tx">\lambda^{100}</span>. And any other vector is a mix of eigenvectors, so you can follow each part on its own.
+      Put the eigenvectors in the columns of <span class="tx">Q</span> and the eigenvalues on the diagonal of <span class="tx">\Lambda</span>:
+    </p>
+    <div class="tex">A = Q\,\Lambda\,Q^{-1} \qquad\qquad A^k = Q\,\Lambda^k\,Q^{-1}</div>
+    <p>Read it from the right: change to the eigenvector axes, stretch each axis, change back. This is called <em>diagonalizing</em> the matrix.</p>
+
+    <details class="derive"><summary><span class="dk">Derivation</span><span>Take our matrix apart, then raise it to the 10th power</span></summary><div class="in">
+      <ol class="steps">
+        <li>Scale the eigenvectors to length 1 and stand them side by side. For a symmetric matrix <span class="tx">Q^{-1}</span> is just <span class="tx">Q^\top</span>.
+          <div class="tex">Q=\tfrac{1}{\sqrt2}\begin{bmatrix}1&amp;1\\1&amp;-1\end{bmatrix}\qquad \Lambda=\begin{bmatrix}3&amp;0\\0&amp;1\end{bmatrix}</div></li>
+        <li>Multiply back, to be sure.
+          <div class="tex">Q\Lambda Q^\top=\tfrac12\begin{bmatrix}3&amp;1\\3&amp;-1\end{bmatrix}\begin{bmatrix}1&amp;1\\1&amp;-1\end{bmatrix}=\tfrac12\begin{bmatrix}4&amp;2\\2&amp;4\end{bmatrix}=\begin{bmatrix}2&amp;1\\1&amp;2\end{bmatrix}</div></li>
+        <li>In a product of ten copies every <span class="tx">Q^\top Q</span> in the middle is the identity. Only <span class="tx">\Lambda</span> is raised to a power, with <span class="tx">3^{10}=59049</span>.
+          <div class="tex">A^{10}=\tfrac12\begin{bmatrix}3^{10}+1&amp;3^{10}-1\\3^{10}-1&amp;3^{10}+1\end{bmatrix}=\begin{bmatrix}29525&amp;29524\\29524&amp;29525\end{bmatrix}</div></li>
+      </ol>
+    </div></details>
+
+    <p>
+      Now the useful part. After many steps the largest eigenvalue drowns out the others, so <em>almost any</em> starting vector swings round to the
+      top eigenvector. Multiply, rescale, repeat: that is <em>power iteration</em>, the simplest way to find an eigenvector of a huge matrix.
+    </p>
+
+    <section class="stage" aria-labelledby="f6-t">
+      <div class="stage-head"><span class="stage-title" id="f6-t">Figure 6 · every arrow ends up on the same line</span><span class="hint" id="f6-h"></span></div>
+      <div class="live" id="f6-live"></div>
+      <div class="duo">
+        <div><h4>36 arrows, rescaled after every step</h4><div class="plot board" id="f6"></div></div>
+        <div><h4>Distance of the orange one from the line</h4><div class="plot" id="f6-e"></div></div>
+      </div>
+      <div class="stage-bar">
+        <button class="btn" type="button" id="f6-step">Multiply by A</button>
+        <button class="btn" type="button" id="f6-play">Pause</button>
+        <button class="btn" type="button" id="f6-reset">Start again</button>
+        <label class="ctl">λ₂ <input type="range" id="f6-l" min="0.2" max="2.9" step="0.1" value="1"><output id="f6-lo"></output></label>
+      </div>
+      <p class="stage-cap"><b>The first eigenvalue is fixed at 3; slide the second.</b> Each step divides the distance by 3 / λ₂, a straight line on this scale. When the two eigenvalues are close, neither wins quickly and
+        the arrows take a long time to agree. At λ₂ = 1 this is our matrix.</p>
+    </section>
+
+    <details class="derive"><summary><span class="dk">By hand</span><span>Four steps of power iteration</span></summary><div class="in">
+      <p>Start from <span class="tx">(1,0)</span>, which is not an eigenvector, and keep multiplying:</p>
+      <div class="tex">\begin{bmatrix}1\\0\end{bmatrix}\to\begin{bmatrix}2\\1\end{bmatrix}\to\begin{bmatrix}5\\4\end{bmatrix}\to\begin{bmatrix}14\\13\end{bmatrix}\to\begin{bmatrix}41\\40\end{bmatrix}</div>
+      <p>The two entries draw level: the direction is heading for <span class="tx">(1,1)</span>. To see why, split the start into eigenvectors, <span class="tx">(1,0)=\tfrac12(1,1)+\tfrac12(1,-1)</span>. After <span class="tx">k</span> steps:</p>
+      <div class="tex">A^k\begin{bmatrix}1\\0\end{bmatrix}=\tfrac12\,3^k\begin{bmatrix}1\\1\end{bmatrix}+\tfrac12\,1^k\begin{bmatrix}1\\-1\end{bmatrix}</div>
+      <p>The first part triples every time and the second stands still. The eigenvalue comes out of the same numbers, as the <em>Rayleigh quotient</em>. At <span class="tx">v=(5,4)</span>:</p>
+      <div class="tex">\frac{v^\top A v}{v^\top v}=\frac{2\cdot25+2\cdot20+2\cdot16}{25+16}=\frac{122}{41}\approx2.976</div>
+    </div></details>
+
+    <!-- ═══════════════════════════════════════════════════════════ VIII  -->
+    <h2 class="era" id="shapes"><span class="era-n">VIII</span>Symmetric matrices are shapes</h2>
+
+    <p>
+      A symmetric matrix has a second life as a landscape. Give every point <span class="tx">x</span> the height <span class="tx">x^\top A x</span>.
+      The eigenvectors are the steepest and the gentlest way out from the middle, and the eigenvalues are how sharply the ground curves along them.
+      Their signs name the shape.
+    </p>
+
+    <section class="stage" aria-labelledby="f7-t">
+      <div class="stage-head"><span class="stage-title" id="f7-t">Figure 7 · bowl, trough, saddle, dome</span><span class="hint" id="f7-h"></span></div>
+      <div class="live" id="f7-live"></div>
+      <canvas id="f7-cv" tabindex="0" role="img" aria-label="The height x transpose A x over a square, drawn as a field of bars. The bars along the two eigenvector directions are green."></canvas>
+      <div class="stage-bar">
+        <label class="ctl">λ₁ <input type="range" id="f7-a" min="-30" max="30" value="30"><output></output></label>
+        <label class="ctl">λ₂ <input type="range" id="f7-b" min="-30" max="30" value="10"><output></output></label>
+        <label class="ctl">turned by <input type="range" id="f7-r" min="0" max="90" value="45"><output></output></label>
+      </div>
+      <p class="stage-cap"><b>The green ridges run along the eigenvectors.</b> Both eigenvalues positive: a bowl, called <em>positive definite</em>, with one lowest point. One of them zero: a trough, <em>semidefinite</em>.
+        Opposite signs: a saddle, <em>indefinite</em>. Both negative: a dome. Drag to turn it.</p>
+    </section>
+
+    <p>
+      This is the picture behind training a neural network. Near a minimum the loss is a landscape like this one and <span class="tx">A</span> is the
+      Hessian. A large eigenvalue is a narrow ravine, and the trace is the total curvature. The ratio of the largest to the smallest eigenvalue is the <em>condition
+      number</em>: the larger it is, the longer plain gradient descent zigzags.
+    </p>
+
+    <details class="derive"><summary><span class="dk">Derivation</span><span>Complete the square, and the eigenvalues appear</span></summary><div class="in">
+      <ol class="steps">
+        <li>Write out the height for our matrix.
+          <div class="tex">x^\top A x=\begin{bmatrix}x&amp;y\end{bmatrix}\begin{bmatrix}2&amp;1\\1&amp;2\end{bmatrix}\begin{bmatrix}x\\y\end{bmatrix}=2x^2+2xy+2y^2</div></li>
+        <li>Measure along the eigenvectors instead of along <span class="tx">x</span> and <span class="tx">y</span>.
+          <div class="tex">u=\frac{x+y}{\sqrt2}\qquad w=\frac{x-y}{\sqrt2}</div></li>
+        <li>The mixed term disappears, and what is left are the eigenvalues.
+          <div class="tex">3u^2+1w^2=\tfrac32(x^2+2xy+y^2)+\tfrac12(x^2-2xy+y^2)=2x^2+2xy+2y^2</div></li>
+        <li>Both coefficients are positive, so the height is positive everywhere except at the origin. That is what positive definite means.</li>
+      </ol>
+    </div></details>
+
+    <!-- ═══════════════════════════════════════════════════════════ IX ══ -->
+    <h2 class="era" id="data"><span class="era-n">IX</span>Eigenvectors of data</h2>
+
+    <p>
+      Take a cloud of points and ask in which direction it is widest. Collect the variances and covariances in a matrix <span class="tx">C</span>, and the
+      answer is its top eigenvector. This is <em>principal component analysis</em> (PCA), and every word of this post is in it: the eigenvectors are the axes of the cloud,
+      the eigenvalues are the variance along each one, and the trace is the total variance.
+    </p>
+
+    <section class="stage" aria-labelledby="f8-t">
+      <div class="stage-head"><span class="stage-title" id="f8-t">Figure 8 · find the widest direction</span></div>
+      <div class="duo">
+        <div><h4>90 points, and a line to project onto</h4><div class="plot board" id="f8"></div></div>
+        <div><h4>Variance along the line</h4><div class="plot" id="f8-v"></div></div>
+      </div>
+      <div class="tiles" id="f8-tiles"></div>
+      <div class="stage-bar">
+        <label class="ctl">Direction <input type="range" id="f8-a" min="0" max="180" step="0.5" value="100"><output id="f8-ao"></output></label>
+        <button class="btn" type="button" id="f8-best">Go to the widest</button>
+        <button class="btn" type="button" id="f8-new">New points</button>
+      </div>
+      <p class="stage-cap"><b>Turn the line.</b> Each point drops straight onto it, and the spread of the orange dots is the variance. The curve peaks at the first eigenvector and bottoms out at the second, a quarter turn away. What the line
+        misses is always the rest of the trace.</p>
+    </section>
+
+    <details class="derive"><summary><span class="dk">By hand</span><span>PCA on four points</span></summary><div class="in">
+      <ol class="steps">
+        <li>Four points whose average is already zero, one per column.
+          <div class="tex">X=\begin{bmatrix}2&amp;1&amp;-1&amp;-2\\1&amp;2&amp;-2&amp;-1\end{bmatrix}</div></li>
+        <li>The covariance matrix averages the products: <span class="tx">4+1+1+4=10</span> on the diagonal, <span class="tx">2+2+2+2=8</span> off it.
+          <div class="tex">C=\tfrac14XX^\top=\tfrac14\begin{bmatrix}10&amp;8\\8&amp;10\end{bmatrix}=\begin{bmatrix}2.5&amp;2\\2&amp;2.5\end{bmatrix}</div></li>
+        <li>It has the same form as our matrix, so the eigenvectors are <span class="tx">(1,1)</span> and <span class="tx">(1,-1)</span> again.
+          <div class="tex">\lambda_1=2.5+2=4.5\qquad \lambda_2=2.5-2=0.5</div></li>
+        <li>The trace is the total variance, 5. One direction out of two keeps <span class="tx">4.5/5=90\%</span> of it.</li>
+      </ol>
+      <p>(Libraries often divide by <span class="tx">n-1</span> instead of <span class="tx">n</span>. That rescales the eigenvalues and leaves the eigenvectors alone.)</p>
+    </div></details>
+
+    <h3 class="sub">What if the matrix is not square?</h3>
+    <p>
+      A 2×3 matrix takes 3D arrows to 2D ones, so “the same line” makes no sense and there are no eigenvalues. But <span class="tx">A^\top A</span> and
+      <span class="tx">AA^\top</span> are square, symmetric and never negative. The square roots of their eigenvalues are the <em>singular values</em> of
+      <span class="tx">A</span>, written <span class="tx">\sigma</span>. They are the stretch factors every matrix has, whatever its shape, and the largest one is the most it can lengthen any arrow.
+    </p>
+    <details class="derive"><summary><span class="dk">By hand</span><span>Singular values of a 2×3</span></summary><div class="in">
+      <div class="tex">A=\begin{bmatrix}3&amp;2&amp;2\\2&amp;3&amp;-2\end{bmatrix}\qquad AA^\top=\begin{bmatrix}9+4+4&amp;6+6-4\\6+6-4&amp;4+9+4\end{bmatrix}=\begin{bmatrix}17&amp;8\\8&amp;17\end{bmatrix}</div>
+      <p>The same form once more, so the eigenvalues are <span class="tx">17\pm8</span>:</p>
+      <div class="tex">\sigma_1=\sqrt{25}=5\qquad \sigma_2=\sqrt{9}=3</div>
+      <p>The trace has a meaning here too. It is the sum of all the squared entries, <span class="tx">9+4+4+4+9+4=34=25+9</span>.</p>
+    </div></details>
+
+    <!-- ═══════════════════════════════════════════════════════════ X ═══ -->
+    <h2 class="era" id="words"><span class="era-n">X</span>Eighteen more words</h2>
+
+    <p>
+      These turn up in the same papers and the same error messages. Each has a picture, a plain meaning and a small example worked by hand
+      under the fold.
+    </p>
+    <h3 class="sub"><span class="sub-n">X·1</span>What is kept and what is lost</h3>
+    <div class="dozen" id="w-keep"></div>
+    <h3 class="sub"><span class="sub-n">X·2</span>Measuring</h3>
+    <div class="dozen" id="w-size"></div>
+    <h3 class="sub"><span class="sub-n">X·3</span>Special matrices</h3>
+    <p>The last two are matrices of derivatives. They have a post of their own: <a href="../derivatives-visualized/">Derivatives, Visualized</a>.</p>
+    <div class="dozen" id="w-kind"></div>
+    <h3 class="sub"><span class="sub-n">X·4</span>Taking a matrix apart</h3>
+    <div class="dozen" id="w-apart"></div>
+
+    <h3 class="sub">And the ones that need only a line</h3>
+    <div class="tbl-wrap"><table class="t">
+      <thead><tr><th>Word</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td>Spectrum</td><td>The set of all eigenvalues. For our matrix, {3, 1}.</td></tr>
+        <tr><td>Spectral radius</td><td>The largest |λ|. Below 1, repeating the matrix fades everything to zero.</td></tr>
+        <tr><td>Spectral gap</td><td>How far the top eigenvalue is ahead of the second. A wide gap makes power iteration quick.</td></tr>
+        <tr><td>Eigenspace</td><td>All the eigenvectors of one eigenvalue, together with zero. A line, a plane or more.</td></tr>
+        <tr><td>Multiplicity</td><td>How often an eigenvalue is repeated as a root (algebraic), and how many independent eigenvectors it has (geometric).</td></tr>
+        <tr><td>Defective</td><td>Too few eigenvectors to diagonalize, like the shear: a double root with a single line.</td></tr>
+        <tr><td>Similar</td><td>Two matrices that are the same move seen from different axes, B = Q⁻¹AQ. Same eigenvalues, trace, determinant and rank.</td></tr>
+        <tr><td>Singular</td><td>Has no inverse. The same as: determinant 0, an eigenvalue of 0, columns that are not independent.</td></tr>
+        <tr><td>Kernel</td><td>Another name for the null space.</td></tr>
+        <tr><td>Column space</td><td>Everywhere the matrix can send you: the span of its columns. Its dimension is the rank.</td></tr>
+        <tr><td>Hermitian</td><td>“Symmetric” for complex matrices: equal to its own conjugate transpose. Its eigenvalues are real too.</td></tr>
+        <tr><td>Sparse</td><td>Mostly zeros. You store and multiply only the rest.</td></tr>
+      </tbody>
+    </table></div>
+
+    <!-- ═══════════════════════════════════════════════════════════ XI ══ -->
+    <h2 class="era" id="places"><span class="era-n">XI</span>Ten places you meet them</h2>
+    <div class="uses">
+      <div class="use"><h4>Ranking the web</h4><div class="eqn"><span class="tx">G\,r = r</span></div><p>PageRank is the eigenvector with eigenvalue 1 of the matrix of links: the share of time a random surfer spends on each page. It is found by power iteration.</p><p class="mv"><b>eigenvector</b>the ranking</p></div>
+      <div class="use"><h4>The largest safe learning rate</h4><div class="eqn"><span class="tx">\eta &lt; \dfrac{2}{\lambda_{\max}(H)}</span></div><p>On a quadratic loss, plain gradient descent multiplies the error along each eigenvector by 1 − ηλ at every step. Go above this limit and the steepest direction blows up.</p><p class="mv"><b>eigenvalue</b>the sharpest curvature</p></div>
+      <div class="use"><h4>Gradients that vanish or explode</h4><div class="eqn"><span class="tx">\lVert W^k v\rVert \sim |\lambda|^k</span></div><p>A recurrent network applies the same matrix at every time step. If the largest |λ| is under 1 the signal dies out, and if it is over 1 it explodes.</p><p class="mv"><b>eigenvalue</b>growth per step</p></div>
+      <div class="use"><h4>Choosing bits for a layer</h4><div class="eqn"><span class="tx">\operatorname{tr}(H)/n</span></div><p>HAWQ-V2 ranks the layers of a network by the average eigenvalue of their Hessian. Flat layers can take fewer bits. <a href="../hutchinson-visualized/#hawq">Worked through here</a>.</p><p class="mv"><b>trace</b>total curvature</p></div>
+      <div class="use"><h4>Scoring generated images</h4><div class="eqn"><span class="tx">\operatorname{tr}\bigl(\Sigma_1+\Sigma_2-2(\Sigma_1\Sigma_2)^{1/2}\bigr)</span></div><p>The FID score compares real and generated pictures as two Gaussian clouds. This term says how much their shapes differ.</p><p class="mv"><b>trace</b>difference in spread</p></div>
+      <div class="use"><h4>Counting a model’s parameters</h4><div class="eqn"><span class="tx">\operatorname{tr}\bigl(X(X^\top X)^{-1}X^\top\bigr)=p</span></div><p>In linear regression this matrix turns the data into the fitted values. It is a projection, so its eigenvalues are 0 and 1, and the trace counts the ones: the number of parameters.</p><p class="mv"><b>trace</b>degrees of freedom</p></div>
+      <div class="use"><h4>How a bridge shakes</h4><div class="eqn"><span class="tx">K v = \omega^2 M v</span></div><p>A structure has a few shapes it likes to vibrate in, each at its own frequency. Engineers compute them so that wind and footsteps do not hit one.</p><p class="mv"><b>both</b>shape and frequency²</p></div>
+      <div class="use"><h4>The colours of atoms</h4><div class="eqn"><span class="tx">\hat H\,\psi = E\,\psi</span></div><p>Schrödinger’s equation is an eigenvalue problem. The allowed energies of an electron are eigenvalues, and the gaps between them set the colours an atom glows in.</p><p class="mv"><b>eigenvalue</b>an energy level</p></div>
+      <div class="use"><h4>Cutting a network in two</h4><div class="eqn"><span class="tx">L\,v_2 = \lambda_2 v_2</span></div><p>The second-smallest eigenvector of a graph’s Laplacian is positive on one side of its weakest link and negative on the other. Spectral clustering reads the groups off it.</p><p class="mv"><b>eigenvector</b>which side you are on</p></div>
+      <div class="use"><h4>Will a population grow?</h4><div class="eqn"><span class="tx">n_{t+1} = L\,n_t</span></div><p>A Leslie matrix holds the birth and survival rates of each age group. Its top eigenvalue is the growth per year, and the eigenvector is the mix of ages it settles into.</p><p class="mv"><b>both</b>growth and age mix</p></div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════ XI ══ -->
+    <h2 class="era" id="code"><span class="era-n">XII</span>In code, and what goes wrong</h2>
+
+<pre class="code"><span class="kw">import</span> numpy <span class="kw">as</span> np
+A = np.array([[2., 1.], [1., 2.]])
+
+w, Q = np.linalg.eigh(A)          <span class="c"># symmetric: real, sorted small to large</span>
+w                                 <span class="c"># [1. 3.]</span>
+Q[:, 1]                           <span class="c"># [0.707 0.707]   eigenvectors are the COLUMNS</span>
+Q @ np.diag(w) @ Q.T              <span class="c"># A again</span>
+
+np.trace(A), w.sum()              <span class="c"># 4.0, 4.0</span>
+np.linalg.det(A), w.prod()        <span class="c"># 3.0, 3.0   (up to rounding)</span>
+np.einsum(<span class="s">"ii-&gt;"</span>, A)             <span class="c"># 4.0   the trace, as an einsum</span>
+
+<span class="c"># a stack of matrices goes through in one call: (3, 2, 2)</span>
+B = np.stack([A, [[0, -1], [1, 0]], [[1, 1], [0, 1]]])
+np.linalg.eigvals(B)              <span class="c"># shape (3, 2):  3, 1  |  ±i  |  1, 1</span></pre>
+
+    <ul>
+      <li><b>Use <code>eigh</code> when the matrix is symmetric.</b> It is faster, returns real numbers in order, and gives perpendicular eigenvectors. Plain <code>eig</code> promises no order and may return complex numbers.</li>
+      <li><b>The sign is arbitrary.</b> If <span class="tx">v</span> is an eigenvector, so is <span class="tx">-v</span>. Two libraries can disagree and both be right.</li>
+      <li><b>Eigenvalues do not add up across matrices.</b> The trace does: <span class="tx">\operatorname{tr}(A+B)=\operatorname{tr}A+\operatorname{tr}B</span>. But single eigenvalues of <span class="tx">A+B</span> are not sums of theirs, and <span class="tx">\operatorname{tr}(AB)</span> is not <span class="tx">\operatorname{tr}A\cdot\operatorname{tr}B</span>.</li>
+      <li><b>A small determinant does not mean nearly singular.</b> A hundred-by-hundred matrix with 0.1 on the diagonal has determinant <span class="tx">10^{-100}</span> and is perfectly easy to invert. Look at the condition number.</li>
+      <li><b>Some eigenvalues are fragile.</b> Those of a symmetric matrix move no more than the matrix does. Others can jump, as the derivation below shows.</li>
+      <li><b>Never solve the polynomial for a large matrix.</b> It is fine by hand at 2×2 and 3×3. Beyond that its roots are too sensitive to rounding, so libraries work on the matrix itself.</li>
+    </ul>
+
+    <details class="derive"><summary><span class="dk">By hand</span><span>Two small matrices that break the shortcuts</span></summary><div class="in">
+      <div class="tex">X=\begin{bmatrix}0&amp;1\\0&amp;0\end{bmatrix}\qquad Y=\begin{bmatrix}0&amp;0\\1&amp;0\end{bmatrix}\qquad X+Y=\begin{bmatrix}0&amp;1\\1&amp;0\end{bmatrix}</div>
+      <p>All eigenvalues of <span class="tx">X</span> and of <span class="tx">Y</span> are 0. Those of the sum are <span class="tx">1</span> and <span class="tx">-1</span>. Yet the traces do add: <span class="tx">0+0=0=1-1</span>.</p>
+      <p>Now replace the 0 in the corner of <span class="tx">X</span> by a tiny <span class="tx">\varepsilon</span>:</p>
+      <div class="tex">\det\begin{bmatrix}-\lambda&amp;1\\\varepsilon&amp;-\lambda\end{bmatrix}=\lambda^2-\varepsilon=0\quad\Rightarrow\quad\lambda=\pm\sqrt{\varepsilon}</div>
+      <p>A change of 0.0001 in one entry moves the eigenvalues by 0.01, a hundred times as much. In a 10×10 of the same kind the square root becomes a tenth root, and a change of <span class="tx">10^{-10}</span> moves them by 0.1.</p>
+    </div></details>
+
+    <section class="coda" aria-labelledby="coda-title">
+      <h2 id="coda-title">The short version</h2>
+      <ol class="threads">
+        <li><b>A matrix is a move.</b> Its columns are where the axes land.</li>
+        <li><b>An eigenvector keeps its line.</b> The matrix only stretches it, and the eigenvalue is by how much: <span class="tx">Av=\lambda v</span>.</li>
+        <li><b>Eigenvalues are the roots of <span class="tx">\det(A-\lambda I)</span>.</b> At those values the shifted matrix flattens space.</li>
+        <li><b>The trace is their sum, the determinant their product.</b> Neither changes when you turn the axes.</li>
+        <li><b>Repeat a matrix and its largest eigenvalue takes over.</b> That is power iteration, and it is also why gradients explode.</li>
+        <li><b>A symmetric matrix is a shape.</b> Its eigenvectors are perpendicular, its eigenvalues are real, and their signs tell a bowl from a saddle.</li>
+      </ol>
+    </section>
+
+    <div class="src">
+      <h3>Sources and further reading</h3>
+      <ol>
+        <li>Gilbert Strang, <i>Introduction to Linear Algebra</i>, chapters on determinants, eigenvalues and the SVD.</li>
+        <li>Grant Sanderson (3Blue1Brown), <a href="https://www.3blue1brown.com/topics/linear-algebra" target="_blank" rel="noopener"><i>Essence of Linear Algebra</i></a>, for the idea of a matrix as a move.</li>
+        <li>Thomas Hawkins, “Cauchy and the spectral theory of matrices”, <i>Historia Mathematica</i> 2, 1975.</li>
+        <li>Gene Golub and Henk van der Vorst, “Eigenvalue computation in the 20th century”, <i>Journal of Computational and Applied Mathematics</i> 123, 2000.</li>
+        <li>Richard von Mises and Hilda Pollaczek-Geiringer, “Praktische Verfahren der Gleichungsauflösung”, <i>ZAMM</i> 9, 1929.</li>
+        <li>John Francis, “The QR transformation”, <i>The Computer Journal</i> 4, 1961 and 1962.</li>
+        <li>Sergey Brin and Larry Page, “The anatomy of a large-scale hypertextual Web search engine”, 1998.</li>
+        <li><a href="https://en.wikipedia.org/wiki/Eigenvalues_and_eigenvectors#History" target="_blank" rel="noopener">Eigenvalues and eigenvectors: history</a>, Wikipedia, for Euler, Cauchy and Hilbert.</li>
+      </ol>
+    </div>
+
+  </div>
+</article>
+</main>
+
+<footer class="wrap">
+  <div class="footer">
+    <span class="footer-note">&copy; Karamjot Singh &middot; 2026</span>
+    <span class="footer-note footer-links"><a href="../../#blogs">&larr; All posts</a><a href="../../">Home</a><a href="https://github.com/divine-benevolence/divine-benevolence.github.io/issues/new?title=Feedback%3A%20Eigenvalues%2C%20Visualized&amp;body=Page%3A%20https%3A//divine-benevolence.github.io/blog/eigenvalues-visualized/%0A%0AWhat%20is%20wrong%2C%20unclear%20or%20missing%3F%0A%0A" target="_blank" rel="noopener">Give feedback</a></span>
+  </div>
+</footer>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════ MATH ══
+   Typeset every .tex (a line of its own) and .tx (inside a sentence) with KaTeX. Called by the KaTeX script's onload (and
+   onerror); the timer is a backstop in case neither fires. */
+let typesetDone = false;
+function typeset() {
+  if (typesetDone) return;
+  typesetDone = true;
+  document.querySelectorAll('.tex, .tx').forEach(n => {
+    const src = n.textContent.trim();
+    try {
+      if (!window.katex) throw new Error('KaTeX unavailable');
+      katex.render((n.classList.contains('tex') || n.closest('.eqn') ? '\\displaystyle ' : '') + src, n, { throwOnError: true });
+    } catch (e) {
+      n.textContent = src;
+      n.classList.add('raw');
+    }
+  });
+  document.documentElement.classList.remove('math-wait');
+}
+setTimeout(typeset, 5000);
+
+/* ══════════════════════════════════════════════════════ theme switch ══
+   Same storage key and values as the home page, so the choice carries over. */
+(function () {
+  const html = document.documentElement;
+  const apply = theme => { if (theme === 'light') delete html.dataset.theme; else html.dataset.theme = theme; };
+  let stored = 'light';
+  try { stored = localStorage.getItem('theme') || 'light'; } catch (e) { /* no-op */ }
+  document.querySelectorAll('.prefs input[name="theme"]').forEach(i => {
+    if (i.value === stored) i.checked = true;
+    i.addEventListener('change', () => { apply(i.value); try { localStorage.setItem('theme', i.value); } catch (e) { /* no-op */ } });
+  });
+  const btn = document.getElementById('prefs-open'), box = document.getElementById('prefs');
+  const place = () => {
+    const r = btn.getBoundingClientRect();
+    box.style.left = Math.max(16, Math.min(r.right - box.offsetWidth, window.innerWidth - box.offsetWidth - 16)) + 'px';
+    box.style.top = (r.bottom + 10) + 'px';
+  };
+  const open = show => {
+    box.hidden = !show;
+    btn.setAttribute('aria-expanded', String(show));
+    if (show) { place(); const c = box.querySelector('input:checked'); if (c) c.focus({ preventScroll: true }); }
+  };
+  btn.addEventListener('click', e => { e.stopPropagation(); open(box.hidden); });
+  document.addEventListener('click', e => { if (!box.hidden && !box.contains(e.target) && !btn.contains(e.target)) open(false); });
+  document.addEventListener('focusin', e => { if (!box.hidden && !box.contains(e.target) && e.target !== btn) open(false); });
+  box.addEventListener('keydown', e => { if (e.key === 'Escape') { open(false); btn.focus(); } });
+  window.addEventListener('resize', () => { if (!box.hidden) place(); });
+})();
+</script>
+<script>
+/* ═══════════════════════════════════════════════════════════════════════
+   EIGENVALUES, VISUALIZED — everything on this page that moves.
+
+   ·  View      the small 3D renderer of the einsum post: boxes, lines and
+                labels on a 2D canvas, depth-sorted, drag to turn
+   ·  mount     SVG charts drawn at their real width
+   ·  board     a plane with a grid and points that can be dragged
+   ·  figures   1 the move, 2 the hunt for eigenvectors, 3 det(A − λI),
+                4 the trace under a turn, 5 the trace–determinant map,
+                6 power iteration, 7 the shape of xᵀAx, 8 PCA
+   ·  TWELVE    the cards of Part VI, with their arithmetic
+   ·  TERMS     the cards of Part X
+   ═══════════════════════════════════════════════════════════════════════ */
+(function () {
+'use strict';
+
+const RM = matchMedia('(prefers-reduced-motion: reduce)');
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const sum = a => a.reduce((x, y) => x + y, 0);
+const range = n => Array.from({ length: n }, (_, i) => i);
+const minus = s => String(s).replace(/-/g, '−');
+const fx = (x, d = 2) => minus((Math.abs(x) < .5 * 10 ** -d ? 0 : x).toFixed(d));
+/* a small seeded generator, so the page opens the same way for everyone */
+function rng(seed) { let a = seed >>> 0; return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const normal = r => Math.sqrt(-2 * Math.log(1 - r())) * Math.cos(2 * Math.PI * r());
+/* one button of a group is pressed */
+const press = (btns, on) => btns.forEach(b => b.setAttribute('aria-pressed', String(b === on)));
+
+/* ═══════════════════════════════════════════════════════════ colour ══ */
+const probe = document.createElement('canvas').getContext('2d');
+function toRGB(css) {
+  probe.fillStyle = '#000'; probe.fillStyle = css;
+  const s = probe.fillStyle;
+  if (s[0] === '#') return [parseInt(s.slice(1, 3), 16), parseInt(s.slice(3, 5), 16), parseInt(s.slice(5, 7), 16)];
+  const m = s.match(/[\d.]+/g);
+  return m ? [+m[0], +m[1], +m[2]] : [128, 128, 128];
+}
+const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+const rgba = (c, a = 1) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`;
+let PAL = null;
+function readPalette() {
+  const cs = getComputedStyle(document.documentElement);
+  const g = n => toRGB(cs.getPropertyValue(n).trim() || '#888');
+  PAL = {
+    bg: g('--bg'), text: g('--text'), text2: g('--text-2'), rule: g('--rule'),
+    dark: document.documentElement.dataset.theme === 'dark',
+    op: [0, 1, 2, 3, 4].map(i => g('--op' + i)), out: g('--opout'), prod: g('--opprod'),
+    lk: [0, 1, 2, 3, 4, 5].map(i => g('--lk' + i)), ls: [0, 1, 2].map(i => g('--ls' + i)),
+  };
+}
+const hueOf = c => c === 'out' ? PAL.out : c === 'prod' ? PAL.prod : PAL.op[c % PAL.op.length];
+function voxColor(v) {
+  const h = hueOf(v.c);
+  const ghost = mix(h, PAL.bg, .9), pastel = mix(h, PAL.bg, PAL.dark ? .52 : .6);
+  const vivid = PAL.dark ? mix(h, [255, 255, 255], .12) : h;
+  return mix(mix(ghost, pastel, v.lv), vivid, v.hl);
+}
+const ckey = k => Array.isArray(k) ? PAL[k[0]][k[1]] : PAL[k];
+
+/* ═══════════════════════════════════════════════════════════ 3D view ═ */
+const LIGHT = (() => { const v = [-.35, .85, .45], n = Math.hypot(...v); return v.map(x => x / n); })();
+const FONT_AX = '600 13px "JetBrains Mono", ui-monospace, monospace';
+const FONT_NAME = '500 12px "JetBrains Mono", ui-monospace, monospace';
+const FONT_SYM = '400 22px "Space Grotesk", sans-serif';
+
+class View {
+  constructor(cv, o = {}) {
+    this.cv = cv; this.ctx = cv.getContext('2d');
+    this.yaw0 = o.yaw ?? -.62; this.pitch0 = o.pitch ?? .45;
+    this.yaw = this.yaw0; this.pitch = this.pitch0;
+    this.pad = o.pad ?? 16; this.spread = o.spread ?? .15; this.vox = []; this.lines = []; this.labels = [];
+    this.frame = null; this.userTurned = false; this.onTap = null; this.onTurn = null;
+    this.W = 0; this.H = 0; this.dpr = 1;
+    this._bind();
+  }
+  _bind() {
+    const cv = this.cv; let d = null;
+    cv.addEventListener('pointerdown', e => {
+      if (e.button > 0) return;
+      d = { x: e.clientX, y: e.clientY, yaw: this.yaw, pitch: this.pitch, moved: false, touch: e.pointerType === 'touch' };
+      try { cv.setPointerCapture(e.pointerId); } catch (_) { /* no-op */ }
+    });
+    cv.addEventListener('pointermove', e => {
+      if (!d) return;
+      const dx = e.clientX - d.x, dy = e.clientY - d.y;
+      if (!d.moved && Math.abs(dx) + Math.abs(dy) > 5) { d.moved = true; cv.classList.add('grabbing'); }
+      if (!d.moved) return;
+      this.yaw = d.yaw + dx * .009;
+      if (!d.touch) this.pitch = clamp(d.pitch + dy * .009, -.2, 1.45);
+      this.userTurned = true; this.onTurn && this.onTurn();
+    });
+    const end = () => { if (d && !d.moved && this.onTap) this.onTap(); d = null; cv.classList.remove('grabbing'); };
+    cv.addEventListener('pointerup', end);
+    cv.addEventListener('pointercancel', () => { d = null; cv.classList.remove('grabbing'); });
+    cv.addEventListener('dblclick', () => { this.resetCam(); });
+    cv.addEventListener('keydown', e => {
+      const k = e.key;
+      if (k === 'ArrowLeft') this.yaw -= .15;
+      else if (k === 'ArrowRight') this.yaw += .15;
+      else if (k === 'ArrowUp') this.pitch = clamp(this.pitch - .12, -.2, 1.45);
+      else if (k === 'ArrowDown') this.pitch = clamp(this.pitch + .12, -.2, 1.45);
+      else if (k === ' ' || k === 'Enter') { this.onTap && this.onTap(); e.preventDefault(); return; }
+      else if (k === 'Home' || k === '0') { this.resetCam(); e.preventDefault(); return; }
+      else return;
+      e.preventDefault(); this.userTurned = true; this.onTurn && this.onTurn();
+    });
+  }
+  resetCam() { this.yaw = this.yaw0; this.pitch = this.pitch0; this.userTurned = false; this.onTurn && this.onTurn(); }
+  resize() {
+    const r = this.cv.getBoundingClientRect();
+    if (!r.width || !r.height) return false;
+    this.W = r.width; this.H = r.height; this.dpr = Math.min(2, window.devicePixelRatio || 1);
+    this.cv.width = Math.round(this.W * this.dpr); this.cv.height = Math.round(this.H * this.dpr);
+    return true;
+  }
+  static basis(yaw, pitch) {
+    const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+    return [[cy, sy * sp, -sy * cp], [0, cp, sp], [sy, -cy * sp, cy * cp]];
+  }
+  /* frame the given points ([x, y, z, radius]) so they fit at the resting
+     angle and at a little turn either side of it */
+  fit(points, yaw = this.yaw0, pitch = this.pitch0, spread = this.spread) {
+    const mn = [1e9, 1e9, 1e9], mx = [-1e9, -1e9, -1e9];
+    points.forEach(p => { for (let k = 0; k < 3; k++) { mn[k] = Math.min(mn[k], p[k] - p[3]); mx[k] = Math.max(mx[k], p[k] + p[3]); } });
+    const center = [(mn[0] + mx[0]) / 2, (mn[1] + mx[1]) / 2, (mn[2] + mx[2]) / 2];
+    const R = Math.hypot(mx[0] - mn[0], mx[1] - mn[1], mx[2] - mn[2]) / 2 + .5;
+    const D = R * 3.6;
+    let best = { scale: Infinity, offX: 0, offY: 0 };
+    for (const yw of [yaw - spread, yaw, yaw + spread]) {
+      const [ex, ey, ez] = View.basis(yw, pitch);
+      let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+      for (const p of points) for (let c = 0; c < 8; c++) {
+        const px = p[0] - center[0] + (c & 1 ? p[3] : -p[3]), py = p[1] - center[1] + (c & 2 ? p[3] : -p[3]), pz = p[2] - center[2] + (c & 4 ? p[3] : -p[3]);
+        const vx = px * ex[0] + py * ey[0] + pz * ez[0], vy = px * ex[1] + py * ey[1] + pz * ez[1], vz = px * ex[2] + py * ey[2] + pz * ez[2];
+        const k = D / (D - vz);
+        x0 = Math.min(x0, vx * k); x1 = Math.max(x1, vx * k); y0 = Math.min(y0, vy * k); y1 = Math.max(y1, vy * k);
+      }
+      const s = Math.min((this.W - 2 * this.pad) / (x1 - x0), (this.H - 2 * this.pad) / (y1 - y0));
+      if (yw === yaw) { best.offX = (x0 + x1) / 2; best.offY = (y0 + y1) / 2; }
+      best.scale = Math.min(best.scale, s);
+    }
+    return { center, D, scale: best.scale, offX: best.offX, offY: best.offY };
+  }
+  draw() {
+    const ctx = this.ctx, F = this.frame;
+    if (!F || !this.W) return;
+    ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    ctx.clearRect(0, 0, this.W, this.H);
+    const [ex, ey, ez] = View.basis(this.yaw, this.pitch);
+    const D = F.D, f = F.scale * D;
+    const cxs = this.W / 2 - F.offX * F.scale, cys = this.H / 2 + F.offY * F.scale;
+    const view = (x, y, z) => {
+      const px = x - F.center[0], py = y - F.center[1], pz = z - F.center[2];
+      return [px * ex[0] + py * ey[0] + pz * ez[0], px * ex[1] + py * ey[1] + pz * ez[1], px * ex[2] + py * ey[2] + pz * ez[2]];
+    };
+    const proj = (v) => { const k = f / (D - v[2]); return [cxs + v[0] * k, cys - v[1] * k]; };
+    for (const l of this.lines) if (l.back) this._line(l, view, proj);
+    const items = [];
+    for (const v of this.vox) {
+      if (v.a <= .01) continue;
+      items.push({ v, c: view(v.x, v.y, v.z), k: view(v.x, v.floor ? 0 : v.y, v.z)[2] });   /* bars on the floor are sorted by where they stand */
+    }
+    items.sort((a, b) => a.k - b.k);
+    const axes = [ex, ey, ez];
+    for (const it of items) this._vox(it, axes, D, proj);
+    for (const l of this.lines) if (!l.back) this._line(l, view, proj);
+    for (const l of this.labels) this._label(l, view, proj);
+  }
+  _vox(it, axes, D, proj) {
+    const v = it.v, c = it.c, ctx = this.ctx, s = v.s ?? 1;
+    const h = [(v.hx ?? .5) * s, (v.hy ?? .5) * s, (v.hz ?? .5) * s];
+    const toCam = [-c[0], -c[1], D - c[2]];
+    const col = voxColor(v), hue = hueOf(v.c);
+    const edge = mix(hue, PAL.text, PAL.dark ? .05 : .4);
+    const glow = v.hl > .05;
+    for (let a = 0; a < 3; a++) {
+      const n = axes[a];
+      const dn = n[0] * toCam[0] + n[1] * toCam[1] + n[2] * toCam[2];
+      if (Math.abs(dn) <= h[a]) continue;
+      const sg = dn > 0 ? 1 : -1;
+      const u = axes[(a + 1) % 3], w = axes[(a + 2) % 3], hu = h[(a + 1) % 3], hw = h[(a + 2) % 3];
+      const fc = [c[0] + sg * n[0] * h[a], c[1] + sg * n[1] * h[a], c[2] + sg * n[2] * h[a]];
+      const p = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([i, j]) => proj([fc[0] + i * u[0] * hu + j * w[0] * hw, fc[1] + i * u[1] * hu + j * w[1] * hw, fc[2] + i * u[2] * hu + j * w[2] * hw]));
+      const lum = .8 + .2 * sg * (n[0] * LIGHT[0] + n[1] * LIGHT[1] + n[2] * LIGHT[2]);
+      ctx.beginPath(); ctx.moveTo(p[0][0], p[0][1]);
+      for (let i = 1; i < 4; i++) ctx.lineTo(p[i][0], p[i][1]);
+      ctx.closePath();
+      if (glow) { ctx.shadowColor = rgba(hue, .6 * v.hl); ctx.shadowBlur = 12 * v.hl; }
+      ctx.fillStyle = rgba(col.map(x => Math.min(255, x * lum)), v.a);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.lineWidth = glow ? .8 + 1.2 * v.hl : .7;
+      ctx.strokeStyle = rgba(glow ? mix(edge, hue, .5) : edge, v.a * (glow ? .9 : (PAL.dark ? .55 : .42)));
+      ctx.stroke();
+    }
+  }
+  _line(l, view, proj) {
+    if ((l.alpha ?? 1) <= .01) return;
+    const ctx = this.ctx;
+    const a = proj(view(...l.a)), b = proj(view(...l.b));
+    ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]);
+    ctx.setLineDash(l.dash || []);
+    ctx.lineWidth = l.w || 1;
+    ctx.strokeStyle = rgba(ckey(l.ck || 'text2'), l.alpha ?? 1);
+    ctx.stroke(); ctx.setLineDash([]);
+  }
+  _label(l, view, proj) {
+    const a = l.alpha ?? 1;
+    if (a <= .02) return;
+    const ctx = this.ctx, p = proj(view(...l.pos));
+    ctx.font = l.font === 'name' ? FONT_NAME : l.font === 'sym' ? FONT_SYM : FONT_AX;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    if (l.font !== 'sym') {
+      const w = ctx.measureText(l.text).width + 10, hh = l.font === 'name' ? 18 : 19;
+      ctx.fillStyle = rgba(PAL.bg, .78 * a);
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(p[0] - w / 2, p[1] - hh / 2, w, hh, 6); else ctx.rect(p[0] - w / 2, p[1] - hh / 2, w, hh);
+      ctx.fill();
+    }
+    ctx.fillStyle = rgba(ckey(l.ck || 'text2'), a);
+    ctx.fillText(l.text, p[0], p[1] + .5);
+  }
+}
+
+/* ═══════════════════════════════════════════════ stage registry ══════ */
+const stages = new Set();
+let palDirty = true;
+function addStage(st) {
+  stages.add(st);
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    st.visible = e.isIntersecting;
+    if (st.visible && !st.ready) { st.init(); st.ready = true; }
+  }), { rootMargin: '120px 0px' });
+  io.observe(st.el);
+  const ro = new ResizeObserver(() => { if (st.ready) { st.anim && st.anim.refit(); st.dirty = true; } });
+  ro.observe(st.el);
+}
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  if (palDirty) { readPalette(); palDirty = false; stages.forEach(s => { s.dirty = true; }); }
+  if (!document.hidden) stages.forEach(s => {
+    if (!s.visible || !s.ready || !s.anim) return;
+    s.anim.tick(dt);
+    s.anim.view.draw();
+  });
+  requestAnimationFrame(frame);
+}
+new MutationObserver(() => { palDirty = true; }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'style', 'data-accent'] });
+
+/* ═══════════════════════════════════════════════════════ SVG charts ══ */
+/* draw(host, W) now and whenever the host changes width */
+function mount(host, draw) {
+  host = typeof host === 'string' ? $(host) : host;
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('role', 'img'); host.appendChild(svg);
+  const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true; host.appendChild(tip);
+  let W = 0;
+  const api = {
+    svg, host, tip,
+    redraw() { if (W) { const o = draw(W); svg.setAttribute('viewBox', `0 0 ${W} ${o.H}`); svg.setAttribute('height', o.H); svg.setAttribute('aria-label', o.label || ''); svg.innerHTML = o.s; api.o = o; } },
+  };
+  new ResizeObserver(() => { const w = Math.round(host.clientWidth - 24); if (w > 0 && w !== W) { W = w; api.redraw(); } }).observe(host);
+  /* hover: the chart names what is under the pointer */
+  const move = e => {
+    if (!api.o || !api.o.hover) return;
+    const r = svg.getBoundingClientRect(), h = api.o.hover(e.clientX - r.left, e.clientY - r.top);
+    const old = $('.hv', svg); if (old) old.remove();
+    if (!h) { tip.hidden = true; return; }
+    svg.insertAdjacentHTML('beforeend', `<g class="hv">${h.mark || ''}</g>`);
+    tip.innerHTML = h.html; tip.hidden = false;
+    const x = h.x + 12, w = tip.offsetWidth;
+    tip.style.left = clamp(x + 14 + w > host.clientWidth ? x - w - 14 : x + 14, 4, Math.max(4, host.clientWidth - w - 4)) + 'px';
+    tip.style.top = Math.max(0, h.y - 10) + 'px';
+  };
+  svg.addEventListener('pointermove', move); svg.addEventListener('pointerdown', move);
+  svg.addEventListener('pointerleave', () => { tip.hidden = true; const o = $('.hv', svg); if (o) o.remove(); });
+  return api;
+}
+const lin = (a, b, p, q) => { const f = x => p + (x - a) / (b - a) * (q - p); f.inv = y => a + (y - p) / (q - p) * (b - a); return f; };
+const logs = (a, b, p, q) => { const g = lin(Math.log10(a), Math.log10(b), p, q), f = x => g(Math.log10(x)); f.inv = y => 10 ** g.inv(y); return f; };
+function nice(a, b, n = 5) {
+  const s0 = (b - a) / n, p = 10 ** Math.floor(Math.log10(s0)), s = [1, 2, 5, 10].map(k => k * p).find(k => k >= s0), out = [];
+  for (let v = Math.ceil(a / s) * s; v <= b + 1e-9; v += s) out.push(+v.toFixed(8));
+  return out;
+}
+const path = pts => pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('');
+const T = (x, y, t, a = 'middle', c = '') => `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${a}" class="${c}">${t}</text>`;
+const hl = (x0, x1, y, c = 'gl') => `<path class="${c}" d="M${x0} ${y.toFixed(1)}H${x1}"/>`;
+const sup = k => '10' + (k < 0 ? '⁻' : '') + [...String(Math.abs(k))].map(c => '⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join('');
+const tile = (k, v, s = '') => `<div class="tile"><span>${k}</span><b>${v}</b>${s ? `<small>${s}</small>` : ''}</div>`;
+
+/* ═══════════════════════════════════════════════════ 2×2 matrices ═════
+   A matrix is [a, b, c, d], row by row. */
+const mul = (m, p) => [m[0] * p[0] + m[1] * p[1], m[2] * p[0] + m[3] * p[1]];
+const mm2 = (m, n) => [m[0] * n[0] + m[1] * n[2], m[0] * n[1] + m[1] * n[3], m[2] * n[0] + m[3] * n[2], m[2] * n[1] + m[3] * n[3]];
+const rot = t => [Math.cos(t), -Math.sin(t), Math.sin(t), Math.cos(t)];
+const D2R = Math.PI / 180;
+function eig2(m) {
+  const [a, b, c, d] = m, tr = a + d, det = a * d - b * c, q = tr * tr / 4 - det;
+  if (q < -1e-9) return { tr, det, re: tr / 2, im: Math.sqrt(-q), l: [], v: [] };
+  const r = Math.sqrt(Math.max(0, q)), l = r < 1e-6 ? [tr / 2] : [tr / 2 + r, tr / 2 - r];
+  const every = r < 1e-6 && Math.abs(b) < 1e-9 && Math.abs(c) < 1e-9;
+  const v = every ? [] : l.map(x => {
+    let p = Math.hypot(b, x - a) >= Math.hypot(x - d, c) ? [b, x - a] : [x - d, c];
+    const n = Math.hypot(...p); p = p.map(t => t / n);
+    return p[1] < -1e-9 || (Math.abs(p[1]) < 1e-9 && p[0] < 0) ? p.map(t => -t) : p;
+  });
+  return { tr, det, l, v, every, re: tr / 2, im: 0 };
+}
+/* the way from doing nothing to doing A: straight if A has real eigenvectors (they then stay on their lines
+   all the way), and as a turn with a stretch if it has none */
+function partway(m, t) {
+  const e = eig2(m), I = [1, 0, 0, 1];
+  if (!e.im) return m.map((x, k) => I[k] + (x - I[k]) * t);
+  const th = Math.atan2(m[2] - m[1], m[0] + m[3]), s = mm2(rot(-th), m);
+  return mm2(rot(th * t), s.map((x, k) => I[k] + (x - I[k]) * t));
+}
+const num = (x, d = 2) => minus(String(+(Math.abs(x) < 5e-9 ? 0 : x).toFixed(d)));
+const mx = (m, d = 2) => `<span class="mx">${m.map(x => `<span>${num(x, d)}</span>`).join('')}</span>`;
+const eigText = (e, d = 2) => e.im ? `${num(e.re, d)} ± ${num(e.im, d)}<i>i</i>` : e.l.length === 1 ? `${num(e.l[0], d)}, twice` : `${num(e.l[0], d)} and ${num(e.l[1], d)}`;
+const parseM = b => b.dataset.m.split(',').map(Number);
+const ease = t => t * t * (3 - 2 * t);
+/* 0 → 1, stay, back to 0, stay */
+const there = s => { const u = ((s % 5.6) + 5.6) % 5.6; return u < 1.8 ? ease(u / 1.8) : u < 3.4 ? 1 : u < 4.6 ? 1 - ease((u - 3.4) / 1.2) : 0; };
+
+/* ═══════════════════════════════════════════════════════ the board ════
+   An SVG drawn at its real width. o.view(W, H) gives the scales, o.draw(c) the picture, and o.handles the
+   points that can be dragged or moved with the arrow keys. The handles outlive every redraw. */
+const NS = 'http://www.w3.org/2000/svg';
+const planeView = span => (W, H) => { const s = typeof span === 'function' ? span() : span, u = Math.min(W, H) / 2 / s; return { u, X: x => W / 2 + x * u, Y: y => H / 2 - y * u, iX: p => (p - W / 2) / u, iY: p => (H / 2 - p) / u }; };
+function board(id, o) {
+  const host = $(id), svg = document.createElementNS(NS, 'svg'), g = document.createElementNS(NS, 'g');
+  svg.setAttribute('role', o.handles ? 'group' : 'img'); svg.setAttribute('aria-label', o.label); svg.append(g); host.append(svg);
+  const hs = (o.handles || []).map(h => {
+    const c = document.createElementNS(NS, 'circle');
+    c.setAttribute('class', 'hd'); c.setAttribute('r', 24); c.setAttribute('tabindex', 0); c.setAttribute('role', 'button'); c.setAttribute('aria-label', h.label + '. Move it with the arrow keys.');
+    svg.append(c);
+    c.addEventListener('keydown', e => {
+      const k = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key];
+      if (!k) return;
+      e.preventDefault(); const p = h.get(); (h.key || (q => h.set([p[0] + q[0] * .1, p[1] + q[1] * .1])))(k);
+    });
+    return { c, h };
+  });
+  let W = 0, drag = null;
+  const api = {
+    svg, c: null,
+    redraw() {
+      if (!W) return;
+      const H = o.H(W); svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('height', H);
+      const c = api.c = { W, H, ...o.view(W, H) };
+      g.innerHTML = o.draw(c);
+      hs.forEach(({ c: el, h }) => { const p = h.get(); el.setAttribute('cx', clamp(c.X(p[0]), 10, W - 10)); el.setAttribute('cy', clamp(c.Y(p[1]), 10, H - 10)); });
+    },
+  };
+  hs.forEach(({ c: el, h }) => {
+    el.addEventListener('pointerdown', e => { if (e.button > 0) return; e.preventDefault(); drag = h; el.setPointerCapture(e.pointerId); h.start && h.start(); });
+    el.addEventListener('pointermove', e => { if (drag !== h) return; const r = svg.getBoundingClientRect(); h.set([api.c.iX(e.clientX - r.left), api.c.iY(e.clientY - r.top)]); });
+    ['pointerup', 'pointercancel'].forEach(n => el.addEventListener(n, () => { drag = null; }));
+  });
+  new ResizeObserver(() => { const w = Math.round(host.clientWidth - 24); if (w > 0 && w !== W) { W = w; api.redraw(); } }).observe(host);
+  return api;
+}
+/* an arrow from p to q in plane coordinates */
+function arrow(c, p, q, cls, thin) {
+  const a = [c.X(p[0]), c.Y(p[1])], b = [c.X(q[0]), c.Y(q[1])], L = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  if (L < 1.5) return `<circle class="ar ${cls}" cx="${a[0].toFixed(1)}" cy="${a[1].toFixed(1)}" r="2.2"/>`;
+  const u = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], h = Math.min(thin ? 6 : 10, L * .6), w = h * .42, m = [b[0] - u[0] * h, b[1] - u[1] * h];
+  const f = z => z[0].toFixed(1) + ' ' + z[1].toFixed(1);
+  return `<path class="ar${thin ? ' thin' : ''} ${cls}" d="M${f(a)}L${f(m)}M${f(b)}L${f([m[0] - u[1] * w, m[1] + u[0] * w])}L${f([m[0] + u[1] * w, m[1] - u[0] * w])}Z"/>`;
+}
+const poly = (c, pts) => 'M' + pts.map(p => c.X(p[0]).toFixed(1) + ' ' + c.Y(p[1]).toFixed(1)).join('L');
+function gridPath(c, m, n) {
+  let d = '';
+  for (let k = -n; k <= n; k++) d += poly(c, [mul(m, [k, -n]), mul(m, [k, n])]) + poly(c, [mul(m, [-n, k]), mul(m, [n, k])]);
+  return d;
+}
+const ground = (c, n = 9) => `<path class="g0" d="${gridPath(c, [1, 0, 0, 1], n)}"/><path class="axis" d="M0 ${c.Y(0)}H${c.W}M${c.X(0)} 0V${c.H}"/>`;
+const F = [[.22, .16], [.22, .84], [.76, .84], [.76, .69], [.38, .69], [.38, .56], [.64, .56], [.64, .42], [.38, .42], [.38, .16]];
+const square = (c, m) => `<path class="sq${m[0] * m[3] - m[1] * m[2] < 0 ? ' neg' : ''}" d="${poly(c, [[0, 0], [1, 0], [1, 1], [0, 1]].map(p => mul(m, p)))}Z"/><path class="ef" d="${poly(c, F.map(p => mul(m, p)))}Z"/>`;
+const eline = (c, v) => `<path class="eline" d="${poly(c, [v.map(t => -20 * t), v.map(t => 20 * t)])}"/>`;
+const tag = (c, p, t, cls, dx = 0, dy = 0) => `<text class="tc ${cls}" text-anchor="middle" x="${clamp(c.X(p[0]) + dx, 26, c.W - 26).toFixed(1)}" y="${clamp(c.Y(p[1]) + dy, 14, c.H - 6).toFixed(1)}">${t}</text>`;
+/* a label just past the tip of an arrow */
+const tip = (c, p, t, cls) => { const n = Math.hypot(...p) || 1; return tag(c, p, t, cls, p[0] / n * 18, -p[1] / n * 16 + 4); };
+/* a label beside the tip of p, on the side away from q */
+const side = (c, p, q, t, cls) => { const n = Math.hypot(...p) || 1, s = p[0] * q[1] - p[1] * q[0] < 0 ? -1 : 1, u = [p[1] / n * s, -p[0] / n * s]; return tag(c, p, t, cls, u[0] * 40 + p[0] / n * 8, -u[1] * 16 + 4 - p[1] / n * 8); };
+/* something that moves: ticks only while it is on the screen */
+function mover(id, tick) { const st = { el: $(id), visible: false, ready: false, anim: { tick, refit() {}, view: { draw() {} } }, init() {} }; addStage(st); return st; }
+const group = (id, fn) => { const bs = $$(id + ' .btn'); bs.forEach(b => b.addEventListener('click', () => { press(bs, b); fn(b); })); return bs; };
+
+/* ═══════════════════════════════════════════════ Figure 1: the move ══ */
+function setupMove() {
+  let A = [2, 1, 1, 2], t = 1, on = false;
+  const custom = () => press($$('#f1-set .btn'), null);
+  const B = board('#f1', {
+    label: 'A grid carried along by the matrix', H: W => W > 560 ? 400 : 320, view: planeView(3.6),
+    draw(c) {
+      const m = partway(A, t), n = 14, p = mul(m, [1, 0]), q = mul(m, [0, 1]);
+      return ground(c, n) + `<path class="g1" d="${gridPath(c, m, n)}"/>` + square(c, m) + arrow(c, [0, 0], p, 'c-go') + arrow(c, [0, 0], q, 'c-c2') + side(c, p, q, 'column 1', 'c-go') + side(c, q, p, 'column 2', 'c-c2');
+    },
+    handles: [0, 1].map(k => ({
+      label: 'Tip of column ' + (k + 1), get: () => mul(partway(A, t), k ? [0, 1] : [1, 0]),
+      start() { on = false; t = 1; },
+      set(p) { on = false; t = 1; const r = p.map(x => { x = clamp(x, -3.4, 3.4); return Math.abs(x - Math.round(x)) < .07 ? Math.round(x) : Math.round(x * 20) / 20; }); A = k ? [A[0], r[0], A[2], r[1]] : [r[0], A[1], r[1], A[3]]; custom(); all(); },
+    })),
+  });
+  function all() {
+    const e = eig2(A);
+    $('#f1-live').innerHTML = `<span>A = ${mx(A)}</span><span class="dim">right goes to</span><span class="c-go">(${num(A[0])}, ${num(A[2])})</span><span class="dim">up goes to</span><span class="c-c2">(${num(A[1])}, ${num(A[3])})</span>`;
+    $('#f1-tiles').innerHTML = tile('Eigenvalues', eigText(e), 'how much its own lines stretch') + tile('Trace', num(e.tr), 'their sum') + tile('Determinant', num(e.det), 'their product: the area of the square');
+    B.redraw();
+  }
+  const play = () => { t = RM.matches ? 1 : 0; on = !RM.matches; all(); };
+  group('#f1-set', b => { A = parseM(b); play(); });
+  $('#f1-play').addEventListener('click', play);
+  let raw = 0;
+  mover('#f1', dt => { if (!on) { raw = 0; return; } raw = Math.min(1, raw + dt / 1.6); t = ease(raw); if (raw === 1) on = false; B.redraw(); });
+  all();
+}
+
+/* ═════════════════════════════════════════ Figure 2: find the lines ══ */
+function setupHunt() {
+  let A = [2, 1, 1, 2], a = 10, on = !RM.matches, hold = 0, last = null;
+  /* the angle between the line of v and the line of Av, from −90° to 90° */
+  const turn = d => { const v = [Math.cos(d * D2R), Math.sin(d * D2R)], w = mul(A, v); return Math.atan2(v[0] * w[1] - v[1] * w[0], v[0] * w[0] + v[1] * w[1]) / D2R; };
+  const fold90 = x => x > 90 ? x - 180 : x <= -90 ? x + 180 : x;
+  let E, own;
+  const load = () => { E = eig2(A); own = E.v.map((v, i) => ({ d: (Math.atan2(v[1], v[0]) / D2R + 180) % 180, l: E.l[i] })); };
+  const near = d => own.find(o => Math.abs(((d - o.d + 90) % 180 + 180) % 180 - 90) < .8);
+  load();
+  const B = board('#f2', {
+    label: 'The arrow v on the unit circle and its image Av', H: W => Math.min(330, W), view: planeView(() => Math.max(3.4, Math.hypot(...A) + .35)),
+    draw(c) {
+      const v = [Math.cos(a * D2R), Math.sin(a * D2R)], w = mul(A, v), o = near(a), ci = range(73).map(k => [Math.cos(k * 5 * D2R), Math.sin(k * 5 * D2R)]);
+      return ground(c, 7) + `<path class="path c-in" style="opacity:.45" d="${poly(c, ci)}"/><path class="path c-go" style="opacity:.45" d="${poly(c, ci.map(p => mul(A, p)))}"/>` +
+        (o ? eline(c, v) : `<path class="g0" style="stroke:var(--in)" stroke-dasharray="3 5" d="${poly(c, [v.map(x => -9 * x), v.map(x => 9 * x)])}"/>`) +
+        arrow(c, [0, 0], w, o ? 'c-eg' : 'c-go') + arrow(c, [0, 0], v, 'c-in') + tip(c, w, 'Av', o ? 'c-eg' : 'c-go') + (Math.hypot(w[0] - v[0], w[1] - v[1]) * c.u > 34 ? tip(c, v, 'v', 'c-in') : '');
+    },
+    handles: [{ label: 'The arrow v', get: () => [Math.cos(a * D2R), Math.sin(a * D2R)], start: () => stop(), key: k => { stop(); set(a + (k[0] ? -k[0] : k[1]) * 2); }, set(p) { let d = Math.atan2(p[1], p[0]) / D2R; if (d < 0) d += 360; set(d, true); } }],
+  });
+  const P = mount('#f2-turn', W => {
+    const H = Math.min(330, W), x0 = 34, xe = W - 10, X = lin(0, 180, x0, xe), Y = lin(-95, 95, H - 36, 12);
+    let s = [-90, -45, 0, 45, 90].map(v => hl(x0, xe, Y(v), v ? 'gl' : 'ax') + T(x0 - 5, Y(v) + 4, minus(v) + '°', 'end')).join('') + [0, 45, 90, 135, 180].map(v => T(X(v), H - 19, v + '°', v === 180 ? 'end' : 'middle')).join('') + T((x0 + xe) / 2, H - 3, 'direction of v');
+    let seg = [[]], prev = null;
+    for (let d = 0; d <= 180; d += .5) { const y = fold90(turn(d)); if (prev !== null && Math.abs(y - prev) > 90) seg.push([]); seg[seg.length - 1].push([X(d), Y(y)]); prev = y; }
+    s += seg.map(g => `<path class="ln lg" d="${path(g)}"/>`).join('');
+    s += own.map(o => `<circle class="fe ring" cx="${X(o.d)}" cy="${Y(0)}" r="6"/>` + T(clamp(X(o.d), x0 + 22, xe - 22), Y(0) - 12, 'λ = ' + num(o.l), 'middle', 'k')).join('');
+    const d = ((a % 180) + 180) % 180, y = fold90(turn(d));
+    s += `<path class="hair" d="M${X(d)} 12V${H - 36}"/><circle class="${near(a) ? 'fe' : 'fg'} ring" cx="${X(d)}" cy="${Y(y)}" r="5.5"/>`;
+    return { H, s, label: 'How far the line of v is turned, against its direction. It is zero at the eigenvectors.' };
+  });
+  function set(d, snap) {
+    a = (d % 360 + 360) % 360; const o = near(a); if (o) a = a >= 180 && o.d + 180 < 360.5 ? o.d + 180 : Math.abs(a - o.d) > 90 ? o.d + 180 : o.d;
+    const v = [Math.cos(a * D2R), Math.sin(a * D2R)], w = mul(A, v), t = fold90(turn(a)), h = Math.round((a % 180) * 10) / 10;
+    $('#f2-a').value = h; $('#f2-ao').textContent = num(h, 1) + '°';
+    $('#f2-live').innerHTML = `<span>A = ${mx(A, 3)}</span>` + (o ? `<span class="k-eg">on its line: Av = ${num(o.l)} v</span><span class="dim">eigenvalue</span><b>${num(o.l)}</b>` : `<span class="k-in">v = (${fx(v[0])}, ${fx(v[1])})</span><span class="k-go">Av = (${fx(w[0])}, ${fx(w[1])})</span><span class="dim">its line is turned by</span><b>${fx(t, 1)}°</b>`);
+    B.redraw(); P.redraw();
+  }
+  const btn = $('#f2-play'), sync = () => { btn.textContent = on ? 'Pause' : 'Sweep'; }, stop = () => { on = false; sync(); };
+  btn.addEventListener('click', () => { on = !on; sync(); });
+  $('#f2-a').addEventListener('input', e => { stop(); set(+e.target.value); });
+  group('#f2-set', b => { A = parseM(b); load(); set(a); });
+  mover('#f2', dt => {
+    if (!on) return;
+    if (hold > 0) { hold -= dt; return; }
+    const was = near(a), step = dt * 26; let to = a + step;
+    const o = own.find(o => [0, 180, 360].some(k => a < o.d + k - .01 && to >= o.d + k - .8 && !was));
+    if (o) { const k = [0, 180, 360].find(k => a < o.d + k - .01 && to >= o.d + k - .8); set(o.d + k); hold = 1.3; return; }
+    if (was) to = a + Math.max(step, 1.2);
+    set(to);
+  });
+  sync(); set(a);
+}
+
+/* ═════════════════════════════════ Figure 3: det(A − λI) goes flat ══ */
+function setupFlat() {
+  let A = [2, 1, 1, 2], l = 0, E = eig2(A), lo = -1, hi = 5, go = null, which = -1;
+  const inp = $('#f3-l'), pf = x => (A[0] - x) * (A[3] - x) - A[1] * A[2], hit = () => E.l.findIndex(x => Math.abs(x - l) < .026);
+  const B = board('#f3', {
+    label: 'The unit square after A minus lambda I', H: W => Math.min(330, W), view: planeView(() => A[0] > 3 ? 4.6 : 3.4),
+    draw(c) {
+      const m = [A[0] - l, A[1], A[2], A[3] - l], h = hit();
+      return ground(c, 7) + `<path class="g1" d="${gridPath(c, m, 5)}"/>` + square(c, m) + arrow(c, [0, 0], mul(m, [1, 0]), 'c-go') + arrow(c, [0, 0], mul(m, [0, 1]), 'c-c2') +
+        (h >= 0 ? eline(c, E.v[h]) + arrow(c, [0, 0], E.v[h].map(x => x * 1.5), 'c-eg') + tip(c, E.v[h].map(x => x * 1.5), 'v', 'c-eg') : '');
+    },
+  });
+  const P = mount('#f3-p', W => {
+    const H = Math.min(330, W), x0 = 34, xe = W - 10, ys = range(61).map(k => pf(lo + (hi - lo) * k / 60)), a = Math.min(0, ...ys), b = Math.max(...ys), X = lin(lo, hi, x0, xe), Y = lin(a - (b - a) * .14, b, H - 36, 12);
+    let s = nice(a - (b - a) * .1, b, 5).map(v => hl(x0, xe, Y(v), Math.abs(v) < 1e-9 ? 'ax' : 'gl') + T(x0 - 5, Y(v) + 4, num(v), 'end')).join('') + nice(lo, hi, 6).map(v => T(X(v), H - 19, num(v), v >= hi - .01 ? 'end' : 'middle')).join('') + T((x0 + xe) / 2, H - 3, 'λ');
+    s += `<path class="ln li" d="${path(range(121).map(k => { const x = lo + (hi - lo) * k / 120; return [X(x), Y(pf(x))]; }))}"/>`;
+    s += E.l.map((x, i) => `<circle class="fe ring" cx="${X(x)}" cy="${Y(0)}" r="6"/>` + T(X(x) + (E.l.length > 1 ? (i ? -12 : 12) : 0), Y(0) - 11, num(x), E.l.length > 1 ? (i ? 'end' : 'start') : 'middle', 'k')).join('');
+    s += `<path class="hair" d="M${X(l)} ${Y(0)}V${Y(pf(l))}"/><circle class="${hit() >= 0 ? 'fe' : 'fg'} ring" cx="${X(l)}" cy="${Y(pf(l))}" r="6"/>`;
+    return { H, s, label: 'The determinant of A minus lambda I against lambda. It is zero at the eigenvalues.' };
+  });
+  function all() {
+    const h = hit(); if (h >= 0) l = E.l[h];
+    const p = pf(l); inp.value = l; $('#f3-lo').textContent = fx(l);
+    $('#f3-live').innerHTML = `<span>A − ${l < 0 ? '(' + fx(l) + ')' : fx(l)} I = ${mx([A[0] - l, A[1], A[2], A[3] - l])}</span><span class="dim">area</span><b>${fx(p)}</b>` + (h >= 0 ? `<span class="k-eg">flat: λ = ${num(l)} is an eigenvalue</span>` : p < 0 ? '<span class="dim">turned over</span>' : '');
+    B.redraw(); P.redraw();
+  }
+  const load = () => { E = eig2(A); const m = E.tr / 2; lo = m - 3; hi = m + 3; if (A[0] > 3) { lo = 0; hi = 7; } inp.min = lo; inp.max = hi; which = -1; go = null; $('#f3-next').disabled = !E.l.length; $('#f3-next').style.opacity = E.l.length ? 1 : .45; };
+  inp.addEventListener('input', () => { go = null; l = +inp.value; all(); });
+  $('#f3-next').addEventListener('click', () => { const r = [...E.l].reverse(); which = (which + 1) % r.length; go = r[which]; if (RM.matches) { l = go; go = null; all(); } });
+  group('#f3-set', b => { A = parseM(b); load(); l = clamp(l, lo, hi); all(); });
+  mover('#f3', dt => { if (go === null) return; const d = go - l, s = Math.max(.25, Math.abs(d) * 2.6) * dt; if (Math.abs(d) <= s + .02) { l = go; go = null; } else l += Math.sign(d) * s; all(); });
+  load(); all();
+}
+
+/* ═══════════════════════════ Figure 4: turn the axes, keep the sum ══ */
+class Axes {
+  constructor(view, ui) {
+    this.view = view; this.ui = ui;
+    this.S = [[3, -1, 0], [-1, 2, -1], [0, -1, 3]];
+    const n = v => { const k = Math.hypot(...v); return v.map(x => x / k); };
+    const c = [n([1, -1, 1]), n([1, 0, -1]), n([1, 2, 1])];       /* λ = 4, 3, 1 */
+    this.Q = range(3).map(i => c.map(v => v[i]));
+    if (this.det(this.Q) < 0) this.Q.forEach(r => { r[1] = -r[1]; });
+    this.R0 = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
+    this.t = 0; this.dir = 1; this.wait = 1.4; this.playing = !RM.matches; this.r = rng(12);
+    this.aim(); this.build(); this.set(RM.matches ? .5 : 0); this.refit();
+  }
+  det(m) { return m[0][0] * (m[1][1] * m[2][2] - m[1][2] * m[2][1]) - m[0][1] * (m[1][0] * m[2][2] - m[1][2] * m[2][0]) + m[0][2] * (m[1][0] * m[2][1] - m[1][1] * m[2][0]); }
+  mm(a, b) { return a.map(r => range(3).map(j => sum(range(3).map(k => r[k] * b[k][j])))); }
+  tp(a) { return range(3).map(i => range(3).map(j => a[j][i])); }
+  turn(u, th) {   /* Rodrigues: a turn by th around u */
+    const [x, y, z] = u, c = Math.cos(th), s = Math.sin(th), C = 1 - c;
+    return [[c + x * x * C, x * y * C - z * s, x * z * C + y * s], [y * x * C + z * s, c + y * y * C, y * z * C - x * s], [z * x * C - y * s, z * y * C + x * s, c + z * z * C]];
+  }
+  /* the one turn that takes the starting axes to the eigenvectors */
+  aim() {
+    const M = this.mm(this.tp(this.R0), this.Q), th = Math.acos(clamp((M[0][0] + M[1][1] + M[2][2] - 1) / 2, -1, 1)), s = 2 * Math.sin(th) || 1;
+    this.th = th; this.u = [(M[2][1] - M[1][2]) / s, (M[0][2] - M[2][0]) / s, (M[1][0] - M[0][1]) / s];
+  }
+  random() { const n = range(3).map(() => normal(this.r)), k = Math.hypot(...n); this.R0 = this.turn(n.map(x => x / k), .7 + 1.6 * this.r()); this.aim(); this.set(0); this.dir = 1; this.wait = 1.2; }
+  build() {
+    this.vox = range(9).map(k => ({ i: k / 3 | 0, j: k % 3, x: (k % 3 - 1) * 1.5, z: ((k / 3 | 0) - 1) * 1.5, y: 0, hx: .55, hz: .55, hy: .02, c: 'out', lv: 1, hl: 0, a: 1, floor: true }));
+    this.view.vox = this.vox;
+    this.view.lines = range(4).flatMap(k => { const t = (k - 1.5) * 1.5; return [{ a: [t, 0, -2.25], b: [t, 0, 2.25], ck: 'rule', back: true }, { a: [-2.25, 0, t], b: [2.25, 0, t], ck: 'rule', back: true }]; });
+  }
+  set(t) {
+    this.t = t;
+    const R = this.mm(this.R0, this.turn(this.u, this.th * ease(t))), B = this.B = this.mm(this.mm(this.tp(R), this.S), R);
+    const K = .8;
+    this.vox.forEach(v => { const h = B[v.i][v.j] * K, d = v.i === v.j; v.hy = Math.max(.02, Math.abs(h) / 2); v.y = h / 2; v.c = d ? 'out' : h >= 0 ? 0 : 1; v.hl = d ? .55 : 0; });
+    this.view.labels = this.vox.map(v => ({ text: fx(B[v.i][v.j]), pos: [v.x, Math.max(0, B[v.i][v.j] * K) + .3, v.z], ck: v.i === v.j ? 'text' : 'text2', font: 'name' }));
+    this.ui(this);
+  }
+  refit() { if (!this.view.resize()) return; this.view.frame = this.view.fit([[-2.2, 0, -2.2, .2], [2.2, 0, -2.2, .2], [-2.2, 0, 2.2, .2], [2.2, 0, 2.2, .2], [-1.5, 3.9, -1.5, .1], [1.5, 3.2, 1.5, .1], [0, -1.1, 0, .1]]); }
+  tick(dt) {
+    if (!this.playing) return;
+    if (this.wait > 0) { this.wait -= dt; return; }
+    let t = this.t + this.dir * dt / 3.6;
+    if (t >= 1 || t <= 0) { t = clamp(t, 0, 1); this.dir = -this.dir; this.wait = 1.8; }
+    this.set(t);
+  }
+}
+function setupTrace() {
+  const cv = $('#f4-cv'), st = { el: cv, visible: false, ready: false, anim: null }, play = $('#f4-play'), sl = $('#f4-s');
+  let D = [3, 2, 3];
+  const S = mount('#f4-sum', W => {
+    const x0 = 4, xe = W - 4, X = lin(0, 8, x0, xe); let at = 0, s = '';
+    D.forEach((v, i) => { const a = X(at), w = X(at + v) - a; s += `<rect x="${a + 1}" y="4" width="${Math.max(0, w - 2)}" height="30" rx="7" style="fill:var(--opout);fill-opacity:${[.62, .42, .26][i]}"/>` + (w > 44 ? `<text class="k" style="stroke:none;font-size:13px" x="${a + w / 2}" y="24" text-anchor="middle">${fx(v)}</text>` : ''); at += v; });
+    return { H: 52, s: s + range(9).map(k => T(X(k), 49, k, k === 0 ? 'start' : k === 8 ? 'end' : 'middle')).join(''), label: 'The three diagonal entries side by side. Together they are always 8 long.' };
+  });
+  const ui = A => {
+    D = A.B.map((r, i) => r[i]); const off = Math.sqrt(2 * (A.B[0][1] ** 2 + A.B[0][2] ** 2 + A.B[1][2] ** 2));
+    $('#f4-live').innerHTML = `<span class="dim">diagonal</span><span class="k-eg">${D.map(v => fx(v)).join(' + ')}</span><span>=</span><b>${fx(sum(D))}</b><span class="dim">off the diagonal</span><span>${fx(off)}</span>` + (A.t > .999 ? '<span class="k-eg">these are the eigenvalues</span>' : '');
+    $('#f4-h').textContent = A.t < .001 ? 'the axes you started with' : A.t > .999 ? 'the eigenvector axes' : 'turning';
+    sl.value = Math.round(A.t * 1000); $('#f4-so').textContent = Math.round(A.t * 100) + '%';
+    S.redraw();
+  };
+  const sync = () => { if (st.anim) play.textContent = st.anim.playing ? 'Pause' : 'Play'; };
+  const toggle = () => { if (st.anim) { st.anim.playing = !st.anim.playing; st.anim.wait = 0; sync(); } };
+  st.init = () => { const v = new View(cv, { yaw: -.55, pitch: .55, pad: 14, spread: .12 }); st.anim = new Axes(v, ui); v.onTap = toggle; sync(); };
+  play.addEventListener('click', toggle);
+  sl.addEventListener('input', () => { if (st.anim) { st.anim.playing = false; sync(); st.anim.set(sl.value / 1000); } });
+  $('#f4-rand').addEventListener('click', () => { if (st.anim) st.anim.random(); });
+  addStage(st);
+}
+
+/* ═══════════════════════════════════ Figure 5: trace against det ════ */
+function setupMap() {
+  let p = [-.9, 2.6];
+  /* one matrix for every point of the map, changing smoothly */
+  const mat = () => { const h = p[0] / 2, q = h * h - p[1], r = Math.sqrt(Math.abs(q)); return q >= 0 ? [h, r, r, h] : [h, -r, r, h]; };
+  const lims = (W, H) => { const X = lin(-4, 4, 0, W), Y = lin(-3, 4.6, H, 0); return { X, Y, iX: X.inv, iY: Y.inv }; };
+  const M = board('#f5', {
+    label: 'The map of 2 by 2 matrices: trace across, determinant up', H: W => Math.min(340, W), view: lims,
+    draw(c) {
+      const par = range(81).map(k => { const x = -4 + k / 10; return [x, x * x / 4]; }), at = (x, y, t) => `<text x="${c.X(x)}" y="${c.Y(y)}" text-anchor="middle">${t}</text>`;
+      return `<path d="${poly(c, par)}L${c.X(4)} 0L${c.X(-4)} 0Z" style="fill:var(--c2);opacity:.09"/><rect x="0" y="${c.Y(0)}" width="${c.W}" height="${c.H - c.Y(0)}" style="fill:var(--ls1);opacity:.07"/>` +
+        `<path class="axis" d="M0 ${c.Y(0)}H${c.W}M${c.X(0)} 0V${c.H}"/><path class="path c-c2" d="${poly(c, par)}"/>` +
+        at(-1.5, 3.9, 'spiral in') + at(1.55, 3.9, 'spiral out') + at(-3.1, .7, 'sink') + at(3.1, .7, 'source') + at(-1.8, -1.6, 'saddle') + at(1.8, -1.6, 'saddle') +
+        `<text x="${c.W - 6}" y="${c.Y(0) + 15}" text-anchor="end">trace →</text><text x="${c.X(0) + 7}" y="14">det ↑</text>` +
+        `<circle class="fg ring" cx="${c.X(p[0])}" cy="${c.Y(p[1])}" r="8"/>`;
+    },
+    handles: [{ label: 'The matrix on the map', get: () => p, set(q) { p = [clamp(q[0], -3.9, 3.9), clamp(q[1], -2.9, 4.5)]; if (Math.abs(p[0]) < .09) p[0] = 0; if (Math.abs(p[1]) < .07) p[1] = 0; if (Math.abs(p[0] * p[0] / 4 - p[1]) < .05) p[1] = p[0] * p[0] / 4; press(bs, null); all(); } }],
+  });
+  const FL = board('#f5-flow', {
+    label: 'Paths of points that move with velocity A x', H: W => Math.min(340, W), view: planeView(2.2),
+    draw(c) {
+      const m = mat(), e = eig2(m), R = 2.35, seeds = [];
+      if (e.im) [.35, .8, 1.25, 1.7, 2.1].forEach((r, i) => seeds.push(...(Math.abs(e.re) < .02 ? [0] : [0, Math.PI]).map(a => [r * Math.cos(a + i), r * Math.sin(a + i)])));
+      else range(16).forEach(k => { const a = (k + .5) / 16 * 2 * Math.PI; seeds.push([1.15 * Math.cos(a), 1.15 * Math.sin(a)]); });
+      /* walk along the path in steps of equal length */
+      const walk = (s, sg) => { const out = []; let q = s; for (let k = 0; k < (e.im ? 190 : 90); k++) { const f = z => { const w = mul(m, z), n = Math.hypot(...w); return n < 1e-6 ? null : [sg * w[0] / n, sg * w[1] / n]; }; const a = f(q); if (!a) break; const b = f([q[0] + a[0] * .0225, q[1] + a[1] * .0225]); if (!b) break; q = [q[0] + b[0] * .045, q[1] + b[1] * .045]; const r = Math.hypot(...q); if (r < .05 || Math.abs(q[0]) > R || Math.abs(q[1]) > R) break; out.push(q); } return out; };
+      const lines = seeds.map(s => [...walk(s, -1).reverse(), s, ...walk(s, 1)]).filter(l => l.length > 3).map(l => poly(c, l));
+      return ground(c, 3) + e.v.map(v => eline(c, v)).join('') + lines.map(d => `<path class="path c-in" style="opacity:.28" d="${d}"/>`).join('') + (e.tr || e.det ? lines.map(d => `<path class="run" d="${d}"/>`).join('') : '') + `<circle cx="${c.X(0)}" cy="${c.Y(0)}" r="3.5" style="fill:var(--text)"/>`;
+    },
+  });
+  const name = () => {
+    const [t, d] = p, q = t * t / 4 - d;
+    if (!t && !d) return 'nothing moves';
+    if (d === 0) return 'one eigenvalue is 0: a whole line of points stays put';
+    if (d < 0) return 'saddle: in along one line, out along the other';
+    if (q < -1e-9) return t === 0 ? 'orbit: round and round for ever' : t < 0 ? 'spiral in: turning and shrinking' : 'spiral out: turning and growing';
+    return (Math.abs(q) < 1e-9 ? 'on the curve, two equal eigenvalues: ' : '') + (t < 0 ? 'sink: everything comes home' : 'source: everything leaves');
+  };
+  function all() {
+    $('#f5-live').innerHTML = `<span class="dim">trace</span><b>${fx(p[0])}</b><span class="dim">det</span><b>${fx(p[1])}</b><span class="dim">λ =</span><b>${eigText(eig2(mat()))}</b><span class="dim">${name()}</span>`;
+    M.redraw(); FL.redraw();
+  }
+  const bs = group('#f5-set', b => { p = b.dataset.p.split(',').map(Number); all(); });
+  press(bs, bs[3]); all();
+}
+
+/* ═══════════════════════════════════════ Part VI: twelve matrices ═══ */
+const TWELVE = [
+  { n: 'Do nothing', A: [1, 0, 0, 1], l: '1, 1', w: 'The identity. Every arrow keeps its line, so every arrow is an eigenvector.',
+    d: [['Any <span class="tx">v</span> works, because', String.raw`I\,v = v = 1\cdot v`], ['The trace of the <span class="tx">n\\times n</span> identity counts its dimensions:', String.raw`\operatorname{tr}I = 1+1 = 2`]] },
+  { n: 'Stretch and squeeze', A: [2, 0, 0, .5], l: '2, ½', w: 'A diagonal matrix shows its eigenvalues openly. This one doubles the width and halves the height, so area is unchanged.',
+    d: [['The axes are the eigenvectors:', String.raw`\begin{bmatrix}2&0\\0&\frac12\end{bmatrix}\begin{bmatrix}1\\0\end{bmatrix}=2\begin{bmatrix}1\\0\end{bmatrix}`], ['Area:', String.raw`\det = 2\cdot\tfrac12 = 1`]] },
+  { n: 'Swap', A: [0, 1, 1, 0], l: '1, −1', w: 'It trades x for y, which is a mirror along the diagonal. The mirror line stays, and the line across it is flipped. Trace 0.',
+    d: [['Set the determinant to zero:', String.raw`\det\begin{bmatrix}-\lambda&1\\1&-\lambda\end{bmatrix}=\lambda^2-1=0`], ['So <span class="tx">\\lambda=\\pm1</span>, with', String.raw`v_1=\begin{bmatrix}1\\1\end{bmatrix}\quad v_2=\begin{bmatrix}1\\-1\end{bmatrix}`]] },
+  { n: 'Triangle', A: [2, 0, 1, 1], l: '2, 1', w: 'With zeros on one side of the diagonal, the eigenvalues are the diagonal entries. The two lines are not at right angles, because the matrix is not symmetric.',
+    d: [['The zero kills the second product:', String.raw`(2-\lambda)(1-\lambda)-0\cdot1=0`], ['Put <span class="tx">\\lambda=2</span> back in. Row 2 says <span class="tx">x=y</span>:', String.raw`\begin{bmatrix}0&0\\1&-1\end{bmatrix}v=0\;\Rightarrow\; v_1=\begin{bmatrix}1\\1\end{bmatrix}`], ['Put <span class="tx">\\lambda=1</span> back in. Both rows say <span class="tx">x=0</span>:', String.raw`v_2=\begin{bmatrix}0\\1\end{bmatrix}`]] },
+  { n: 'Quarter turn', A: [0, -1, 1, 0], l: '± i', w: 'Every arrow leaves its line, so there is no real eigenvector. The eigenvalues are imaginary, and i is exactly a quarter turn.',
+    d: [['Set the determinant to zero:', String.raw`\det\begin{bmatrix}-\lambda&-1\\1&-\lambda\end{bmatrix}=\lambda^2+1=0`], ['No real number squares to −1, so', String.raw`\lambda=\pm i`], ['Four quarter turns bring you home:', String.raw`i^4=1`]] },
+  { n: 'Turn and grow', A: [1, -1, 1, 1], l: '1 ± i', w: 'A turn by 45° with growth by √2. The complex eigenvalue holds both facts, its angle and its length.',
+    d: [['Trace 2 and determinant 2 give', String.raw`\lambda=1\pm\sqrt{1-2}=1\pm i`], ['Length and angle of <span class="tx">1+i</span>:', String.raw`|\lambda|=\sqrt{1^2+1^2}=\sqrt2\qquad \theta=45^\circ`]] },
+  { n: 'Shear', A: [1, 1, 0, 1], l: '1, 1', w: 'Like pushing a pack of cards sideways. It has two equal eigenvalues but only one line that holds still, so it cannot be diagonalized.',
+    d: [['A double root:', String.raw`(1-\lambda)^2=0\;\Rightarrow\;\lambda=1,\,1`], ['Look for eigenvectors:', String.raw`\begin{bmatrix}0&1\\0&0\end{bmatrix}\begin{bmatrix}x\\y\end{bmatrix}=0\;\Rightarrow\; y=0`], ['That leaves only <span class="tx">(1,0)</span>. The trace is still their sum:', String.raw`1+1=2`]] },
+  { n: 'Shadow', A: [.5, .5, .5, .5], l: '1, 0', w: 'A projection: everything drops onto one line. The eigenvalues can only be 1 (kept) or 0 (lost), so the trace counts the dimensions that survive.',
+    d: [['A second projection changes nothing:', String.raw`P^2=P\;\Rightarrow\;\lambda^2=\lambda\;\Rightarrow\;\lambda\in\{0,1\}`], ['The trace is the rank:', String.raw`\operatorname{tr}P=\tfrac12+\tfrac12=1`]] },
+  { n: 'Column times row', A: [1, 1, .5, .5], l: '1.5, 0', w: 'One column times one row: rank one. There is a single eigenvalue that is not zero, so the trace gives it to you at once.',
+    d: [['The matrix is an outer product:', String.raw`\begin{bmatrix}1\\\frac12\end{bmatrix}\begin{bmatrix}1&1\end{bmatrix}=u\,w^\top`], ['Try <span class="tx">u</span> itself:', String.raw`(u\,w^\top)u=u\,(w^\top u)=1.5\,u`], ['And the trace agrees:', String.raw`1+\tfrac12=1.5`]] },
+  { n: 'Gone in two', A: [0, 1, 0, 0], l: '0, 0', w: 'All its eigenvalues are 0, yet it is not the zero matrix. Apply it once and the plane is a line; apply it twice and everything is gone.',
+    d: [['Square it:', String.raw`\begin{bmatrix}0&1\\0&0\end{bmatrix}\begin{bmatrix}0&1\\0&0\end{bmatrix}=\begin{bmatrix}0&0\\0&0\end{bmatrix}`], ['If <span class="tx">Av=\\lambda v</span>, then <span class="tx">A^2v=\\lambda^2v=0</span>, so', String.raw`\lambda=0`]] },
+  { n: 'Weather', A: [.9, .2, .1, .8], l: '1, 0.7', w: 'A Markov matrix. After a sunny day it is sunny with chance 0.9, after a rainy one with 0.2. In the long run two days in three are sunny.',
+    d: [['Each column sums to 1, which makes 1 an eigenvalue. The trace gives the other:', String.raw`1.7-1=0.7`], ['The long run is the vector that no longer changes:', String.raw`\begin{bmatrix}0.9&0.2\\0.1&0.8\end{bmatrix}\begin{bmatrix}2\\1\end{bmatrix}=\begin{bmatrix}2\\1\end{bmatrix}`], ['Scaled to sum to 1, that is <span class="tx">\\tfrac23</span> sunny and <span class="tx">\\tfrac13</span> rainy. A surprise in today’s weather fades by 0.7 a day:', String.raw`0.7^{10}\approx0.028`]] },
+  { n: 'Fibonacci', A: [1, 1, 1, 0], l: 'φ, −1/φ', w: 'Each step turns two neighbours of the Fibonacci sequence into the next two. Its top eigenvalue is the golden ratio, 1.618.',
+    d: [['One step of the sequence:', String.raw`\begin{bmatrix}1&1\\1&0\end{bmatrix}\begin{bmatrix}5\\3\end{bmatrix}=\begin{bmatrix}8\\5\end{bmatrix}`], ['Trace 1 and determinant −1 give', String.raw`\lambda^2-\lambda-1=0\;\Rightarrow\;\lambda=\frac{1\pm\sqrt5}{2}`], ['That is 1.618 and −0.618. The large one takes over, so neighbours settle at its ratio:', String.raw`\tfrac{8}{5}=1.6\qquad \tfrac{89}{55}\approx1.618`]] },
+];
+const folded = d => `<details class="derive"><summary>The arithmetic</summary><div class="in">${d.map(([t, x]) => `<p>${t}</p>` + (x ? `<div class="tex">${x.replace(/&/g, '&amp;')}</div>` : '')).join('')}</div></details>`;
+function setupTwelve() {
+  const box = $('#dozen');
+  TWELVE.forEach((q, k) => {
+    const e = eig2(q.A), el = document.createElement('div'); el.className = 'm12';
+    el.innerHTML = `<div class="plot" id="z${k}"></div><div class="tx-in"><h4>${q.n}</h4><div class="vals">${mx(q.A)}<span>λ <b>${q.l}</b></span><span>trace <b>${num(e.tr)}</b></span><span>det <b>${num(e.det)}</b></span></div><p>${q.w}</p>` +
+      folded(q.d) + '</div>';
+    box.append(el);
+    const host = $('#z' + k), svg = document.createElementNS(NS, 'svg'); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', q.n + ': the grid before and after the move'); host.append(svg);
+    let c = null, t = RM.matches ? 1 : 0, clock = -k * .35, parts = [];
+    const refit = () => {
+      const W = host.clientWidth, H = 190; if (!W) return;
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('height', H); c = { W, H, ...planeView(2.3)(W, H) };
+      svg.innerHTML = ground(c, 6) + '<path class="g1"/><path class="sq"/><path class="ef"/>' + e.v.map(v => eline(c, v)).join('');
+      parts = ['.g1', '.sq', '.ef'].map(s => $(s, svg)); paint();
+    };
+    const paint = () => {
+      const m = partway(q.A, t);
+      parts[0].setAttribute('d', gridPath(c, m, 6)); parts[1].setAttribute('d', poly(c, [[0, 0], [1, 0], [1, 1], [0, 1]].map(p => mul(m, p))) + 'Z'); parts[2].setAttribute('d', poly(c, F.map(p => mul(m, p))) + 'Z');
+      parts[1].setAttribute('class', m[0] * m[3] - m[1] * m[2] < -1e-9 ? 'sq neg' : 'sq');
+    };
+    const st = { el: host, visible: false, ready: false, init() {}, anim: { refit, view: { draw() {} }, tick(dt) { if (!c || RM.matches) return; clock += dt; const w = there(clock); if (w !== t) { t = w; paint(); } } } };
+    new ResizeObserver(refit).observe(host); addStage(st);
+  });
+}
+
+/* ═══════════════════════════════════════ Part X: eighteen more words ═ */
+/* a small matrix drawn as cells: f(i, j) gives [fill, opacity, text] */
+const cells = (x, y, n, m, s, f) => range(n * m).map(k => { const i = k / m | 0, j = k % m, [col, o, t] = f(i, j); return `<rect x="${x + j * s + 1}" y="${y + i * s + 1}" width="${s - 2}" height="${s - 2}" rx="${Math.min(5, s / 5)}" style="fill:var(--${col});fill-opacity:${o};stroke:var(--${col});stroke-opacity:.45"/>` + (t === undefined ? '' : `<text x="${x + j * s + s / 2}" y="${y + i * s + s / 2 + 4.5}" text-anchor="middle" class="tc" style="fill:var(--text);stroke:none">${t}</text>`); }).join('');
+const big = (x, y, t) => `<text x="${x}" y="${y}" text-anchor="middle" class="tc" style="fill:var(--text);font-size:17px;stroke:none">${t}</text>`;
+const ring = (c, m, cls) => `<path class="path ${cls}" d="${poly(c, range(73).map(k => mul(m, [Math.cos(k * 5 * D2R), Math.sin(k * 5 * D2R)])))}"/>`;
+const moved = (c, A, t) => { const m = partway(A, t); return ground(c, 6) + `<path class="g1" d="${gridPath(c, m, 6)}"/>` + square(c, m); };
+const O = [0, 0];
+/* span: half the height of the picture in units · draw(c, t): t goes 0 → 1 and back, or stays 1 if `still` */
+const TERMS = {
+  keep: [
+    { n: 'Basis', f: 'span, independent', w: 'A set of arrows you can build every point from, in exactly one way. The <b>span</b> is everything they reach. They are <b>independent</b> if none of them can be made from the others.', span: 3.4, still: true,
+      draw: c => { const a = [2, 1], b = [-1, 1]; return ground(c, 9) + `<path class="g1" d="${gridPath(c, [2, -1, 1, 1], 7)}"/>` + `<path class="g0" style="stroke:var(--text-2)" stroke-dasharray="4 4" d="${poly(c, [[2, 1], [4, 2], [3, 3]])}"/>` + arrow(c, O, a, 'c-go') + arrow(c, O, b, 'c-c2') + `<circle class="fe" cx="${c.X(3)}" cy="${c.Y(3)}" r="5"/>` + tag(c, [2, 1], 'b₁', 'c-go', 4, 18) + tag(c, b, 'b₂', 'c-c2', -12, -4) + tag(c, [3, 3], '2b₁ + b₂', 'c-eg', -44, 6); },
+      d: [['Reach (3, 3) with <span class="tx">b_1=(2,1)</span> and <span class="tx">b_2=(-1,1)</span>:', String.raw`2p-q=3\quad p+q=3\;\Rightarrow\;p=2,\;q=1`], ['They are independent, because side by side they do not flatten the plane:', String.raw`\det\begin{bmatrix}2&-1\\1&1\end{bmatrix}=3\ne0`]] },
+    { n: 'Rank', f: 'full rank, rank-deficient', w: 'How many dimensions are left after the move. Here the whole plane lands on one line, so the rank is 1. <b>Full rank</b> means nothing was flattened.', span: 2.3, draw: (c, t) => moved(c, [1, 2, .5, 1], t),
+      d: [['Subtract rows from each other and count those that survive. Row 2 is twice row 1:', String.raw`\begin{bmatrix}1&2&3\\2&4&6\\1&1&1\end{bmatrix}\to\begin{bmatrix}1&2&3\\0&0&0\\0&-1&-2\end{bmatrix}`], ['Two rows are left, so the rank is 2.']] },
+    { n: 'Null space', f: 'kernel', w: 'All the arrows the matrix sends to zero. The orange dots start on that line and all fall into the origin. If anything but zero lives there, the move cannot be undone.', span: 2.3,
+      draw: (c, t) => { const A = [1, 2, .5, 1], m = partway(A, t), v = [2, -1]; return moved(c, A, t) + `<path class="path c-go" stroke-dasharray="5 5" d="${poly(c, [v.map(x => -9 * x), v.map(x => 9 * x)])}"/>` + range(9).map(k => { const p = mul(m, v.map(x => x * (k - 4) * .32)); return `<circle class="fg ring" cx="${c.X(p[0])}" cy="${c.Y(p[1])}" r="5"/>`; }).join(''); },
+      d: [['Both rows ask for the same thing:', String.raw`\begin{bmatrix}1&2\\\frac12&1\end{bmatrix}\begin{bmatrix}x\\y\end{bmatrix}=0\;\Rightarrow\; x=-2y`], ['So it is the line through', String.raw`\begin{bmatrix}2\\-1\end{bmatrix}`], ['Rank and null space share out the columns:', String.raw`\text{rank}+\text{dim of null space}=1+1=2`]] },
+    { n: 'Inverse', f: 'A⁻¹, invertible, singular', w: 'The move that undoes the move. It exists only if nothing was flattened. Its eigenvectors are the same, and its eigenvalues are 1/λ. A matrix without one is <b>singular</b>.', span: 2.6, draw: (c, t) => moved(c, [2, 1, 1, 1], t) + tag(c, O, t < .02 ? 'back where we started' : 'A, then A⁻¹', 'c-in', 0, 84),
+      d: [['For a 2×2, swap the diagonal, negate the rest, divide by the determinant. Here <span class="tx">\\det=2-1=1</span>:', String.raw`\begin{bmatrix}2&1\\1&1\end{bmatrix}^{-1}=\tfrac11\begin{bmatrix}1&-1\\-1&2\end{bmatrix}`], ['Check:', String.raw`\begin{bmatrix}2&1\\1&1\end{bmatrix}\begin{bmatrix}1&-1\\-1&2\end{bmatrix}=\begin{bmatrix}1&0\\0&1\end{bmatrix}`]] },
+  ],
+  size: [
+    { n: 'Dot product', f: 'inner product, orthogonal', w: 'Multiply entry by entry and add. It measures how much two arrows agree: the shadow of one on the other, times the other’s length. Zero means a right angle.', span: 2.3, still: true,
+      draw: c => { const a = [3, 1].map(x => x * .8), b = [1, 2].map(x => x * .8), k = (a[0] * b[0] + a[1] * b[1]) / (a[0] ** 2 + a[1] ** 2), p = a.map(x => x * k), o = [-.9, -.75], at = q => [q[0] + o[0], q[1] + o[1]]; return ground(c, 6) + `<path class="g0" style="stroke:var(--text-2)" stroke-dasharray="4 4" d="${poly(c, [at(b), at(p)])}"/>` + arrow(c, o, at(a), 'c-in') + arrow(c, o, at(b), 'c-go') + `<path class="path c-eg" style="stroke-width:5;opacity:.6" d="${poly(c, [o, at(p)])}"/>` + tag(c, at(a), 'a', 'c-in', 12, 4) + tag(c, at(b), 'b', 'c-go', 0, -8) + tag(c, at(p.map(x => x / 2)), 'shadow of b', 'c-eg', 30, 22); },
+      d: [['Take <span class="tx">a=(3,1)</span> and <span class="tx">b=(1,2)</span>:', String.raw`a\cdot b=3\cdot1+1\cdot2=5`], ['Divide by both lengths to get the angle:', String.raw`\cos\theta=\frac{5}{\sqrt{10}\,\sqrt5}=\frac1{\sqrt2}\;\Rightarrow\;\theta=45^\circ`]] },
+    { n: 'Norm', f: 'L1, L2, L∞, Frobenius', w: 'A length. Each shape is every arrow of length 1, for three ways of measuring: a diamond for <b>L1</b>, a circle for <b>L2</b>, a square for <b>L∞</b>. Matrices have norms as well.', span: 1.45, still: true,
+      draw: c => ground(c, 3) + `<path class="path c-c2" style="stroke-width:2.4" d="${poly(c, [[1, 1], [-1, 1], [-1, -1], [1, -1]])}Z"/>` + `<g style="stroke-width:2.4">${ring(c, [1, 0, 0, 1], 'c-in')}</g>` + `<path class="path c-go" style="stroke-width:2.4" d="${poly(c, [[1, 0], [0, 1], [-1, 0], [0, -1]])}Z"/>` + tag(c, [1, 1], 'L∞', 'c-c2', 20, 6) + tag(c, [-.7071, .7071], 'L2', 'c-in', -30, 6) + tag(c, [.5, -.5], 'L1', 'c-go', -20, -8),
+      d: [['For the arrow (3, 4):', String.raw`L_1=3+4=7\quad L_2=\sqrt{9+16}=5\quad L_\infty=4`], ['The <b>Frobenius</b> norm treats a matrix as one long list. For our matrix:', String.raw`\lVert A\rVert_F=\sqrt{4+1+1+4}=\sqrt{10}=\sqrt{\operatorname{tr}(A^\top A)}`], ['The <b>spectral</b> norm is the most it can stretch any arrow. That is the largest singular value, here 3.']] },
+    { n: 'Determinant', f: 'det, |A|', w: 'How many times larger an area becomes, or a volume in 3D. Negative if the plane was turned over, zero if it was flattened.', span: 3.4, draw: (c, t) => { const m = partway([3, 1, 1, 2], t); return moved(c, [3, 1, 1, 2], t) + tag(c, mul(m, [.5, .5]), 'area ' + fx(m[0] * m[3] - m[1] * m[2], 1), 'c-in', 0, -c.u * .1 - 62 * t - 26 * (1 - t)); },
+      d: [['For a 2×2, multiply the diagonal and subtract the other product:', String.raw`\det\begin{bmatrix}3&1\\1&2\end{bmatrix}=3\cdot2-1\cdot1=5`], ['For a 3×3, go along the first row with a smaller determinant each time, and alternate the signs:', String.raw`\det\begin{bmatrix}3&-1&0\\-1&2&-1\\0&-1&3\end{bmatrix}=`], ['', String.raw`3(6-1)+1(-3-0)+0=12`]] },
+    { n: 'Condition number', f: 'κ, ill-conditioned', w: 'The largest stretch divided by the smallest. A round result is good. A thin one means that small errors in the data can become large errors in the answer.', span: 2.3, draw: (c, t) => { const m = partway([1.05, .87, .87, 1.05], t); return ground(c, 6) + ring(c, [1, 0, 0, 1], 'c-no') + `<g style="stroke-width:2.6">${ring(c, m, 'c-in')}</g>` + arrow(c, O, mul(m, [Math.SQRT1_2, Math.SQRT1_2]), 'c-go') + arrow(c, O, mul(m, [-Math.SQRT1_2, Math.SQRT1_2]), 'c-c2'); },
+      d: [['Two columns that almost agree:', String.raw`A=\begin{bmatrix}1&0.99\\0.99&1\end{bmatrix}`], ['', String.raw`\lambda=1.99\text{ and }0.01\qquad\kappa=199`], ['Solve <span class="tx">Ax=b</span>, then change <span class="tx">b</span> by 0.01:', String.raw`b=\begin{bmatrix}1.99\\1.99\end{bmatrix}\Rightarrow x=\begin{bmatrix}1\\1\end{bmatrix}`], ['', String.raw`b=\begin{bmatrix}2.00\\1.98\end{bmatrix}\Rightarrow x=\begin{bmatrix}2\\0\end{bmatrix}`]] },
+  ],
+  kind: [
+    { n: 'Transpose', f: 'Aᵀ, symmetric', w: 'Rows become columns. A 2×3 turns into a 3×2. If nothing changes, the matrix is <b>symmetric</b>.', span: 2.3, still: true,
+      draw: c => { const s = 36, x = c.W / 2, H = ['go', 'c2'], v = [[1, 2, 3], [4, 5, 6]]; return cells(x - 142, c.H / 2 - s, 2, 3, s, (i, j) => [H[i], .28, v[i][j]]) + big(x + 3, c.H / 2 + 6, '→') + cells(x + 46, c.H / 2 - 1.5 * s, 3, 2, s, (i, j) => [H[j], .28, v[j][i]]); },
+      d: [['It moves a matrix to the other side of a dot product: <span class="tx">(Ax)\\cdot y=x\\cdot(A^\\top y)</span>. Take the matrix in the picture, <span class="tx">x=(1,0,1)</span> and <span class="tx">y=(1,1)</span>:', String.raw`Ax=\begin{bmatrix}4\\10\end{bmatrix},\;\;4+10=14`], ['', String.raw`A^\top y=\begin{bmatrix}5\\7\\9\end{bmatrix},\;\;5+9=14`], ['In a product the order flips:', String.raw`(AB)^\top=B^\top A^\top`]] },
+    { n: 'Orthogonal matrix', f: 'orthonormal columns, rotation', w: 'A move that only turns or mirrors. Its columns have length 1 and stand at right angles, so every length and angle is kept, and the inverse is simply the transpose.', span: 2.3, draw: (c, t) => moved(c, [.6, -.8, .8, .6], t),
+      d: [['Test it with <span class="tx">Q^\\top Q=I</span>:', String.raw`\tfrac1{25}\begin{bmatrix}3&4\\-4&3\end{bmatrix}\begin{bmatrix}3&-4\\4&3\end{bmatrix}=\tfrac1{25}\begin{bmatrix}25&0\\0&25\end{bmatrix}=I`], ['Lengths stay as they are:', String.raw`Q\begin{bmatrix}1\\2\end{bmatrix}=\tfrac15\begin{bmatrix}3-8\\4+6\end{bmatrix}=\begin{bmatrix}-1\\2\end{bmatrix}\qquad\text{both }\sqrt5`]] },
+    { n: 'Jacobian', f: 'all the first derivatives', w: 'A curved map looks straight if you zoom in far enough. The Jacobian is the matrix of that straight piece, and it is different at every point. Backpropagation multiplies by these.', span: 2.3,
+      draw: (c, t) => { const g = (x, y) => [x + .42 * Math.sin(1.5 * y), y + .36 * Math.sin(1.5 * x)], x = -.9 + 1.8 * t, y = .25, o = g(x, y), J = [1, .63 * Math.cos(1.5 * y), .54 * Math.cos(1.5 * x), 1], at = p => { const q = mul(J, p); return [o[0] + q[0], o[1] + q[1]]; }, r = range(41).map(k => -4 + k * .2); let d = ''; for (let k = -8; k <= 8; k++) d += poly(c, r.map(s => g(k * .5, s))) + poly(c, r.map(s => g(s, k * .5))); return `<path class="g1" d="${d}"/><path class="sq" style="fill:var(--go);stroke:var(--go);fill-opacity:.25" d="${poly(c, [[0, 0], [.5, 0], [.5, .5], [0, .5]].map(at))}Z"/>` + arrow(c, o, at([.5, 0]), 'c-go') + arrow(c, o, at([0, .5]), 'c-c2'); },
+      d: [['One row per output, one column per input:', String.raw`f(x,y)=\begin{bmatrix}x^2-y^2\\2xy\end{bmatrix}\qquad J=\begin{bmatrix}2x&-2y\\2y&2x\end{bmatrix}`], ['Step 0.1 to the right from (1, 1). The Jacobian predicts:', String.raw`\begin{bmatrix}2&-2\\2&2\end{bmatrix}\begin{bmatrix}0.1\\0\end{bmatrix}=\begin{bmatrix}0.2\\0.2\end{bmatrix}`], ['The true change:', String.raw`f(1.1,1)-f(1,1)=\begin{bmatrix}0.21\\2.2\end{bmatrix}-\begin{bmatrix}0\\2\end{bmatrix}=\begin{bmatrix}0.21\\0.2\end{bmatrix}`]] },
+    { n: 'Hessian', f: 'all the second derivatives', w: 'The curvature of a function, in every direction at once. It is symmetric, its eigenvectors are the axes of the contour lines, and its eigenvalues say how steeply the walls rise.', span: 2.3, still: true,
+      draw: c => ground(c, 6) + range(7).map(k => { const r = .42 * (k + 1), s = Math.SQRT1_2; return `<g style="opacity:${1 - k * .11}">${ring(c, mm2([s, -s, s, s], [r / Math.sqrt(3), 0, 0, r]), 'c-in')}</g>`; }).join('') + eline(c, [1, 1]) + eline(c, [1, -1]) + `<circle class="fg" cx="${c.X(0)}" cy="${c.Y(0)}" r="4"/>`,
+      d: [['Differentiate twice:', String.raw`f=x^2+xy+y^2\qquad \nabla f=\begin{bmatrix}2x+y\\x+2y\end{bmatrix}`], ['', String.raw`H=\begin{bmatrix}2&1\\1&2\end{bmatrix}`], ['It is our matrix, with curvatures 3 and 1. Near the bottom', String.raw`f=\tfrac12\,x^\top H x`]] },
+  ],
+  apart: [
+    { n: 'LU', f: 'elimination', w: 'A lower triangle times an upper one. It is the elimination you learned at school, written down so that it can be reused. This is how a computer usually solves Ax = b.', span: 2.3, still: true,
+      draw: c => { const s = 23, y = c.H / 2 - 2 * s, x = c.W / 2, w = 4 * s; return cells(x - 1.5 * w - 26, y, 4, 4, s, () => ['in', .3]) + big(x - w / 2 - 13, c.H / 2 + 6, '=') + cells(x - w / 2, y, 4, 4, s, (i, j) => ['go', i >= j ? .42 : .03]) + big(x + w / 2 + 13, c.H / 2 + 6, '·') + cells(x + w / 2 + 26, y, 4, 4, s, (i, j) => ['c2', i <= j ? .42 : .03]); },
+      d: [['Take half of row 1 away from row 2, and remember the ½:', String.raw`\begin{bmatrix}2&1\\1&2\end{bmatrix}=\begin{bmatrix}1&0\\\frac12&1\end{bmatrix}\begin{bmatrix}2&1\\0&\frac32\end{bmatrix}`], ['The determinant is the product of the last diagonal:', String.raw`2\cdot\tfrac32=3`]] },
+    { n: 'Cholesky', f: 'A = LLᵀ, positive definite', w: 'An LU for symmetric matrices, where one triangle does both jobs: the upper one is the lower one mirrored. It is a square root of sorts, takes half the work of LU, and exists only if every eigenvalue is positive.', span: 2.3, still: true,
+      draw: c => { const s = 23, y = c.H / 2 - 2 * s, x = c.W / 2, w = 4 * s; return cells(x - 1.5 * w - 26, y, 4, 4, s, (i, j) => ['in', .5 - .12 * Math.abs(i - j)]) + big(x - w / 2 - 13, c.H / 2 + 6, '=') + cells(x - w / 2, y, 4, 4, s, (i, j) => ['go', i >= j ? .5 - .12 * (i - j) : .03]) + big(x + w / 2 + 13, c.H / 2 + 6, '·') + cells(x + w / 2 + 26, y, 4, 4, s, (i, j) => ['go', i <= j ? .5 - .12 * (j - i) : .03]); },
+      d: [['Match the entries one at a time:', String.raw`\begin{bmatrix}2&1\\1&2\end{bmatrix}=\begin{bmatrix}a&0\\b&c\end{bmatrix}\begin{bmatrix}a&b\\0&c\end{bmatrix}`], ['', String.raw`a^2=2\;\Rightarrow\; a=\sqrt2`], ['', String.raw`ab=1\;\Rightarrow\; b=\tfrac{1}{\sqrt2}`], ['', String.raw`b^2+c^2=2\;\Rightarrow\; c=\sqrt{\tfrac32}`], ['If the last step asks for the root of a negative number, the matrix is not positive definite. That is the quickest test there is.'],
+        ['<b>Where you hear it: GPTQ.</b> To quantize a layer it needs the inverse of a Hessian built from the layer’s inputs, and it gets it by Cholesky. Such a Hessian often has eigenvalues of 0, so GPTQ first adds a little to the diagonal, by default 1% of its average:', String.raw`H+\delta I,\quad \delta=0.01\,\tfrac{\operatorname{tr}H}{n}`], ['That lifts every eigenvalue by <span class="tx">\\delta</span>, and the root exists again. The whole method is <a href="../../quantization/24_gptq">derived in the Quantization guide</a>.']] },
+    { n: 'QR', f: 'Gram–Schmidt', w: 'An orthogonal matrix times an upper triangle. It straightens the columns into arrows of length 1 at right angles. Repeated, it is how eigenvalues are computed.', span: 3.4, draw: (c, t) => { const o = [-.6, -2.2], at = p => [p[0] + o[0], p[1] + o[1]], a = [3, 4], b = [1, 3], L = (p, q) => at(p.map((x, k) => x + (q[k] - x) * t)); return ground(c, 8) + arrow(c, o, at(a), 'c-no', true) + arrow(c, o, at(b), 'c-no', true) + arrow(c, o, L(a, [.6, .8]), 'c-go') + arrow(c, o, L(b, [-.8, .6]), 'c-c2') + tag(c, L(a, [.6, .8]), t > .5 ? 'q₁' : 'a₁', 'c-go', 16, 2) + tag(c, L(b, [-.8, .6]), t > .5 ? 'q₂' : 'a₂', 'c-c2', -16, 2); },
+      d: [['Scale the first column to length 1:', String.raw`a_1=\begin{bmatrix}3\\4\end{bmatrix}\;\Rightarrow\; q_1=\begin{bmatrix}0.6\\0.8\end{bmatrix}\quad(\text{length }5)`], ['Take its share out of the second, <span class="tx">q_1\\cdot a_2=3</span>:', String.raw`\begin{bmatrix}1\\3\end{bmatrix}-3\begin{bmatrix}0.6\\0.8\end{bmatrix}=\begin{bmatrix}-0.8\\0.6\end{bmatrix}=q_2`], ['Together:', String.raw`\begin{bmatrix}3&1\\4&3\end{bmatrix}=\begin{bmatrix}0.6&-0.8\\0.8&0.6\end{bmatrix}\begin{bmatrix}5&3\\0&1\end{bmatrix}`]] },
+    { n: 'Eigendecomposition', f: 'diagonalization, A = QΛQ⁻¹', w: 'Eigenvectors in the columns, eigenvalues on the diagonal, and the way back. Part VII used it to take powers. It needs a square matrix with enough eigenvectors.', span: 2.3, still: true,
+      draw: c => { const s = 16, y = c.H / 2 - 2 * s, w = 4 * s, x = c.W / 2 - 2 * w - 30, at = k => x + k * (w + 20), col = ['go', 'c2', 'eg', 'in']; return cells(at(0), y, 4, 4, s, () => ['in', .3]) + big(at(1) - 10, c.H / 2 + 6, '=') + cells(at(1), y, 4, 4, s, (i, j) => [col[j], .42]) + big(at(2) - 10, c.H / 2 + 6, '·') + cells(at(2), y, 4, 4, s, (i, j) => [i === j ? col[j] : 'text-2', i === j ? .8 : .03]) + big(at(3) - 10, c.H / 2 + 6, '·') + cells(at(3), y, 4, 4, s, i => [col[i], .42]); },
+      d: [['The lopsided matrix has eigenvalues 5 and 2, with eigenvectors (1, 1) and (1, −2):', String.raw`Q=\begin{bmatrix}1&1\\1&-2\end{bmatrix}\qquad Q^{-1}=\tfrac13\begin{bmatrix}2&1\\1&-1\end{bmatrix}`], ['Multiply back:', String.raw`\tfrac13\begin{bmatrix}5&2\\5&-4\end{bmatrix}\begin{bmatrix}2&1\\1&-1\end{bmatrix}=\begin{bmatrix}4&1\\2&3\end{bmatrix}`]] },
+    { n: 'SVD', f: 'singular value decomposition', w: 'Turn, stretch, turn, with a mirror at most: every matrix of any shape is these three moves. A circle always becomes an ellipse, and the <b>singular values</b> are the half-lengths of its axes.', span: 2.5, draw: (c, t) => { const A = [1, 0, 4 / 3, 5 / 3], s = Math.SQRT1_2, m = partway(A, t); return ground(c, 6) + ring(c, [1, 0, 0, 1], 'c-no') + `<g style="stroke-width:2.4">${ring(c, m, 'c-in')}</g>` + arrow(c, O, mul(m, [s, s]), 'c-go') + arrow(c, O, mul(m, [s, -s]), 'c-c2') + (t > .9 ? tag(c, mul(A, [s, s]), 'σ₁u₁', 'c-go', 24, 8) + tag(c, mul(A, [s, -s]), 'σ₂u₂', 'c-c2', 26, 8) : ''); },
+      d: [['The eigenvalues of <span class="tx">A^\\top A</span> are the squares of the singular values:', String.raw`A=\begin{bmatrix}3&0\\4&5\end{bmatrix}\qquad A^\top A=\begin{bmatrix}25&20\\20&25\end{bmatrix}`], ['Those are 45 and 5, so', String.raw`\sigma_1=\sqrt{45}=3\sqrt5\qquad\sigma_2=\sqrt5`], ['Their product is the size of the determinant:', String.raw`3\sqrt5\cdot\sqrt5=15=3\cdot5`]] },
+    { n: 'Low-rank approximation', f: 'truncated SVD, LoRA', w: 'Keep only the largest singular values. A tall thin matrix times a wide flat one then stands in for the whole. Nothing else of the same rank gets closer.', span: 2.3, still: true,
+      draw: c => { const s = 14, n = 8, x = c.W / 2 - 148, y = c.H / 2 - n * s / 2, v = [.3, .7, .5, .95, .25, .8, .45, .6], u = [.8, .35, .9, .5, .7, .25, .95, .55]; return cells(x, y, n, n, s, (i, j) => ['in', .08 + .8 * u[i] * v[j]]) + big(x + n * s + 17, c.H / 2 + 6, '≈') + cells(x + n * s + 34, y, n, 1, s, i => ['go', .1 + .7 * u[i]]) + big(x + n * s + 60, c.H / 2 + 6, '·') + cells(x + n * s + 72, y + 3.5 * s, 1, n, s, (i, j) => ['c2', .1 + .7 * v[j]]); },
+      d: [['Our matrix in two layers, one for each eigenvalue:', String.raw`\begin{bmatrix}2&1\\1&2\end{bmatrix}=\tfrac32\begin{bmatrix}1&1\\1&1\end{bmatrix}+\tfrac12\begin{bmatrix}1&-1\\-1&1\end{bmatrix}`], ['Keep the first layer. The error is the second, and its largest stretch is 1, the eigenvalue you dropped.'], ['It pays off when matrices are large. LoRA trains a rank-16 update of a 4096×4096 matrix:', String.raw`2\cdot4096\cdot16=131{,}072`], ['instead of', String.raw`4096^2=16{,}777{,}216`]] },
+  ],
+};
+function setupTerms() {
+  Object.entries(TERMS).forEach(([key, list]) => list.forEach((q, k) => {
+    const el = document.createElement('div'); el.className = 'm12'; el.id = `w-${key}-${k}`;
+    el.innerHTML = `<div class="plot"></div><div class="tx-in"><h4>${q.n}</h4><p class="aka">${q.f}</p><p>${q.w}</p>${folded(q.d)}</div>`;
+    $('#w-' + key).append(el);
+    const host = $('.plot', el), svg = document.createElementNS(NS, 'svg'); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', 'A picture of: ' + q.n); host.append(svg);
+    let c = null, t = q.still || RM.matches ? 1 : 0, clock = -k * .5;
+    const paint = () => { svg.innerHTML = q.draw(c, t); };
+    const refit = () => { const W = host.clientWidth, H = 190; if (!W || (c && c.W === W)) return; svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('height', H); c = { W, H, ...planeView(q.span)(W, H) }; paint(); };
+    new ResizeObserver(refit).observe(host);
+    if (q.still || RM.matches) return;
+    addStage({ el: host, visible: false, ready: false, init() {}, anim: { refit, view: { draw() {} }, tick(dt) { if (!c) return; clock += dt; const w = there(clock); if (w !== t) { t = w; paint(); } } } });
+  }));
+}
+
+/* ═════════════════════════════════════════ Figure 6: power iteration ═ */
+function setupPower() {
+  const L1 = 3, N = 14, start = -38 * D2R; let l2 = 1, k = 0, s = 0, on = !RM.matches, wait = 1.2;
+  /* in the eigenvector axes a step multiplies the two parts by 3 and λ₂ */
+  const after = (a, n) => { const u = Math.cos(a - Math.PI / 4), w = Math.sin(a - Math.PI / 4) * (l2 / L1) ** n, h = Math.hypot(u, w), c = Math.SQRT1_2; return [(u * c - w * c) / h, (u * c + w * c) / h]; };
+  const off = n => Math.abs(Math.tan(start - Math.PI / 4)) * (l2 / L1) ** n;
+  const B = board('#f6', {
+    label: 'Arrows swinging round to the top eigenvector', H: W => Math.min(330, W), view: planeView(1.25),
+    draw(c) {
+      return ground(c, 2) + eline(c, [Math.SQRT1_2, Math.SQRT1_2]) + `<path class="path c-no" style="opacity:.35" d="${poly(c, range(73).map(i => [Math.cos(i * 5 * D2R), Math.sin(i * 5 * D2R)]))}"/>` +
+        range(36).map(i => arrow(c, [0, 0], after(i * 10 * D2R, s), 'c-in', true)).join('').replace(/class="ar/g, 'style="opacity:.55" class="ar') + arrow(c, [0, 0], after(start, s), 'c-go');
+    },
+  });
+  const P = mount('#f6-e', W => {
+    const H = Math.min(330, W), x0 = 40, xe = W - 10, X = lin(0, N, x0, xe), Y = logs(1e-6, 20, H - 36, 12);
+    let g = [-6, -5, -4, -3, -2, -1, 0, 1].map(e => hl(x0, xe, Y(10 ** e)) + T(x0 - 5, Y(10 ** e) + 4, sup(e), 'end')).join('') + [0, 2, 4, 6, 8, 10, 12, 14].map(v => T(X(v), H - 19, v, v === N ? 'end' : 'middle')).join('') + T((x0 + xe) / 2, H - 3, 'steps');
+    g += `<path class="ref" d="${path(range(N * 4 + 1).map(i => i / 4).filter(n => off(n) >= 1e-6).map(n => [X(n), Y(off(n))]))}"/>` + range(k + 1).filter(n => off(n) >= 1e-6).map(n => `<circle class="fg ring" cx="${X(n)}" cy="${Y(off(n))}" r="5"/>`).join('');
+    return { H, s: g, label: 'Distance from the top eigenvector against the number of steps, falling in a straight line on a logarithmic scale.' };
+  });
+  const all = () => {
+    const v = after(start, k), d = Math.atan(off(k)) / D2R;
+    $('#f6-lo').textContent = fx(l2, 1); $('#f6-l').value = l2; $('#f6-h').textContent = k + (k === 1 ? ' step' : ' steps');
+    $('#f6-live').innerHTML = `<span>A = ${mx([(3 + l2) / 2, (3 - l2) / 2, (3 - l2) / 2, (3 + l2) / 2])}</span><span class="k-go">v = (${fx(v[0], 3)}, ${fx(v[1], 3)})</span><span class="dim">off by</span><b>${d < .001 ? 'under 0.001' : fx(d, 3)}°</b><span class="dim">each step × ${fx(l2 / L1)}</span>`;
+    B.redraw(); P.redraw();
+  };
+  const step = () => { if (k < N) { k++; if (RM.matches) s = k; all(); } }, btn = $('#f6-play'), sync = () => { btn.textContent = on ? 'Pause' : 'Play'; };
+  const reset = () => { k = 0; s = 0; wait = .9; all(); };
+  $('#f6-step').addEventListener('click', () => { on = false; sync(); if (k >= N) reset(); else step(); });
+  btn.addEventListener('click', () => { on = !on; if (on && k >= N) reset(); sync(); });
+  $('#f6-reset').addEventListener('click', reset);
+  $('#f6-l').addEventListener('input', e => { l2 = +e.target.value; all(); });
+  mover('#f6', dt => {
+    if (s < k) { s = Math.min(k, s + dt / .55); B.redraw(); return; }
+    if (!on) return;
+    wait -= dt; if (wait <= 0) { if (k >= N) { reset(); wait = 1.4; } else { step(); wait = k >= N ? 3.5 : .55; } }
+  });
+  sync(); all();
+}
+
+/* ═══════════════════════════════════ Figure 7: the shape of xᵀAx ════ */
+class Bowl {
+  constructor(view) {
+    this.view = view; this.n = 19; const o = (this.n - 1) / 2; this.o = o;
+    this.vox = range(this.n * this.n).map(k => { const i = k / this.n | 0, j = k % this.n; return { gx: (j - o) / o, gy: (o - i) / o, x: (j - o) * .5, z: (i - o) * .5, y: 0, hx: .235, hz: .235, hy: .02, c: 0, lv: 1, hl: 0, a: 1, floor: true }; });
+    view.vox = this.vox; const e = (o + .6) * .5;
+    view.lines = [[-e, -e, e, -e], [e, -e, e, e], [e, e, -e, e], [-e, e, -e, -e]].map(q => ({ a: [q[0], 0, q[1]], b: [q[2], 0, q[3]], ck: 'rule', back: true }));
+    this.refit();
+  }
+  set(l1, l2, deg) {
+    const c = Math.cos(deg * D2R), s = Math.sin(deg * D2R);
+    this.vox.forEach(v => {
+      const u = v.gx * c + v.gy * s, w = -v.gx * s + v.gy * c, h = (l1 * u * u + l2 * w * w) * .8;
+      v.hy = Math.max(.02, Math.abs(h) / 2); v.y = h / 2;
+      const on = Math.min(Math.abs(u), Math.abs(w)) < .5 / this.o; v.c = on ? 'out' : h < 0 ? 1 : 0; v.hl = on ? .4 : 0;
+    });
+  }
+  refit() { if (!this.view.resize()) return; const e = 4.6; this.view.frame = this.view.fit([[-e, 0, -e, .1], [e, 0, -e, .1], [-e, 0, e, .1], [e, 0, e, .1], [e, 3.2, e, .1], [-e, 3.2, -e, .1], [0, -2, 0, .1]]); }
+  tick() {}
+}
+function setupBowl() {
+  const cv = $('#f7-cv'), st = { el: cv, visible: false, ready: false, anim: null }, I = ['#f7-a', '#f7-b', '#f7-r'].map(s => $(s));
+  const all = () => {
+    const l1 = I[0].value / 10, l2 = I[1].value / 10, d = +I[2].value, R = rot(d * D2R), m = mm2(mm2(R, [l1, 0, 0, l2]), rot(-d * D2R));
+    I.forEach((i, k) => { i.nextElementSibling.textContent = k < 2 ? fx(i.value / 10, 1) : i.value + '°'; });
+    const lo = Math.min(l1, l2), hi = Math.max(l1, l2);
+    const name = !lo && !hi ? 'flat' : lo > 0 ? 'bowl: positive definite' : hi < 0 ? 'dome: negative definite' : lo === 0 ? 'trough: positive semidefinite' : hi === 0 ? 'ridge: negative semidefinite' : 'saddle: indefinite';
+    $('#f7-h').textContent = name;
+    $('#f7-live').innerHTML = `<span>A = ${mx(m)}</span><span class="dim">trace</span><b>${fx(l1 + l2, 1)}</b><span class="dim">det</span><b>${fx(l1 * l2)}</b>` + (lo > 0 ? `<span class="dim">condition number</span><b>${fx(hi / lo, 1)}</b>` : '');
+    if (st.anim) st.anim.set(l1, l2, d);
+  };
+  I.forEach(i => i.addEventListener('input', all));
+  st.init = () => { st.anim = new Bowl(new View(cv, { yaw: -.5, pitch: .62, pad: 12, spread: .12 })); all(); };
+  addStage(st); all();
+}
+
+/* ═══════════════════════════════════════════════════ Figure 8: PCA ══ */
+function setupPCA() {
+  let seed = 4, a = 100, pts, C, E, best, go = null;
+  const make = () => {
+    const r = rng(seed), th = (seed === 4 ? 32 : 15 + 150 * r()) * D2R, s1 = 1.05 + .25 * r(), s2 = .35 + .25 * r();
+    pts = range(90).map(() => { const u = s1 * normal(r), w = s2 * normal(r); return [u * Math.cos(th) - w * Math.sin(th), u * Math.sin(th) + w * Math.cos(th)]; });
+    const m = [0, 1].map(k => sum(pts.map(p => p[k])) / 90); pts = pts.map(p => [p[0] - m[0], p[1] - m[1]]);
+    const c = (i, j) => sum(pts.map(p => p[i] * p[j])) / 90; C = [c(0, 0), c(0, 1), c(0, 1), c(1, 1)]; E = eig2(C);
+    best = (Math.atan2(E.v[0][1], E.v[0][0]) / D2R + 180) % 180;
+  };
+  const V = d => { const u = [Math.cos(d * D2R), Math.sin(d * D2R)], w = mul(C, u); return u[0] * w[0] + u[1] * w[1]; };
+  make();
+  const B = board('#f8', {
+    label: 'A cloud of points and a line through its middle', H: W => Math.min(330, W), view: planeView(3.1),
+    draw(c) {
+      const u = [Math.cos(a * D2R), Math.sin(a * D2R)], at = p => { const t = p[0] * u[0] + p[1] * u[1]; return [t * u[0], t * u[1]]; }, on = Math.abs(a - best) < .3;
+      return ground(c, 4) + `<path class="g0" style="stroke:var(--go);stroke-opacity:.35" d="${pts.map(p => poly(c, [p, at(p)])).join('')}"/>` + `<path class="${on ? 'eline' : 'path c-go'}" d="${poly(c, [u.map(x => -9 * x), u.map(x => 9 * x)])}"/>` +
+        pts.map(p => `<circle class="pt" cx="${c.X(p[0]).toFixed(1)}" cy="${c.Y(p[1]).toFixed(1)}" r="3.6"/>`).join('') + pts.map(p => { const q = at(p); return `<circle class="${on ? 'fe' : 'fg'}" cx="${c.X(q[0]).toFixed(1)}" cy="${c.Y(q[1]).toFixed(1)}" r="2.6"/>`; }).join('') +
+        `<circle class="${on ? 'fe' : 'fg'} ring" cx="${c.X(u[0] * 2.7)}" cy="${c.Y(u[1] * 2.7)}" r="8"/>`;
+    },
+    handles: [{ label: 'The line', get: () => [2.7 * Math.cos(a * D2R), 2.7 * Math.sin(a * D2R)], start() { go = null; }, key: k => { go = null; set(a + (k[0] ? -k[0] : k[1]) * 2); }, set(p) { set(Math.atan2(p[1], p[0]) / D2R); } }],
+  });
+  const P = mount('#f8-v', W => {
+    const H = Math.min(330, W), x0 = 34, xe = W - 10, X = lin(0, 180, x0, xe), top = E.l[0] * 1.18, Y = lin(0, top, H - 36, 12);
+    let s = nice(0, top, 5).map(v => hl(x0, xe, Y(v), v ? 'gl' : 'ax') + T(x0 - 5, Y(v) + 4, num(v), 'end')).join('') + [0, 45, 90, 135, 180].map(v => T(X(v), H - 19, v + '°', v === 180 ? 'end' : 'middle')).join('') + T((x0 + xe) / 2, H - 3, 'direction of the line');
+    s += hl(x0, xe, Y(E.tr / 2), 'ref') + `<path class="ln lg" d="${path(range(181).map(d => [X(d), Y(V(d))]))}"/>`;
+    s += T(clamp(X(best), x0 + 36, xe - 36), Y(E.tr / 2) - 7, 'trace / 2');
+    s += [[best, E.l[0], 'λ₁', -12], [(best + 90) % 180, E.l[1], 'λ₂', -12]].map(([d, l, n, dy]) => `<circle class="fe ring" cx="${X(d)}" cy="${Y(l)}" r="6"/>` + T(clamp(X(d), x0 + 30, xe - 34), Y(l) + dy, `${n} = ${fx(l)}`, 'middle', 'k')).join('');
+    s += `<path class="hair" d="M${X(a)} 12V${H - 36}"/><circle class="fg ring" cx="${X(a)}" cy="${Y(V(a))}" r="5.5"/>`;
+    return { H, s, label: 'Variance along the line against its direction. The top is the first eigenvalue, the bottom the second.' };
+  });
+  function set(d) {
+    a = (d % 180 + 180) % 180; if (Math.abs(a - best) < .8) a = best;
+    const v = V(a); $('#f8-a').value = a; $('#f8-ao').textContent = num(a, 1) + '°';
+    $('#f8-tiles').innerHTML = tile('Along the line', fx(v), Math.round(v / E.tr * 100) + '% of the total') + tile('Across it', fx(E.tr - v), 'what the line misses') + tile('Total variance', fx(E.tr), `the trace, ${fx(C[0])} + ${fx(C[3])}`);
+    B.redraw(); P.redraw();
+  }
+  $('#f8-a').addEventListener('input', e => { go = null; set(+e.target.value); });
+  $('#f8-best').addEventListener('click', () => { if (RM.matches) set(best); else go = best; });
+  $('#f8-new').addEventListener('click', () => { seed++; go = null; make(); set(a); });
+  mover('#f8', dt => { if (go === null) return; const d = ((go - a + 90) % 180 + 180) % 180 - 90, s = Math.max(12, Math.abs(d) * 3) * dt; if (Math.abs(d) <= s) { set(go); go = null; } else set(a + Math.sign(d) * s); });
+  set(a);
+}
+
+/* ═══════════════════════════════════════════ open every derivation ══ */
+function setupFolds() {
+  const b = $('#fold-all'), all = $$('.prose > .derive');
+  const say = () => { b.textContent = all.some(d => !d.open) ? 'Open all' : 'Close all'; };
+  b.addEventListener('click', () => { const open = all.some(d => !d.open); all.forEach(d => { d.open = open; }); say(); });
+  all.forEach(d => d.addEventListener('toggle', say)); say();
+}
+
+/* the cards bring maths of their own, so they come first: KaTeX runs once, after this script */
+readPalette();
+[setupTwelve, setupTerms, setupMove, setupHunt, setupFlat, setupTrace, setupMap, setupPower, setupBowl, setupPCA, setupFolds].forEach(f => { try { f(); } catch (e) { console.error(e); } });
+requestAnimationFrame(t => { last = t; requestAnimationFrame(frame); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { palDirty = true; });
+})();
+</script>
+<script src="../../assets/warmth.js" defer></script>
+<script src="../../assets/footbar.js" defer></script>
+</body>
+</html>

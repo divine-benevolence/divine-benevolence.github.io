@@ -161,6 +161,7 @@ I18N.add('nl', {
 "Rust for Python developers: twelve small programs that Python runs and gets wrong, and Rust refuses to build. Guess what they print, change the code, and read what the real compiler said": "Rust voor Python-ontwikkelaars: twaalf kleine programma’s die Python uitvoert met een fout antwoord, en die Rust weigert te bouwen. Raad wat ze afdrukken, verander de code en lees wat de echte compiler zei",
 "Rust for Python developers. Python runs twelve small programs without an error and gets every one wrong; Rust refuses to build them. Guess the output, change the code, and meet the thirteenth, where Rust is the one that gets it wrong.": "Rust voor Python-ontwikkelaars. Python voert twaalf kleine programma’s uit zonder foutmelding en zit er elke keer naast; Rust weigert ze te bouwen. Raad de uitvoer, verander de code en maak kennis met het dertiende, waar juist Rust ernaast zit.",
 "Derivatives,": "Afgeleiden",
+"Eigenvalues,": "Eigenwaarden",
 "Hutchinson’s": "De methode van",
 "Method": "Hutchinson",
 "The Battle": "De slag",
@@ -602,6 +603,9 @@ I18N.add('nl', {
 "Stock Notes": "Beursnotities",
 "A watchlist and notes that never leave your computer": "Een volglijst en notities die je computer nooit verlaten",
 /* blog and news */
+"Eigenvalues, Visualized": "Eigenwaarden in beeld",
+"A few arrows keep their line when a matrix moves everything else. Eigenvectors, eigenvalues, the trace and the determinant in eight figures, then rank, norms, the SVD and more, all worked out by hand": "Een paar pijlen blijven op hun lijn terwijl een matrix al het andere verplaatst. Eigenvectoren, eigenwaarden, het spoor en de determinant in acht figuren, daarna rang, normen, de SVD en meer, allemaal met de hand uitgewerkt",
+"What does a matrix really do? Drag one and see. Eight figures, twelve small matrices and eighteen more words such as rank, norm, Cholesky and SVD, each with its arithmetic done by hand and folded away until you want it.": "Wat doet een matrix eigenlijk? Sleep eraan en kijk. Acht figuren, twaalf kleine matrices en nog achttien woorden zoals rang, norm, Cholesky en SVD, elk met de hand uitgerekend en ingeklapt tot je de berekening wilt zien.",
 "Derivatives, Visualized": "Afgeleiden in beeld",
 "Partial derivatives, differentials, gradients, Jacobians and Hessians told apart on one hill you can turn and cut open, with worked examples, and what each one does in pruning and quantization": "Partiële afgeleiden, differentialen, gradiënten, Jacobianen en Hessianen uit elkaar gehouden op één heuvel die je kunt draaien en opensnijden, met uitgewerkte voorbeelden en wat elk ervan doet bij pruning en kwantisatie",
 "If I nudge this, what happens to that? Five words that get mixed up all the time, on one hill you can turn, walk on and cut open. No maths background needed, and it ends with what each one does when a neural network is made smaller.": "Als ik hier een duwtje geef, wat gebeurt er dan daar? Vijf woorden die steeds door elkaar worden gehaald, op één heuvel die je kunt draaien, bewandelen en opensnijden. Je hebt geen wiskundige achtergrond nodig, en aan het eind lees je wat elk ervan doet als een neuraal netwerk kleiner wordt gemaakt.",

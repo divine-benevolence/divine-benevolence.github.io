@@ -161,6 +161,7 @@ I18N.add('ja', {
 "Rust for Python developers: twelve small programs that Python runs and gets wrong, and Rust refuses to build. Guess what they print, change the code, and read what the real compiler said": "Python 開発者のための Rust：Python は動かして間違った答えを出し、Rust はビルドを拒む、十二の小さなプログラム。出力を予想し、コードを変え、本物のコンパイラの言葉を読んでみよう",
 "Rust for Python developers. Python runs twelve small programs without an error and gets every one wrong; Rust refuses to build them. Guess the output, change the code, and meet the thirteenth, where Rust is the one that gets it wrong.": "Python 開発者のための Rust。十二の小さなプログラムを、Python はエラーなしで動かし、すべて間違える。Rust はビルドを拒む。出力を予想し、コードを変え、そして十三番目へ。そこで間違えるのは Rust のほうだ。",
 "Derivatives,": "微分を",
+"Eigenvalues,": "固有値を",
 "Hutchinson’s": "ハッチンソン法を",
 "Method": "見る",
 "The Battle": "チャムカウル",
@@ -602,6 +603,9 @@ I18N.add('ja', {
 "Stock Notes": "株ノート",
 "A watchlist and notes that never leave your computer": "あなたのパソコンから出ることのないウォッチリストとメモ",
 /* blog and news */
+"Eigenvalues, Visualized": "目で見る固有値",
+"A few arrows keep their line when a matrix moves everything else. Eigenvectors, eigenvalues, the trace and the determinant in eight figures, then rank, norms, the SVD and more, all worked out by hand": "行列がすべてを動かしても、いくつかの矢印だけは自分の直線にとどまる。固有ベクトル、固有値、トレース、行列式を 8 つの図で、さらに階数、ノルム、SVD なども、すべて手計算で",
+"What does a matrix really do? Drag one and see. Eight figures, twelve small matrices and eighteen more words such as rank, norm, Cholesky and SVD, each with its arithmetic done by hand and folded away until you want it.": "行列は実際に何をしているのか？ドラッグして確かめよう。8 つの図、12 個の小さな行列、そして階数、ノルム、コレスキー、SVD など 18 の用語。どれも手計算つきで、見たくなるまで折りたたんである。",
 "Derivatives, Visualized": "目で見る微分",
 "Partial derivatives, differentials, gradients, Jacobians and Hessians told apart on one hill you can turn and cut open, with worked examples, and what each one does in pruning and quantization": "偏微分、全微分、勾配、ヤコビ行列、ヘッセ行列の違いを、回したり切り開いたりできる一つの丘で見分ける。手計算の例と、それぞれが枝刈りと量子化で果たす役割も",
 "If I nudge this, what happens to that? Five words that get mixed up all the time, on one hill you can turn, walk on and cut open. No maths background needed, and it ends with what each one does when a neural network is made smaller.": "ここを少し動かすと、あちらはどう変わる？ いつも混同される五つの言葉を、回して、歩いて、切り開ける一つの丘で見分ける。数学の予備知識はいらない。最後に、ニューラルネットワークを小さくするときにそれぞれが何をしているのかも紹介する。",

@@ -161,6 +161,7 @@ I18N.add('de', {
 "Rust for Python developers: twelve small programs that Python runs and gets wrong, and Rust refuses to build. Guess what they print, change the code, and read what the real compiler said": "Rust für Python-Entwickler: zwölf kleine Programme, die Python ausführt und falsch beantwortet und die Rust gar nicht erst baut. Rate, was sie ausgeben, ändere den Code und lies, was der echte Compiler dazu gesagt hat",
 "Rust for Python developers. Python runs twelve small programs without an error and gets every one wrong; Rust refuses to build them. Guess the output, change the code, and meet the thirteenth, where Rust is the one that gets it wrong.": "Rust für Python-Entwickler. Python führt zwölf kleine Programme ohne Fehlermeldung aus und liegt jedes Mal falsch; Rust weigert sich, sie zu bauen. Rate die Ausgabe, ändere den Code und lerne das dreizehnte kennen, bei dem Rust es ist, das falsch liegt.",
 "Derivatives,": "Ableitungen,",
+"Eigenvalues,": "Eigenwerte,",
 "Hutchinson’s": "Hutchinsons",
 "Method": "Methode",
 "The Battle": "Die Schlacht",
@@ -602,6 +603,9 @@ I18N.add('de', {
 "Stock Notes": "Aktiennotizen",
 "A watchlist and notes that never leave your computer": "Eine Watchlist und Notizen, die deinen Computer nie verlassen",
 /* blog and news */
+"Eigenvalues, Visualized": "Eigenwerte, sichtbar gemacht",
+"A few arrows keep their line when a matrix moves everything else. Eigenvectors, eigenvalues, the trace and the determinant in eight figures, then rank, norms, the SVD and more, all worked out by hand": "Ein paar Pfeile bleiben auf ihrer Geraden, wenn eine Matrix alles andere bewegt. Eigenvektoren, Eigenwerte, Spur und Determinante in acht Abbildungen, dann Rang, Normen, die Singulärwertzerlegung und mehr, alles von Hand vorgerechnet",
+"What does a matrix really do? Drag one and see. Eight figures, twelve small matrices and eighteen more words such as rank, norm, Cholesky and SVD, each with its arithmetic done by hand and folded away until you want it.": "Was macht eine Matrix eigentlich? Zieh an einer und sieh zu. Acht Abbildungen, zwölf kleine Matrizen und achtzehn weitere Begriffe wie Rang, Norm, Cholesky und SVD, jeweils von Hand vorgerechnet und eingeklappt, bis du die Rechnung sehen willst.",
 "Derivatives, Visualized": "Ableitungen, sichtbar gemacht",
 "Partial derivatives, differentials, gradients, Jacobians and Hessians told apart on one hill you can turn and cut open, with worked examples, and what each one does in pruning and quantization": "Partielle Ableitungen, Differentiale, Gradienten, Jacobi- und Hesse-Matrizen, auseinandergehalten an einem Hügel, den man drehen und aufschneiden kann, mit durchgerechneten Beispielen und dem, was jede beim Pruning und bei der Quantisierung tut",
 "If I nudge this, what happens to that? Five words that get mixed up all the time, on one hill you can turn, walk on and cut open. No maths background needed, and it ends with what each one does when a neural network is made smaller.": "Wenn ich hier ein wenig schiebe, was passiert dort? Fünf Begriffe, die ständig verwechselt werden, an einem Hügel, den man drehen, begehen und aufschneiden kann. Mathematische Vorkenntnisse sind nicht nötig, und am Ende steht, was jeder von ihnen tut, wenn ein neuronales Netz kleiner gemacht wird.",
