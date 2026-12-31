@@ -160,6 +160,7 @@ I18N.add('zh', {
 "Python Said Yes": "Python 说可以",
 "Rust for Python developers: twelve small programs that Python runs and gets wrong, and Rust refuses to build. Guess what they print, change the code, and read what the real compiler said": "写给 Python 开发者的 Rust：十二个小程序，Python 照跑不误却给出错误答案，Rust 则拒绝编译。猜猜输出是什么，动手改代码，再看看真正的编译器怎么说",
 "Rust for Python developers. Python runs twelve small programs without an error and gets every one wrong; Rust refuses to build them. Guess the output, change the code, and meet the thirteenth, where Rust is the one that gets it wrong.": "写给 Python 开发者的 Rust。十二个小程序，Python 跑起来毫不报错，结果却个个出错；Rust 拒绝编译它们。猜输出，改代码，再认识第十三个：这一次出错的是 Rust。",
+"Derivatives,": "导数",
 "Hutchinson’s": "哈钦森",
 "Method": "方法",
 "The Battle": "查姆考尔",
@@ -601,6 +602,9 @@ I18N.add('zh', {
 "Stock Notes": "股票笔记",
 "A watchlist and notes that never leave your computer": "自选股与笔记，永不离开你的电脑",
 /* blog and news */
+"Derivatives, Visualized": "导数可视化",
+"Partial derivatives, differentials, gradients, Jacobians and Hessians told apart on one hill you can turn and cut open, with worked examples, and what each one does in pruning and quantization": "偏导数、微分、梯度、雅可比矩阵与海森矩阵，在一座可以转动、可以切开的小山上一次分清；附有手算例子，以及它们各自在剪枝与量化中的作用",
+"If I nudge this, what happens to that? Five words that get mixed up all the time, on one hill you can turn, walk on and cut open. No maths background needed, and it ends with what each one does when a neural network is made smaller.": "轻轻推一下这里，那里会怎样？五个总被混淆的词，放在同一座小山上：可以转动，可以行走，也可以切开。不需要数学基础，最后还会讲到把神经网络变小时，它们各自在做什么。",
 "Hutchinson’s Method, Visualized": "哈钦森方法可视化",
 "Random signs in, the trace of a matrix you never see out: the algorithm, why it works, HAWQ-V2 up close, and sixteen places where it is the engine": "输入随机的正负号，输出一个你永远看不到的矩阵的迹：算法本身、它为什么成立、近看 HAWQ-V2，以及以它为引擎的十六个地方",
 "How do you add up the diagonal of a matrix you can never write down? Toss coins. The algorithm in six figures you can play with, a small network where HAWQ-V2 is held against the truth, and sixteen places that run on it.": "一个永远写不下来的矩阵，怎样把它的对角线加起来？抛硬币。六幅可以动手玩的图讲清算法，一个小网络让 HAWQ-V2 与真实答案对照，还有靠它运转的十六个地方。",

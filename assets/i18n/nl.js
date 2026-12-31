@@ -160,6 +160,7 @@ I18N.add('nl', {
 "Python Said Yes": "Python zei ja",
 "Rust for Python developers: twelve small programs that Python runs and gets wrong, and Rust refuses to build. Guess what they print, change the code, and read what the real compiler said": "Rust voor Python-ontwikkelaars: twaalf kleine programma’s die Python uitvoert met een fout antwoord, en die Rust weigert te bouwen. Raad wat ze afdrukken, verander de code en lees wat de echte compiler zei",
 "Rust for Python developers. Python runs twelve small programs without an error and gets every one wrong; Rust refuses to build them. Guess the output, change the code, and meet the thirteenth, where Rust is the one that gets it wrong.": "Rust voor Python-ontwikkelaars. Python voert twaalf kleine programma’s uit zonder foutmelding en zit er elke keer naast; Rust weigert ze te bouwen. Raad de uitvoer, verander de code en maak kennis met het dertiende, waar juist Rust ernaast zit.",
+"Derivatives,": "Afgeleiden",
 "Hutchinson’s": "De methode van",
 "Method": "Hutchinson",
 "The Battle": "De slag",
@@ -601,6 +602,9 @@ I18N.add('nl', {
 "Stock Notes": "Beursnotities",
 "A watchlist and notes that never leave your computer": "Een volglijst en notities die je computer nooit verlaten",
 /* blog and news */
+"Derivatives, Visualized": "Afgeleiden in beeld",
+"Partial derivatives, differentials, gradients, Jacobians and Hessians told apart on one hill you can turn and cut open, with worked examples, and what each one does in pruning and quantization": "Partiële afgeleiden, differentialen, gradiënten, Jacobianen en Hessianen uit elkaar gehouden op één heuvel die je kunt draaien en opensnijden, met uitgewerkte voorbeelden en wat elk ervan doet bij pruning en kwantisatie",
+"If I nudge this, what happens to that? Five words that get mixed up all the time, on one hill you can turn, walk on and cut open. No maths background needed, and it ends with what each one does when a neural network is made smaller.": "Als ik hier een duwtje geef, wat gebeurt er dan daar? Vijf woorden die steeds door elkaar worden gehaald, op één heuvel die je kunt draaien, bewandelen en opensnijden. Je hebt geen wiskundige achtergrond nodig, en aan het eind lees je wat elk ervan doet als een neuraal netwerk kleiner wordt gemaakt.",
 "Hutchinson’s Method, Visualized": "De methode van Hutchinson in beeld",
 "Random signs in, the trace of a matrix you never see out: the algorithm, why it works, HAWQ-V2 up close, and sixteen places where it is the engine": "Willekeurige plussen en minnen erin, het spoor van een matrix die je nooit ziet eruit: het algoritme, waarom het werkt, HAWQ-V2 van dichtbij en zestien plekken waar het de motor is",
 "How do you add up the diagonal of a matrix you can never write down? Toss coins. The algorithm in six figures you can play with, a small network where HAWQ-V2 is held against the truth, and sixteen places that run on it.": "Hoe tel je de diagonaal op van een matrix die je nooit kunt opschrijven? Met muntjes. Het algoritme in zes figuren om mee te spelen, een klein netwerk waarin HAWQ-V2 naast de waarheid wordt gelegd, en zestien plekken die erop draaien.",

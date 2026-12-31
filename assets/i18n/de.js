@@ -160,6 +160,7 @@ I18N.add('de', {
 "Python Said Yes": "Python sagte Ja",
 "Rust for Python developers: twelve small programs that Python runs and gets wrong, and Rust refuses to build. Guess what they print, change the code, and read what the real compiler said": "Rust für Python-Entwickler: zwölf kleine Programme, die Python ausführt und falsch beantwortet und die Rust gar nicht erst baut. Rate, was sie ausgeben, ändere den Code und lies, was der echte Compiler dazu gesagt hat",
 "Rust for Python developers. Python runs twelve small programs without an error and gets every one wrong; Rust refuses to build them. Guess the output, change the code, and meet the thirteenth, where Rust is the one that gets it wrong.": "Rust für Python-Entwickler. Python führt zwölf kleine Programme ohne Fehlermeldung aus und liegt jedes Mal falsch; Rust weigert sich, sie zu bauen. Rate die Ausgabe, ändere den Code und lerne das dreizehnte kennen, bei dem Rust es ist, das falsch liegt.",
+"Derivatives,": "Ableitungen,",
 "Hutchinson’s": "Hutchinsons",
 "Method": "Methode",
 "The Battle": "Die Schlacht",
@@ -601,6 +602,9 @@ I18N.add('de', {
 "Stock Notes": "Aktiennotizen",
 "A watchlist and notes that never leave your computer": "Eine Watchlist und Notizen, die deinen Computer nie verlassen",
 /* blog and news */
+"Derivatives, Visualized": "Ableitungen, sichtbar gemacht",
+"Partial derivatives, differentials, gradients, Jacobians and Hessians told apart on one hill you can turn and cut open, with worked examples, and what each one does in pruning and quantization": "Partielle Ableitungen, Differentiale, Gradienten, Jacobi- und Hesse-Matrizen, auseinandergehalten an einem Hügel, den man drehen und aufschneiden kann, mit durchgerechneten Beispielen und dem, was jede beim Pruning und bei der Quantisierung tut",
+"If I nudge this, what happens to that? Five words that get mixed up all the time, on one hill you can turn, walk on and cut open. No maths background needed, and it ends with what each one does when a neural network is made smaller.": "Wenn ich hier ein wenig schiebe, was passiert dort? Fünf Begriffe, die ständig verwechselt werden, an einem Hügel, den man drehen, begehen und aufschneiden kann. Mathematische Vorkenntnisse sind nicht nötig, und am Ende steht, was jeder von ihnen tut, wenn ein neuronales Netz kleiner gemacht wird.",
 "Hutchinson’s Method, Visualized": "Hutchinsons Methode, sichtbar gemacht",
 "Random signs in, the trace of a matrix you never see out: the algorithm, why it works, HAWQ-V2 up close, and sixteen places where it is the engine": "Zufällige Vorzeichen hinein, die Spur einer Matrix heraus, die man nie zu sehen bekommt: der Algorithmus, warum er funktioniert, HAWQ-V2 aus der Nähe und sechzehn Orte, an denen er der Motor ist",
 "How do you add up the diagonal of a matrix you can never write down? Toss coins. The algorithm in six figures you can play with, a small network where HAWQ-V2 is held against the truth, and sixteen places that run on it.": "Wie summiert man die Diagonale einer Matrix, die man nie aufschreiben kann? Mit Münzwürfen. Der Algorithmus in sechs Abbildungen zum Ausprobieren, ein kleines Netz, an dem HAWQ-V2 mit der Wahrheit verglichen wird, und sechzehn Orte, die davon leben.",

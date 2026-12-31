@@ -160,6 +160,7 @@ I18N.add('ja', {
 "Python Said Yes": "Python は通した",
 "Rust for Python developers: twelve small programs that Python runs and gets wrong, and Rust refuses to build. Guess what they print, change the code, and read what the real compiler said": "Python 開発者のための Rust：Python は動かして間違った答えを出し、Rust はビルドを拒む、十二の小さなプログラム。出力を予想し、コードを変え、本物のコンパイラの言葉を読んでみよう",
 "Rust for Python developers. Python runs twelve small programs without an error and gets every one wrong; Rust refuses to build them. Guess the output, change the code, and meet the thirteenth, where Rust is the one that gets it wrong.": "Python 開発者のための Rust。十二の小さなプログラムを、Python はエラーなしで動かし、すべて間違える。Rust はビルドを拒む。出力を予想し、コードを変え、そして十三番目へ。そこで間違えるのは Rust のほうだ。",
+"Derivatives,": "微分を",
 "Hutchinson’s": "ハッチンソン法を",
 "Method": "見る",
 "The Battle": "チャムカウル",
@@ -601,6 +602,9 @@ I18N.add('ja', {
 "Stock Notes": "株ノート",
 "A watchlist and notes that never leave your computer": "あなたのパソコンから出ることのないウォッチリストとメモ",
 /* blog and news */
+"Derivatives, Visualized": "目で見る微分",
+"Partial derivatives, differentials, gradients, Jacobians and Hessians told apart on one hill you can turn and cut open, with worked examples, and what each one does in pruning and quantization": "偏微分、全微分、勾配、ヤコビ行列、ヘッセ行列の違いを、回したり切り開いたりできる一つの丘で見分ける。手計算の例と、それぞれが枝刈りと量子化で果たす役割も",
+"If I nudge this, what happens to that? Five words that get mixed up all the time, on one hill you can turn, walk on and cut open. No maths background needed, and it ends with what each one does when a neural network is made smaller.": "ここを少し動かすと、あちらはどう変わる？ いつも混同される五つの言葉を、回して、歩いて、切り開ける一つの丘で見分ける。数学の予備知識はいらない。最後に、ニューラルネットワークを小さくするときにそれぞれが何をしているのかも紹介する。",
 "Hutchinson’s Method, Visualized": "目で見るハッチンソン法",
 "Random signs in, the trace of a matrix you never see out: the algorithm, why it works, HAWQ-V2 up close, and sixteen places where it is the engine": "ランダムな符号を入れると、決して目にすることのない行列のトレースが出てくる。アルゴリズム、それが成り立つ理由、HAWQ-V2 の詳しい解説、そしてこの手法が動かしている 16 の場面",
 "How do you add up the diagonal of a matrix you can never write down? Toss coins. The algorithm in six figures you can play with, a small network where HAWQ-V2 is held against the truth, and sixteen places that run on it.": "書き出すことのできない行列の対角成分を、どうやって足し合わせる？ コインを投げればいい。触って動かせる 6 つの図で見るアルゴリズム、HAWQ-V2 を正解と突き合わせた小さなネットワーク、そしてこの手法で動いている 16 の場面。",

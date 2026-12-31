@@ -160,6 +160,7 @@ I18N.add('pa', {
 "Python Said Yes": "Python ਨੇ ਹਾਂ ਕਹੀ",
 "Rust for Python developers: twelve small programs that Python runs and gets wrong, and Rust refuses to build. Guess what they print, change the code, and read what the real compiler said": "Python ਡਿਵੈਲਪਰਾਂ ਲਈ Rust: ਬਾਰਾਂ ਛੋਟੇ ਪ੍ਰੋਗਰਾਮ ਜਿਨ੍ਹਾਂ ਨੂੰ Python ਚਲਾ ਕੇ ਗ਼ਲਤ ਜਵਾਬ ਦਿੰਦਾ ਹੈ ਅਤੇ Rust ਬਣਾਉਣ ਤੋਂ ਹੀ ਇਨਕਾਰ ਕਰ ਦਿੰਦਾ ਹੈ। ਅੰਦਾਜ਼ਾ ਲਾਓ ਕਿ ਉਹ ਕੀ ਛਾਪਣਗੇ, ਕੋਡ ਬਦਲੋ ਅਤੇ ਪੜ੍ਹੋ ਕਿ ਅਸਲੀ ਕੰਪਾਈਲਰ ਨੇ ਕੀ ਕਿਹਾ",
 "Rust for Python developers. Python runs twelve small programs without an error and gets every one wrong; Rust refuses to build them. Guess the output, change the code, and meet the thirteenth, where Rust is the one that gets it wrong.": "Python ਡਿਵੈਲਪਰਾਂ ਲਈ Rust। Python ਬਾਰਾਂ ਛੋਟੇ ਪ੍ਰੋਗਰਾਮ ਬਿਨਾਂ ਕਿਸੇ ਐਰਰ ਦੇ ਚਲਾਉਂਦਾ ਹੈ ਅਤੇ ਹਰ ਇੱਕ ਦਾ ਜਵਾਬ ਗ਼ਲਤ ਦਿੰਦਾ ਹੈ; Rust ਉਨ੍ਹਾਂ ਨੂੰ ਬਣਾਉਣ ਤੋਂ ਇਨਕਾਰ ਕਰਦਾ ਹੈ। ਅੰਦਾਜ਼ਾ ਲਾਓ, ਕੋਡ ਬਦਲੋ, ਅਤੇ ਤੇਰ੍ਹਵੇਂ ਨੂੰ ਮਿਲੋ, ਜਿੱਥੇ ਗ਼ਲਤੀ Rust ਦੀ ਹੈ।",
+"Derivatives,": "ਡੈਰੀਵੇਟਿਵ,",
 "Hutchinson’s": "ਹਚਿਨਸਨ ਦਾ",
 "Method": "ਤਰੀਕਾ",
 "The Battle": "ਚਮਕੌਰ",
@@ -601,6 +602,9 @@ I18N.add('pa', {
 "Stock Notes": "ਸਟਾਕ ਨੋਟਸ",
 "A watchlist and notes that never leave your computer": "ਵਾਚਲਿਸਟ ਅਤੇ ਨੋਟਸ ਜੋ ਕਦੇ ਤੁਹਾਡੇ ਕੰਪਿਊਟਰ ਤੋਂ ਬਾਹਰ ਨਹੀਂ ਜਾਂਦੇ",
 /* blog and news */
+"Derivatives, Visualized": "ਡੈਰੀਵੇਟਿਵ, ਤਸਵੀਰਾਂ ਵਿੱਚ",
+"Partial derivatives, differentials, gradients, Jacobians and Hessians told apart on one hill you can turn and cut open, with worked examples, and what each one does in pruning and quantization": "ਪਾਰਸ਼ਲ ਡੈਰੀਵੇਟਿਵ, ਡਿਫਰੈਂਸ਼ਲ, ਗਰੇਡੀਐਂਟ, ਜੈਕੋਬੀਅਨ ਤੇ ਹੈਸੀਅਨ ਦਾ ਫ਼ਰਕ ਇੱਕੋ ਪਹਾੜੀ ਉੱਤੇ, ਜਿਸ ਨੂੰ ਤੁਸੀਂ ਘੁਮਾ ਤੇ ਕੱਟ ਸਕਦੇ ਹੋ, ਹੱਲ ਕੀਤੀਆਂ ਮਿਸਾਲਾਂ ਸਮੇਤ, ਤੇ ਪਰੂਨਿੰਗ ਅਤੇ ਕੁਆਂਟਾਈਜ਼ੇਸ਼ਨ ਵਿੱਚ ਹਰ ਇੱਕ ਦਾ ਕੰਮ",
+"If I nudge this, what happens to that? Five words that get mixed up all the time, on one hill you can turn, walk on and cut open. No maths background needed, and it ends with what each one does when a neural network is made smaller.": "ਜੇ ਮੈਂ ਇੱਥੇ ਥੋੜ੍ਹਾ ਜਿਹਾ ਹਿਲਾਵਾਂ, ਤਾਂ ਉੱਥੇ ਕੀ ਹੋਵੇਗਾ? ਪੰਜ ਸ਼ਬਦ ਜੋ ਹਮੇਸ਼ਾ ਰਲ-ਗੱਡ ਹੋ ਜਾਂਦੇ ਹਨ, ਇੱਕੋ ਪਹਾੜੀ ਉੱਤੇ ਜਿਸ ਨੂੰ ਤੁਸੀਂ ਘੁਮਾ ਸਕਦੇ ਹੋ, ਜਿਸ ਉੱਤੇ ਤੁਰ ਸਕਦੇ ਹੋ ਤੇ ਜਿਸ ਨੂੰ ਕੱਟ ਕੇ ਵੇਖ ਸਕਦੇ ਹੋ। ਗਣਿਤ ਦੀ ਪਹਿਲਾਂ ਤੋਂ ਜਾਣਕਾਰੀ ਦੀ ਲੋੜ ਨਹੀਂ, ਤੇ ਅੰਤ ਵਿੱਚ ਇਹ ਵੀ ਕਿ ਨਿਊਰਲ ਨੈੱਟਵਰਕ ਨੂੰ ਛੋਟਾ ਕਰਨ ਵੇਲੇ ਹਰ ਇੱਕ ਕੀ ਕਰਦਾ ਹੈ।",
 "Hutchinson’s Method, Visualized": "ਹਚਿਨਸਨ ਦਾ ਤਰੀਕਾ, ਤਸਵੀਰਾਂ ਵਿੱਚ",
 "Random signs in, the trace of a matrix you never see out: the algorithm, why it works, HAWQ-V2 up close, and sixteen places where it is the engine": "ਬੇਤਰਤੀਬ ਪਲੱਸ-ਮਾਈਨਸ ਪਾਓ, ਤੇ ਉਸ ਮੈਟ੍ਰਿਕਸ ਦਾ ਟ੍ਰੇਸ ਕੱਢੋ ਜੋ ਕਦੇ ਦਿਸਦਾ ਹੀ ਨਹੀਂ: ਐਲਗੋਰਿਦਮ, ਇਹ ਕਿਉਂ ਚੱਲਦਾ ਹੈ, HAWQ-V2 ਨੇੜਿਓਂ, ਤੇ ਸੋਲਾਂ ਥਾਵਾਂ ਜਿੱਥੇ ਇਹੀ ਇੰਜਣ ਹੈ",
 "How do you add up the diagonal of a matrix you can never write down? Toss coins. The algorithm in six figures you can play with, a small network where HAWQ-V2 is held against the truth, and sixteen places that run on it.": "ਜਿਸ ਮੈਟ੍ਰਿਕਸ ਨੂੰ ਕਦੇ ਲਿਖਿਆ ਹੀ ਨਹੀਂ ਜਾ ਸਕਦਾ, ਉਸ ਦਾ ਵਿਕਰਣ ਕਿਵੇਂ ਜੋੜੀਏ? ਸਿੱਕੇ ਉਛਾਲ ਕੇ। ਛੇ ਤਸਵੀਰਾਂ ਵਿੱਚ ਐਲਗੋਰਿਦਮ ਜਿਨ੍ਹਾਂ ਨਾਲ ਤੁਸੀਂ ਖੇਡ ਸਕਦੇ ਹੋ, ਇੱਕ ਛੋਟਾ ਨੈੱਟਵਰਕ ਜਿੱਥੇ HAWQ-V2 ਨੂੰ ਸੱਚ ਨਾਲ ਮਿਲਾਇਆ ਗਿਆ, ਤੇ ਸੋਲਾਂ ਥਾਵਾਂ ਜੋ ਇਸੇ ਉੱਤੇ ਚੱਲਦੀਆਂ ਹਨ।",

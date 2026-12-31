@@ -160,6 +160,7 @@ I18N.add('ko', {
 "Python Said Yes": "Python은 된다고 했다",
 "Rust for Python developers: twelve small programs that Python runs and gets wrong, and Rust refuses to build. Guess what they print, change the code, and read what the real compiler said": "Python 개발자를 위한 Rust: Python은 실행하고도 틀린 답을 내고, Rust는 빌드를 거부하는 작은 프로그램 열두 개. 무엇이 출력될지 맞혀 보고, 코드를 바꾸고, 진짜 컴파일러가 한 말을 읽어 보세요",
 "Rust for Python developers. Python runs twelve small programs without an error and gets every one wrong; Rust refuses to build them. Guess the output, change the code, and meet the thirteenth, where Rust is the one that gets it wrong.": "Python 개발자를 위한 Rust. Python은 작은 프로그램 열두 개를 오류 없이 실행하지만 모두 틀리고, Rust는 빌드를 거부합니다. 출력을 맞혀 보고, 코드를 바꾸고, 이번에는 Rust가 틀리는 열세 번째 프로그램도 만나 보세요.",
+"Derivatives,": "미분,",
 "Hutchinson’s": "허친슨",
 "Method": "방법",
 "The Battle": "참카우르",
@@ -601,6 +602,9 @@ I18N.add('ko', {
 "Stock Notes": "주식 노트",
 "A watchlist and notes that never leave your computer": "내 컴퓨터를 절대 떠나지 않는 관심 종목과 메모",
 /* blog and news */
+"Derivatives, Visualized": "눈으로 보는 미분",
+"Partial derivatives, differentials, gradients, Jacobians and Hessians told apart on one hill you can turn and cut open, with worked examples, and what each one does in pruning and quantization": "편미분, 전미분, 그래디언트, 야코비안, 헤시안의 차이를 돌려 보고 잘라 볼 수 있는 언덕 하나로 구별한다. 직접 풀어 보는 예제와, 가지치기와 양자화에서 각각이 하는 일까지",
+"If I nudge this, what happens to that? Five words that get mixed up all the time, on one hill you can turn, walk on and cut open. No maths background needed, and it ends with what each one does when a neural network is made smaller.": "여기를 살짝 밀면 저기는 어떻게 될까? 늘 헷갈리는 다섯 단어를, 돌려 보고 걸어 보고 잘라 볼 수 있는 언덕 하나로 구별한다. 수학 배경지식은 필요 없고, 마지막에는 신경망을 작게 만들 때 각각이 무슨 일을 하는지도 다룬다.",
 "Hutchinson’s Method, Visualized": "눈으로 보는 허친슨 방법",
 "Random signs in, the trace of a matrix you never see out: the algorithm, why it works, HAWQ-V2 up close, and sixteen places where it is the engine": "무작위 부호를 넣으면 한 번도 볼 수 없는 행렬의 대각합이 나온다: 알고리즘과 그 원리, 가까이서 본 HAWQ-V2, 그리고 이 방법이 엔진인 열여섯 곳",
 "How do you add up the diagonal of a matrix you can never write down? Toss coins. The algorithm in six figures you can play with, a small network where HAWQ-V2 is held against the truth, and sixteen places that run on it.": "적어 둘 수조차 없는 행렬의 대각 성분을 어떻게 더할까? 동전을 던지면 된다. 직접 만져 보는 그림 여섯 개로 보는 알고리즘, HAWQ-V2를 정답과 맞대어 본 작은 신경망, 그리고 이 방법으로 돌아가는 열여섯 곳.",

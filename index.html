@@ -2086,9 +2086,9 @@ html[lang="en"] .panel-english { display: none; }
     </div>
     <!-- updates:start (written by scripts/build-feeds.js from assets/updates.json) -->
     <ol class="new-list">
+      <li><time datetime="2026-12-31">31 December</time><a href="/blog/derivatives-visualized/"><span class="new-dot" style="background:var(--c-periwinkle)"></span><b>Derivatives, Visualized</b><span class="new-text">If I nudge this, what happens to that? Five words that get mixed up all the time, on one hill you can turn, walk on and cut open. No maths background needed, and it ends with what each one does when a neural network is made smaller.</span></a></li>
       <li><time datetime="2026-12-31">31 December</time><a href="https://divine-benevolence.github.io/greatness/"><span class="new-dot" style="background:var(--c-teal)"></span><b>Two pages for a life</b><span class="new-text">Greatness is a book of seventeen people who changed how the rest of us think, from Dante to Carl Sagan. Each has a portrait drawn in ink and an essay that works: type on Turing’s Enigma, or cross Euler’s seven bridges. A globe shows where they all lived.</span></a></li>
       <li><time datetime="2026-12-30">30 December</time><a href="https://divine-benevolence.github.io/safety/"><span class="new-dot" style="background:var(--c-sky)"></span><b>Come down from orbit</b><span class="new-text">Safety shows 74 machines in 3D, each at the height it can reach: fighters, stealth bombers, airliners, helicopters, swords, bullets and submarines. Scroll past them one by one, sort them, see them as a family tree, or pick a country and see what it has.</span></a></li>
-      <li><time datetime="2026-12-30">30 December</time><a href="https://divine-benevolence.github.io/beyond-language/"><span class="new-dot" style="background:var(--c-salmon)"></span><b>Where do the ums go?</b><span class="new-text">A guide to the models that hear, speak, see, paint, film and compose. One sentence about a paper boat goes through all of them, with 14 chapters, 39 live labs, and a film to scroll through about the harness around the model.</span></a></li>
     </ol>
     <!-- updates:end -->
   </section>
@@ -4042,6 +4042,10 @@ const apps = [
    `shelf` technical, history or leisure, `cover` which album cover the page draws
    (see COVERS), `keys` extra words for the search box. ── */
 const posts = [
+  { id:'derivatives', no:10, title:'Derivatives, Visualized', date:'2026-12-31', mins:25, shelf:'technical',
+    url:'blog/derivatives-visualized/', cover:'cuthill',
+    keys:'derivative partial differential differentials gradient jacobian hessian calculus slope curvature tangent saddle eigenvalue backpropagation chain rule softmax determinant robot arm taylor pruning quantization gptq adaround hawq obd obs lsq ste maths math beginner',
+    blurb:'Partial derivatives, differentials, gradients, Jacobians and Hessians told apart on one hill you can turn and cut open, with worked examples, and what each one does in pruning and quantization' },
   { id:'mars-rovers', no:9, title:'Still Driving on Mars', date:'2026-12-29', mins:15, shelf:'history',
     url:'blog/mars-rovers/', cover:'mars',
     keys:'mars rover rovers curiosity perseverance opportunity spirit sojourner zhurong ingenuity helicopter prop-m nasa jpl esa cnsa space exploration planet orbiter maven odyssey escapade mmx tianwen rosalind franklin skyfall sample return jezero gale',
@@ -4821,6 +4825,16 @@ const COVERS = (() => {
   const title = (lines, ink, size = 17, extra = '') => lines.map((l, i) =>
     `<text x="14" y="${186 - (lines.length - 1 - i) * size * 1.08}" ${SG} font-size="${size}" font-weight="600" letter-spacing="-.4" fill="${ink}" ${extra}>${l}</text>`).join('');
   return {
+    /* a hill cut open along two directions: the blue edge and the orange one are its two partial derivatives */
+    cuthill: p => {
+      const inkC = '#17122B', x0 = -.2, y0 = .1, lo = -.95, at = (x, y, h) => [100 + 27 * (.75 * x + .66 * y), 84 - 27 * (.86 * h - .3 * x + .34 * y)];
+      const f = (x, y) => .12 + 1.5 * Math.exp(-((x - .5) ** 2 + (y - .4) ** 2)) + .95 * Math.exp(-((x + 1.15) ** 2 + (y + .75) ** 2) / .62) - .75 * Math.exp(-((x + .95) ** 2 + (y - 1.1) ** 2) / .5);
+      const run = (a, b, g) => Array.from({ length: 33 }, (_, i) => at(...g(a + (b - a) * i / 32))), d = q => q.map((v, i) => (i ? 'L' : 'M') + v[0].toFixed(1) + ' ' + v[1].toFixed(1)).join('');
+      const sheet = (a, b, g, fill, w) => { const top = run(a, b, g), [u] = g(a), v = g(a)[1], [r, t] = g(b); return `<path d="${d([...top, at(r, t, lo), at(u, v, lo)])}Z" fill="${fill}"/><path d="${d(top)}" fill="none" stroke="${w ? '#fff' : inkC}" stroke-width="${w || .9}" stroke-linecap="round"/>`; };
+      const row = y => sheet(-2, y < y0 ? x0 : 2, x => [x, y, f(x, y)], '#CFC8F5'), ys = Array.from({ length: 21 }, (_, i) => 2 - i * .2);
+      return `<rect width="200" height="200" fill="#CFC8F5"/><g stroke-linejoin="round">` + ys.filter(y => y > y0 + .05).map(row).join('') + sheet(x0, 2, x => [x, y0, f(x, y0)], '#2563C9', 2.6) + ys.filter(y => y < y0 - .05).map(row).join('') + sheet(-2, y0, y => [x0, y, f(x0, y)], '#EE7A22', 2.6) +
+        `</g><circle cx="${at(x0, y0, f(x0, y0))[0].toFixed(1)}" cy="${at(x0, y0, f(x0, y0))[1].toFixed(1)}" r="4.6" fill="${inkC}" stroke="#fff" stroke-width="1.8"/>` + corner(p, inkC) + title(['Derivatives,', 'Visualized'], inkC, 21);
+    },
     /* a planet written in its own place names, and the cursor that stands on it as a lamp */
     mars: p => {
       const ink = '#F3E2CC', cx = 128, cy = 92, r = 58, N = ['Terra Sabaea Arabia Terra', 'Olympus Mons Tharsis Jezero', 'Syrtis Major Isidis Planitia', 'Valles Marineris Gale Holden', 'Meridiani Planum Gusev Aeolis', 'Hellas Planitia Terra Sirenum', 'Utopia Planitia Elysium Mons', 'Acidalia Chryse Ares Vallis', 'Noachis Terra Argyre Planitia', 'Hesperia Planum Solis Planum', 'Mawrth Vallis Nili Fossae'];

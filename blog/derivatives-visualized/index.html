@@ -1,0 +1,1862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Derivatives, Visualized — Karamjot Singh</title>
+<meta name="description" content="Partial derivatives, differentials, gradients, Jacobians and Hessians for people without a maths background: twelve interactive figures, worked examples with small tensors, and what each one does in pruning and quantization.">
+<meta name="author" content="Karamjot Singh">
+<link rel="canonical" href="https://divine-benevolence.github.io/blog/derivatives-visualized/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Karamjot Singh">
+<meta property="og:url" content="https://divine-benevolence.github.io/blog/derivatives-visualized/">
+<meta property="og:image" content="https://divine-benevolence.github.io/blog/derivatives-visualized/cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Derivatives, visualized: a hill cut open along two directions. The blue and the orange edge are its two partial derivatives.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Derivatives, Visualized">
+<meta property="og:description" content="If I nudge this, what happens to that? Partials, differentials, gradients, Jacobians and Hessians as pictures you can turn and drag, and what they do in pruning and quantization.">
+<meta property="article:published_time" content="2026-12-31">
+<script>
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'dark' || t === 'sepia') document.documentElement.dataset.theme = t;
+    /* Sepia warmth (Night Shift-style slider, assets/warmth.js): cached colours, applied before paint */
+    (function () { var w = JSON.parse(localStorage.getItem('warmth') || 'null'), D = document.documentElement; if (w && w.v && D.dataset.theme === 'sepia') for (var p in w.v) D.style.setProperty(p, w.v[p]); })();
+    var a = localStorage.getItem('accent');   /* set on the home page */
+    if (/^(terracotta|indigo|teal|moss|plum|ochre|rose)$/.test(a || '')) document.documentElement.dataset.accent = a;
+  } catch (e) { /* localStorage unavailable — default to light */ }
+  /* hide the raw TeX until KaTeX has typeset it (see MATH, below) */
+  document.documentElement.classList.add('math-wait');
+</script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cstyle%3Epath%7Bstroke:%230E0E0E%7D@media(prefers-color-scheme:dark)%7Bpath%7Bstroke:%23F5F5F5%7D%7D%3C/style%3E%3Cpath d='M33 5Q30 31.5 15.7 54Q40.7 43.7 58.2 23Q32 17 6.3 25Q29.7 35.2 45.8 55' fill='none' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap">
+<!-- KaTeX is served from this site (assets/katex), so the maths never waits on a CDN -->
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<script defer src="../../assets/katex/katex.min.js" onload="typeset()" onerror="typeset()"></script>
+<style>
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+/* Tokens: the same palette, themes and accents as index.html. */
+:root {
+  --font-script: 'Dancing Script', cursive;
+  --font-sans:   'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono:   'JetBrains Mono', 'SF Mono', ui-monospace, monospace;
+
+  --bg:     #FAF8F5;
+  --text:   #0E0E0E;
+  --text-2: #5A564F;
+  --text-3: #605C55;
+  --rule:   #DCD6CC;
+  --focus:  #0E0E0E;
+  --bar-bg: rgba(250,248,245,.8);
+  --dot:    #CBC3B4;
+  --sheet-edge: rgba(14,14,14,.07);
+
+  /* card palette: identical in every theme, as on the home page */
+  --c-mint:#C3E8C9;        --t-mint:#0F1A11;
+  --c-teal:#A8DED2;        --t-teal:#06201A;
+  --c-sky:#B8E4F0;         --t-sky:#0C1A1F;
+  --c-periwinkle:#C9C6F9;  --t-periwinkle:#12102A;
+  --c-pink:#F6BFE9;        --t-pink:#20101C;
+  --c-salmon:#F3BCAF;      --t-salmon:#21100C;
+  --c-peach:#F6CFB2;       --t-peach:#20140A;
+  --c-sand:#EDD9AE;        --t-sand:#1E1808;
+  --c-butter:#F0E5A6;      --t-butter:#1E1A04;
+  --c-ink:#0E0E0E;         --t-ink:#F5F5F5;
+  --ink-border: transparent;
+
+  --ease: cubic-bezier(.4,0,.2,1);
+}
+html[data-theme="sepia"] {
+  --bg: #F9EBBE; --text: #33281A; --text-2: #67552F; --text-3: #655336;
+  --rule: #E6D296; --focus: #33281A; --bar-bg: rgba(249,235,190,.8); --dot: #DCC183;
+  --sheet-edge: rgba(51,40,26,.10);
+}
+html[data-theme="dark"] {
+  --bg: #0C0C0E; --text: #EDEDED; --text-2: #A8A29A; --text-3: #A5A098;
+  --rule: #2A2A2E; --focus: #F5F5F5; --bar-bg: rgba(12,12,14,.8); --dot: #2E2E38;
+  --sheet-edge: rgba(255,255,255,.09);
+  --c-ink: #1A1A1E; --ink-border: #333333;
+}
+
+:root { --accent: var(--text); }
+html[data-accent="terracotta"] { --acc-l: #B04A26; --acc-s: #A1401F; --acc-d: #F0895F; }
+html[data-accent="indigo"]     { --acc-l: #4A4CC8; --acc-s: #4240B4; --acc-d: #A3A6FF; }
+html[data-accent="teal"]       { --acc-l: #0B766E; --acc-s: #09675F; --acc-d: #45CFBF; }
+html[data-accent="moss"]       { --acc-l: #4C7522; --acc-s: #43681D; --acc-d: #9AD268; }
+html[data-accent="plum"]       { --acc-l: #8C3584; --acc-s: #7E2F78; --acc-d: #E58ADB; }
+html[data-accent="ochre"]      { --acc-l: #93640A; --acc-s: #7E5508; --acc-d: #F0BE4C; }
+html[data-accent="rose"]       { --acc-l: #B8325A; --acc-s: #A62B50; --acc-d: #FF8FAF; }
+html[data-accent]                     { --accent: var(--acc-l); }
+html[data-theme="sepia"][data-accent] { --accent: var(--acc-s); }
+html[data-theme="dark"][data-accent]  { --accent: var(--acc-d); }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--bg); color: var(--text); font-family: var(--font-sans);
+  font-size: 16px; line-height: 1.5; min-height: 100vh; overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+.dots {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image: radial-gradient(circle at center, var(--dot) 1.9px, transparent 2px);
+  background-size: 26px 26px;
+}
+main, footer.wrap { position: relative; z-index: 1; }
+.wrap { max-width: 1200px; margin: 0 auto; padding-left: max(24px, env(safe-area-inset-left)); padding-right: max(24px, env(safe-area-inset-right)); }
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+
+/* top bar — same structure as the home page */
+.topbar { position: sticky; top: 0; z-index: 50; background: var(--bar-bg); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.topbar-inner { max-width: 1200px; margin: 0 auto; padding: 12px max(24px, env(safe-area-inset-right)) 12px max(24px, env(safe-area-inset-left)); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 16px; }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; text-decoration: none; color: inherit; }
+.brand-mark { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--text); display: grid; place-items: center; }
+.brand-mark svg { width: 19px; height: 19px; display: block; }
+.brand-mark path { stroke: var(--bg); }
+.topbar-name { font-size: 15px; font-weight: 500; color: var(--text); white-space: nowrap; }
+.topbar-right { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+.topbar-links { display: flex; gap: 20px; flex-wrap: wrap; }
+.topbar-links a { font-size: 14px; color: var(--text-2); text-decoration: none; transition: color .18s var(--ease); white-space: nowrap; }
+.topbar-links a:hover { color: var(--text); }
+.prefs-btn { display: grid; place-items: center; width: 36px; height: 36px; flex-shrink: 0; border: 1px solid var(--rule); border-radius: 50%; background: transparent; color: var(--text); cursor: pointer; transition: background .2s var(--ease), border-color .2s var(--ease); }
+.prefs-btn:hover, .prefs-btn[aria-expanded="true"] { background: color-mix(in srgb, var(--text) 7%, transparent); border-color: var(--text-2); }
+.prefs-btn svg { width: 18px; height: 18px; display: block; }
+.prefs { position: fixed; z-index: 60; width: min(340px, calc(100vw - 32px)); padding: 14px 16px 10px; background: var(--bg); border: 1px solid var(--rule); border-radius: 16px; box-shadow: 0 18px 50px -18px rgba(0,0,0,.35), 0 2px 6px rgba(0,0,0,.06); font-size: 13px; color: var(--text-2); }
+.prefs[hidden] { display: none; }
+.pf-row { display: flex; align-items: center; gap: 12px; padding: 10px 0; }
+.pf-k { width: 68px; flex: none; font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-2); }
+.pf-note { margin: 6px 0 2px; font-size: 12px; color: var(--text-2); }
+.seg { display: inline-flex; gap: 2px; padding: 2px; border-radius: 10px; background: color-mix(in srgb, var(--text) 6%, transparent); }
+.seg input { position: absolute; opacity: 0; width: 0; height: 0; }
+.seg label { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 8px; cursor: pointer; font-size: 13px; color: var(--text-2); white-space: nowrap; }
+.seg label:hover { color: var(--text); }
+.seg input:checked + label { background: var(--bg); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.14); }
+.seg input:focus-visible + label { outline: 3px solid var(--focus); outline-offset: 1px; }
+.sw { width: 11px; height: 11px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--text) 30%, transparent); }
+.sw-light { background: #FAF8F5; } .sw-sepia { background: #F2DFA4; } .sw-dark { background: #1A1A1E; }
+/* ══════════════════════════════════════ post header ═════════════════ */
+.post-hero { max-width: 880px; padding-top: clamp(48px, 9vh, 110px); padding-bottom: clamp(28px, 5vh, 52px); }
+.kicker { font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--text-2); }
+.kicker a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--rule); }
+.kicker a:hover { color: var(--text); border-color: currentColor; }
+.post-title { margin-top: 18px; font-size: clamp(38px, 6.4vw, 72px); font-weight: 600; letter-spacing: -.035em; line-height: 1.02; }
+.post-title .script { display: block; font-family: var(--font-script); font-weight: 700; font-size: 1.22em; letter-spacing: 0; line-height: 1.05; color: var(--accent); padding-bottom: .06em; }
+.dek { margin-top: 18px; max-width: 62ch; font-size: 19px; line-height: 1.55; color: var(--text-2); }
+.dek code { font-size: .86em; }
+
+/* ══════════════════════════════════════ the sheet ═══════════════════ */
+.sheet {
+  max-width: 880px; margin: 0 auto 72px;
+  padding: clamp(24px, 5vw, 56px);
+  background: var(--bg); border: 1px solid var(--sheet-edge); border-radius: 24px;
+  box-shadow: 0 30px 80px -50px rgba(0,0,0,.35);
+}
+
+/* ── colours ── one code for the whole page: --x the first input (blue), --y the second (orange), --z the two combined
+   (green); --kx, --ky, --kz the same hues dark enough for text. --hill-*: the ground, low to high. */
+:root {
+  --x:#1C66B8; --y:#D9660A; --z:#0A8F6A; --kx:#1C66B8; --ky:#A84A00; --kz:#08704F;
+  --hill-lo:#EFEAF6; --hill-mid:#D3CBEE; --hill-hi:#A99BDD;
+}
+html[data-theme="sepia"] {
+  --x:#18599F; --y:#B84E00; --z:#0B7A5A; --kx:#18599F; --ky:#8F3E00; --kz:#086247;
+  --hill-lo:#F1DFB4; --hill-mid:#DEC6A8; --hill-hi:#B896A0;
+}
+html[data-theme="dark"] {
+  --x:#4F93E6; --y:#E0792A; --z:#25A880; --kx:#7DB5F5; --ky:#F5A05C; --kz:#4FD1A5;
+  --hill-lo:#1F1D2B; --hill-mid:#3B3558; --hill-hi:#6E62A3;
+}
+.kx { color: var(--kx); } .ky { color: var(--ky); } .kz { color: var(--kz); }
+
+/* ── type inside the sheet ── */
+/* only the article's own paragraphs and lists: cards, captions and panels keep their own sizes */
+.prose > p, .prose > ul > li, .prose > ol > li { font-size: 17px; line-height: 1.66; }
+.prose > p { margin: 14px 0; }
+.prose > ul, .prose > ol { margin: 12px 0 14px 22px; }
+.prose > ul > li, .prose > ol > li { margin: 6px 0; }
+.prose li::marker { color: var(--text-2); }
+.prose p { margin-top: 0; margin-bottom: 0; }
+.prose > p { margin: 14px 0; }
+.prose a, .src a { color: inherit; text-decoration-color: color-mix(in srgb, var(--text) 35%, transparent); text-underline-offset: 3px; }
+.prose a:hover, .src a:hover { text-decoration-color: currentColor; }
+.prose b, .prose strong { font-weight: 600; }
+.prose em { font-style: italic; }
+code, pre, .live, .plot svg, canvas, .mono { font-variant-ligatures: none !important; font-feature-settings: "calt" 0, "liga" 0 !important; }
+code { font-family: var(--font-mono); font-size: .84em; padding: .08em .36em; border-radius: 5px; background: color-mix(in srgb, var(--text) 6.5%, transparent); white-space: nowrap; }
+.muted { color: var(--text-2); }
+
+/* section heads */
+.era {
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px;
+  margin-top: 64px; padding-bottom: 12px; border-bottom: 1.5px solid var(--text);
+  font-size: clamp(22px, 2.6vw, 28px); font-weight: 600; letter-spacing: -.02em; line-height: 1.15; color: var(--accent);
+  scroll-margin-top: 80px;
+}
+.era:first-of-type { margin-top: 36px; }
+.era-n { font-family: var(--font-mono); font-size: 13px; font-weight: 500; letter-spacing: .1em; color: var(--text-2); }
+.sub { margin-top: 40px; font-size: 20px; font-weight: 600; letter-spacing: -.015em; line-height: 1.25; scroll-margin-top: 80px; }
+.sub-n { font-family: var(--font-mono); font-size: 12px; font-weight: 500; color: var(--accent); margin-right: 10px; letter-spacing: .08em; }
+
+/* contents */
+.toc { margin: 4px 0 8px; padding: 18px 20px; border: 1px solid var(--rule); border-radius: 16px; }
+.toc-k { font-family: var(--font-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--text-2); }
+.toc ol { list-style: none; margin-top: 10px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 24px; counter-reset: toc; }
+.toc li { counter-increment: toc; font-size: 15px; line-height: 1.4; display: flex; gap: 10px; }
+.toc li::before { content: counter(toc, upper-roman); font-family: var(--font-mono); font-size: 11px; color: var(--accent); min-width: 2.2em; padding-top: 3px; }
+.toc a { color: var(--text); text-decoration: none; border-bottom: 1px solid transparent; }
+.toc a:hover { border-color: currentColor; }
+
+.rules { list-style: none; margin: 22px 0 0; counter-reset: r; display: grid; gap: 0; }
+.rules li { counter-increment: r; position: relative; padding: 14px 0 14px 46px; border-bottom: 1px solid var(--rule); font-size: 17px; line-height: 1.6; }
+.rules li:last-child { border-bottom: 0; }
+.rules li::before { content: counter(r, decimal-leading-zero); position: absolute; left: 0; top: 17px; font-family: var(--font-mono); font-size: 12px; color: var(--accent); letter-spacing: .1em; }
+.rules b { font-weight: 600; }
+
+/* Body text is justified, with hyphenation so the spacing stays even. Code,
+   headings, captions and the small gallery cards stay ragged-right. */
+.dek, .prose > p, .prose > ul > li, .prose > ol > li, .rules li, .note p, .threads li {
+  text-align: justify; -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 6 3 2; text-wrap: pretty;
+}
+@media (max-width: 480px) {   /* a phone column is too narrow to justify without gaps */
+  .dek, .prose > p, .prose > ul > li, .prose > ol > li, .rules li, .note p, .threads li { text-align: left; }
+}
+
+/* maths */
+.tex { margin: 18px 0; font-size: 1.22em; overflow-x: auto; overflow-y: hidden; padding: 4px 2px 6px; scrollbar-width: thin; text-align: center; }
+.tex .katex { font-size: 1em; }
+.math-wait .tex { visibility: hidden; }
+.tex.raw { font-family: var(--font-mono); font-size: 14px; color: var(--text-2); white-space: pre-wrap; text-align: left; }
+
+/* code */
+pre.code {
+  margin: 18px 0; padding: 14px 16px; border-radius: 14px; overflow-x: auto;
+  background: color-mix(in srgb, var(--text) 4%, var(--bg)); border: 1px solid var(--rule);
+  font-family: var(--font-mono); font-size: 13px; line-height: 1.65; color: var(--text); tab-size: 4;
+}
+pre.code .c { color: var(--text-2); }
+pre.code .kw { color: var(--text-2); }
+
+/* callouts */
+.note { margin: 22px 0; padding: 16px 18px 16px 20px; border-radius: 14px; border: 1px solid var(--rule); border-left: 3px solid var(--accent); background: color-mix(in srgb, var(--text) 2.5%, var(--bg)); }
+.note p { margin: 0; font-size: 16px; line-height: 1.6; }
+.note p + p { margin-top: 10px; }
+.note .k { display: block; font-family: var(--font-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+
+/* tables */
+.tbl-wrap { overflow-x: auto; margin: 18px 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 1.45; }
+table.t th { text-align: left; font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--text-2); padding: 8px 10px; border-bottom: 1.5px solid var(--text); white-space: nowrap; }
+table.t td { padding: 9px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+table.t td.num { font-family: var(--font-mono); text-align: right; white-space: nowrap; }
+table.t td .sp, table.t td code { font-size: 13px; }
+table.t tr.hl td { background: color-mix(in srgb, var(--text) 4%, transparent); }
+.role { display: inline-block; font-family: var(--font-mono); font-size: 11.5px; padding: 2px 8px; border-radius: 99px; border: 1px solid currentColor; white-space: nowrap; }
+
+/* history */
+.hist { list-style: none; margin: 22px 0 6px; }
+.hist li { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+.hist li:last-child { border-bottom: 0; }
+.hist .yr { font-family: var(--font-mono); font-size: 14px; font-weight: 500; color: var(--accent); padding-top: 2px; }
+.hist .who { font-weight: 600; }
+.hist p { margin: 0; font-size: 16px; line-height: 1.6; }
+
+/* ══════════════════════════════════════ 3D stages ═══════════════════ */
+.stage { margin: 26px 0 30px; border: 1px solid var(--rule); border-radius: 20px; overflow: hidden; background: color-mix(in srgb, var(--text) 2.2%, var(--bg)); }
+.stage-head { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; padding: 12px 14px 0; }
+.stage-title { font-family: var(--font-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--text-2); }
+.stage canvas { display: block; width: 100%; height: 440px; touch-action: pan-y; cursor: grab; outline: none; }
+.stage canvas.grabbing { cursor: grabbing; }
+.stage canvas:focus-visible { box-shadow: inset 0 0 0 3px var(--focus); }
+.stage-bar { display: flex; align-items: center; gap: 8px 10px; flex-wrap: wrap; padding: 10px 12px 12px; border-top: 1px solid var(--rule); }
+.stage-cap { padding: 0 14px 14px; font-size: 14.5px; line-height: 1.55; color: var(--text-2); }
+.stage-cap b { color: var(--text); font-weight: 600; }
+.live { min-height: 1.6em; padding: 10px 14px 0; font-family: var(--font-mono); font-size: 13px; line-height: 1.55; color: var(--text); overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+.live b { font-weight: 600; }
+.live .dim { color: var(--text-2); }
+
+.btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 99px; border: 1px solid var(--rule); background: var(--bg); color: var(--text); font: 500 13px var(--font-sans); cursor: pointer; transition: border-color .15s var(--ease), background .15s var(--ease); white-space: nowrap; }
+.btn:hover { border-color: var(--text-2); }
+.btn[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+.btn svg { width: 13px; height: 13px; display: block; }
+.seg2 { display: inline-flex; gap: 2px; padding: 2px; border-radius: 99px; background: color-mix(in srgb, var(--text) 7%, transparent); }
+.seg2 .btn { border-color: transparent; background: transparent; padding: 5px 12px; }
+.seg2 .btn[aria-pressed="true"] { background: var(--bg); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.16); border-color: transparent; }
+.hint { font-size: 12px; color: var(--text-2); }
+
+/* ── coda ── */
+.coda { margin-top: 56px; }
+.coda h2 { font-size: clamp(22px, 2.6vw, 28px); font-weight: 600; letter-spacing: -.02em; color: var(--accent); padding-bottom: 12px; border-bottom: 1.5px solid var(--text); }
+.threads { list-style: none; counter-reset: t; }
+.threads li { counter-increment: t; position: relative; padding: 16px 0 16px 44px; border-bottom: 1px solid var(--rule); font-size: 17px; line-height: 1.6; color: var(--text-2); }
+.threads li::before { content: counter(t, decimal-leading-zero); position: absolute; left: 0; top: 19px; font-family: var(--font-mono); font-size: 12px; color: var(--accent); letter-spacing: .1em; }
+.threads b { color: var(--text); font-weight: 600; }
+.src p { font-size: 13.5px; }
+.src { margin-top: 40px; font-size: 13.5px; line-height: 1.65; color: var(--text-2); }
+.src h3 { font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--text-2); margin-bottom: 8px; }
+.src ol { margin-left: 20px; }
+.src li { margin: 4px 0; }
+.src i { font-style: italic; }
+
+.footer { border-top: 1px solid var(--rule); padding: 22px 0 40px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.footer-note { font-size: 14px; color: var(--text-2); }
+.footer-note a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--rule); transition: color .18s var(--ease), border-color .18s var(--ease); }
+.footer-note a:hover { color: var(--text); border-color: currentColor; }
+.footer-links { display: inline-flex; gap: 20px; }
+
+/* maths inside a sentence, and in the cards */
+.tx { white-space: nowrap; }
+.tx .katex { font-size: 1.06em; }
+.math-wait .tx { visibility: hidden; }
+.tx.raw { font-family: var(--font-mono); font-size: .84em; white-space: normal; }
+
+/* ── charts: drawn as SVG at the width they are shown, so text never shrinks ── */
+.plot { position: relative; padding: 8px 12px 10px; }
+.plot svg { display: block; width: 100%; overflow: visible; font-family: var(--font-mono); touch-action: pan-y; }
+.plot text { fill: var(--text-2); font-size: 11px; }
+.plot text.k { fill: var(--text); font-weight: 500; paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
+.plot .gl { stroke: var(--rule); stroke-width: 1; }
+.plot .ax { stroke: var(--text-2); stroke-width: 1; }
+.plot .ref { stroke: var(--text-2); stroke-width: 1.5; stroke-dasharray: 6 4; fill: none; }
+.plot .ln { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.plot .ring { stroke: var(--bg); stroke-width: 2; }
+.plot .hair { stroke: var(--text-2); stroke-width: 1; }
+.tip { position: absolute; z-index: 5; pointer-events: none; padding: 7px 10px; border-radius: 9px; background: var(--bg); border: 1px solid var(--rule); box-shadow: 0 8px 24px -12px rgba(0,0,0,.4); font: 12px/1.5 var(--font-mono); color: var(--text); white-space: nowrap; }
+.tip[hidden] { display: none; }
+.keys { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 10px 14px 0; font-size: 12.5px; color: var(--text-2); }
+.keys span { display: inline-flex; align-items: center; gap: 7px; }
+.keys i { width: 16px; height: 3px; border-radius: 2px; background: var(--kc); }
+.keys i.dot { width: 9px; height: 9px; border-radius: 50%; }
+.keys i.wash { height: 11px; opacity: .22; }
+.keys i.faint { opacity: .4; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); gap: 8px; padding: 10px 12px 12px; }
+.tile { padding: 10px 12px; border-radius: 12px; border: 1px solid var(--rule); background: var(--bg); min-width: 0; }
+.tile span { display: block; font-size: 12px; line-height: 1.35; color: var(--text-2); }
+.tile b { display: block; margin-top: 3px; font-size: 20px; font-weight: 600; letter-spacing: -.01em; }
+.tile small { display: block; font-size: 11.5px; color: var(--text-2); }
+.ctl { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-2); flex: 1 1 200px; }
+.ctl input { flex: 1; min-width: 80px; accent-color: var(--accent, var(--text)); }
+.ctl output { font-family: var(--font-mono); color: var(--text); min-width: 4.4em; }
+.ctl.fix { flex: 0 0 auto; }
+.seg2 { flex-wrap: wrap; border-radius: 18px; }
+.duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.duo h4, .plot-h { padding: 12px 14px 0; font-size: 13.5px; font-weight: 600; }
+.tview { padding: 0 14px 12px; font-size: 13.5px; color: var(--text-2); }
+.tview summary { cursor: pointer; }
+.stage .stage-cap { padding-top: 12px; border-top: 1px solid var(--rule); }
+
+/* ── where it is the engine ── */
+.uses { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 18px 0 8px; }
+.use { display: flex; flex-direction: column; gap: 7px; padding: 15px 16px 14px; border: 1px solid var(--rule); border-radius: 18px; min-width: 0; }
+.use:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.use.star { border-color: color-mix(in srgb, var(--accent) 55%, var(--rule)); }
+.use h4 { font-size: 16.5px; font-weight: 600; letter-spacing: -.01em; line-height: 1.3; }
+.use .eqn { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; padding: 5px 0; font-size: 15.5px; }
+.use p { font-size: 14.5px; line-height: 1.55; color: var(--text-2); }
+.use .mv { margin-top: auto; padding-top: 9px; border-top: 1px solid var(--rule); font-size: 13px; line-height: 1.5; }
+.use .mv b { font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--accent); margin-right: 8px; }
+
+/* the footer's links wrap on a phone */
+.footer-links { flex-wrap: wrap; gap: 10px 20px; }
+
+/* ── this post's own pieces ── */
+.live.two { white-space: normal; min-height: 3.2em; }
+.live .big { font: 600 20px/1.3 var(--font-sans); letter-spacing: -.01em; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) 210px; align-items: end; }
+.mapbox { padding: 0 14px 16px 0; display: grid; gap: 8px; justify-items: center; }
+.stage canvas.map { width: 100%; height: auto; aspect-ratio: 1; border-radius: 12px; cursor: crosshair; touch-action: none; }
+.mapwrap { padding: 8px 14px 12px; }
+.plot svg.drag { cursor: grab; touch-action: none; } .plot svg.drag:active { cursor: grabbing; }
+.plot svg:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 8px; }
+.plot text.big { font-size: 13px; }
+.kd { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 7px; }
+.stage-bar + .stage-bar { border-top: 0; padding-top: 0; }
+.jrow { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 24px; align-items: center; padding: 10px 14px 14px; min-height: 92px; }
+.jrow > div { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
+.jrow p { font-size: 14.5px; line-height: 1.55; color: var(--text-2); } .jrow p b { color: var(--text); }
+.mname, .det { font-family: var(--font-mono); font-size: 14px; } .det { color: var(--text-2); font-size: 13px; }
+.mat { display: inline-grid; gap: 4px 16px; padding: 6px 12px; position: relative; font: 600 15px var(--font-mono); text-align: right; min-width: 9.5em; }
+.mat::before, .mat::after { content: ''; position: absolute; top: 0; bottom: 0; width: 6px; border: 1.5px solid var(--text); }
+.mat::before { left: 0; border-right: 0; } .mat::after { right: 0; border-left: 0; }
+
+/* derivations: closed until you ask */
+.drv { margin: 22px 0; border: 1px solid var(--rule); border-radius: 14px; background: color-mix(in srgb, var(--text) 2.2%, var(--bg)); }
+.drv summary { list-style: none; cursor: pointer; padding: 13px 18px 13px 42px; position: relative; font-size: 16px; font-weight: 600; line-height: 1.45; }
+.drv summary::-webkit-details-marker { display: none; }
+.drv summary::before { content: ''; position: absolute; left: 20px; top: 20px; width: 7px; height: 7px; border: solid var(--accent); border-width: 2px 2px 0 0; transform: rotate(45deg); transition: transform .18s var(--ease); }
+.drv[open] summary::before { transform: rotate(135deg); top: 18px; }
+.drv summary:hover { background: color-mix(in srgb, var(--text) 3%, transparent); border-radius: 14px; }
+.drv > div { padding: 2px 20px 16px; border-top: 1px solid var(--rule); }
+.drv p, .drv li { font-size: 16px; line-height: 1.65; } .prose .drv p { margin: 12px 0 0; } .drv ul { margin: 10px 0 0 20px; } .drv li { margin: 5px 0; }
+.drv .tex { font-size: 1.08em; margin: 12px 0 4px; }
+
+/* the quiz */
+.q-text { padding: 16px 16px 4px; font-size: 18px; line-height: 1.5; font-weight: 500; min-height: 4.4em; }
+.q-opts { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px 14px; }
+.q-opts .btn { font-size: 14px; padding: 8px 14px; }
+.q-opts .btn.ok { border-color: var(--kz); box-shadow: inset 0 0 0 1px var(--kz); }
+.q-opts .btn.no { opacity: .55; text-decoration: line-through; }
+.q-why { padding: 6px 16px 14px; font-size: 15px; line-height: 1.55; color: var(--text-2); min-height: 4em; }
+.btn:disabled { cursor: default; } #q-next:disabled { opacity: .45; }
+table.t td.mono { white-space: nowrap; font-size: 13px; }
+
+@media (max-width: 640px) {
+  .uses, .duo { grid-template-columns: minmax(0, 1fr); }
+  .tx { white-space: normal; }
+}
+
+@media (max-width: 640px) {
+  .sheet { border-radius: 0; border-left: 0; border-right: 0; margin-left: 0; margin-right: 0; padding: 24px max(18px, env(safe-area-inset-left)) 32px; box-shadow: none; }
+  .post-hero { padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right)); }
+  .dek { font-size: 17px; }
+  .toc ol { grid-template-columns: minmax(0, 1fr); }
+  .prose > p, .prose > ul > li, .prose > ol > li, .rules li { font-size: 16px; }
+  .stage canvas { height: 340px; }
+  .hist li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .topbar-links { gap: 14px; }
+  .stage { margin-left: -6px; margin-right: -6px; }
+  .prose code { white-space: normal; overflow-wrap: anywhere; }
+  .stage .live { white-space: normal; min-height: 3.2em; }
+}
+@media (max-width: 640px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .mapbox { padding: 0 14px 14px; grid-template-columns: 150px minmax(0, 1fr); align-items: center; }
+  .stage .live.two { min-height: 4.9em; }
+  .jrow { grid-template-columns: minmax(0, 1fr); }
+  .tex { font-size: 1.05em; }
+  .drv p, .drv li { font-size: 15.5px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+
+<div class="dots" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../" aria-label="Back to the home page">
+      <span class="brand-mark">
+        <svg viewBox="0 0 64 64" fill="none" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M33 5Q30 31.5 15.7 54Q40.7 43.7 58.2 23Q32 17 6.3 25Q29.7 35.2 45.8 55"/>
+        </svg>
+      </span>
+      <span class="topbar-name">Karamjot Singh</span>
+    </a>
+    <div class="topbar-right">
+      <nav class="topbar-links" aria-label="Site">
+        <a href="../../#blogs">Blogs</a>
+        <a href="../../">All guides</a>
+      </nav>
+      <button class="prefs-btn" id="prefs-open" type="button" title="Appearance" aria-haspopup="dialog" aria-expanded="false" aria-controls="prefs">
+        <span class="sr-only">Appearance: theme</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".6"/><circle cx="17.5" cy="10.5" r=".6"/><circle cx="8.5" cy="7.5" r=".6"/><circle cx="6.5" cy="12.5" r=".6"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.83-.44-1.12-.29-.29-.44-.65-.44-1.12a1.64 1.64 0 0 1 1.67-1.67h2c3.05 0 5.55-2.5 5.55-5.55C21.97 6.01 17.46 2 12 2z"/></svg>
+      </button>
+      <div class="prefs" id="prefs" role="dialog" aria-label="Appearance" hidden>
+        <div class="pf-row">
+          <span class="pf-k" id="pf-theme">Theme</span>
+          <div class="seg" role="radiogroup" aria-labelledby="pf-theme">
+            <input type="radio" name="theme" id="th-light" value="light"><label for="th-light"><i class="sw sw-light"></i>Light</label>
+            <input type="radio" name="theme" id="th-sepia" value="sepia"><label for="th-sepia"><i class="sw sw-sepia"></i>Sepia</label>
+            <input type="radio" name="theme" id="th-dark" value="dark"><label for="th-dark"><i class="sw sw-dark"></i>Dark</label>
+          </div>
+        </div>
+        <div class="pf-row" data-warmth="warmth" hidden>
+          <span class="pf-k">Warmth</span>
+        </div>
+        <p class="pf-note">The accent colour is set on the home page. Saved in this browser only.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<article>
+
+  <header class="post-hero wrap">
+    <p class="kicker"><a href="../../#blogs">Blogs</a> · <time datetime="2026-12-31">31 Dec 2026</time> · 25 min read</p>
+    <h1 class="post-title">Derivatives, <span class="script">visualized</span></h1>
+    <p class="dek">
+      Partial derivative, differential, gradient, Jacobian, Hessian. Five words that sound alike, are written alike and get
+      mixed up all the time. They are all answers to one question: <em>if I nudge this, what happens to that?</em> Here is
+      each of them as a picture you can turn and drag, what sets them apart, and what they do inside the algorithms that
+      make neural networks smaller. No maths background needed.
+    </p>
+  </header>
+
+  <div class="sheet prose">
+
+    <nav class="toc" aria-label="Contents">
+      <span class="toc-k">Contents</span>
+      <ol>
+        <li><a href="#one">One hill, five words</a></li>
+        <li><a href="#derivative">The derivative: how steep?</a></li>
+        <li><a href="#differential">The differential: how much?</a></li>
+        <li><a href="#partial">The partial derivative: one way at a time</a></li>
+        <li><a href="#total">Adding the pieces up</a></li>
+        <li><a href="#gradient">The gradient: which way is up?</a></li>
+        <li><a href="#jacobian">The Jacobian: many outputs</a></li>
+        <li><a href="#hessian">The Hessian: how does it bend?</a></li>
+        <li><a href="#apart">Telling them apart</a></li>
+        <li><a href="#optimization">Inside pruning and quantization</a></li>
+        <li><a href="#code">In code</a></li>
+        <li><a href="#mixups">Common mix-ups, and a quiz</a></li>
+      </ol>
+    </nav>
+
+    <noscript><div class="note"><p>The figures on this page are drawn with JavaScript. The text reads fine without it.</p></div></noscript>
+
+    <!-- ═══════════════════════════════════════════════════════════ I ═══ -->
+    <h2 class="era" id="one"><span class="era-n">I</span>One hill, five words</h2>
+
+    <p>
+      You are standing on a hill in thick fog. You cannot see the top. All you can do is feel the ground with your feet.
+      What can you say about it? Quite a lot, it turns out, and each of the things you can say has a name.
+    </p>
+
+    <section class="stage" aria-labelledby="f1-t">
+      <div class="stage-head">
+        <span class="stage-title" id="f1-t">Figure 1 · one spot, four descriptions</span>
+        <span class="hint" id="f1-at"></span>
+      </div>
+      <div class="live two" id="f1-live"></div>
+      <div class="hero-grid">
+        <canvas id="f1-cv" tabindex="0" role="img" aria-label="A hill in 3D with a walker on it. Depending on the button, it shows the slopes east and north, the flat plane that touches the hill, the arrow that points uphill, or the curved bowl that hugs the ground."></canvas>
+        <div class="mapbox"><canvas id="f1-map" class="map" tabindex="0" role="img" aria-label="The same hill as a map with contour lines. Drag the dot, or use the arrow keys, to move the walker."></canvas><span class="hint">Drag the dot to walk</span></div>
+      </div>
+      <div class="stage-bar">
+        <div class="seg2" role="group" aria-label="What to show" id="f1-modes">
+          <button class="btn" type="button" data-k="partial" aria-pressed="true">∂ Partials</button>
+          <button class="btn" type="button" data-k="diff" aria-pressed="false">d Differential</button>
+          <button class="btn" type="button" data-k="grad" aria-pressed="false">∇ Gradient</button>
+          <button class="btn" type="button" data-k="hess" aria-pressed="false">H Hessian</button>
+        </div>
+        <button class="btn" type="button" id="f1-play">Pause</button>
+      </div>
+      <p class="stage-cap" id="f1-cap"></p>
+    </section>
+
+    <p>The whole post on one card, using the hill. The rest of the page takes these one at a time.</p>
+
+    <div class="tbl-wrap"><table class="t">
+      <thead><tr><th>word</th><th>symbol</th><th>on the hill, it says</th><th>it is</th></tr></thead>
+      <tbody>
+        <tr><td><b>Derivative</b></td><td><span class="tx">\dfrac{df}{dx}</span></td><td>how steep a path is, when there is only one path</td><td>a number</td></tr>
+        <tr><td><b>Differential</b></td><td><span class="tx">df</span></td><td>how many metres you rise for <em>this</em> small step</td><td>a small change</td></tr>
+        <tr><td><b>Partial derivative</b></td><td><span class="tx">\dfrac{\partial f}{\partial x}</span></td><td>how steep it is if you only walk east</td><td>a number</td></tr>
+        <tr><td><b>Gradient</b></td><td><span class="tx">\nabla f</span></td><td>which way is steepest, and how steep that is</td><td>an arrow (a list of numbers)</td></tr>
+        <tr><td><b>Hessian</b></td><td><span class="tx">H</span></td><td>whether you are in a bowl, on a dome or on a mountain pass</td><td>a square table</td></tr>
+        <tr class="hl"><td><b>Jacobian</b></td><td><span class="tx">J</span></td><td>the slopes of <em>several</em> things at once: height, temperature and wind, say</td><td>a table</td></tr>
+      </tbody>
+    </table></div>
+
+    <p>
+      One colour code holds for the whole page. <b class="kx">Blue</b> is a nudge to the first input (a step east), <b class="ky">orange</b> is a
+      nudge to the second (a step north), and <b class="kz">green</b> is what you get when you combine them.
+    </p>
+
+    <!-- ═══════════════════════════════════════════════════════════ II ══ -->
+    <h2 class="era" id="derivative"><span class="era-n">II</span>The derivative: how steep?</h2>
+
+    <p>
+      Start with a path instead of a hill: one input, how far you have walked, and one output, how high you are. The <em>derivative</em>
+      is the steepness at one spot. A derivative of 0.3 says: here, each metre forward lifts you by about 0.3 metres.
+    </p>
+    <p>
+      But a curve has no single steepness, so what does “at one spot” mean? Zoom in. Do it far enough and any smooth curve looks like a
+      straight line, and a straight line does have one steepness. That is the derivative.
+    </p>
+
+    <section class="stage" aria-labelledby="f2-t">
+      <div class="stage-head"><span class="stage-title" id="f2-t">Figure 2 · zoom in until it is straight</span><span class="hint" id="f2-z"></span></div>
+      <div class="plot" id="f2-plot"></div>
+      <div class="keys"><span><i style="--kc:var(--text)"></i>the path</span><span><i style="--kc:var(--x)"></i>the straight line with the same slope</span></div>
+      <div class="tiles" id="f2-tiles"></div>
+      <div class="stage-bar">
+        <label class="ctl">Zoom <input type="range" id="f2-zoom" min="0" max="100" value="0"></label>
+        <label class="ctl">Spot <input type="range" id="f2-x" min="6" max="94" value="14"></label>
+      </div>
+      <p class="stage-cap"><b>Move the zoom to the right.</b> The path does not change, only the size of the window. The gap between path and line shrinks
+        faster than the window does, so in the end you cannot tell them apart.</p>
+    </section>
+
+    <details class="drv">
+      <summary>Work it out: the slope of <span class="tx">x^2</span> at 3</summary>
+      <div>
+        <p>Take <span class="tx">f(x) = x^2</span>, the area of a square with side <span class="tx">x</span>. Stand at <span class="tx">x = 3</span> and take a step <span class="tx">h</span>:</p>
+        <div class="tex">\frac{f(3+h) - f(3)}{h} = \frac{9 + 6h + h^2 - 9}{h} = 6 + h</div>
+        <p>With numbers: a step of 1 gives 7, a step of 0.1 gives 6.1, a step of 0.01 gives 6.01. As the step shrinks, only the 6 is left. The same steps
+          with any <span class="tx">x</span> in place of 3 give <span class="tx">2x</span>.</p>
+      </div>
+    </details>
+
+    <!-- ═══════════════════════════════════════════════════════════ III ═ -->
+    <h2 class="era" id="differential"><span class="era-n">III</span>The differential: how much?</h2>
+
+    <p>
+      The derivative is a <em>rate</em>: metres up per metre forward. The <em>differential</em> is an <em>amount</em>: metres up, for the step you
+      are taking. Multiply the rate by the step and you have it:
+    </p>
+    <div class="tex">\cz{df} \;=\; f'(x)\;\cx{dx}</div>
+    <p>
+      It is the difference between a speed and a distance. “60 km/h” is a derivative. “So in the next minute, about one kilometre” is a differential.
+      The word <em>about</em> matters: the differential pretends that the slope stays the same for the whole step. It follows the straight line, while the
+      real path bends away.
+    </p>
+
+    <section class="stage" aria-labelledby="f3-t">
+      <div class="stage-head"><span class="stage-title" id="f3-t">Figure 3 · the predicted rise and the real one</span></div>
+      <div class="plot" id="f3-plot"></div>
+      <div class="keys"><span><i style="--kc:var(--x)"></i>dx, the step</span><span><i style="--kc:var(--z)"></i>df, the differential: the rise of the line</span><span><i style="--kc:var(--text)"></i>Δf, the real rise of the path</span></div>
+      <div class="tiles" id="f3-tiles"></div>
+      <div class="stage-bar">
+        <label class="ctl">Step dx <input type="range" id="f3-dx" min="1" max="125" value="80"><output id="f3-o"></output></label>
+        <button class="btn" type="button" id="f3-half">Halve the step</button>
+        <button class="btn" type="button" id="f3-reset">Reset</button>
+      </div>
+      <p class="stage-cap"><b>Press “Halve the step” a few times.</b> The step halves, but the miss falls to about a quarter each time. That is why small steps are
+        safe: the error disappears much faster than the step does.</p>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════ IV ══ -->
+    <h2 class="era" id="partial"><span class="era-n">IV</span>The partial derivative: one way at a time</h2>
+
+    <p>
+      Back to the hill. Now there are two inputs, how far east and how far north, and “how steep is it?” has no single answer. It depends on which way you walk.
+      So ask a smaller question. Walk only east, and do not move north at all. That turns the hill into a path again, and a path has a slope. It is
+      the <em>partial derivative</em> with respect to <span class="tx">x</span>. “Partial” because it tells you only part of the story.
+    </p>
+
+    <section class="stage" aria-labelledby="f4-t">
+      <div class="stage-head"><span class="stage-title" id="f4-t">Figure 4 · cut the hill open</span></div>
+      <div class="live two" id="f4-live"></div>
+      <canvas id="f4-cv" tabindex="0" role="img" aria-label="The hill cut open with a knife along east, along north, or both. The edge of each cut is an ordinary curve, and its slope at the walker is a partial derivative."></canvas>
+      <div class="duo">
+        <div><h4>Walking east, north held still</h4><div class="plot" id="f4-px"></div></div>
+        <div><h4>Walking north, east held still</h4><div class="plot" id="f4-py"></div></div>
+      </div>
+      <div class="stage-bar">
+        <div class="seg2" role="group" aria-label="Where to cut" id="f4-modes">
+          <button class="btn" type="button" data-k="both" aria-pressed="true">Both cuts</button>
+          <button class="btn" type="button" data-k="x" aria-pressed="false">East only</button>
+          <button class="btn" type="button" data-k="y" aria-pressed="false">North only</button>
+        </div>
+        <label class="ctl">East <input type="range" id="f4-x" min="-170" max="170" value="-20"></label>
+        <label class="ctl">North <input type="range" id="f4-y" min="-170" max="170" value="10"></label>
+      </div>
+      <p class="stage-cap"><b>Holding something still is the same as cutting.</b> The blue wall is what is left of the hill when north is frozen; its top edge is an ordinary
+        curve, and the slope of that curve is ∂f/∂x. The orange wall does the same with east frozen. The two slopes at the corner have nothing to do with each other:
+        one can go up while the other goes down.</p>
+    </section>
+
+    <p>
+      The curly <span class="tx">\partial</span> is there as a warning sign. A straight <span class="tx">d</span> says “this is the only thing that changes”. A curly
+      <span class="tx">\partial</span> says “there are other inputs, and I am holding them still”. To compute one, treat every other letter as a plain number:
+    </p>
+    <div class="tex">f(x, y) = x^2 y \qquad\Rightarrow\qquad \cx{\frac{\partial f}{\partial x} = 2xy} \qquad \cy{\frac{\partial f}{\partial y} = x^2}</div>
+
+    <div class="note">
+      <span class="k">Partial differential or partial derivative?</span>
+      <p>Many people say “partial differential” when they mean <span class="tx">\partial f/\partial x</span>, the partial <em>derivative</em>. Strictly, the partial
+        <em>differential</em> is that slope times a step, <span class="tx">\frac{\partial f}{\partial x}\,dx</span>: the rise you get from moving <span class="tx">x</span> alone. Same pair as before:
+        a rate, and an amount. (A <em>partial differential equation</em> is an equation with partial derivatives in it.)</p>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════ V ═══ -->
+    <h2 class="era" id="total"><span class="era-n">V</span>Adding the pieces up</h2>
+
+    <p>
+      You step a little east <em>and</em> a little north. How much do you rise? For small steps the answer is as simple as it could be: the rise from going east, plus
+      the rise from going north. This is the <em>total differential</em>:
+    </p>
+    <div class="tex">\cz{df} \;=\; \cx{\frac{\partial f}{\partial x}\,dx} \;+\; \cy{\frac{\partial f}{\partial y}\,dy}</div>
+    <p>
+      You can check this with a floor plan. A room is <span class="tx">w = 4</span> metres wide and <span class="tx">h = 3</span> metres deep, so its area is
+      <span class="tx">A = w\,h = 12</span>. Push one wall out by <span class="tx">dw</span> and another by <span class="tx">dh</span>. How much floor do you gain?
+    </p>
+
+    <section class="stage" aria-labelledby="f5-t">
+      <div class="stage-head"><span class="stage-title" id="f5-t">Figure 5 · two strips and a forgotten corner</span></div>
+      <div class="live two" id="f5-live"></div>
+      <div class="plot" id="f5-plot"></div>
+      <div class="tiles" id="f5-tiles"></div>
+      <div class="stage-bar">
+        <label class="ctl">Wider by dw <input type="range" id="f5-dw" min="0" max="100" value="80"><output id="f5-dwo"></output></label>
+        <label class="ctl">Deeper by dh <input type="range" id="f5-dh" min="0" max="100" value="60"><output id="f5-dho"></output></label>
+      </div>
+      <p class="stage-cap"><b>The differential is the two strips.</b> The blue strip is ∂A/∂w · dw = 3 dw and the orange one is ∂A/∂h · dh = 4 dh. The hatched corner, dw · dh, is
+        what the differential leaves out. Make both steps ten times smaller and the strips shrink ten times, but the corner shrinks a hundred times. Remember this corner: it comes back in Part VIII.</p>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════ VI ══ -->
+    <h2 class="era" id="gradient"><span class="era-n">VI</span>The gradient: which way is up?</h2>
+
+    <p>
+      Nothing new has to be computed for the gradient. Take the partial derivatives you already have, put them in a list, and read the list as an arrow:
+    </p>
+    <div class="tex">\cz{\nabla f} \;=\; \begin{bmatrix} \cx{\partial f/\partial x} \\[2pt] \cy{\partial f/\partial y} \end{bmatrix}</div>
+    <p>
+      The surprise is what that arrow does. It points in the direction in which the hill rises fastest, its length is the slope in that direction, and it crosses the contour
+      lines of the map at a right angle. The slope in every <em>other</em> direction follows from it as well.
+    </p>
+
+    <section class="stage" aria-labelledby="f6-t">
+      <div class="stage-head"><span class="stage-title" id="f6-t">Figure 6 · the slope in every direction</span></div>
+      <div class="live two" id="f6-live"></div>
+      <div class="duo">
+        <div><h4>The map: drag the dot</h4><div class="mapwrap"><canvas id="f6-map" class="map" tabindex="0" role="img" aria-label="Contour map of the hill with small arrows pointing uphill. The green arrow is the gradient at the dot; the dark needle is the direction you walk in."></canvas></div></div>
+        <div><h4>Slope if you walk that way</h4><div class="plot" id="f6-plot"></div></div>
+      </div>
+      <div class="stage-bar">
+        <label class="ctl">Walk towards <input type="range" id="f6-a" min="0" max="360" value="0"><output id="f6-o"></output></label>
+        <button class="btn" type="button" id="f6-play">Pause</button>
+      </div>
+      <p class="stage-cap"><b>Turn the needle.</b> East gives the blue partial, north the orange one, and along the green arrow the slope is highest. Straight against the arrow it is
+        just as steep downhill: that is the step <em>gradient descent</em> takes when it trains a neural network. At a right angle to the arrow the ground is level, because you are following a contour line.</p>
+    </section>
+
+    <details class="drv">
+      <summary>Work it out: the gradient of a loss, with tensors</summary>
+      <div>
+        <p>A tiny layer with a weight matrix <span class="tx">W</span>, an input <span class="tx">x</span> and a target <span class="tx">t</span>. The loss is <span class="tx">L = \tfrac12\lVert Wx - t\rVert^2</span>.</p>
+        <div class="tex">W = \begin{bmatrix} 1 &amp; 0 &amp; 2 \\ 0 &amp; 1 &amp; 1 \end{bmatrix}\quad x = \begin{bmatrix} 1 \\ 2 \\ 1 \end{bmatrix}\quad t = \begin{bmatrix} 1 \\ 4 \end{bmatrix}</div>
+        <p><b>1. Forward.</b> <span class="tx">Wx = [\,1{+}0{+}2,\;\; 0{+}2{+}1\,] = [3, 3]</span>, so the error is <span class="tx">e = Wx - t = [2, -1]</span> and <span class="tx">L = \tfrac12(4+1) = 2.5</span>.</p>
+        <p><b>2. One weight.</b> <span class="tx">W_{ij}</span> only touches output <span class="tx">i</span>, and it gets there multiplied by <span class="tx">x_j</span>. So nudging it moves
+          <span class="tx">e_i</span> by <span class="tx">x_j</span>, and the loss by <span class="tx">\partial L/\partial W_{ij} = e_i\,x_j</span>.</p>
+        <p><b>3. All six at once.</b> Every error times every input is an outer product:</p>
+        <div class="tex">\frac{\partial L}{\partial W} = e\,x^\top = \begin{bmatrix} 2 \\ -1 \end{bmatrix}\begin{bmatrix} 1 &amp; 2 &amp; 1 \end{bmatrix} = \begin{bmatrix} 2 &amp; 4 &amp; 2 \\ -1 &amp; -2 &amp; -1 \end{bmatrix}</div>
+        <p><b>4. Check one.</b> Raise <span class="tx">W_{12}</span> from 0 to 0.01. Then <span class="tx">e = [2.02, -1]</span> and <span class="tx">L = 2.5402</span>, a rise of 0.0402. The gradient said
+          <span class="tx">4 \times 0.01 = 0.04</span>. The gradient of a loss always has the same shape as the weights, here <span class="tx">2\times3</span>.</p>
+      </div>
+    </details>
+
+    <!-- ═══════════════════════════════════════════════════════════ VII ═ -->
+    <h2 class="era" id="jacobian"><span class="era-n">VII</span>The Jacobian: many outputs</h2>
+
+    <p>
+      So far everything had one output: the height. Many things have several. A layer of a neural network turns a thousand numbers into a thousand others. A robot arm turns two joint angles into
+      the two coordinates of a hand. Each output has its own slopes, so give each output its own row:
+    </p>
+    <div class="tex">J \;=\; \begin{bmatrix} \cx{\partial u/\partial x} &amp; \cy{\partial u/\partial y} \\[4pt] \cx{\partial v/\partial x} &amp; \cy{\partial v/\partial y} \end{bmatrix}
+      \qquad \begin{matrix} \leftarrow\ \text{row for output } u \\[4pt] \leftarrow\ \text{row for output } v \end{matrix}</div>
+    <p>
+      That is all a <em>Jacobian</em> is: a table of partial derivatives, one row for each output and one column for each input. Read a row and you get the gradient of one output. Read a
+      column and you see what a single nudge does to everything. The columns are the ones you can see:
+    </p>
+
+    <section class="stage" aria-labelledby="f7-t">
+      <div class="stage-head"><span class="stage-title" id="f7-t">Figure 7 · what happens to a small square</span></div>
+      <div class="duo">
+        <div><h4 id="f7-ha">Before: drag the square</h4><div class="plot" id="f7-a"></div></div>
+        <div><h4>After</h4><div class="plot" id="f7-b"></div></div>
+      </div>
+      <div class="jrow"><div id="f7-j"></div><p id="f7-say"></p></div>
+      <div class="stage-bar">
+        <div class="seg2" role="group" aria-label="The map" id="f7-maps">
+          <button class="btn" type="button" data-k="swirl" aria-pressed="true">Swirl</button>
+          <button class="btn" type="button" data-k="lens" aria-pressed="false">Lens</button>
+          <button class="btn" type="button" data-k="polar" aria-pressed="false">Fan</button>
+          <button class="btn" type="button" data-k="lin" aria-pressed="false">Matrix</button>
+        </div>
+        <label class="ctl">Square size <input type="range" id="f7-s" min="4" max="100" value="60"></label>
+      </div>
+      <p class="stage-cap"><b>The arrows are the columns of J.</b> The blue arrow is where a step in x ends up, the orange one where a step in y does. The dashed parallelogram is what the
+        Jacobian predicts; the green shape is what really happens. Make the square small and the two become one. Under “Matrix” they always agree: a matrix is its own Jacobian, the same everywhere.</p>
+    </section>
+
+    <p>
+      So the Jacobian does for a warp what the slope does for a curve. Zoomed in far enough, every smooth map is just a matrix: it stretches, turns and leans. How much
+      it stretches <em>area</em> is a single number, the determinant, which is why a “Jacobian” shows up as a correction factor when you change coordinates.
+    </p>
+
+    <section class="stage" aria-labelledby="f8-t">
+      <div class="stage-head"><span class="stage-title" id="f8-t">Figure 8 · a robot arm reads its Jacobian</span></div>
+      <div class="plot arm" id="f8-plot"></div>
+      <div class="jrow"><div id="f8-j"></div><p id="f8-say"></p></div>
+      <div class="stage-bar">
+        <label class="ctl">Shoulder <input type="range" id="f8-a" min="0" max="180" value="35"><output id="f8-ao"></output></label>
+        <label class="ctl">Elbow <input type="range" id="f8-b" min="0" max="160" value="75"><output id="f8-bo"></output></label>
+        <button class="btn" type="button" id="f8-st">Straighten the arm</button>
+      </div>
+      <p class="stage-cap"><b>Each joint gets an arrow.</b> Blue is where the hand goes if only the shoulder turns, orange if only the elbow turns. Together they can push the hand anywhere, unless
+        they line up. Straighten the arm and they do: no small turn can move the hand outward any more. The determinant is zero, and engineers call that pose a <em>singularity</em>.</p>
+    </section>
+
+    <h3 class="sub">Why neural networks are full of them</h3>
+    <p>
+      A network is a chain of layers, and each layer has a Jacobian. The chain rule says that the Jacobian of the whole chain is the product of the parts. Backpropagation is that
+      product, worked out from the loss backwards. It starts with a single row, the gradient of the loss, so it only ever multiplies a row by a matrix and never has to build a full Jacobian.
+    </p>
+    <div class="tex">\underbrace{\nabla_{\!x} L^\top}_{1\times 1000} \;=\; \underbrace{\nabla_{\!z} L^\top}_{1\times 10}\;\underbrace{J_2}_{10\times 500}\;\underbrace{J_1}_{500\times 1000}</div>
+
+    <details class="drv">
+      <summary>Work it out: the Jacobians of a linear layer and of softmax</summary>
+      <div>
+        <p><b>A linear layer</b>, <span class="tx">z = Wx</span>, with the <span class="tx">2\times3</span> matrix from before:</p>
+        <div class="tex">z_1 = 1x_1 + 0x_2 + 2x_3 \qquad z_2 = 0x_1 + 1x_2 + 1x_3</div>
+        <p>Read off the slopes: <span class="tx">\partial z_1/\partial x_3 = 2</span>, <span class="tx">\partial z_2/\partial x_1 = 0</span>, and so on. The table you fill in is <span class="tx">W</span> itself: two outputs, three inputs, <span class="tx">2\times 3</span>.</p>
+        <p><b>Softmax</b> turns scores into probabilities, <span class="tx">p_i = e^{z_i}/\sum_k e^{z_k}</span>. Take <span class="tx">z = [0,\ \ln 2,\ 0]</span>. The exponentials are <span class="tx">[1, 2, 1]</span>, they add up to 4, so
+          <span class="tx">p = [\tfrac14, \tfrac12, \tfrac14]</span>. The quotient rule gives two cases:</p>
+        <div class="tex">\frac{\partial p_i}{\partial z_i} = p_i(1-p_i) \qquad\qquad \frac{\partial p_i}{\partial z_j} = -\,p_i\,p_j \quad (i \ne j)</div>
+        <div class="tex">J = \begin{bmatrix} \tfrac{3}{16} &amp; -\tfrac18 &amp; -\tfrac1{16} \\[3pt] -\tfrac18 &amp; \tfrac14 &amp; -\tfrac18 \\[3pt] -\tfrac1{16} &amp; -\tfrac18 &amp; \tfrac{3}{16} \end{bmatrix}</div>
+        <p>Each column adds up to zero, and it has to: probabilities always sum to 1, so what one gains the others lose.</p>
+      </div>
+    </details>
+
+    <!-- ═══════════════════════════════════════════════════════════ VIII  -->
+    <h2 class="era" id="hessian"><span class="era-n">VIII</span>The Hessian: how does it bend?</h2>
+
+    <p>
+      Everything up to here was about slope. The Hessian is about how the slope <em>changes</em>. On a path you feel it as the difference between a dip and a crest: in a dip the ground gets steeper as you
+      go on, on a crest it falls away. That is the <em>second derivative</em>, the slope of the slope.
+    </p>
+    <p>
+      On a hill there are two slopes, and each can change in two ways: as you go east, and as you go north. That makes four numbers in a square table:
+    </p>
+    <div class="tex">H \;=\; \begin{bmatrix} \cx{\dfrac{\partial^2 f}{\partial x^2}} &amp; \dfrac{\partial^2 f}{\partial x\,\partial y} \\[12pt] \dfrac{\partial^2 f}{\partial y\,\partial x} &amp; \cy{\dfrac{\partial^2 f}{\partial y^2}} \end{bmatrix}</div>
+    <p>
+      The two on the diagonal say how the ground bends as you walk east and as you walk north. The two off the diagonal are equal for any smooth function, and they are about <em>twist</em>: does going east make the
+      northward slope steeper?
+    </p>
+
+    <section class="stage" aria-labelledby="f9-t">
+      <div class="stage-head"><span class="stage-title" id="f9-t">Figure 9 · build a shape from three numbers</span><span class="hint" id="f9-name"></span></div>
+      <canvas id="f9-cv" tabindex="0" role="img" aria-label="A curved surface in 3D whose shape is set by the three numbers of the Hessian: a bowl, a dome, a saddle or a trough. Drag to turn."></canvas>
+      <div class="jrow"><div id="f9-h"></div><p id="f9-say"></p></div>
+      <div class="stage-bar">
+        <div class="seg2" role="group" aria-label="Shapes" id="f9-pre">
+          <button class="btn" type="button" data-h="1.4,0,1" aria-pressed="true">Bowl</button>
+          <button class="btn" type="button" data-h="-1.4,0,-1" aria-pressed="false">Dome</button>
+          <button class="btn" type="button" data-h="1.4,0,-1.2" aria-pressed="false">Saddle</button>
+          <button class="btn" type="button" data-h="1.6,0,0" aria-pressed="false">Trough</button>
+          <button class="btn" type="button" data-h="0,1.4,0" aria-pressed="false">Only twist</button>
+        </div>
+      </div>
+      <div class="stage-bar">
+        <label class="ctl">East bend <input type="range" id="f9-xx" min="-20" max="20" value="14"><output id="f9-xxo"></output></label>
+        <label class="ctl">Twist <input type="range" id="f9-xy" min="-20" max="20" value="0"><output id="f9-xyo"></output></label>
+        <label class="ctl">North bend <input type="range" id="f9-yy" min="-20" max="20" value="10"><output id="f9-yyo"></output></label>
+      </div>
+      <p class="stage-cap"><b>Try “Only twist”.</b> Walk east or north and the ground is perfectly flat, both bends are zero. Yet it is a saddle: it rises along one diagonal and falls along
+        the other. The partial derivatives cannot see that alone. The two thin lines are the directions in which the surface bends most and least, the <em>eigenvectors</em> of H, and how much it bends there is its <em>eigenvalues</em>. Without twist they are simply the blue and the orange line.</p>
+    </section>
+
+    <p>
+      This is how you know what you are standing on when the ground is level, with a gradient of zero. Bends up in every direction: you are at the bottom of a bowl, a minimum. Bends down in every direction: a summit.
+      Up one way and down the other: a mountain pass, called a saddle.
+    </p>
+    <p>And the Hessian is what the differential left out. Put the two together and you get a prediction that follows the bend:</p>
+    <div class="tex">f(\text{here} + \text{step}) \;\approx\; f(\text{here}) \;+\; \underbrace{\nabla f^\top\, \text{step}}_{\text{slope: the differential}} \;+\; \underbrace{\tfrac12\;\text{step}^\top H\;\text{step}}_{\text{bend: the correction}}</div>
+
+    <details class="drv">
+      <summary>Work it out: the Hessian finds the forgotten corner</summary>
+      <div>
+        <p>The room again, <span class="tx">A = w\,h</span>. The gradient is <span class="tx">[h, w] = [3, 4]</span>. Now ask how each slope changes:</p>
+        <ul>
+          <li><span class="tx">\partial A/\partial w = h</span>. It does not depend on <span class="tx">w</span>, so that entry is 0. Raising <span class="tx">h</span> by 1 raises it by 1.</li>
+          <li><span class="tx">\partial A/\partial h = w</span>. Raising <span class="tx">w</span> by 1 raises it by 1. It does not depend on <span class="tx">h</span>, so 0.</li>
+        </ul>
+        <div class="tex">H = \begin{bmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{bmatrix}</div>
+        <p>Take the step <span class="tx">s = [0.1,\ 0.2]</span>. The slope part is <span class="tx">3(0.1) + 4(0.2) = 1.1</span>. The bend part is</p>
+        <div class="tex">\tfrac12\begin{bmatrix} 0.1 &amp; 0.2 \end{bmatrix}\begin{bmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{bmatrix}\begin{bmatrix} 0.1 \\ 0.2 \end{bmatrix} = \tfrac12\,(0.02 + 0.02) = 0.02</div>
+        <p>That is the corner, <span class="tx">dw\cdot dh = 0.1\times0.2</span>. Together 1.12, and the real gain is <span class="tx">4.1 \times 3.2 - 12 = 1.12</span>. It is exact here because area has no bends of a higher order.
+          Notice that this <span class="tx">H</span> is “Only twist” from Figure 9.</p>
+      </div>
+    </details>
+
+    <!-- ═══════════════════════════════════════════════════════════ IX ══ -->
+    <h2 class="era" id="apart"><span class="era-n">IX</span>Telling them apart</h2>
+
+    <p>
+      When you are lost, ask two questions. <b>How many outputs?</b> And <b>slope or bend?</b> The answers fix the shape of the table, and the shape tells you its name.
+    </p>
+
+    <section class="stage" aria-labelledby="f10-t">
+      <div class="stage-head"><span class="stage-title" id="f10-t">Figure 10 · the shape gives it away</span><span class="hint" id="f10-shape"></span></div>
+      <div class="live two" id="f10-live"></div>
+      <canvas id="f10-cv" tabindex="0" role="img" aria-label="Blocks in 3D. A row of blue inputs, a column of orange outputs, and the green table of derivatives between them, with one entry lit at a time."></canvas>
+      <div class="stage-bar">
+        <div class="seg2" role="group" aria-label="Slope or bend" id="f10-ord">
+          <button class="btn" type="button" data-o="1" aria-pressed="true">Slope</button>
+          <button class="btn" type="button" data-o="2" aria-pressed="false">Bend</button>
+        </div>
+        <label class="ctl">Inputs <input type="range" id="f10-n" min="1" max="5" value="3"><output id="f10-no"></output></label>
+        <label class="ctl">Outputs <input type="range" id="f10-m" min="1" max="4" value="2"><output id="f10-mo"></output></label>
+        <button class="btn" type="button" id="f10-play">Pause</button>
+      </div>
+      <p class="stage-cap"><b>Set outputs to 1 and the Jacobian becomes a gradient.</b> Set inputs to 1 as well and it is the derivative from school. Switch to “Bend” with one output and you have a Hessian, always square, because
+        inputs meet inputs. With several outputs there is one Hessian for each.</p>
+    </section>
+
+    <p>Two sentences tie the family together:</p>
+    <ul>
+      <li><b>The gradient is a Jacobian with one row.</b> (Lay it on its side: by convention the gradient is written as a column.)</li>
+      <li><b>The Hessian is the Jacobian of the gradient.</b> The gradient has as many outputs as there are inputs. Ask how each of them changes with each input, and you get a square table.</li>
+    </ul>
+
+    <div class="tbl-wrap"><table class="t">
+      <thead><tr><th></th><th>inputs</th><th>outputs</th><th>shape</th><th>what you ask it</th></tr></thead>
+      <tbody>
+        <tr><td><b>Derivative</b> <span class="tx">f'</span></td><td>1</td><td>1</td><td class="mono">1</td><td>how steep?</td></tr>
+        <tr><td><b>Differential</b> <span class="tx">df</span></td><td>any</td><td>1</td><td class="mono">1</td><td>how much, for this step?</td></tr>
+        <tr><td><b>Partial derivative</b> <span class="tx">\partial f/\partial x_j</span></td><td>n, all but one held still</td><td>1</td><td class="mono">1</td><td>how steep in this one direction?</td></tr>
+        <tr><td><b>Gradient</b> <span class="tx">\nabla f</span></td><td>n</td><td>1</td><td class="mono">n</td><td>which way is up, and how steep?</td></tr>
+        <tr><td><b>Jacobian</b> <span class="tx">J</span></td><td>n</td><td>m</td><td class="mono">m × n</td><td>how does each output react to each input?</td></tr>
+        <tr><td><b>Hessian</b> <span class="tx">H</span></td><td>n</td><td>1</td><td class="mono">n × n</td><td>how does the slope itself change?</td></tr>
+      </tbody>
+    </table></div>
+
+    <!-- ═══════════════════════════════════════════════════════════ X ═══ -->
+    <h2 class="era" id="optimization"><span class="era-n">X</span>Inside pruning and quantization</h2>
+
+    <p>
+      Making a neural network smaller means changing its weights on purpose. <em>Pruning</em> sets some of them to zero. <em>Quantization</em> rounds all of them to a coarse grid, so that
+      each fits in 8 or 4 bits instead of 16 or 32. Either way you take a step in the space of weights, and the question is the one from the top of this page: <em>what does that nudge do to the loss?</em>
+    </p>
+    <div class="tex">\Delta L \;\approx\; \underbrace{g^\top \Delta w}_{\approx\,0 \text{ after training}} \;+\; \tfrac12\,\Delta w^\top H\,\Delta w</div>
+    <p>
+      A trained network sits near the bottom of a valley, where the gradient <span class="tx">g</span> is close to zero. The first term says almost nothing there. What decides the damage is the bend, and that is why
+      so many compression papers have “Hessian” or “second-order” in them. In a steep-walled direction a small rounding error is expensive; in a flat one it is almost free.
+    </p>
+
+    <section class="stage" aria-labelledby="f11-t">
+      <div class="stage-head"><span class="stage-title" id="f11-t">Figure 11 · rounding to the nearest is not always best</span></div>
+      <div class="live two" id="f11-live"></div>
+      <div class="plot" id="f11-plot"></div>
+      <div class="keys"><span><i class="dot" style="--kc:var(--text)"></i>the trained weights: drag them</span><span><i style="--kc:var(--y)"></i>round each to the nearest</span><span><i style="--kc:var(--z)"></i>the corner with the lowest loss</span></div>
+      <div class="tiles" id="f11-tiles"></div>
+      <div class="stage-bar">
+        <label class="ctl">Twist, H₁₂ <input type="range" id="f11-c" min="-26" max="26" value="20"><output id="f11-co"></output></label>
+        <button class="btn" type="button" id="f11-reset">Reset</button>
+      </div>
+      <p class="stage-cap"><b>Two weights, a grid with steps of 0.5, and the loss around them.</b> The rings are lines of equal loss, and the four grid points around the weights show how much it rises there. With a twist in H the valley is
+        slanted, and the errors of the two weights can cancel or add up. The nearest corner may be across the steep wall, while one farther away lies along the valley floor. Set the twist to 0 and the nearest corner is always the best.</p>
+    </section>
+
+    <p>AdaRound is built on this picture: it learns for each weight whether to round up or down. GPTQ uses it differently: it rounds the weights one by one, and lets the remaining ones make up for each error.</p>
+
+    <details class="drv">
+      <summary>Work it out: where GPTQ’s Hessian comes from</summary>
+      <div>
+        <p>One row of weights <span class="tx">w</span>, two input features, two calibration samples. The columns of <span class="tx">X</span> are the samples. We want the quantized row to give the same outputs as the original one:</p>
+        <div class="tex">w = \begin{bmatrix} 0.8 &amp; 0.4 \end{bmatrix}\qquad X = \begin{bmatrix} 2 &amp; 0 \\ 1 &amp; 1 \end{bmatrix}\qquad L = \tfrac12\lVert (w + \delta)X - wX\rVert^2 = \tfrac12\lVert \delta X\rVert^2</div>
+        <p><b>1. Slope.</b> Differentiate once: <span class="tx">\nabla L = \delta\,XX^\top</span>. At <span class="tx">\delta = 0</span> it is zero, as promised.</p>
+        <p><b>2. Bend.</b> Differentiate again and <span class="tx">\delta</span> is gone:</p>
+        <div class="tex">H = XX^\top = \begin{bmatrix} 2 &amp; 0 \\ 1 &amp; 1 \end{bmatrix}\begin{bmatrix} 2 &amp; 1 \\ 0 &amp; 1 \end{bmatrix} = \begin{bmatrix} 4 &amp; 2 \\ 2 &amp; 2 \end{bmatrix}</div>
+        <p>No backward pass, no labels: the Hessian of a linear layer is made from its <em>inputs</em>. (Papers that leave out the ½ write <span class="tx">2XX^\top</span>.) Every row of the weight matrix shares the same <span class="tx">H</span>, which is
+          what makes GPTQ affordable. This is the <span class="tx">H</span> that Figure 11 starts with.</p>
+      </div>
+    </details>
+
+    <details class="drv">
+      <summary>Work it out: rounding with and without the Hessian</summary>
+      <div>
+        <p>The same <span class="tx">w = [0.8, 0.4]</span> and <span class="tx">H</span>, on a grid with steps of 0.5.</p>
+        <p><b>Nearest.</b> 0.8 goes to 1.0 and 0.4 goes to 0.5, so <span class="tx">\delta = [0.2, 0.1]</span> and</p>
+        <div class="tex">\Delta L = \tfrac12\bigl(4(0.2)^2 + 2\cdot 2(0.2)(0.1) + 2(0.1)^2\bigr) = \tfrac12(0.16 + 0.08 + 0.02) = 0.13</div>
+        <p><b>The GPTQ way.</b> Round the first weight only, <span class="tx">\delta_1 = 0.2</span>, and ask which <span class="tx">\delta_2</span> makes up for it best. The slope along <span class="tx">\delta_2</span> must be zero:</p>
+        <div class="tex">H_{21}\,\delta_1 + H_{22}\,\delta_2 = 0 \;\Rightarrow\; \delta_2 = -\tfrac{2}{2}(0.2) = -0.2</div>
+        <p>So the second weight moves from 0.4 to 0.2 <em>before</em> it is rounded, and then it goes to 0.0, not 0.5. Now <span class="tx">\delta = [0.2, -0.4]</span> and</p>
+        <div class="tex">\Delta L = \tfrac12\bigl(4(0.2)^2 + 2\cdot 2(0.2)(-0.4) + 2(-0.4)^2\bigr) = \tfrac12(0.16 - 0.32 + 0.32) = 0.08</div>
+        <p>The second weight ended up farther from where it started, and the loss is 38% lower. After the first weight alone, with the second free to adjust, the damage is
+          <span class="tx">\tfrac12\,\delta_1^2/[H^{-1}]_{11} = 0.04</span>. With <span class="tx">\delta_1 = -w_1</span> this is the score that Optimal Brain Surgeon gives a weight it wants to remove.</p>
+      </div>
+    </details>
+
+    <h3 class="sub">Which algorithm uses which</h3>
+    <div class="uses">
+      <div class="use">
+        <h4>Partial derivative: quantization-aware training</h4>
+        <p>Rounding is a staircase. Its slope is zero on every step, so no learning signal gets through. The <em>straight-through estimator</em> (STE) replaces that slope with 1. <em>LSQ</em> goes further and learns the size of the steps from its partial derivative.</p>
+        <div class="eqn"><span class="tx">\frac{\partial\,\mathrm{round}(w)}{\partial w} := 1</span></div>
+        <p class="mv"><b>decides</b>how weights and step sizes learn while they are being rounded · <a href="https://divine-benevolence.github.io/quantization/12_qat_foundations">QAT chapter</a></p>
+      </div>
+      <div class="use">
+        <h4>Differential: Taylor pruning</h4>
+        <p>Removing a weight is the step <span class="tx">\Delta w = -w</span>. Put it in the differential and you have an estimate of the damage, for the price of one backward pass. <em>SNIP</em> uses the same product before training starts.</p>
+        <div class="eqn"><span class="tx">\text{score} = \lvert g \cdot w \rvert</span></div>
+        <p class="mv"><b>decides</b>which filters or weights to cut · <a href="https://divine-benevolence.github.io/model-optimization/14_pruning">pruning chapter</a></p>
+      </div>
+      <div class="use">
+        <h4>Gradient: all training, and which weights are fragile</h4>
+        <p>SGD and Adam walk against it. Its square is also a cheap stand-in for the bend (the <em>Fisher information</em>). <em>SqueezeLLM</em> weights its clusters of values with it, so that fragile weights are stored more precisely.</p>
+        <div class="eqn"><span class="tx">H_{ii} \approx \mathbb{E}\,[\,g_i^2\,]</span></div>
+        <p class="mv"><b>decides</b>every training step, and where precision is spent</p>
+      </div>
+      <div class="use">
+        <h4>Jacobian: how rounding errors travel</h4>
+        <p>An error made in one layer reaches the next one through that layer’s Jacobian. If it stretches, the error grows. <em>Defensive quantization</em> keeps the stretch small. And a loss Hessian can be built from Jacobians, the <em>Gauss–Newton</em> form that <em>BRECQ</em> starts from.</p>
+        <div class="eqn"><span class="tx">\delta z \approx J\,\delta x \qquad H \approx J^\top H_{\text{out}}\,J</span></div>
+        <p class="mv"><b>decides</b>whether a small error stays small · <a href="https://divine-benevolence.github.io/quantization/11_reconstruction_ptq">reconstruction chapter</a></p>
+      </div>
+      <div class="use star">
+        <h4>Hessian: which weight can go, and how to round</h4>
+        <p><em>Optimal Brain Damage</em> (1989) scores weights with the diagonal of H, <em>Optimal Brain Surgeon</em> with the whole of it. <em>GPTQ</em> and <em>SparseGPT</em> bring that idea to language models, one layer at a time. <em>AdaRound</em> starts from the same formula.</p>
+        <div class="eqn"><span class="tx">\underbrace{\tfrac12 H_{ii}\,w_i^2}_{\text{OBD}} \qquad \underbrace{\frac{w_i^2}{2\,[H^{-1}]_{ii}}}_{\text{OBS}}</span></div>
+        <p class="mv"><b>decides</b>up or down, keep or cut, and how the others make up for it · <a href="https://divine-benevolence.github.io/quantization/24_gptq">GPTQ chapter</a></p>
+      </div>
+      <div class="use star">
+        <h4>Hessian: how many bits for each layer</h4>
+        <p><em>HAWQ</em> ranks layers by the largest eigenvalue of their Hessian, <em>HAWQ-V2</em> by the average of all of them, the trace. Sharply bent layers get 8 bits, flat ones 4 or fewer. The <em>importance matrix</em> of llama.cpp is related: it is the diagonal of <span class="tx">XX^\top</span>.</p>
+        <div class="eqn"><span class="tx">\frac{\operatorname{tr}(H)}{n}\;\lVert \Delta w\rVert^2</span></div>
+        <p class="mv"><b>decides</b>the bit width · <a href="../hutchinson-visualized/#hawq">HAWQ-V2 up close</a></p>
+      </div>
+    </div>
+
+    <p>
+      Nobody builds the full Hessian of a large model. With a billion weights it would have a billion times a billion entries. Every method above is a way around that: only the diagonal (OBD), only one layer at a time (GPTQ), only
+      the trace, estimated by <a href="../hutchinson-visualized/">tossing coins</a> (HAWQ-V2), or only squared gradients (SqueezeLLM).
+    </p>
+
+    <!-- ═══════════════════════════════════════════════════════════ XI ══ -->
+    <h2 class="era" id="code"><span class="era-n">XI</span>In code</h2>
+
+    <p>You can feel all of them out with nothing but small steps. This works for any function, and it is the best way to check a derivative you worked out by hand (results rounded):</p>
+<pre class="code"><code>import numpy as np
+
+room = lambda p: p[0] * p[1]                                   <span class="c"># area: 2 inputs, 1 output</span>
+both = lambda p: np.array([p[0] * p[1], 2 * (p[0] + p[1])])    <span class="c"># area and perimeter: 2 outputs</span>
+p, I = np.array([4., 3.]), np.eye(2)
+
+<span class="kw">def</span> partial(f, p, j, h=1e-4):                                 <span class="c"># nudge input j both ways, hold the rest</span>
+    <span class="kw">return</span> (f(p + h * I[j]) - f(p - h * I[j])) / (2 * h)
+
+gradient = lambda f, p: np.array([partial(f, p, j) for j in range(2)])
+jacobian = lambda f, p: np.stack([partial(f, p, j) for j in range(2)], axis=1)
+hessian  = lambda f, p: jacobian(lambda q: gradient(f, q), p)  <span class="c"># the Jacobian of the gradient</span>
+
+partial(room, p, 0)                     <span class="c"># 3.0               a partial derivative</span>
+gradient(room, p)                       <span class="c"># [3. 4.]           all of them</span>
+gradient(room, p) @ np.array([.1, .2])  <span class="c"># 1.1               the differential, for this step</span>
+jacobian(both, p)                       <span class="c"># [[3. 4.] [2. 2.]] one row per output</span>
+hessian(room, p)                        <span class="c"># [[0. 1.] [1. 0.]] the twist</span></code></pre>
+
+    <p>With many inputs, small steps get slow and inexact. PyTorch computes the same things exactly, and their names are the ones you now know:</p>
+<pre class="code"><code>import torch
+from torch.func import grad, jacrev, hessian, jvp, vjp
+
+p = torch.tensor([4., 3.])
+room = lambda p: p[0] * p[1]
+both = lambda p: torch.stack([p[0] * p[1], 2 * (p[0] + p[1])])
+
+grad(room)(p)       <span class="c"># tensor([3., 4.])</span>
+jacrev(both)(p)     <span class="c"># tensor([[3., 4.], [2., 2.]])</span>
+hessian(room)(p)    <span class="c"># tensor([[0., 1.], [1., 0.]])</span>
+
+<span class="c"># the differential: J times a step, without building J</span>
+jvp(both, (p,), (torch.tensor([.1, .2]),))[1]       <span class="c"># tensor([1.1000, 0.6000])</span>
+
+<span class="c"># backpropagation: a row times J, without building J</span>
+vjp(both, p)[1](torch.tensor([1., 0.]))[0]          <span class="c"># tensor([3., 4.])</span></code></pre>
+
+    <!-- ═══════════════════════════════════════════════════════════ XII ═ -->
+    <h2 class="era" id="mixups"><span class="era-n">XII</span>Common mix-ups, and a quiz</h2>
+    <ol class="rules">
+      <li><b>Derivative or differential?</b> A rate or an amount. If it has “per” in its unit, it is a derivative.</li>
+      <li><b>Gradient or slope?</b> A slope is one number for one direction. The gradient is the arrow that knows the slope in every direction.</li>
+      <li><b>Zero gradient does not mean minimum.</b> It means level ground. Summits and passes are level too. Ask the Hessian.</li>
+      <li><b>Jacobian or its determinant?</b> Some books call both “the Jacobian”. One is a table, the other a single number, and only a square table has one.</li>
+      <li><b>Rows or columns?</b> Here, as in PyTorch and JAX, rows are outputs and columns are inputs. Some books flip it. If your shapes do not fit, look here first.</li>
+      <li><b>The Hessian belongs to one output.</b> “The Hessian of a network” is short for the Hessian of its <em>loss</em>, a single number.</li>
+      <li><b>∇²f has two meanings.</b> In machine learning it is usually the Hessian. In physics it is the Laplacian, the sum of the Hessian’s diagonal.</li>
+    </ol>
+
+    <section class="stage" aria-labelledby="f12-t">
+      <div class="stage-head"><span class="stage-title" id="f12-t">Figure 12 · which one is it?</span><span class="hint" id="q-n"></span></div>
+      <p class="q-text" id="q-text"></p>
+      <div class="q-opts" id="q-opts" role="group" aria-label="Answers"></div>
+      <p class="q-why" id="q-why" aria-live="polite"></p>
+      <div class="stage-bar"><button class="btn" type="button" id="q-next">Next</button><span class="hint" id="q-score"></span></div>
+    </section>
+
+    <h3 class="sub">Whose names are these?</h3>
+    <ol class="hist">
+      <li><span class="yr">1675</span><p><span class="who">Gottfried Wilhelm Leibniz</span> writes <span class="tx">dx</span> for the first time, <i>d</i> for <i>differentia</i>, a difference.</p></li>
+      <li><span class="yr">1786</span><p><span class="who">Adrien-Marie Legendre</span> uses the curly <span class="tx">\partial</span> for partial derivatives, and then drops it again.</p></li>
+      <li><span class="yr">1841</span><p><span class="who">Carl Gustav Jacob Jacobi</span> brings the curly <span class="tx">\partial</span> back for good, and writes the paper on the determinants that carry his name.</p></li>
+      <li><span class="yr">1840s</span><p><span class="who">Otto Hesse</span>, a student of Jacobi, studies the determinant of the second derivatives. <span class="who">James Joseph Sylvester</span> later names it after him.</p></li>
+    </ol>
+
+    <!-- ═══════════════════════════════════════════════════════════ coda ═ -->
+    <section class="coda" aria-labelledby="coda-title">
+      <h2 id="coda-title">The short version</h2>
+      <ol class="threads">
+        <li><b>A derivative is a rate, a differential is an amount.</b> Slope, and slope times step.</li>
+        <li><b>A partial derivative holds everything else still.</b> It is the edge of a cut through the hill.</li>
+        <li><b>The gradient collects the partials of one output, the Jacobian those of many.</b> One row, or one row for each output.</li>
+        <li><b>The Hessian is the slope of the slopes.</b> It knows bowls from domes and passes.</li>
+        <li><b>After training, the slope is gone and only the bend is left.</b> That is why pruning and quantization keep coming back to the Hessian.</li>
+      </ol>
+    </section>
+
+    <div class="src">
+      <h3>Sources and further reading</h3>
+      <ol>
+        <li>Y. LeCun, J. S. Denker and S. A. Solla, <i>Optimal brain damage</i>, NeurIPS (1989). B. Hassibi and D. G. Stork, <i>Second order derivatives for network pruning: Optimal brain surgeon</i>, NeurIPS (1992).</li>
+        <li>Y. Bengio, N. Léonard and A. Courville, <a href="https://arxiv.org/abs/1308.3432"><i>Estimating or propagating gradients through stochastic neurons</i></a> (2013). S. K. Esser et al., <a href="https://arxiv.org/abs/1902.08153"><i>Learned step size quantization</i></a> (2020).</li>
+        <li>P. Molchanov et al., <a href="https://arxiv.org/abs/1611.06440"><i>Pruning convolutional neural networks for resource efficient inference</i></a> (2017). N. Lee, T. Ajanthan and P. Torr, <a href="https://arxiv.org/abs/1810.02340"><i>SNIP</i></a> (2019).</li>
+        <li>M. Nagel et al., <a href="https://arxiv.org/abs/2004.10568"><i>Up or down? Adaptive rounding for post-training quantization</i></a> (2020). Y. Li et al., <a href="https://arxiv.org/abs/2102.05426"><i>BRECQ</i></a> (2021).</li>
+        <li>E. Frantar et al., <a href="https://arxiv.org/abs/2210.17323"><i>GPTQ</i></a> (2022). E. Frantar and D. Alistarh, <a href="https://arxiv.org/abs/2301.00774"><i>SparseGPT</i></a> (2023).</li>
+        <li>Z. Dong et al., <a href="https://arxiv.org/abs/1905.03696"><i>HAWQ</i></a> (2019) and <a href="https://arxiv.org/abs/1911.03852"><i>HAWQ-V2</i></a> (2020). S. Kim et al., <a href="https://arxiv.org/abs/2306.07629"><i>SqueezeLLM</i></a> (2023).</li>
+        <li>J. Lin, C. Gan and S. Han, <a href="https://arxiv.org/abs/1904.08444"><i>Defensive quantization: when efficiency meets robustness</i></a> (2019).</li>
+        <li>On this site: the guides to <a href="https://divine-benevolence.github.io/math/">Mathematics</a>, <a href="https://divine-benevolence.github.io/quantization/">Quantization</a> and <a href="https://divine-benevolence.github.io/model-optimization/">Model Optimization</a>.</li>
+      </ol>
+      <p style="margin-top:12px">Every figure computes its numbers in your browser, from the exact derivatives of the shapes you see. Heights in Figures 1, 4 and 6 are drawn larger than life.</p>
+    </div>
+
+  </div>
+</article>
+</main>
+
+<footer class="wrap">
+  <div class="footer">
+    <span class="footer-note">&copy; Karamjot Singh &middot; 2026</span>
+    <span class="footer-note footer-links"><a href="../../#blogs">&larr; All posts</a><a href="../../">Home</a><a href="https://github.com/divine-benevolence/divine-benevolence.github.io/issues/new?title=Feedback%3A%20Derivatives%2C%20Visualized&amp;body=Page%3A%20https%3A//divine-benevolence.github.io/blog/derivatives-visualized/%0A%0AWhat%20is%20wrong%2C%20unclear%20or%20missing%3F%0A%0A" target="_blank" rel="noopener">Give feedback</a></span>
+  </div>
+</footer>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════ MATH ══
+   Typeset every .tex (a line of its own) and .tx (inside a sentence) with KaTeX. Called by the KaTeX script's onload (and
+   onerror); the timer is a backstop in case neither fires. */
+let typesetDone = false;
+function typeset() {
+  if (typesetDone) return;
+  typesetDone = true;
+  document.querySelectorAll('.tex, .tx').forEach(n => {
+    const src = n.textContent.trim();
+    try {
+      if (!window.katex) throw new Error('KaTeX unavailable');
+      katex.render((n.classList.contains('tex') || n.closest('.eqn, table') ? '\\displaystyle ' : '') + src, n, { throwOnError: true, strict: false, trust: true, macros: { '\\cx': '\\htmlClass{kx}{#1}', '\\cy': '\\htmlClass{ky}{#1}', '\\cz': '\\htmlClass{kz}{#1}' } });
+    } catch (e) {
+      n.textContent = src;
+      n.classList.add('raw');
+    }
+  });
+  document.documentElement.classList.remove('math-wait');
+}
+setTimeout(typeset, 5000);
+
+/* ══════════════════════════════════════════════════════ theme switch ══
+   Same storage key and values as the home page, so the choice carries over. */
+(function () {
+  const html = document.documentElement;
+  const apply = theme => { if (theme === 'light') delete html.dataset.theme; else html.dataset.theme = theme; };
+  let stored = 'light';
+  try { stored = localStorage.getItem('theme') || 'light'; } catch (e) { /* no-op */ }
+  document.querySelectorAll('.prefs input[name="theme"]').forEach(i => {
+    if (i.value === stored) i.checked = true;
+    i.addEventListener('change', () => { apply(i.value); try { localStorage.setItem('theme', i.value); } catch (e) { /* no-op */ } });
+  });
+  const btn = document.getElementById('prefs-open'), box = document.getElementById('prefs');
+  const place = () => {
+    const r = btn.getBoundingClientRect();
+    box.style.left = Math.max(16, Math.min(r.right - box.offsetWidth, window.innerWidth - box.offsetWidth - 16)) + 'px';
+    box.style.top = (r.bottom + 10) + 'px';
+  };
+  const open = show => {
+    box.hidden = !show;
+    btn.setAttribute('aria-expanded', String(show));
+    if (show) { place(); const c = box.querySelector('input:checked'); if (c) c.focus({ preventScroll: true }); }
+  };
+  btn.addEventListener('click', e => { e.stopPropagation(); open(box.hidden); });
+  document.addEventListener('click', e => { if (!box.hidden && !box.contains(e.target) && !btn.contains(e.target)) open(false); });
+  document.addEventListener('focusin', e => { if (!box.hidden && !box.contains(e.target) && e.target !== btn) open(false); });
+  box.addEventListener('keydown', e => { if (e.key === 'Escape') { open(false); btn.focus(); } });
+  window.addEventListener('resize', () => { if (!box.hidden) place(); });
+})();
+</script>
+<script>
+/* ═══════════════════════════════════════════════════════════════════════
+   DERIVATIVES, VISUALIZED — everything on this page that moves.
+
+   ·  View      the small 3D renderer of the einsum post, with surfaces added: faces, lines,
+                arrows, boxes and labels on a 2D canvas, depth-sorted, drag to turn
+   ·  MapView   a contour map with a dot to drag
+   ·  mount     SVG charts drawn at their real width
+   ·  figures   1 the hill, 2 zoom, 3 the step, 4 the cut hill, 5 the room, 6 directions,
+                7 the warp, 8 the arm, 9 the bend, 10 the shapes, 11 rounding, 12 the quiz
+   Every slope and bend is exact: the hill is a sum of three bumps with known derivatives.
+   ═══════════════════════════════════════════════════════════════════════ */
+(function () {
+'use strict';
+
+const RM = matchMedia('(prefers-reduced-motion: reduce)');
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const range = n => Array.from({ length: n }, (_, i) => i);
+const lerp = (a, b, t) => a + (b - a) * t;
+const fx = (x, d = 2) => (Math.abs(x) < .5 * 10 ** -d ? 0 : x).toFixed(d).replace(/-/g, '−');
+const sg = (x, d = 0) => (x >= .5 * 10 ** -d ? '+' : '') + fx(x, d);
+const press = (btns, on) => btns.forEach(b => b.setAttribute('aria-pressed', String(b === on)));
+const B = (c, t) => `<b class="${c}">${t}</b>`;
+
+/* ═══════════════════════════════════════════════════════════ colour ══ */
+const probe = document.createElement('canvas').getContext('2d');
+function toRGB(css) {
+  probe.fillStyle = '#000'; probe.fillStyle = css;
+  const s = probe.fillStyle;
+  if (s[0] === '#') return [parseInt(s.slice(1, 3), 16), parseInt(s.slice(3, 5), 16), parseInt(s.slice(5, 7), 16)];
+  const m = s.match(/[\d.]+/g);
+  return m ? [+m[0], +m[1], +m[2]] : [128, 128, 128];
+}
+const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+const rgba = (c, a = 1) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`;
+let PAL = null;
+function readPalette() {
+  const cs = getComputedStyle(document.documentElement), g = n => toRGB(cs.getPropertyValue(n).trim() || '#888');
+  PAL = { bg: g('--bg'), text: g('--text'), text2: g('--text-2'), rule: g('--rule'), dark: document.documentElement.dataset.theme === 'dark',
+    x: g('--x'), y: g('--y'), z: g('--z'), lo: g('--hill-lo'), mid: g('--hill-mid'), hi: g('--hill-hi') };
+}
+const ramp = t => { t = clamp(t, 0, 1); return t < .5 ? mix(PAL.lo, PAL.mid, t * 2) : mix(PAL.mid, PAL.hi, t * 2 - 1); };
+const ink = k => typeof k === 'string' ? PAL[k] : k;
+
+/* ═══════════════════════════════════════════════════════════ the hill ═ */
+/* x east and y north in km, height in units of 100 m; value, slopes and bends */
+const BUMPS = [[1.5, .5, .4, 1.0], [.95, -1.15, -.75, .62], [-.75, -.95, 1.1, .5]];
+function hill(x, y) {
+  let f = .12, a = 0, b = 0, xx = 0, xy = 0, yy = 0;
+  for (const [A, cx, cy, s] of BUMPS) {
+    const u = x - cx, v = y - cy, g = A * Math.exp(-(u * u + v * v) / s);
+    f += g; a -= 2 * u / s * g; b -= 2 * v / s * g;
+    xx += (4 * u * u / s - 2) / s * g; yy += (4 * v * v / s - 2) / s * g; xy += 4 * u * v / (s * s) * g;
+  }
+  return { f, x: a, y: b, xx, xy, yy };
+}
+const LO = -.62, HI = 1.66, E = 2;     /* lowest and highest ground, half the side of the block */
+const tone = f => (f - LO) / (HI - LO);
+const P3 = (x, y, h) => [x, h, -y];    /* world: x right, height up, north away from you */
+const on = (x, y, d = 0) => P3(x, y, hill(x, y).f + d);
+/* two eigenvalues of [[a, b], [b, c]], largest first, and the angle of the first */
+function eig(a, b, c) { const m = (a + c) / 2, r = Math.hypot((a - c) / 2, b); return { l1: m + r, l2: m - r, t: r < 1e-9 ? 0 : .5 * Math.atan2(2 * b, a - c) }; }
+/* lines of equal height, as pairs of points (marching squares) */
+function contour(fn, d, n, level) {
+  const out = [], h = 2 * d / n, v = range(n + 1).map(i => range(n + 1).map(j => fn(-d + j * h, -d + i * h) - level));
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+    const c = [[j, i], [j + 1, i], [j + 1, i + 1], [j, i + 1]], hit = [];
+    for (let k = 0; k < 4; k++) {
+      const p = c[k], q = c[(k + 1) % 4], a = v[p[1]][p[0]], b = v[q[1]][q[0]];
+      if (a < 0 !== b < 0) { const t = a / (a - b); hit.push([-d + (p[0] + (q[0] - p[0]) * t) * h, -d + (p[1] + (q[1] - p[1]) * t) * h]); }
+    }
+    if (hit.length >= 2) out.push([hit[0], hit[1]]);
+    if (hit.length === 4) out.push([hit[2], hit[3]]);
+  }
+  return out;
+}
+
+/* ═══════════════════════════════════════════════════════════ 3D view ═ */
+const LIGHT = (() => { const v = [-.45, .8, .4], n = Math.hypot(...v); return v.map(x => x / n); })();
+const FONT = '600 13px "JetBrains Mono", ui-monospace, monospace', FONT_S = '500 12px "JetBrains Mono", ui-monospace, monospace';
+const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const unit = a => { const n = Math.hypot(...a) || 1; return a.map(x => x / n); };
+
+class View {
+  constructor(cv, o = {}) {
+    this.cv = cv; this.ctx = cv.getContext('2d');
+    this.yaw = this.yaw0 = o.yaw ?? -.62; this.pitch = this.pitch0 = o.pitch ?? .5;
+    this.pad = o.pad ?? 14; this.spread = o.spread ?? .15; this.points = o.points || [];
+    this.solid = []; this.over = []; this.labels = []; this.frame = null; this.dirty = true; this.onTap = null;
+    this.W = 0; this.H = 0; this.dpr = 1;
+    let d = null;
+    const turn = () => { this.dirty = true; };
+    cv.addEventListener('pointerdown', e => { if (e.button > 0) return; d = { x: e.clientX, y: e.clientY, yaw: this.yaw, pitch: this.pitch, moved: false, touch: e.pointerType === 'touch' }; try { cv.setPointerCapture(e.pointerId); } catch (_) { /* no-op */ } });
+    cv.addEventListener('pointermove', e => {
+      if (!d) return;
+      const dx = e.clientX - d.x, dy = e.clientY - d.y;
+      if (!d.moved && Math.abs(dx) + Math.abs(dy) > 5) { d.moved = true; cv.classList.add('grabbing'); }
+      if (!d.moved) return;
+      this.yaw = d.yaw + dx * .009; if (!d.touch) this.pitch = clamp(d.pitch + dy * .009, .05, 1.5); turn();
+    });
+    cv.addEventListener('pointerup', () => { if (d && !d.moved && this.onTap) this.onTap(); d = null; cv.classList.remove('grabbing'); });
+    cv.addEventListener('pointercancel', () => { d = null; cv.classList.remove('grabbing'); });
+    const home = () => { this.yaw = this.yaw0; this.pitch = this.pitch0; turn(); };
+    cv.addEventListener('dblclick', home);
+    cv.addEventListener('keydown', e => {
+      const k = e.key;
+      if (k === 'ArrowLeft') this.yaw -= .15; else if (k === 'ArrowRight') this.yaw += .15;
+      else if (k === 'ArrowUp') this.pitch = clamp(this.pitch - .12, .05, 1.5); else if (k === 'ArrowDown') this.pitch = clamp(this.pitch + .12, .05, 1.5);
+      else if (k === 'Home' || k === '0') home(); else if ((k === ' ' || k === 'Enter') && this.onTap) this.onTap(); else return;
+      e.preventDefault(); turn();
+    });
+  }
+  static basis(yaw, pitch) {
+    const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+    return [[cy, sy * sp, -sy * cp], [0, cp, sp], [sy, -cy * sp, cy * cp]];
+  }
+  refit() {
+    const r = this.cv.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    this.W = r.width; this.H = r.height; this.dpr = Math.min(2, window.devicePixelRatio || 1);
+    const w = Math.round(this.W * this.dpr), h = Math.round(this.H * this.dpr);
+    if (this.cv.width !== w || this.cv.height !== h) { this.cv.width = w; this.cv.height = h; }
+    const pts = this.points, mn = [1e9, 1e9, 1e9], mx = [-1e9, -1e9, -1e9];
+    pts.forEach(p => { for (let k = 0; k < 3; k++) { mn[k] = Math.min(mn[k], p[k]); mx[k] = Math.max(mx[k], p[k]); } });
+    const center = mn.map((v, k) => (v + mx[k]) / 2), R = Math.hypot(...mn.map((v, k) => mx[k] - v)) / 2 + .3, D = R * 3.8;
+    const F = { center, D, scale: 1e9, ox: 0, oy: 0 };
+    for (const s of [0, -this.spread, this.spread]) {
+      const M = View.basis(this.yaw0 + s, this.pitch0); let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+      for (const p of pts) { const v = View.cam(p, center, M), k = D / (D - v[2]); x0 = Math.min(x0, v[0] * k); x1 = Math.max(x1, v[0] * k); y0 = Math.min(y0, v[1] * k); y1 = Math.max(y1, v[1] * k); }
+      if (!s) { F.ox = (x0 + x1) / 2; F.oy = (y0 + y1) / 2; }
+      F.scale = Math.min(F.scale, (this.W - 2 * this.pad) / (x1 - x0), (this.H - 2 * this.pad) / (y1 - y0));
+    }
+    this.frame = F; this.dirty = true;
+  }
+  static cam(p, c, M) {
+    const x = p[0] - c[0], y = p[1] - c[1], z = p[2] - c[2];
+    return [x * M[0][0] + y * M[1][0] + z * M[2][0], x * M[0][1] + y * M[1][1] + z * M[2][1], x * M[0][2] + y * M[1][2] + z * M[2][2]];
+  }
+  draw() {
+    const F = this.frame, ctx = this.ctx;
+    if (!this.dirty || !F) return;
+    this.dirty = false;
+    ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0); ctx.clearRect(0, 0, this.W, this.H);
+    const M = View.basis(this.yaw, this.pitch), f = F.scale * F.D, X = this.W / 2 - F.ox * F.scale, Y = this.H / 2 + F.oy * F.scale;
+    const cam = p => View.cam(p, F.center, M), pr = v => { const k = f / (F.D - v[2]); return [X + v[0] * k, Y - v[1] * k]; };
+    const eye = [F.center[0] + F.D * M[0][2], F.center[1] + F.D * M[1][2], F.center[2] + F.D * M[2][2]];
+    const items = [];
+    for (const list of [this.solid, this.over]) for (const o of list) {
+      if (o.n && !o.two && o.n[0] * (eye[0] - o.p[0][0]) + o.n[1] * (eye[1] - o.p[0][1]) + o.n[2] * (eye[2] - o.p[0][2]) <= 0) continue;   /* a wall seen from behind */
+      const v = o.p.map(cam); let k = 0;
+      if (o.top) k = Math.max(...v.map(q => q[2])); else { for (const q of v) k += q[2]; k /= v.length; }
+      items.push([k + (o.bias || 0), o, v]);
+    }
+    items.sort((a, b) => a[0] - b[0]);
+    for (const [, o, v] of items) this['_' + o.t](o, v.map(pr));
+    for (const l of this.labels) this._label(l, pr(cam(l.pos)));
+  }
+  _face(o, p) {
+    const c = this.ctx; c.beginPath(); c.moveTo(p[0][0], p[0][1]); for (let i = 1; i < p.length; i++) c.lineTo(p[i][0], p[i][1]); c.closePath();
+    let col = o.tone !== undefined ? ramp(o.tone) : ink(o.c);
+    if (o.wash !== undefined) col = mix(PAL.bg, col, o.wash);
+    if (o.n && !o.flat) { const l = o.n[0] * LIGHT[0] + o.n[1] * LIGHT[1] + o.n[2] * LIGHT[2], s = PAL.dark ? .72 + .42 * l : .8 + .26 * l; col = col.map(x => Math.min(255, x * s)); }
+    const a = o.a ?? 1;
+    c.fillStyle = rgba(col, a); c.fill();
+    if (a === 1 && !o.edge) { c.strokeStyle = rgba(col); c.lineWidth = .8; c.stroke(); }       /* closes the hairline between neighbours */
+    if (o.edge) { c.strokeStyle = rgba(ink(o.edge), o.ea ?? .5); c.lineWidth = o.ew || .8; c.stroke(); }
+  }
+  _seg(o, p) {
+    const c = this.ctx; c.beginPath(); c.moveTo(p[0][0], p[0][1]);
+    let [bx, by] = p[1]; const L = Math.hypot(bx - p[0][0], by - p[0][1]);
+    if (o.head && L > 2) { const h = Math.min(13, L * .6), ux = (bx - p[0][0]) / L, uy = (by - p[0][1]) / L; bx -= ux * h * .8; by -= uy * h * .8; o._h = [p[1], ux, uy, h]; } else o._h = null;
+    c.lineTo(bx, by); c.lineCap = o.dash ? 'butt' : 'round'; c.setLineDash(o.dash || []); c.lineWidth = o.w || 1; c.strokeStyle = rgba(ink(o.c), o.a ?? 1); c.stroke(); c.setLineDash([]);
+    if (o._h) { const [q, ux, uy, h] = o._h; c.beginPath(); c.moveTo(q[0], q[1]); c.lineTo(q[0] - ux * h - uy * h * .5, q[1] - uy * h + ux * h * .5); c.lineTo(q[0] - ux * h + uy * h * .5, q[1] - uy * h - ux * h * .5); c.closePath(); c.fillStyle = rgba(ink(o.c), o.a ?? 1); c.fill(); }
+  }
+  _dot(o, p) { const c = this.ctx; c.beginPath(); c.arc(p[0][0], p[0][1], o.r || 6, 0, 7); c.fillStyle = rgba(ink(o.c)); c.fill(); c.lineWidth = 2; c.strokeStyle = rgba(PAL.bg); c.stroke(); }
+  _label(l, p) {
+    const c = this.ctx; c.font = l.small ? FONT_S : FONT; c.textAlign = 'center'; c.textBaseline = 'middle';
+    const x = p[0] + (l.dx || 0), y = p[1] + (l.dy || 0), w = c.measureText(l.text).width + (l.key ? 24 : 12);
+    c.fillStyle = rgba(PAL.bg, .86); c.beginPath(); if (c.roundRect) c.roundRect(x - w / 2, y - 10, w, 20, 6); else c.rect(x - w / 2, y - 10, w, 20); c.fill();
+    if (l.key) { c.fillStyle = rgba(ink(l.key)); c.beginPath(); c.arc(x - w / 2 + 10, y, 4, 0, 7); c.fill(); }
+    c.fillStyle = rgba(ink(l.small ? 'text2' : 'text')); c.fillText(l.text, x + (l.key ? 6 : 0), y + .5);
+  }
+}
+/* builders */
+const face = (p, o) => { const n = unit(cross(sub(p[2], p[0]), sub(p[1], p[0]))); return Object.assign({ t: 'face', p, n: n[1] < 0 ? n.map(x => -x) : n, two: true }, o); };
+const wall = (p, n, o) => Object.assign({ t: 'face', p, n, top: true }, o);
+const seg = (a, b, o) => Object.assign({ t: 'seg', p: [a, b], bias: .09 }, o);
+const line = (pts, o) => pts.slice(1).map((b, i) => seg(pts[i], b, o));
+const dot = (p, o) => Object.assign({ t: 'dot', p: [p], bias: .3 }, o);
+function box(x, y, z, h, o) {   /* a cube with half side h */
+  const N = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
+  return N.map(n => { const u = [n[1], n[2], n[0]], w = [n[2], n[0], n[1]]; return { t: 'face', n, p: [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([i, j]) => [x + h * (n[0] + i * u[0] + j * w[0]), y + h * (n[1] + i * u[1] + j * w[1]), z + h * (n[2] + i * u[2] + j * w[2])]), ...o }; });
+}
+/* the hill as a solid block; `keep` cuts parts away along x = x0 and y = y0 */
+function block(x0, y0, cut) {
+  const cells = (c, n) => { const k = Math.max(1, Math.round((c + E) / (2 * E) * n)); return [...range(k).map(i => -E + (c + E) * i / k), ...range(n - k + 1).map(i => c + (E - c) * i / Math.max(1, n - k))]; };
+  const N = 40, xs = cells(cut ? x0 : 0, N), ys = cells(cut ? y0 : 0, N), H = xs.map(x => ys.map(y => hill(x, y).f)), out = [], lo = -1.05;
+  const gone = (x, y) => cut === 'both' ? x > x0 && y < y0 : cut === 'x' ? y < y0 : cut === 'y' ? x > x0 : false;
+  const strip = (a, b, n, o) => out.push(wall([P3(a[0], a[1], lo), P3(b[0], b[1], lo), P3(b[0], b[1], b[2]), P3(a[0], a[1], a[2])], n, o));
+  for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
+    const xa = xs[i], xb = xs[i + 1], ya = ys[j], yb = ys[j + 1], xm = (xa + xb) / 2, ym = (ya + yb) / 2;
+    if (gone(xm, ym)) continue;
+    out.push(face([P3(xa, ya, H[i][j]), P3(xb, ya, H[i + 1][j]), P3(xb, yb, H[i + 1][j + 1]), P3(xa, yb, H[i][j + 1])], { tone: tone((H[i][j] + H[i + 1][j + 1]) / 2) }));
+  }
+  const side = { tone: .1 };
+  for (let i = 0; i < N; i++) {
+    const a = xs[i], b = xs[i + 1], m = (a + b) / 2, c = ys[i], d = ys[i + 1], n = (c + d) / 2;
+    if (!gone(m, -E + .01)) strip([a, -E, H[i][0]], [b, -E, H[i + 1][0]], [0, 0, 1], side);
+    if (!gone(m, E - .01)) strip([a, E, H[i][N]], [b, E, H[i + 1][N]], [0, 0, -1], side);
+    if (!gone(E - .01, n)) strip([E, c, H[N][i]], [E, d, H[N][i + 1]], [1, 0, 0], side);
+    if (!gone(-E + .01, n)) strip([-E, c, H[0][i]], [-E, d, H[0][i + 1]], [-1, 0, 0], side);
+    if (cut === 'x' || cut === 'both' && m > x0) strip([a, y0, hill(a, y0).f], [b, y0, hill(b, y0).f], [0, 0, 1], { c: 'x', wash: .3, flat: true });
+    if (cut === 'y' || cut === 'both' && n < y0) strip([x0, c, hill(x0, c).f], [x0, d, hill(x0, d).f], [1, 0, 0], { c: 'y', wash: .3, flat: true });
+  }
+  return out;
+}
+const HILLPTS = [[-E, -1.05], [-E, .2], [E, -1.05], [E, .2]].flatMap(([x, h]) => [P3(x, -E, h), P3(x, E, h)]).concat([on(.5, .4, .25)]);
+const compass = [{ text: 'east →', small: true, pos: P3(0, -E, -1.05), dy: 14 }, { text: 'north →', small: true, pos: P3(E, 0, -1.05), dy: 14 }];
+const alongX = (y, a, b, n = 40) => range(n + 1).map(i => on(lerp(a, b, i / n), y));
+const alongY = (x, a, b, n = 40) => range(n + 1).map(i => on(x, lerp(a, b, i / n)));
+
+/* ═══════════════════════════════════════════════ stage registry ══════ */
+const stages = new Set();
+let palDirty = true;
+/* st: { el, init(), tick(dt), refit(), paint() }; init runs when the figure first comes near the screen */
+function addStage(st) {
+  stages.add(st); st.ready = st.visible = false;
+  new IntersectionObserver(es => es.forEach(e => {
+    st.visible = e.isIntersecting;
+    if (st.visible && !st.ready) { st.ready = true; st.init && st.init(); st.refit && st.refit(); }
+  }), { rootMargin: '140px 0px' }).observe(st.el);
+  new ResizeObserver(() => { if (st.ready && st.refit) st.refit(); }).observe(st.el);
+}
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  const p = palDirty; if (p) { readPalette(); palDirty = false; }
+  if (!document.hidden) stages.forEach(s => {
+    if (p) s.stale = true;
+    if (!s.visible || !s.ready) return;
+    if (s.stale) { s.stale = false; s.repaint && s.repaint(); }
+    s.tick && s.tick(dt); s.paint && s.paint();
+  });
+  requestAnimationFrame(frame);
+}
+new MutationObserver(() => { palDirty = true; }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'style', 'data-accent'] });
+/* a play / pause button for something that runs by itself */
+function player(btn, st) { st.play = !RM.matches; const s = () => { btn.textContent = st.play ? 'Pause' : 'Play'; }; st.stop = () => { st.play = false; s(); }; btn.addEventListener('click', () => { st.play = !st.play; s(); }); s(); }
+
+/* ═══════════════════════════════════════════════════════ contour map ═ */
+const LEVELS = range(11).map(i => -.5 + i * .2);
+const RINGS = LEVELS.map(l => contour((x, y) => hill(x, y).f, E, 56, l));
+class MapView {
+  constructor(cv, move) {
+    this.cv = cv; this.ctx = cv.getContext('2d'); this.move = move; this.base = document.createElement('canvas'); this.over = null; let down = false;
+    const at = e => { const r = cv.getBoundingClientRect(); move(clamp(((e.clientX - r.left) / r.width * 2 - 1) * E, -1.8, 1.8), clamp((1 - (e.clientY - r.top) / r.height * 2) * E, -1.8, 1.8)); };
+    cv.addEventListener('pointerdown', e => { down = true; try { cv.setPointerCapture(e.pointerId); } catch (_) { /* no-op */ } at(e); });
+    cv.addEventListener('pointermove', e => { if (down) at(e); });
+    ['pointerup', 'pointercancel'].forEach(k => cv.addEventListener(k, () => { down = false; }));
+    cv.addEventListener('keydown', e => { const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key]; if (d) { e.preventDefault(); move(0, 0, d.map(v => v * .1)); } });
+  }
+  refit() {
+    const r = this.cv.getBoundingClientRect(); if (!r.width) return;
+    this.S = r.width; this.dpr = Math.min(2, window.devicePixelRatio || 1);
+    this.cv.width = this.cv.height = this.base.width = this.base.height = Math.round(this.S * this.dpr); this.repaint();
+  }
+  xy(x, y) { return [(x / E + 1) / 2 * this.S, (1 - y / E) / 2 * this.S]; }
+  repaint() {
+    if (!this.S) return;
+    const c = this.base.getContext('2d'), n = 72, h = this.S / n; c.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { c.fillStyle = rgba(ramp(tone(hill(((j + .5) / n * 2 - 1) * E, (1 - (i + .5) / n * 2) * E).f))); c.fillRect(j * h, i * h, h + .7, h + .7); }
+    c.lineWidth = 1; c.strokeStyle = rgba(PAL.text, PAL.dark ? .3 : .26); c.beginPath();
+    RINGS.forEach(r => r.forEach(([a, b]) => { const p = this.xy(...a), q = this.xy(...b); c.moveTo(p[0], p[1]); c.lineTo(q[0], q[1]); })); c.stroke();
+  }
+  draw(fn) { if (!this.S) return; const c = this.ctx; c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(this.base, 0, 0); c.setTransform(this.dpr, 0, 0, this.dpr, 0, 0); fn(c, (x, y) => this.xy(x, y)); }
+}
+function arrow2(c, a, b, col, w = 3) {
+  const L = Math.hypot(b[0] - a[0], b[1] - a[1]); if (L < 1) return;
+  const ux = (b[0] - a[0]) / L, uy = (b[1] - a[1]) / L, h = Math.min(4 * w, L * .7);
+  c.strokeStyle = c.fillStyle = col; c.lineWidth = w; c.lineCap = 'round';
+  c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0] - ux * h * .8, b[1] - uy * h * .8); c.stroke();
+  c.beginPath(); c.moveTo(b[0], b[1]); c.lineTo(b[0] - ux * h - uy * h * .5, b[1] - uy * h + ux * h * .5); c.lineTo(b[0] - ux * h + uy * h * .5, b[1] - uy * h - ux * h * .5); c.fill();
+}
+const spot = (c, p, r = 7) => { c.beginPath(); c.arc(p[0], p[1], r, 0, 7); c.fillStyle = rgba(PAL.text); c.fill(); c.lineWidth = 2.5; c.strokeStyle = rgba(PAL.bg); c.stroke(); };
+
+/* ═══════════════════════════════════════════════════════ SVG charts ══ */
+function mount(host, draw) {
+  host = typeof host === 'string' ? $(host) : host;
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('role', 'img'); host.appendChild(svg);
+  let W = 0;
+  const api = { svg, redraw() { if (!W) return; const o = draw(W); svg.setAttribute('viewBox', `0 0 ${W} ${o.H}`); svg.setAttribute('height', o.H); svg.setAttribute('aria-label', o.label || ''); svg.innerHTML = o.s; api.o = o; } };
+  new ResizeObserver(() => { const w = Math.round(host.clientWidth - 24); if (w > 0 && w !== W) { W = w; api.redraw(); } }).observe(host);
+  return api;
+}
+/* drag anywhere in a chart; fn gets pixels. Arrow keys move by (dx, dy) */
+function draggable(api, fn, key) {
+  const svg = api.svg; let down = false; svg.classList.add('drag');
+  const at = e => { const r = svg.getBoundingClientRect(); fn(e.clientX - r.left, e.clientY - r.top); };
+  svg.addEventListener('pointerdown', e => { down = true; try { svg.setPointerCapture(e.pointerId); } catch (_) { /* no-op */ } at(e); });
+  svg.addEventListener('pointermove', e => { if (down) at(e); });
+  ['pointerup', 'pointercancel'].forEach(k => svg.addEventListener(k, () => { down = false; }));
+  if (key) { svg.setAttribute('tabindex', '0'); svg.addEventListener('keydown', e => { const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key]; if (d) { e.preventDefault(); key(...d); } }); }
+}
+const lin = (a, b, p, q) => { const f = x => p + (x - a) / (b - a) * (q - p); f.inv = y => a + (y - p) / (q - p) * (b - a); return f; };
+const N1 = x => (+x).toFixed(1);
+const path = (pts, z) => pts.map((p, i) => (i ? 'L' : 'M') + N1(p[0]) + ' ' + N1(p[1])).join('') + (z ? 'Z' : '');
+const T = (x, y, t, a = 'middle', c = '') => `<text x="${N1(x)}" y="${N1(y)}" text-anchor="${a}" class="${c}">${t}</text>`;
+const L = (x0, y0, x1, y1, st, w = 2, more = '') => `<path d="M${N1(x0)} ${N1(y0)}L${N1(x1)} ${N1(y1)}" style="stroke:var(--${st});stroke-width:${w};fill:none;stroke-linecap:round" ${more}/>`;
+const C = (x, y, r, f, ring = 1) => `<circle cx="${N1(x)}" cy="${N1(y)}" r="${r}" style="fill:var(--${f});${ring ? 'stroke:var(--bg);stroke-width:2' : ''}"/>`;
+function A(x0, y0, x1, y1, st, w = 3) {
+  const l = Math.hypot(x1 - x0, y1 - y0); if (l < 2) return '';
+  const ux = (x1 - x0) / l, uy = (y1 - y0) / l, h = Math.min(4 * w, l * .7);
+  return L(x0, y0, x1 - ux * h * .8, y1 - uy * h * .8, st, w) + `<path d="${path([[x1, y1], [x1 - ux * h - uy * h * .5, y1 - uy * h + ux * h * .5], [x1 - ux * h + uy * h * .5, y1 - uy * h - ux * h * .5]], 1)}" style="fill:var(--${st})"/>`;
+}
+const tile = (k, v, s = '', c = '') => `<div class="tile"><span>${c ? `<i class="kd" style="background:var(--${c})"></i>` : ''}${k}</span><b>${v}</b>${s ? `<small>${s}</small>` : ''}</div>`;
+/* a matrix: rows of cells, each [text, colour] */
+const mat = (name, rows) => `<span class="mname">${name} =</span><span class="mat" style="grid-template-columns:repeat(${rows[0].length},auto)">${rows.flat().map(([t, c]) => `<span class="${c || ''}">${t}</span>`).join('')}</span>`;
+
+/* ═══════════════════════════════════════════════════ Figure 1: hill ══ */
+function setupHero() {
+  const S = { x: -.25, y: -.45, t: 0, mode: 'partial' }, view = new View($('#f1-cv'), { yaw: -.55, pitch: .62, points: HILLPTS }), live = $('#f1-live'), cap = $('#f1-cap');
+  const CAP = {
+    partial: '<b>Partial derivatives: two slopes.</b> The blue line is the path you would take walking due east, the orange one due north. The straight pieces touch the ground at your feet, and how steep they are is ∂f/∂x and ∂f/∂y. Drag the hill to turn it.',
+    diff: '<b>The differential: the rise for one small step.</b> The green sheet is flat and just touches the hill. Go a little east (blue), then a little north (orange), and stay on the sheet: how much you have risen is df. The short upright line at the end is how far the real ground has bent away from it.',
+    grad: '<b>The gradient: one arrow.</b> It points straight up the steepest way, and it is longer where the hill is steeper. The ring joins all the places that are as high as you are. The arrow always crosses it at a right angle.',
+    hess: '<b>The Hessian: how the ground bends.</b> The green patch is the bowl, dome or saddle that hugs the hill best at your feet. The two lines crossing on it are the directions in which it bends most and least. Walk to the summit, to a hollow, and in between.',
+  };
+  const map = new MapView($('#f1-map'), (x, y, by) => { st.stop(); if (by) { S.x = clamp(S.x + by[0], -1.8, 1.8); S.y = clamp(S.y + by[1], -1.8, 1.8); } else { S.x = x; S.y = y; } build(); });
+  let drawMap = null;
+  function build() {
+    const { x, y } = S, h = hill(x, y), o = [], P = P3(x, y, h.f), at = (u, v, z) => P3(x + u, y + v, z), lab = [...compass];
+    const plane = (u, v) => h.f + h.x * u + h.y * v, quad = (u, v) => plane(u, v) + .5 * (h.xx * u * u + 2 * h.xy * u * v + h.yy * v * v);
+    if (S.mode === 'partial') {
+      o.push(...line(alongX(y, -E, E), { c: 'x', w: 2.4 }), ...line(alongY(x, -E, E), { c: 'y', w: 2.4 }));
+      const a = .75 / Math.hypot(1, h.x), b = .75 / Math.hypot(1, h.y);
+      o.push(...line([-a, -a / 2, 0, a / 2, a].map(u => at(u, 0, plane(u, 0) + .02)), { c: 'x', w: 6, bias: .25 }), ...line([-b, -b / 2, 0, b / 2, b].map(v => at(0, v, plane(0, v) + .02)), { c: 'y', w: 6, bias: .25 }));
+      lab.push({ text: sg(h.x * 100) + ' m/km', key: 'x', pos: at(a, 0, plane(a, 0)), dy: -16, dx: 18 }, { text: sg(h.y * 100) + ' m/km', key: 'y', pos: at(0, b, plane(0, b)), dy: -16 });
+      live.innerHTML = `<span class="dim">one km east:</span> ∂f/∂x = ${B('kx', sg(h.x * 100) + ' m')} &nbsp; <span class="dim">one km north:</span> ∂f/∂y = ${B('ky', sg(h.y * 100) + ' m')}`;
+    } else if (S.mode === 'diff') {
+      const du = x > 1.3 ? -.4 : .4, dv = y > 1.3 ? -.4 : .4, r = .62, n = 8, g = i => -r + 2 * r * i / n;
+      for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) o.push(face([[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]].map(([a, b]) => at(g(a), g(b), plane(g(a), g(b)))), { c: 'z', a: .34, edge: 'z', ea: .4, flat: true, bias: .55 }));
+      const q0 = at(0, 0, h.f + .015), q1 = at(du, 0, plane(du, 0) + .015), q2 = at(du, dv, plane(du, dv) + .015), end = hill(x + du, y + dv).f;
+      o.push(seg(q0, q1, { c: 'x', w: 4.5, head: true, bias: .9 }), seg(q1, q2, { c: 'y', w: 4.5, head: true, bias: .9 }), seg(q2, at(du, dv, end), { c: 'text', w: 2.5, bias: .9 }), dot(at(du, dv, end), { c: 'text', r: 4, bias: .95 }));
+      const a = h.x * du * 100, b = h.y * dv * 100;
+      lab.push({ text: 'df = ' + sg(a + b, 0) + ' m', key: 'z', pos: q2, dy: -20 });
+      live.innerHTML = `<span class="dim">400 m ${du > 0 ? 'east' : 'west'}, 400 m ${dv > 0 ? 'north' : 'south'}:</span> df = ${B('kx', fx(a, 0))} + ${B('ky', fx(b, 0))} = ${B('kz', sg(a + b, 0) + ' m')} <span class="dim">· really</span> <b>${sg((end - h.f) * 100, 0)} m</b>`;
+    } else if (S.mode === 'grad') {
+      const g = Math.hypot(h.x, h.y), k = g < 1e-6 ? 0 : (.22 + .42 * g) / g / Math.hypot(1, g);
+      contour((a, b) => hill(a, b).f, E, 56, h.f).forEach(([a, b]) => o.push(seg(on(a[0], a[1], .01), on(b[0], b[1], .01), { c: 'text', w: 1.8, a: .75 })));
+      const p = i => at(h.x * k * i, h.y * k * i, plane(h.x * k * i, h.y * k * i) + .03);
+      if (g > .04) { o.push(...line([p(0), p(.35), p(.7)], { c: 'z', w: 6, bias: .4 }), seg(p(.7), p(1.15), { c: 'z', w: 6, head: true, bias: .5 })); lab.push({ text: fx(g * 100, 0) + ' m/km', key: 'z', pos: p(1.15), dy: -18 }); }
+      const deg = (Math.atan2(h.x, h.y) * 180 / Math.PI + 360) % 360, dir = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'][Math.round(deg / 45) % 8];
+      live.innerHTML = `∇f = (${B('kx', fx(h.x * 100, 0))}, ${B('ky', fx(h.y * 100, 0))}) <span class="dim">· steepest way up:</span> ${g > .04 ? `<b>${dir}</b>, ${B('kz', fx(g * 100, 0) + ' m per km')}` : '<b>none, the ground is level</b>'}`;
+    } else {
+      const e = eig(h.xx, h.xy, h.yy), R = .6, nr = 5, na = 28, q = (r, t) => { const u = r * Math.cos(t), v = r * Math.sin(t); return at(u, v, quad(u, v)); };
+      for (let i = 0; i < nr; i++) for (let j = 0; j < na; j++) { const a = R * i / nr, b = R * (i + 1) / nr, s = 2 * Math.PI * j / na, u = 2 * Math.PI * (j + 1) / na; o.push(face(i ? [q(a, s), q(b, s), q(b, u), q(a, u)] : [q(0, 0), q(b, s), q(b, u)], { c: 'z', a: .42, edge: 'z', ea: .45, flat: true, bias: .55 })); }
+      for (const t of [e.t, e.t + Math.PI / 2]) o.push(...line(range(13).map(i => { const r = lerp(-R, R, i / 12), p = q(r, t); return [p[0], p[1] + .015, p[2]]; }), { c: 'text', w: 3.4, bias: .8 }));
+      const bend = l => Math.abs(l) < .25 ? 'hardly bends' : l > 0 ? 'bends up' : 'bends down', kind = e.l2 > .25 ? 'a bowl' : e.l1 < -.25 ? 'a dome' : e.l1 > .25 && e.l2 < -.25 ? 'a saddle' : 'nearly a trough or ridge';
+      lab.push({ text: kind, key: 'z', pos: at(0, 0, Math.max(h.f, quad(0, .5)) + .1), dy: -34 });
+      live.innerHTML = `H = [ ${B('kx', fx(h.xx, 1))} &nbsp;${fx(h.xy, 1)} ; ${fx(h.xy, 1)} &nbsp;${B('ky', fx(h.yy, 1))} ] <span class="dim">· one way it</span> ${bend(e.l1)}<span class="dim">, the other it</span> ${bend(e.l2)}<span class="dim">:</span> <b>${kind}</b>`;
+    }
+    o.push(dot([P[0], P[1] + .03, P[2]], { c: 'text', r: 7, bias: 1.1 }));
+    view.over = o; view.labels = lab; view.dirty = true;
+    $('#f1-at').textContent = `height ${fx(h.f * 100, 0)} m`;
+    drawMap = () => map.draw((c, xy) => {
+      const p = xy(x, y), s = map.S / 4;
+      if (S.mode === 'partial') { arrow2(c, p, [p[0] + s * .6, p[1]], rgba(PAL.x)); arrow2(c, p, [p[0], p[1] - s * .6], rgba(PAL.y)); }
+      if (S.mode === 'diff') { const du = x > 1.3 ? -1 : 1, dv = y > 1.3 ? -1 : 1, q = [p[0] + s * .4 * du, p[1]]; arrow2(c, p, q, rgba(PAL.x)); arrow2(c, q, [q[0], q[1] - s * .4 * dv], rgba(PAL.y)); }
+      if (S.mode === 'grad') arrow2(c, p, [p[0] + h.x * s * .6, p[1] - h.y * s * .6], rgba(PAL.z), 3.5);
+      if (S.mode === 'hess') { const t = eig(h.xx, h.xy, h.yy).t; c.strokeStyle = rgba(PAL.text); c.lineWidth = 2; for (const a of [t, t + Math.PI / 2]) { c.beginPath(); c.moveTo(p[0] - Math.cos(a) * s * .5, p[1] + Math.sin(a) * s * .5); c.lineTo(p[0] + Math.cos(a) * s * .5, p[1] - Math.sin(a) * s * .5); c.stroke(); } }
+      spot(c, p);
+    });
+  }
+  const st = { el: $('#f1-cv').closest('.stage'),
+    init() {
+      view.solid = block(0, 0, null);
+      LEVELS.forEach((l, k) => RINGS[k].forEach(([a, b]) => view.solid.push(seg(P3(a[0], a[1], l + .004), P3(b[0], b[1], l + .004), { c: 'text', w: .9, a: .22, bias: .05 }))));
+      build();
+    },
+    refit() { view.refit(); map.refit(); build(); }, repaint() { map.repaint(); view.dirty = true; build(); },
+    tick(dt) { if (!st.play) return; S.t += dt * .16; S.x = -.25 * Math.cos(S.t) + 1.05 * Math.sin(S.t * .9); S.y = .1 - .55 * Math.cos(S.t * 1.3) + .4 * Math.sin(S.t * .7); build(); },
+    paint() { view.draw(); if (drawMap) { drawMap(); drawMap = null; } } };
+  player($('#f1-play'), st);
+  const bs = $$('#f1-modes .btn'); bs.forEach(b => b.addEventListener('click', () => { press(bs, b); S.mode = b.dataset.k; cap.innerHTML = CAP[S.mode]; build(); }));
+  cap.innerHTML = CAP.partial; addStage(st);
+}
+
+/* ═════════════════════════════════════════ Figures 2 and 3: one path ═ */
+const road = x => .95 + .55 * Math.sin(1.55 * x - .4) + .16 * x + .14 * Math.sin(3.4 * x), roadD = x => .8525 * Math.cos(1.55 * x - .4) + .16 + .476 * Math.cos(3.4 * x);
+function setupZoom() {
+  const zs = $('#f2-zoom'), xs = $('#f2-x');
+  const G = mount('#f2-plot', W => {
+    const H = 270, x0 = xs.value / 100 * 5, z = 500 ** (zs.value / 100), hw = 2.5 / z, t = Math.min(1, zs.value / 25), cx = lerp(2.5, x0, t), cy = lerp(1.45, road(x0), t), k = W / (2 * hw), X = x => W / 2 + (x - cx) * k, Y = y => H / 2 - (y - cy) * k;
+    const pts = range(161).map(i => cx + hw * (i / 80 - 1)), d = roadD(x0);
+    /* a square grid that is redrawn at every zoom */
+    const s0 = 10 ** Math.floor(Math.log10(hw / 4)), step = [1, 2, 5, 10].map(m => m * s0).find(s => 2 * hw / s <= 11), hh = H / 2 / k; let s = '';
+    for (let v = Math.ceil((cy - hh) / step) * step; v < cy + hh; v += step) s += `<path class="gl" d="M0 ${N1(Y(v))}H${W}"/>`;
+    for (let v = Math.ceil((cx - hw) / step) * step; v < cx + hw; v += step) s += `<path class="gl" d="M${N1(X(v))} 0V${H}"/>`;
+    s += `<clipPath id="zc"><rect width="${W}" height="${H}" rx="10"/></clipPath><g clip-path="url(#zc)">` +
+      `<path d="${path(pts.map(x => [X(x), Y(road(x0) + d * (x - x0))]))}" style="stroke:var(--x);stroke-width:3;fill:none"/>` +
+      `<path d="${path(pts.map(x => [X(x), Y(road(x))]))}" style="stroke:var(--text);stroke-width:3;fill:none"/></g>` + C(X(x0), Y(road(x0)), 7, 'text');
+    const off = Math.max(...[-1, 1].map(q => Math.abs(road(x0 + q * hw) - road(x0) - d * q * hw))) / (2 * hw);
+    $('#f2-z').textContent = `window ${z < 1.05 ? '5 km' : 5000 / z >= 100 ? fx(5000 / z, 0) + ' m' : fx(5000 / z, 0) + ' m'} wide · zoom ${fx(z, z < 10 ? 1 : 0)}×`;
+    $('#f2-tiles').innerHTML = tile('slope at the dot', sg(d, 2), 'this is the derivative', 'x') + tile('largest gap in this window', off * 100 < .01 ? '< 0.01%' : fx(off * 100, off < .01 ? 2 : 1) + '%', 'as a share of its width');
+    return { H, s, label: 'A curved path and the straight line that touches it at one spot.' };
+  });
+  [zs, xs].forEach(i => i.addEventListener('input', G.redraw));
+}
+function setupStep() {
+  const sl = $('#f3-dx'), x0 = .35, y0 = road(x0), d = roadD(x0); let dx = .8;
+  const G = mount('#f3-plot', W => {
+    const H = 320, a = 0, b = 1.9, X = lin(a, b, 8, W - 8), Y = lin(.75, 2.75, H - 14, 12), x1 = x0 + dx, yl = y0 + d * dx, yr = road(x1), px = X(x1), wide = px - X(x0) > 34;
+    let s = `<path class="gl" d="M0 ${N1(Y(y0))}H${W}"/>`;
+    s += `<path d="${path([[X(a), Y(y0 + d * (a - x0))], [X(1.65), Y(y0 + d * (1.65 - x0))]])}" style="stroke:var(--text-2);stroke-width:1.4;stroke-dasharray:5 5"/>`;
+    s += `<path d="${path(range(120).map(i => { const x = lerp(a, b, i / 119); return [X(x), Y(road(x))]; }))}" style="stroke:var(--text);stroke-width:3;fill:none"/>`;
+    s += L(X(x0), Y(y0), px, Y(y0), 'x', 5) + L(px, Y(y0), px, Y(yl), 'z', 5) + L(px + 10, Y(y0), px + 10, Y(yr), 'text', 5) + (Math.abs(Y(yl) - Y(yr)) > 3 ? `<path d="M${N1(px)} ${N1(Y(yl))}H${N1(px + 10)}" class="hair"/>` : '');
+    s += C(X(x0), Y(y0), 6, 'text') + C(px, Y(yr), 5, 'text');
+    if (wide) s += T((X(x0) + px) / 2, Y(y0) + 20, 'dx', 'middle', 'k') + T(px - 10, (Y(y0) + Y(yl)) / 2 + 4, 'df', 'end', 'k') + T(px + 20, (Y(y0) + Y(yr)) / 2 + 4, 'Δf', 'start', 'k');
+    return { H, s, label: 'A step along a path. The rise predicted by the slope and the real rise are drawn side by side.' };
+  });
+  const all = () => {
+    const D = road(x0 + dx) - y0, p = d * dx, m = x => { const a = Math.abs(x * 100); return sg(x * 100, a < 1 ? 3 : a < 10 ? 2 : 1) + ' m'; };
+    $('#f3-o').textContent = fx(dx * 1000, 0) + ' m'; sl.value = Math.round(dx * 100);
+    $('#f3-tiles').innerHTML = tile('df, predicted', m(p), `${sg(d * 100, 0)} m per km × ${fx(dx * 1000, 0)} m`, 'z') + tile('Δf, real', m(D), '', 'text') + tile('the miss', m(D - p), `${fx(Math.abs((D - p) / p) * 100, 1)}% of the prediction`);
+    G.redraw();
+  };
+  sl.addEventListener('input', () => { dx = sl.value / 100; all(); });
+  $('#f3-half').addEventListener('click', () => { dx = Math.max(.01, dx / 2); all(); }); $('#f3-reset').addEventListener('click', () => { dx = .8; all(); }); all();
+}
+
+/* ═════════════════════════════════════════════ Figure 4: the cut hill ═ */
+function setupCut() {
+  const sx = $('#f4-x'), sy = $('#f4-y'), view = new View($('#f4-cv'), { yaw: -.72, pitch: .5, points: HILLPTS }); let cut = 'both', x, y, h;
+  const prof = (id, k) => mount(id, W => {
+    const H = 170, X = lin(-E, E, 6, W - 6), Y = lin(-1.05, 1.8, H - 4, 6), g = t => k === 'x' ? hill(t, y).f : hill(x, t).f, p = k === 'x' ? x : y, d = k === 'x' ? h.x : h.y, pts = range(91).map(i => { const t = lerp(-E, E, i / 90); return [X(t), Y(g(t))]; }), a = .8 / Math.hypot(1, d);
+    const s = `<path d="${path([[X(-E), H - 4], ...pts, [X(E), H - 4]], 1)}" style="fill:var(--${k});opacity:.16"/><path d="${path(pts)}" style="stroke:var(--${k});stroke-width:2;fill:none"/>` + L(X(p - a), Y(h.f - d * a), X(p + a), Y(h.f + d * a), k, 5) + C(X(p), Y(h.f), 6, 'text') + T(W - 8, 16, `slope ${sg(d * 100, 0)} m/km`, 'end', 'k');
+    return { H, s, label: `The profile of the hill along ${k === 'x' ? 'east' : 'north'}, with its slope at the walker.` };
+  });
+  const read = () => { x = sx.value / 100; y = sy.value / 100; h = hill(x, y); }; read();
+  const px = prof('#f4-px', 'x'), py = prof('#f4-py', 'y');
+  function build() {
+    read(); view.solid = block(x, y, cut); const o = [], b = .22;
+    const a = .7 / Math.hypot(1, h.x), c = .7 / Math.hypot(1, h.y), lab = [];
+    if (cut !== 'y') lab.push({ text: 'east →', key: 'x', small: true, pos: P3(cut === 'both' ? (x + E) / 2 : 0, y, -1.05), dy: 14 });
+    if (cut !== 'x') lab.push({ text: 'north →', key: 'y', small: true, pos: P3(x, cut === 'both' ? (y - E) / 2 : 0, -1.05), dy: 14 });
+    if (cut !== 'y') { o.push(...line(alongX(y, cut === 'both' ? x : -E, E), { c: 'x', w: 3, bias: b })); const u = cut === 'both' ? 0 : -a; o.push(...line(range(5).map(i => { const t = lerp(u, a, i / 4); return P3(x + t, y, h.f + h.x * t); }), { c: 'x', w: 6, bias: .4 })); lab.push({ text: '∂f/∂x', key: 'x', pos: P3(x + a, y, h.f + h.x * a), dy: -16, dx: 14 }); }
+    if (cut !== 'x') { o.push(...line(alongY(x, -E, cut === 'both' ? y : E), { c: 'y', w: 3, bias: b })); const u = cut === 'both' ? 0 : c; o.push(...line(range(5).map(i => { const t = lerp(-c, u, i / 4); return P3(x, y + t, h.f + h.y * t); }), { c: 'y', w: 6, bias: .4 })); lab.push({ text: '∂f/∂y', key: 'y', pos: P3(x, y - c, h.f - h.y * c), dy: -16, dx: -14 }); }
+    o.push(dot(P3(x, y, h.f + .02), { c: 'text', r: 7, bias: .8 })); view.over = o; view.labels = lab; view.dirty = true;
+    $('#f4-live').innerHTML = `<span class="dim">at your feet:</span> ∂f/∂x = ${B('kx', sg(h.x * 100) + ' m per km')} &nbsp; ∂f/∂y = ${B('ky', sg(h.y * 100) + ' m per km')}`;
+    px.redraw(); py.redraw();
+  }
+  const bs = $$('#f4-modes .btn'); bs.forEach(b => b.addEventListener('click', () => { press(bs, b); cut = b.dataset.k; build(); }));
+  [sx, sy].forEach(s => s.addEventListener('input', build));
+  addStage({ el: $('#f4-cv'), init: build, refit() { view.refit(); }, repaint() { view.dirty = true; }, paint() { view.draw(); } });
+}
+
+/* ═════════════════════════════════════════════════ Figure 5: the room ═ */
+function setupRoom() {
+  const a = $('#f5-dw'), b = $('#f5-dh'); let dw, dh;
+  const G = mount('#f5-plot', W => {
+    const H = 320, k = Math.min((W - 90) / 5, (H - 50) / 4), x0 = (W - 5 * k) / 2 + 12, y0 = H - 34, X = v => x0 + v * k, Y = v => y0 - v * k, R = (x, y, w, h, f, o) => `<rect x="${N1(X(x))}" y="${N1(Y(y + h))}" width="${N1(w * k)}" height="${N1(h * k)}" style="fill:${f};fill-opacity:${o}"/>`;
+    let s = `<defs><pattern id="hat" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" style="fill:var(--bg)"/><path d="M0 0V7" style="stroke:var(--text);stroke-width:3"/></pattern></defs>`;
+    s += R(0, 0, 4, 3, 'var(--text)', .07) + R(4, 0, dw, 3, 'var(--x)', .85) + R(0, 3, 4, dh, 'var(--y)', .85) + R(4, 3, dw, dh, 'url(#hat)', 1);
+    s += range(5).map(i => `<path class="gl" d="M${N1(X(i))} ${N1(Y(0))}V${N1(Y(3))}"/>`).join('') + range(4).map(i => `<path class="gl" d="M${N1(X(0))} ${N1(Y(i))}H${N1(X(4))}"/>`).join('');
+    s += `<rect x="${N1(X(0))}" y="${N1(Y(3))}" width="${N1(4 * k)}" height="${N1(3 * k)}" style="fill:none;stroke:var(--text);stroke-width:2"/>`;
+    s += T(X(2), Y(1.5) + 5, 'A = 4 × 3 = 12 m²', 'middle', 'k big') + T(X(2), Y(0) + 20, 'w = 4 m') + T(X(0) - 8, Y(1.5) + 4, 'h = 3', 'end') + (dw > .12 ? T(X(4 + dw / 2), Y(0) + 20, 'dw') : '') + (dh > .12 ? T(X(0) - 8, Y(3 + dh / 2) + 4, 'dh', 'end') : '');
+    if (dh > .25) s += T(X(2), Y(3 + dh / 2) + 5, `4 dh = ${fx(4 * dh)}`, 'middle', 'k'); if (dw * k > 24 && dw * k <= 74) s += `<g transform="rotate(-90 ${N1(X(4 + dw / 2) + 4)} ${N1(Y(1.5))})">${T(X(4 + dw / 2) + 4, Y(1.5), `3 dw = ${fx(3 * dw)}`, 'middle', 'k')}</g>`; if (dw * k > 74) s += T(X(4 + dw / 2), Y(1.5) + 5, `3 dw = ${fx(3 * dw)}`, 'middle', 'k');
+    return { H, s, label: 'A room of 4 by 3 metres that grows by a blue strip, an orange strip and a small hatched corner.' };
+  });
+  const all = () => {
+    dw = a.value / 100; dh = b.value / 100; $('#f5-dwo').textContent = fx(dw) + ' m'; $('#f5-dho').textContent = fx(dh) + ' m';
+    const d = 3 * dw + 4 * dh, t = (4 + dw) * (3 + dh) - 12;
+    $('#f5-live').innerHTML = `dA = ${B('kx', '3 · ' + fx(dw))} + ${B('ky', '4 · ' + fx(dh))} = ${B('kz', fx(d) + ' m²')}`;
+    $('#f5-tiles').innerHTML = tile('dA, the two strips', fx(d, 2) + ' m²', '', 'z') + tile('ΔA, the real gain', fx(t, 2) + ' m²', '', 'text') + tile('the corner, dw · dh', fx(dw * dh, 3) + ' m²', t ? fx(dw * dh / t * 100, 1) + '% of the gain' : ''); G.redraw();
+  };
+  [a, b].forEach(s => s.addEventListener('input', all)); all();
+}
+
+/* ═════════════════════════════════════════════ Figure 6: directions ══ */
+function setupCompass() {
+  const S = { x: -.1, y: -.25, a: 0 }, sl = $('#f6-a'); let dirty = true, h = hill(S.x, S.y);
+  const map = new MapView($('#f6-map'), (x, y, by) => { if (by) { S.x = clamp(S.x + by[0], -1.8, 1.8); S.y = clamp(S.y + by[1], -1.8, 1.8); } else { S.x = x; S.y = y; } all(); });
+  const slope = a => h.x * Math.cos(a) + h.y * Math.sin(a), rad = d => d * Math.PI / 180;
+  const G = mount('#f6-plot', W => {
+    const g = Math.hypot(h.x, h.y), H = Math.max(230, Math.min(340, W)), x0 = 42, M = Math.max(.5, g * 1.12), X = lin(0, 360, x0, W - 8), Y = lin(-M, M, H - 26, 12), st = M > .9 ? .5 : .25;
+    let s = ''; for (let v = -Math.floor(M / st) * st; v <= M; v += st) s += `<path class="${Math.abs(v) < 1e-9 ? 'ax' : 'gl'}" d="M${x0} ${N1(Y(v))}H${W - 8}"/>` + T(x0 - 11, Y(v) + 4, fx(v * 100, 0), 'end');
+    s += ['E', 'N', 'W', 'S', 'E'].map((t, i) => T(X(i * 90), H - 8, t)).join('') + `<path d="${path(range(121).map(i => [X(i * 3), Y(slope(rad(i * 3)))]))}" style="stroke:var(--text);stroke-width:2.2;fill:none"/>`;
+    const up = (Math.atan2(h.y, h.x) * 180 / Math.PI + 360) % 360;
+    s += `<path class="hair" d="M${N1(X(S.a))} 12V${H - 26}"/>` + C(X(0), Y(h.x), 6, 'x') + C(X(360), Y(h.x), 6, 'x') + C(X(90), Y(h.y), 6, 'y') + C(X(up), Y(g), 7, 'z') + C(X(S.a), Y(slope(rad(S.a))), 5, 'text') + T(clamp(X(up), x0 + 60, W - 70), Math.max(11, Y(g) - 12), 'the gradient', 'middle', 'k');
+    return { H, s, label: 'Slope in metres per km against walking direction: a wave whose top is the direction of the gradient.' };
+  });
+  function all() {
+    h = hill(S.x, S.y); dirty = true; const v = slope(rad(S.a)), g = Math.hypot(h.x, h.y); sl.value = S.a;
+    $('#f6-o').textContent = fx(S.a, 0) + '°'; G.redraw();
+    $('#f6-live').innerHTML = `slope this way = ${B('kx', fx(h.x * 100, 0))} · ${fx(Math.cos(rad(S.a)))} + ${B('ky', fx(h.y * 100, 0))} · ${fx(Math.sin(rad(S.a)))} = <b>${sg(v * 100, 0)} m/km</b> <span class="dim">· the most is</span> ${B('kz', fx(g * 100, 0))}`;
+  }
+  const st = { el: $('#f6-map').closest('.stage'), init() { all(); }, refit() { map.refit(); dirty = true; }, repaint() { map.repaint(); dirty = true; },
+    tick(dt) { if (st.play) { S.a = (S.a + dt * 28) % 360; all(); } },
+    paint() {
+      if (!dirty) return; dirty = false;
+      map.draw((c, xy) => {
+        const s = map.S / 4;
+        for (let i = -5; i <= 5; i++) for (let j = -5; j <= 5; j++) { const x = i * .35, y = j * .35, q = hill(x, y), n = Math.hypot(q.x, q.y); if (n > .12) { const p = xy(x, y), k = s * Math.min(.26, .08 + n * .13) / n; arrow2(c, [p[0] - q.x * k / 2, p[1] + q.y * k / 2], [p[0] + q.x * k / 2, p[1] - q.y * k / 2], rgba(PAL.text, .38), 1.3); } }
+        const p = xy(S.x, S.y), a = rad(S.a), r = s * .8;
+        c.beginPath(); c.arc(p[0], p[1], r, 0, 7); c.fillStyle = rgba(PAL.bg, .55); c.fill(); c.strokeStyle = rgba(PAL.text2, .6); c.lineWidth = 1; c.stroke();
+        arrow2(c, p, [p[0] + h.x * s * .6, p[1]], rgba(PAL.x)); arrow2(c, p, [p[0], p[1] - h.y * s * .6], rgba(PAL.y)); arrow2(c, p, [p[0] + h.x * s * .6, p[1] - h.y * s * .6], rgba(PAL.z), 4.5);
+        arrow2(c, p, [p[0] + Math.cos(a) * r, p[1] - Math.sin(a) * r], rgba(PAL.text), 2); spot(c, p);
+      });
+    } };
+  player($('#f6-play'), st); sl.addEventListener('input', () => { st.stop(); S.a = +sl.value; all(); }); addStage(st);
+}
+
+/* ═════════════════════════════════════════════════ Figure 7: the warp ═ */
+function setupWarp() {
+  const MAPS = {
+    swirl: { d: [-2, 2, -2, 2], r: [-2.35, 2.35], at: [.45, .35], f: (x, y) => { const a = 1.5 * Math.exp(-(x * x + y * y) / 2.2), c = Math.cos(a), s = Math.sin(a); return [c * x - s * y, s * x + c * y]; }, say: 'Near the middle the sheet turns, so both arrows turn with it. Near the edge it barely moves, and J is close to the identity matrix.' },
+    lens: { d: [-2, 2, -2, 2], r: [-2.35, 2.35], at: [.3, .5], f: (x, y) => { const k = 1.75 / (1 + .3 * (x * x + y * y)); return [k * x, k * y]; }, say: 'A magnifying glass. In the middle the arrows are long and squares grow. At the corners they are short and squares shrink.' },
+    polar: { d: [0, 2, 0, 3], r: [-2.35, 2.35], ry: [-1.6, 3.1], at: [1.1, .8], names: ['r', 'θ'], f: (r, t) => [r * Math.cos(t), r * Math.sin(t)], say: 'Distance r and angle θ become a point. Turning by θ moves you farther the farther out you are, so the orange arrow has length r. The area factor is r too: the r in “r dr dθ”.' },
+    lin: { d: [-2, 2, -2, 2], r: [-2.9, 2.9], at: [.4, .3], f: (x, y) => [1.05 * x + .4 * y, -.3 * x + .9 * y], say: 'A plain matrix. Drag the square anywhere: J does not change, and it is the matrix itself. For anything else, J depends on where you stand.' },
+  };
+  let key = 'swirl', p = [...MAPS.swirl.at], xa, ya; const sz = $('#f7-s');
+  const size = () => { const d = MAPS[key].d; return sz.value / 100 * (d[1] - d[0]) * .34; };
+  const jac = () => { const f = MAPS[key].f, h = 1e-5, a = f(p[0] + h, p[1]), b = f(p[0] - h, p[1]), c = f(p[0], p[1] + h), d = f(p[0], p[1] - h); return [[(a[0] - b[0]) / 2 / h, (c[0] - d[0]) / 2 / h], [(a[1] - b[1]) / 2 / h, (c[1] - d[1]) / 2 / h]]; };
+  const grid = (d, g) => { let s = ''; for (let i = 0; i <= 12; i++) for (const v of [0, 1]) { const c = lerp(d[v * 2], d[v * 2 + 1], i / 12); s += `<path d="${path(range(41).map(k => { const o = lerp(d[2 - v * 2], d[3 - v * 2], k / 40); return g(v ? o : c, v ? c : o); }))}" style="fill:none;stroke:var(--text-2);stroke-width:1;opacity:.5"/>`; } return s; };
+  const ring = (x, y, s) => [[0, 0], [1, 0], [1, 1], [0, 1], [0, 0]].slice(0, 4).flatMap(([a, b], i, q) => { const n = q[(i + 1) % 4]; return range(12).map(k => [x + s * lerp(a, n[0], k / 12), y + s * lerp(b, n[1], k / 12)]); });
+  const PA = mount('#f7-a', W => {
+    const m = MAPS[key], H = Math.min(340, W), d = m.d, w = d[1] - d[0], v = d[3] - d[2], k = Math.min((W - 20) / w, (H - 40) / v), s0 = size(); xa = lin(d[0], d[1], (W - w * k) / 2, (W + w * k) / 2); ya = lin(d[2], d[3], (H + v * k) / 2 - 6, (H - v * k) / 2 - 6);
+    const s = grid(d, (x, y) => [xa(x), ya(y)]) + `<path d="${path(ring(p[0], p[1], s0).map(q => [xa(q[0]), ya(q[1])]), 1)}" style="fill:var(--z);fill-opacity:.3;stroke:var(--z);stroke-width:1.5"/>` + A(xa(p[0]), ya(p[1]), xa(p[0] + s0), ya(p[1]), 'x', 3.5) + A(xa(p[0]), ya(p[1]), xa(p[0]), ya(p[1] + s0), 'y', 3.5) + C(xa(p[0]), ya(p[1]), 6, 'text') + T(W / 2, H - 4, (m.names || ['x', 'y'])[0] + ' →') + T(xa(d[0]) - 8, H / 2, (m.names || ['x', 'y'])[1], 'end');
+    return { H, s, label: 'A square grid with a small square to drag.' };
+  });
+  const PB = mount('#f7-b', W => {
+    const m = MAPS[key], H = Math.min(340, W), r = m.r, ry = m.ry || r, k = Math.min(W / (r[1] - r[0]), H / (ry[1] - ry[0])), X = u => W / 2 + (u - (r[0] + r[1]) / 2) * k, Y = v => H / 2 - (v - (ry[0] + ry[1]) / 2) * k, g = (x, y) => { const q = m.f(x, y); return [X(q[0]), Y(q[1])]; }, J = jac(), s0 = size(), o = m.f(...p), q = (a, b) => [X(o[0] + s0 * (J[0][0] * a + J[0][1] * b)), Y(o[1] + s0 * (J[1][0] * a + J[1][1] * b))];
+    const O = q(0, 0), a = q(1, 0), b = q(0, 1);
+    const s = grid(m.d, g) + `<path d="${path(ring(p[0], p[1], s0).map(z => g(...z)), 1)}" style="fill:var(--z);fill-opacity:.3;stroke:var(--z);stroke-width:1.5"/><path d="${path([O, a, q(1, 1), b], 1)}" style="fill:none;stroke:var(--text);stroke-width:1.6;stroke-dasharray:5 4"/>` + A(...O, ...a, 'x', 3.5) + A(...O, ...b, 'y', 3.5) + C(...O, 6, 'text');
+    return { H, s, label: 'The same grid after the map, with the image of the square and the parallelogram the Jacobian predicts.' };
+  });
+  const all = () => {
+    const J = jac(), D = J[0][0] * J[1][1] - J[0][1] * J[1][0]; PA.redraw(); PB.redraw();
+    $('#f7-j').innerHTML = mat('J', J.map(r => [[fx(r[0]), 'kx'], [fx(r[1]), 'ky']])) + `<span class="det">area × ${fx(Math.abs(D))}</span>`; $('#f7-say').textContent = MAPS[key].say;
+  };
+  const go = (x, y) => { const d = MAPS[key].d, s = size(); p = [clamp(x, d[0], d[1] - s), clamp(y, d[2], d[3] - s)]; all(); };
+  draggable(PA, (x, y) => go(xa.inv(x) - size() / 2, ya.inv(y) - size() / 2), (a, b) => go(p[0] + a * .1, p[1] + b * .1));
+  const bs = $$('#f7-maps .btn'); bs.forEach(b => b.addEventListener('click', () => { press(bs, b); key = b.dataset.k; p = [...MAPS[key].at]; all(); }));
+  sz.addEventListener('input', () => go(...p)); all();
+}
+
+/* ══════════════════════════════════════════════════ Figure 8: the arm ═ */
+function setupArm() {
+  const a = $('#f8-a'), b = $('#f8-b'), l1 = 1.3, l2 = 1.05; let anim = 0;
+  const G = mount('#f8-plot', W => {
+    const H = 330, t = a.value * Math.PI / 180, u = t + b.value * Math.PI / 180, k = Math.min((W - 30) / 5.2, (H - 40) / 3.1), ox = W / 2, oy = H - 60, X = v => ox + v * k, Y = v => oy - v * k;
+    const e = [l1 * Math.cos(t), l1 * Math.sin(t)], h = [e[0] + l2 * Math.cos(u), e[1] + l2 * Math.sin(u)], J = [[-h[1], -(h[1] - e[1])], [h[0], h[0] - e[0]]], D = J[0][0] * J[1][1] - J[0][1] * J[1][0], q = .42;
+    const arc = (c, r, col) => { const p0 = Math.atan2(h[1] - c[1], h[0] - c[0]); return `<path d="${path(range(41).map(i => { const z = p0 + (i / 40 - .5) * 1.3; return [X(c[0] + r * Math.cos(z)), Y(c[1] + r * Math.sin(z))]; }))}" style="fill:none;stroke:var(--${col});stroke-width:1.5;stroke-dasharray:3 5"/>`; };
+    let s = `<path d="M0 ${N1(oy + 16)}H${W}" class="gl"/><path d="${path(range(61).map(i => { const z = i / 60 * Math.PI; return [X((l1 + l2) * Math.cos(z)), Y((l1 + l2) * Math.sin(z))]; }))}" style="fill:none;stroke:var(--rule);stroke-width:1.5"/>`;
+    s += arc([0, 0], Math.hypot(...h), 'x') + arc(e, l2, 'y');
+    s += `<rect x="${N1(ox - 24)}" y="${N1(oy + 2)}" width="48" height="14" rx="4" style="fill:var(--text)"/>`;
+    s += `<g style="stroke:var(--text);stroke-linecap:round;fill:none"><path d="M${N1(X(0))} ${N1(Y(0))}L${N1(X(e[0]))} ${N1(Y(e[1]))}" style="stroke-width:17"/><path d="M${N1(X(e[0]))} ${N1(Y(e[1]))}L${N1(X(h[0]))} ${N1(Y(h[1]))}" style="stroke-width:12"/></g>` + C(X(0), Y(0), 11, 'x') + C(X(e[0]), Y(e[1]), 9, 'y');
+    s += A(X(h[0]), Y(h[1]), X(h[0] + J[0][0] * q), Y(h[1] + J[1][0] * q), 'x', 4) + A(X(h[0]), Y(h[1]), X(h[0] + J[0][1] * q), Y(h[1] + J[1][1] * q), 'y', 4) + C(X(h[0]), Y(h[1]), 8, 'z');
+    s += T(X(0), oy + 36, 'shoulder', 'middle', 'k') + T(X(e[0]) + (e[0] < 0 ? -16 : 16), Y(e[1]) + 18, 'elbow', e[0] < 0 ? 'end' : 'start', 'k');
+    $('#f8-j').innerHTML = mat('J', [[[fx(J[0][0]), 'kx'], [fx(J[0][1]), 'ky']], [[fx(J[1][0]), 'kx'], [fx(J[1][1]), 'ky']]]) + `<span class="det">det ${fx(D)}</span>`;
+    $('#f8-say').innerHTML = Math.abs(D) < .12 ? '<b>Stuck in one direction.</b> The two arrows lie on one line, so the hand can only move along it.' : 'First row: how far the hand moves sideways. Second row: how far it moves up. Both per radian of turn.';
+    $('#f8-ao').textContent = a.value + '°'; $('#f8-bo').textContent = b.value + '°';
+    return { H, s, label: 'A robot arm with two joints. Two arrows at the hand show where each joint would move it.' };
+  });
+  [a, b].forEach(s => s.addEventListener('input', () => { cancelAnimationFrame(anim); G.redraw(); }));
+  $('#f8-st').addEventListener('click', () => { cancelAnimationFrame(anim); const to = +b.value < 5 ? 75 : 0, from = +b.value, t0 = performance.now(), go = n => { const t = RM.matches ? 1 : clamp((n - t0) / 900, 0, 1); b.value = Math.round(lerp(from, to, t * t * (3 - 2 * t))); G.redraw(); if (t < 1) anim = requestAnimationFrame(go); else $('#f8-st').textContent = to ? 'Straighten the arm' : 'Bend it again'; }; anim = requestAnimationFrame(go); });
+}
+
+/* ═════════════════════════════════════════════════ Figure 9: the bend ═ */
+function setupBend() {
+  const R = 1.25, view = new View($('#f9-cv'), { yaw: -.6, pitch: .5, pad: 24, points: range(16).flatMap(i => [-1, 1].map(h => [1.35 * Math.cos(i * Math.PI / 8), h, 1.35 * Math.sin(i * Math.PI / 8)])) });
+  const to = [1.4, 0, 1], now = [...to], sl = ['#f9-xx', '#f9-xy', '#f9-yy'].map(s => $(s)), pre = $$('#f9-pre .btn'); let moving = true;
+  function build() {
+    const [a, b, c] = now, q = (r, t) => { const u = r * Math.cos(t), v = r * Math.sin(t); return P3(u, v, .5 * (a * u * u + 2 * b * u * v + c * v * v)); }, nr = 11, na = 44, o = [];
+    for (let i = 0; i < nr; i++) for (let j = 0; j < na; j++) { const r = R * i / nr, s = R * (i + 1) / nr, t = 2 * Math.PI * j / na, u = 2 * Math.PI * (j + 1) / na, m = q((r + s) / 2, (t + u) / 2)[1]; o.push(face(i ? [q(r, t), q(s, t), q(s, u), q(r, u)] : [q(0, 0), q(s, t), q(s, u)], { tone: .5 + m * .62, a: .93, edge: 'text', ea: .1 })); }
+    view.solid = o;
+    const ring = range(65).map(i => P3(1.35 * Math.cos(i * Math.PI / 32), 1.35 * Math.sin(i * Math.PI / 32), 0)), up = p => [p[0], p[1] + .012, p[2]], arm = (t, k) => line(range(25).map(i => up(q(lerp(-R, R, i / 24), t))), k);
+    const e = eig(a, b, c), over = line(ring, { c: 'text2', w: 1, a: .6, bias: 0 });
+    const plain = Math.abs(b) < .03;
+    if (!plain || Math.abs(a - c) < .03) over.push(...arm(e.t, { c: 'text', w: 2.4, bias: .16 }), ...arm(e.t + Math.PI / 2, { c: 'text', w: 2.4, bias: .16 }));
+    over.push(...arm(0, { c: 'x', w: 4.5, bias: .2 }), ...arm(Math.PI / 2, { c: 'y', w: 4.5, bias: .2 }), dot(P3(0, 0, .02), { c: 'text', r: 6, bias: .5 }));
+    view.over = over; view.labels = [{ text: 'east ' + sg(a, 1), key: 'x', pos: q(R, 0), dy: -14, dx: 10 }, { text: 'north ' + sg(c, 1), key: 'y', pos: q(R, Math.PI / 2), dy: -14 }]; view.dirty = true;
+  }
+  function say() {
+    const [a, b, c] = to, e = eig(a, b, c), z = .05, kind = e.l2 > z ? 'bowl' : e.l1 < -z ? 'dome' : e.l1 > z && e.l2 < -z ? 'saddle' : e.l1 > z ? 'trough' : e.l2 < -z ? 'ridge' : 'flat';
+    const W = { bowl: 'Up in every direction. If the ground is level here, this is a <b>minimum</b>.', dome: 'Down in every direction. If the ground is level here, this is a <b>maximum</b>.', saddle: 'Up one way, down the other: a mountain pass, a <b>saddle</b>.', trough: 'Up one way, flat the other. The slope and bend at this spot cannot tell whether it is a minimum.', ridge: 'Down one way, flat the other. The slope and bend at this spot cannot tell whether it is a maximum.', flat: 'No bend at all: a flat sheet.' };
+    $('#f9-h').innerHTML = mat('H', [[[fx(a, 1), 'kx'], [fx(b, 1)]], [[fx(b, 1)], [fx(c, 1), 'ky']]]) + `<span class="det">bends ${sg(e.l1, 1)} and ${sg(e.l2, 1)}</span>`;
+    $('#f9-say').innerHTML = W[kind]; $('#f9-name').textContent = kind; ['#f9-xxo', '#f9-xyo', '#f9-yyo'].forEach((s, i) => { $(s).textContent = fx(to[i], 1); });
+    pre.forEach(p => p.setAttribute('aria-pressed', String(p.dataset.h.split(',').every((v, i) => Math.abs(v - to[i]) < .01)))); moving = true;
+  }
+  sl.forEach((s, i) => s.addEventListener('input', () => { to[i] = s.value / 10; now[i] = to[i]; say(); }));
+  pre.forEach(p => p.addEventListener('click', () => { p.dataset.h.split(',').forEach((v, i) => { to[i] = +v; sl[i].value = v * 10; }); say(); }));
+  say();
+  addStage({ el: $('#f9-cv'), init: build, refit() { view.refit(); }, repaint() { view.dirty = true; },
+    tick(dt) { if (!moving) return; let far = 0; for (let i = 0; i < 3; i++) { now[i] += (to[i] - now[i]) * (RM.matches ? 1 : 1 - Math.exp(-dt * 7)); far = Math.max(far, Math.abs(to[i] - now[i])); } if (far < .004) { to.forEach((v, i) => { now[i] = v; }); moving = false; } build(); }, paint() { view.draw(); } });
+}
+
+/* ═══════════════════════════════════════════════ Figure 10: the shapes ═ */
+function setupShapes() {
+  const view = new View($('#f10-cv'), { yaw: -.5, pitch: .42, pad: 30, points: [] }), sn = $('#f10-n'), sm = $('#f10-m'), P = 1.12, SUB = '₀₁₂₃₄₅₆₇₈₉'; let ord = 1, k = 0, wait = 1.6, n, m;
+  function build(refit) {
+    n = +sn.value; m = +sm.value; const rows = ord === 1 ? m : n, deep = ord === 1 ? 1 : m, tot = rows * n * deep; k %= tot;
+    const kd = Math.floor(k / (rows * n)), kr = Math.floor(k / n) % rows, kc = k % n, X = j => (j - (n - 1) / 2) * P, Y = i => ((rows - 1) / 2 - i) * P, Z = d => -d * P * 1.25, o = [];
+    const cube = (x, y, z, c, on, ghost) => o.push(...box(x, y, z, .46, { c, wash: on ? 1 : ghost ? .16 : .36, edge: c, ea: on ? .95 : .5, ew: on ? 1.6 : .8 }));
+    for (let d = 0; d < deep; d++) for (let i = 0; i < rows; i++) for (let j = 0; j < n; j++) { const hit = d === kd && i === kr && j === kc; cube(X(j), Y(i), Z(d), 'z', hit, false); }
+    const top = Y(0) + P * 1.75, left = X(0) - P * 1.9;
+    for (let j = 0; j < n; j++) cube(X(j), top, 0, 'x', j === kc);
+    for (let i = 0; i < rows; i++) cube(left, Y(i), 0, ord === 1 ? 'y' : 'x', i === kr);
+    const right = X(n - 1) + P * 1.9; if (ord === 2) for (let d = 0; d < m; d++) cube(right, Y(rows - 1), Z(d), 'y', d === kd);
+    view.solid = o; const hit = [X(kc), Y(kr), Z(kd) + .47];
+    view.over = [seg([X(kc), top - .5, 0], [X(kc), Y(kr) + .5, Z(kd)], { c: 'x', w: 2.4, dash: [6, 5], bias: 2 }), seg([left + .5, Y(kr), 0], [X(kc) - .5, Y(kr), Z(kd)], { c: ord === 1 ? 'y' : 'x', w: 2.4, dash: [6, 5], bias: 2 })];
+    view.labels = [{ text: 'inputs x', key: 'x', small: true, pos: [X(0) - .1, top + .75, 0] }, ord === 1 ? { text: m > 1 ? 'outputs f' : 'output f', key: 'y', small: true, pos: [left, Y(rows - 1) - .9, 0] } : { text: 'inputs again', key: 'x', small: true, pos: [left, Y(rows - 1) - .9, 0] }];
+    if (ord === 2) view.labels.push({ text: m > 1 ? 'outputs f' : 'output f', key: 'y', small: true, pos: [right, Y(rows - 1) - .9, 0] });
+    const name = ord === 1 ? (m === 1 ? (n === 1 ? 'Derivative' : 'Gradient') : 'Jacobian') : m === 1 ? (n === 1 ? 'Second derivative' : 'Hessian') : `${m} Hessians, one per output`;
+    const f = m > 1 ? 'f' + SUB[(ord === 1 ? kr : kd) + 1] : 'f', xx = j => n > 1 ? 'x' + SUB[j + 1] : 'x', q = n === 1 ? 'd' : '∂', who = m > 1 ? `output ${(ord === 1 ? kr : kd) + 1}` : 'the output', inp = j => n > 1 ? `input ${j + 1}` : 'the input';
+    const shape = n === 1 && m === 1 ? 'one number' : ord === 1 ? (m === 1 ? `a list of ${n}` : `${m} × ${n}`) : m === 1 ? `${n} × ${n}` : `${m} × ${n} × ${n}`;
+    $('#f10-shape').textContent = shape; $('#f10-no').textContent = n; $('#f10-mo').textContent = m;
+    $('#f10-live').innerHTML = `<b class="big">${name}</b><br>` + (ord === 1 ? `${B('kz', `${q}${f}/${q}${xx(kc)}`)} <span class="dim">nudge ${inp(kc)}: how much does ${who} move?</span>` : `${B('kz', kr === kc ? `${q}²${f}/${q}${xx(kc)}²` : `${q}²${f}/${q}${xx(kr)}${q}${xx(kc)}`)} <span class="dim">nudge ${inp(kc)}: how much does the slope of ${who} along ${inp(kr)} change?</span>`);
+    if (refit) { const a = left - .6, b = ord === 2 ? right + .5 : X(n - 1) + .6, z = Z(deep - 1) - .5; view.points = [[a, top + 1, .5], [b, top + .5, .5], [a, Y(rows - 1) - 1.1, .5], [b, Y(rows - 1) - 1.1, .5], [X(0), Y(0) + .5, z], [b, Y(0) + .5, z], [b, Y(rows - 1) - .5, z]]; if (n + m < 5) view.points.push([-3, 0, 0], [3, 0, 0]); view.refit(); }
+    view.dirty = true;
+  }
+  const bs = $$('#f10-ord .btn'); bs.forEach(b => b.addEventListener('click', () => { press(bs, b); ord = +b.dataset.o; k = 0; wait = 1.8; build(true); }));
+  [sn, sm].forEach(s => s.addEventListener('input', () => { k = 0; wait = 1.8; build(true); }));
+  const st = { el: $('#f10-cv'), init() { build(true); }, refit() { view.refit(); }, repaint() { view.dirty = true; }, tick(dt) { if (st.play && (wait -= dt) < 0) { wait = 1.5; k++; build(false); } }, paint() { view.draw(); } };
+  player($('#f10-play'), st); addStage(st);
+}
+
+/* ═══════════════════════════════════════════════ Figure 11: rounding ══ */
+function setupRound() {
+  const sl = $('#f11-c'), g = .5, a = 4, c = 2; let w = [.8, .4], b = 2, X, Y;
+  const cost = d => .5 * (a * d[0] * d[0] + 2 * b * d[0] * d[1] + c * d[1] * d[1]);
+  const corners = () => { const f = w.map(v => Math.floor(v / g + 1e-9) * g); return [[0, 0], [1, 0], [0, 1], [1, 1]].map(([i, j]) => { const q = [f[0] + i * g, f[1] + j * g], d = [q[0] - w[0], q[1] - w[1]]; return { q, d, L: cost(d), far: Math.max(Math.abs(d[0]), Math.abs(d[1])) }; }); };
+  const pick = () => { const cs = corners(), near = cs.find(k => Math.abs(k.d[0]) <= g / 2 + 1e-9 && Math.abs(k.d[1]) <= g / 2 + 1e-9), best = cs.reduce((p, q) => q.L < p.L - 1e-9 ? q : p, near); return { cs, near, best }; };
+  const G = mount('#f11-plot', W => {
+    const H = Math.min(400, W * .78), span = 1.9, k = Math.min(W / 2.5, H / span), e = eig(a, b, c), { cs, near, best } = pick(); X = lin(.75 - W / 2 / k, .75 + W / 2 / k, 0, W); Y = lin(.45 - H / 2 / k, .45 + H / 2 / k, H, 0);
+    let s = `<clipPath id="rc"><rect width="${W}" height="${H}" rx="10"/></clipPath><g clip-path="url(#rc)">`;
+    [.64, .48, .34, .22, .13, .06, .015].forEach(l => { const p = range(73).map(i => { const t = i / 72 * 2 * Math.PI, u = Math.sqrt(2 * l / e.l1) * Math.cos(t), v = Math.sqrt(2 * l / Math.max(.05, e.l2)) * Math.sin(t); return [X(w[0] + u * Math.cos(e.t) - v * Math.sin(e.t)), Y(w[1] + u * Math.sin(e.t) + v * Math.cos(e.t))]; }); s += `<path d="${path(p, 1)}" style="fill:var(--hill-hi);fill-opacity:.13;stroke:var(--text);stroke-opacity:.3"/>`; });
+    for (let i = -3; i < 6; i++) for (let j = -3; j < 6; j++) s += `<circle cx="${N1(X(i * g))}" cy="${N1(Y(j * g))}" r="3" style="fill:var(--text-2)"/>`;
+    s += '</g>'; const o = [X(w[0]), Y(w[1])];
+    if (near !== best) s += A(...o, X(near.q[0]), Y(near.q[1]), 'y', 3.5); s += A(...o, X(best.q[0]), Y(best.q[1]), 'z', 4);
+    cs.forEach(q => { const x = X(q.q[0]), y = Y(q.q[1]), t = '+' + fx(q.L), r = q.d[0] > 0 ? 1 : -1, u = q.d[1] > 0 ? -1 : 1; s += C(x, y, 7, q === best ? 'z' : q === near ? 'y' : 'text-2') + T(x + r * 12, y + u * 14 + 4, t, r > 0 ? 'start' : 'end', 'k big'); });
+    s += C(...o, 8, 'text') + T(W - 8, H - 10, 'w₁ →', 'end', 'k') + T(8, 18, '↑ w₂', 'start', 'k');
+    return { H, s, label: 'Two trained weights inside a square of the rounding grid, over rings of equal loss. Each corner shows how much the loss rises there.' };
+  });
+  const all = () => {
+    b = sl.value / 10; $('#f11-co').textContent = fx(b, 1); const { near, best } = pick(), same = near === best, P = q => `(${fx(q.q[0], 1)}, ${fx(q.q[1], 1)})`;
+    $('#f11-live').innerHTML = `w = (${fx(w[0])}, ${fx(w[1])}) <span class="dim">· nearest</span> ${P(near)} <span class="dim">· best</span> ${P(best)} <span class="dim">·</span> <b>${same ? 'here they agree' : 'they disagree'}</b>`;
+    $('#f11-tiles').innerHTML = tile('loss rise, nearest', '+' + fx(near.L, 3), '', 'y') + tile('loss rise, best corner', '+' + fx(best.L, 3), '', 'z') + tile('saved by asking H', same ? 'nothing' : fx((1 - best.L / near.L) * 100, 0) + '%', same ? 'nearest is best here' : 'of the damage'); G.redraw();
+  };
+  const go = (x, y) => { w = [clamp(x, 0, 1.499), clamp(y, 0, .999)]; all(); };
+  draggable(G, (x, y) => go(X.inv(x), Y.inv(y)), (x, y) => go(w[0] + x * .02, w[1] + y * .02));
+  sl.addEventListener('input', all); $('#f11-reset').addEventListener('click', () => { w = [.8, .4]; sl.value = 20; all(); }); all();
+}
+
+/* ══════════════════════════════════════════════════ Figure 12: quiz ══ */
+function setupQuiz() {
+  const O = ['Derivative', 'Differential', 'Partial derivative', 'Gradient', 'Jacobian', 'Hessian'];
+  const Q = [
+    ['You turn up the oven by one degree and leave the time and the recipe alone. How much faster does the bread brown?', 2, 'Several inputs, one of them moves and the rest are held still. That is a partial derivative.'],
+    ['Your car’s speedometer shows 60 km/h.', 0, 'One input, time, and one output, distance. A rate, with “per” in its unit.'],
+    ['“At this speed, the next ten seconds will take us about 170 metres.”', 1, 'A rate times a small step: an amount, and an estimate. That is a differential.'],
+    ['A network has a million weights and one loss. Which list tells you how to change them all to make the loss go down fastest?', 3, 'One output, many inputs, slopes: the gradient. Walk against it.'],
+    ['A colour filter turns red, green and blue into a new red, green and blue. You want to know how each new value reacts to each old one.', 4, 'Three inputs and three outputs make a 3 × 3 table of slopes: a Jacobian.'],
+    ['Training has stopped at a point where all slopes are zero. Is it a valley or a mountain pass?', 5, 'Level ground says nothing about its shape. For that you need the bend: the Hessian.'],
+    ['Two layers have weights of the same size. One can be stored in 4 bits without harm, the other cannot. What differs?', 5, 'After training the slopes are close to zero, so the bend decides. HAWQ measures exactly this.'],
+    ['What do you get if you take the Jacobian of the gradient?', 5, 'The slopes of the slopes: the Hessian.'],
+  ];
+  let i = 0, right = 0, done = false; const next = $('#q-next'), opts = $('#q-opts');
+  const show = () => {
+    if (i >= Q.length) { $('#q-n').textContent = 'done'; $('#q-text').textContent = `${right} of ${Q.length} at the first try.` + (right === Q.length ? ' You will not mix them up again.' : right > 4 ? ' Nearly there.' : ' Figure 10 is a good place to look again.'); opts.innerHTML = ''; $('#q-why').textContent = ''; next.textContent = 'Start again'; next.disabled = false; return; }
+    done = false; $('#q-n').textContent = `${i + 1} of ${Q.length}`; $('#q-text').textContent = Q[i][0]; $('#q-why').textContent = ''; next.textContent = 'Next'; next.disabled = true; let tries = 0;
+    opts.innerHTML = O.map((o, k) => `<button class="btn" type="button" data-k="${k}">${o}</button>`).join('');
+    $$('.btn', opts).forEach(b => b.addEventListener('click', () => { if (done) return; const ok = +b.dataset.k === Q[i][1]; tries++; b.classList.add(ok ? 'ok' : 'no'); b.textContent = (ok ? '✓ ' : '✗ ') + O[b.dataset.k]; if (ok) { done = true; if (tries === 1) right++; $('#q-why').textContent = Q[i][2]; next.disabled = false; $('#q-score').textContent = `${right} right at the first try`; } else { b.disabled = true; $('#q-why').textContent = 'Not this one. How many inputs move, how many outputs are there, and is it slope or bend?'; } }));
+  };
+  next.addEventListener('click', () => { if (i >= Q.length) { i = 0; right = 0; $('#q-score').textContent = ''; } else i++; show(); }); show();
+}
+
+readPalette();
+[setupHero, setupZoom, setupStep, setupCut, setupRoom, setupCompass, setupWarp, setupArm, setupBend, setupShapes, setupRound, setupQuiz].forEach(f => { try { f(); } catch (e) { console.error(f.name, e); } });
+requestAnimationFrame(t => { last = t; requestAnimationFrame(frame); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { palDirty = true; });
+})();
+</script>
+<script src="../../assets/warmth.js" defer></script>
+<script src="../../assets/footbar.js" defer></script>
+</body>
+</html>
