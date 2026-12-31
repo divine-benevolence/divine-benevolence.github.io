@@ -1282,6 +1282,7 @@ html[data-theme="dark"] .card.has-art.is-open { box-shadow: none; }
 #app-longhand    { --edge-from: 315deg; }
 #app-gre         { --edge-from: 20deg; }
 #app-safety      { --edge-from: 200deg; }
+#app-greatness   { --edge-from: 110deg; }
 
 /* No Sleep's card runs Trio behind its words (assets/nosleep/card.js): dark in
    every theme, as the app starts, with white ink and a shade under the text */
@@ -2085,9 +2086,9 @@ html[lang="en"] .panel-english { display: none; }
     </div>
     <!-- updates:start (written by scripts/build-feeds.js from assets/updates.json) -->
     <ol class="new-list">
+      <li><time datetime="2026-12-31">31 December</time><a href="https://divine-benevolence.github.io/greatness/"><span class="new-dot" style="background:var(--c-teal)"></span><b>Two pages for a life</b><span class="new-text">Greatness is a book of seventeen people who changed how the rest of us think, from Dante to Carl Sagan. Each has a portrait drawn in ink and an essay that works: type on Turing’s Enigma, or cross Euler’s seven bridges. A globe shows where they all lived.</span></a></li>
       <li><time datetime="2026-12-30">30 December</time><a href="https://divine-benevolence.github.io/safety/"><span class="new-dot" style="background:var(--c-sky)"></span><b>Come down from orbit</b><span class="new-text">Safety shows 74 machines in 3D, each at the height it can reach: fighters, stealth bombers, airliners, helicopters, swords, bullets and submarines. Scroll past them one by one, sort them, see them as a family tree, or pick a country and see what it has.</span></a></li>
       <li><time datetime="2026-12-30">30 December</time><a href="https://divine-benevolence.github.io/beyond-language/"><span class="new-dot" style="background:var(--c-salmon)"></span><b>Where do the ums go?</b><span class="new-text">A guide to the models that hear, speak, see, paint, film and compose. One sentence about a paper boat goes through all of them, with 14 chapters, 39 live labs, and a film to scroll through about the harness around the model.</span></a></li>
-      <li><time datetime="2026-12-30">30 December</time><a href="https://divine-benevolence.github.io/components/"><span class="new-dot" style="background:var(--c-sky)"></span><b>The whole board is open</b><span class="new-text">Eight more parts to take apart in Components: the battery and its charger, the SSD, the touchscreen, the motherboard, ports, microphones, speakers, and the whole computer inside a watch. That makes eighteen.</span></a></li>
     </ol>
     <!-- updates:end -->
   </section>
@@ -4030,6 +4031,8 @@ const apps = [
     blurb:'Maths, words and essays from the exam I once loved, with nobody grading me' },
   { id:'safety', keys:'fighter jet jets plane planes aircraft aviation stealth bomber f-16 f-22 f-35 b-2 airliner boeing airbus 737 747 a380 concorde helicopter apache chinook submarine submarines sword swords katana talwar bullet bullets cartridge weapon weapons warfare military defence defense peace treaties history 3d countries flags', color:'#54809A', label:'Safety', url:'https://divine-benevolence.github.io/safety/', glyph:'heights',
     blurb:'Everything people built to feel safe, from a bronze sword to a stealth bomber, each at the height it can reach' },
+  { id:'greatness', keys:'great people lives life biography biographies book portrait portraits history genius scientist scientists mathematician artist poet philosopher dante alighieri leonardo da vinci michelangelo johannes kepler isaac newton thomas bayes leonhard euler pierre-simon laplace nikola tesla rabindranath tagore marie curie albert einstein bhagat puran singh pingalwara alan turing enigma roger penrose sant singh maskeen gurbani carl sagan', color:'#4F8F3F', label:'Greatness', url:'https://divine-benevolence.github.io/greatness/', glyph:'spread',
+    blurb:'The lives of people who changed how the rest of us think, each with a portrait in ink and an idea to try for yourself' },
   { id:'stock-notes', color:'#1FB39A', label:'Stock Notes', stage:'dev',
     blurb:'A watchlist and notes that never leave your computer' },
 ];
@@ -4748,7 +4751,14 @@ const HEIGHTS = '<svg class="app-spark g-brush" viewBox="0 0 112 40" aria-hidden
   [['M12 34 C12 31.500 15 31 18 31 H33 C37 31 40 32.500 41.500 34 C40 35.500 37 37 33 37 H18 C15 37 12 36.500 12 34', 0], ['M25 31 V28.500 H29.500 V31', .5], ['M12 34 L8 31 M12 34 L8 37', .7],
    ['M46 20.500 L75 12.500 L61 23 L58 18.800 Z', 1.1], ['M61 23 L58 18.800 L75 12.500', 1.6], ['M88 7 H106', 2.2], ['M90 3 V11', 2.5], ['M93.500 3 V11', 2.7], ['M100.500 3 V11', 2.9], ['M104 3 V11', 3.1]
   ].map(([d, at]) => '<path class="line pen" pathLength="100" style="animation-delay:' + at + 's" d="' + d + '"/>').join('') + '</svg>';
-const GLYPHS = { spark: SPARK, pulse: PULSE, weave: WEAVE, dots: DOTS, shelf: SHELF, sunrise: SUNRISE, brush: BRUSH, blinds: BLINDS, sum: SUM, sheet: SHEET, heights: HEIGHTS };
+/* Greatness: an open book, the life in lines on the left page and the portrait
+   on the right. It borrows the pen of Ni Hao too. */
+const SPREAD = '<svg class="app-spark g-brush" viewBox="0 0 112 40" aria-hidden="true">' +
+  '<path class="grid" d="M70 7 C62 3 46 3 32 5 V35 C46 33 62 33 70 37 C78 33 94 33 108 35 V5 C94 3 78 3 70 7 V37"/>' +
+  [['M38 11.500 C46 10.500 55 10.800 63 13', 0], ['M38 17.500 C46 16.500 55 16.800 63 19', .4], ['M38 23.500 C46 22.500 55 22.800 63 25', .8], ['M38 29.500 C43 28.800 48 28.700 52 29.200', 1.2],
+   ['M89 8.500 C85 8.500 83.500 11.500 83.800 15 C84.100 19 86.300 21.800 89 21.800 C91.700 21.800 93.900 19 94.200 15 C94.500 11.500 93 8.500 89 8.500', 1.8], ['M86.500 21.500 V24 C82 25 78.500 26.500 77.500 31', 2.4], ['M91.500 21.500 V24 C96 25 99.500 26.500 100.500 31', 2.7]
+  ].map(([d, at]) => '<path class="line pen" pathLength="100" style="animation-delay:' + at + 's" d="' + d + '"/>').join('') + '</svg>';
+const GLYPHS = { spark: SPARK, pulse: PULSE, weave: WEAVE, dots: DOTS, shelf: SHELF, sunrise: SUNRISE, brush: BRUSH, blinds: BLINDS, sum: SUM, sheet: SHEET, heights: HEIGHTS, spread: SPREAD };
 
 apps.forEach(a => {
   const live = Boolean(a.url);

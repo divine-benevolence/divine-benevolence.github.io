@@ -3202,6 +3202,10 @@ I18N.add('ja', {
 "Everything people built to feel safe, from a bronze sword to a stealth bomber, each at the height it can reach": "人が安心するために作ってきたすべて。青銅の剣からステルス爆撃機まで、それぞれが届く高さで",
 "Come down from orbit": "軌道から降りてこよう",
 "Safety shows 74 machines in 3D, each at the height it can reach: fighters, stealth bombers, airliners, helicopters, swords, bullets and submarines. Scroll past them one by one, sort them, see them as a family tree, or pick a country and see what it has.": "Safety は 74 の機械を 3D で、それぞれが届く高さに置いて見せます。戦闘機、ステルス爆撃機、旅客機、ヘリコプター、剣、弾丸、潜水艦。スクロールして順に見たり、並べ替えたり、系統図で眺めたり、国を選んで何を持っているかを見たりできます。",
+"Greatness": "偉大さ",
+"The lives of people who changed how the rest of us think, each with a portrait in ink and an idea to try for yourself": "私たちの考え方を変えた人々の生涯。一人ひとりに、インクの肖像画と、自分で試せるアイデアを添えて",
+"Two pages for a life": "ひとつの人生に、見開き2ページ",
+"Greatness is a book of seventeen people who changed how the rest of us think, from Dante to Carl Sagan. Each has a portrait drawn in ink and an essay that works: type on Turing’s Enigma, or cross Euler’s seven bridges. A globe shows where they all lived.": "Greatness は、ダンテからカール・セーガンまで、私たちの考え方を変えた17人の本。それぞれにインクで描いた肖像画と、実際に動くエッセイがある。チューリングのエニグマを打ち、オイラーの七つの橋を渡ってみよう。地球儀を見れば、みんながどこで生きたかがわかる。",
 "Where do the ums go?": "「えーと」はどこへ行くのか",
 "A guide to the models that hear, speak, see, paint, film and compose. One sentence about a paper boat goes through all of them, with 14 chapters, 39 live labs, and a film to scroll through about the harness around the model.": "聞き、話し、見て、描き、撮り、作曲するモデルのガイド。紙の舟についてのひとつの文が、そのすべてを通り抜ける。14 章、39 のライブラボ、そしてモデルを包むハーネスをスクロールでたどる映像。",
 }, {"stop": "。", "script": "Yomogi"});

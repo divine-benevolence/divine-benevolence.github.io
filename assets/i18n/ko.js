@@ -3202,6 +3202,10 @@ I18N.add('ko', {
 "Everything people built to feel safe, from a bronze sword to a stealth bomber, each at the height it can reach": "사람이 안심하려고 만든 모든 것, 청동 검부터 스텔스 폭격기까지, 저마다 닿을 수 있는 높이에서",
 "Come down from orbit": "궤도에서 내려오세요",
 "Safety shows 74 machines in 3D, each at the height it can reach: fighters, stealth bombers, airliners, helicopters, swords, bullets and submarines. Scroll past them one by one, sort them, see them as a family tree, or pick a country and see what it has.": "Safety는 74가지 기계를 3D로, 저마다 닿을 수 있는 높이에서 보여 줍니다. 전투기, 스텔스 폭격기, 여객기, 헬리콥터, 검, 총알, 잠수함입니다. 스크롤하며 하나씩 보고, 정렬하고, 가계도로 보거나, 나라를 골라 무엇을 가졌는지 볼 수 있습니다.",
+"Greatness": "위대함",
+"The lives of people who changed how the rest of us think, each with a portrait in ink and an idea to try for yourself": "우리의 생각을 바꾼 사람들의 삶, 저마다 잉크로 그린 초상화와 직접 해 볼 수 있는 아이디어와 함께",
+"Two pages for a life": "한 사람의 삶에 두 페이지",
+"Greatness is a book of seventeen people who changed how the rest of us think, from Dante to Carl Sagan. Each has a portrait drawn in ink and an essay that works: type on Turing’s Enigma, or cross Euler’s seven bridges. A globe shows where they all lived.": "Greatness는 단테부터 칼 세이건까지, 우리의 생각을 바꾼 열일곱 사람의 책이다. 저마다 잉크로 그린 초상화와 직접 움직여 보는 에세이가 있다. 튜링의 에니그마를 두드리고, 오일러의 일곱 다리를 건너 보자. 지구본은 모두가 어디에서 살았는지 보여 준다.",
 "Where do the ums go?": "‘음’은 어디로 갈까?",
 "A guide to the models that hear, speak, see, paint, film and compose. One sentence about a paper boat goes through all of them, with 14 chapters, 39 live labs, and a film to scroll through about the harness around the model.": "듣고, 말하고, 보고, 그리고, 찍고, 작곡하는 모델 안내서. 종이배에 관한 한 문장이 그 모두를 지나간다. 14개 장, 39개의 라이브 랩, 그리고 모델을 둘러싼 하네스를 스크롤하며 보는 영상.",
 }, {"script": "Nanum Pen Script"});
