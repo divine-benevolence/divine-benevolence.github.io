@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Derivatives, Visualized — Karamjot Singh</title>
-<meta name="description" content="Partial derivatives, differentials, gradients, Jacobians and Hessians for people without a maths background: twelve interactive figures, worked examples with small tensors, and what each one does in pruning and quantization.">
+<meta name="description" content="Partial derivatives, differentials, gradients, Jacobians and Hessians for people without a maths background: thirteen interactive figures, worked examples with small tensors, and what each one does in pruning and quantization.">
 <meta name="author" content="Karamjot Singh">
 <link rel="canonical" href="https://divine-benevolence.github.io/blog/derivatives-visualized/">
 <meta property="og:type" content="article">
@@ -404,6 +404,18 @@ table.t tr.hl td { background: color-mix(in srgb, var(--text) 4%, transparent); 
 .btn:disabled { cursor: default; } #q-next:disabled { opacity: .45; }
 table.t td.mono { white-space: nowrap; font-size: 13px; }
 
+/* the map of relations */
+.node { cursor: pointer; outline: none; }
+.node rect { fill: var(--bg); stroke: var(--text-2); stroke-width: 1.2; }
+.node:hover rect { stroke: var(--text); }
+.node.on rect { fill: color-mix(in srgb, var(--z) 20%, var(--bg)); stroke: var(--z); stroke-width: 2.4; }
+.node:focus-visible rect { stroke: var(--focus); stroke-width: 3; }
+.plot .node text { fill: var(--text); font: 600 14px var(--font-sans); }
+.plot .node text.sm { fill: var(--text-2); font: 500 11.5px var(--font-mono); }
+.rel { padding: 12px 16px 16px; min-height: 9.4em; }
+.rel > b { font-size: 18px; font-weight: 600; letter-spacing: -.01em; margin-right: 14px; } .rel .mono { font-family: var(--font-mono); font-size: 14px; color: var(--kz); }
+.rel p { margin-top: 6px; font-size: 15.5px; line-height: 1.6; color: var(--text-2); }
+
 @media (max-width: 640px) {
   .uses, .duo { grid-template-columns: minmax(0, 1fr); }
   .tx { white-space: normal; }
@@ -505,6 +517,7 @@ table.t td.mono { white-space: nowrap; font-size: 13px; }
         <li><a href="#optimization">Inside pruning and quantization</a></li>
         <li><a href="#code">In code</a></li>
         <li><a href="#mixups">Common mix-ups, and a quiz</a></li>
+        <li><a href="#related">How they are all related</a></li>
       </ol>
     </nav>
 
@@ -1081,6 +1094,44 @@ vjp(both, p)[1](torch.tensor([1., 0.]))[0]          <span class="c"># tensor([3.
       <li><span class="yr">1840s</span><p><span class="who">Otto Hesse</span>, a student of Jacobi, studies the determinant of the second derivatives. <span class="who">James Joseph Sylvester</span> later names it after him.</p></li>
     </ol>
 
+    <!-- ═══════════════════════════════════════════════════════════ XIII  -->
+    <h2 class="era" id="related"><span class="era-n">XIII</span>How they are all related</h2>
+
+    <p>
+      None of these six stands alone. There is really only one idea, the slope, and three things you can do with it: <b>collect</b> several slopes in a table,
+      <b>multiply</b> by a step, or <b>differentiate again</b>. Every arrow in this map is one of those three, except “hold the rest still”, which only says what must not move.
+    </p>
+
+    <section class="stage" aria-labelledby="f13-t">
+      <div class="stage-head"><span class="stage-title" id="f13-t">Figure 13 · pick any two</span></div>
+      <div class="plot" id="f13-plot"></div>
+      <div class="rel" aria-live="polite"><b id="f13-pair"></b><span class="mono" id="f13-eq"></span><p id="f13-say"></p></div>
+      <p class="stage-cap"><b>Tap one term, then another.</b> The last two you tapped are compared. A dashed line means that they are related, but no single arrow leads from one to the other.</p>
+    </section>
+
+    <div class="note">
+      <span class="k">Is the Hessian the derivative of the Jacobian?</span>
+      <p>Yes. With one output, the Jacobian is a single row, the gradient lying on its side. Differentiate that row and you get the Hessian. With several outputs, the derivative of
+        the Jacobian is a stack of Hessians, one for each output. What the Hessian of <span class="tx">f</span> is <em>not</em> is the Jacobian of <span class="tx">f</span>: one holds slopes, the other holds bends.</p>
+    </div>
+
+    <p>The same map as a list:</p>
+
+    <div class="tbl-wrap"><table class="t">
+      <thead><tr><th>start with</th><th>do this</th><th>and you have</th><th>in symbols</th></tr></thead>
+      <tbody>
+        <tr><td>Derivative</td><td>multiply by a step</td><td><b>Differential</b></td><td><span class="tx">df = f'(x)\,dx</span></td></tr>
+        <tr><td>Derivative</td><td>add more inputs, and hold them still</td><td><b>Partial derivative</b></td><td><span class="tx">\partial f/\partial x_j</span></td></tr>
+        <tr><td>Partial derivatives</td><td>list all of them, for one output</td><td><b>Gradient</b></td><td><span class="tx">\nabla f = [\partial f/\partial x_1, \dots, \partial f/\partial x_n]</span></td></tr>
+        <tr><td>Gradients</td><td>stack them as rows, one for each output</td><td><b>Jacobian</b></td><td><span class="tx">J_{ij} = \partial f_i/\partial x_j</span></td></tr>
+        <tr><td>Jacobian</td><td>keep a single output</td><td><b>Gradient</b>, as a row</td><td><span class="tx">J = \nabla f^\top</span></td></tr>
+        <tr><td>Gradient or Jacobian</td><td>multiply by a step</td><td><b>Differential</b></td><td><span class="tx">df = \nabla f^\top dx \quad\; df = J\,dx</span></td></tr>
+        <tr class="hl"><td>Gradient</td><td>take its Jacobian</td><td><b>Hessian</b></td><td><span class="tx">H = J(\nabla f)</span></td></tr>
+        <tr class="hl"><td>Jacobian</td><td>differentiate again</td><td><b>Hessians</b>, one for each output</td><td><span class="tx">\partial J_{ij}/\partial x_k = (H_i)_{jk}</span></td></tr>
+        <tr><td>Differential</td><td>add half the bend</td><td>a better prediction, with the <b>Hessian</b></td><td><span class="tx">\Delta f \approx \nabla f^\top dx + \tfrac12\,dx^\top H\,dx</span></td></tr>
+      </tbody>
+    </table></div>
+
     <!-- ═══════════════════════════════════════════════════════════ coda ═ -->
     <section class="coda" aria-labelledby="coda-title">
       <h2 id="coda-title">The short version</h2>
@@ -1179,7 +1230,7 @@ setTimeout(typeset, 5000);
    ·  MapView   a contour map with a dot to drag
    ·  mount     SVG charts drawn at their real width
    ·  figures   1 the hill, 2 zoom, 3 the step, 4 the cut hill, 5 the room, 6 directions,
-                7 the warp, 8 the arm, 9 the bend, 10 the shapes, 11 rounding, 12 the quiz
+                7 the warp, 8 the arm, 9 the bend, 10 the shapes, 11 rounding, 12 the quiz, 13 the relations
    Every slope and bend is exact: the hill is a sum of three bumps with known derivatives.
    ═══════════════════════════════════════════════════════════════════════ */
 (function () {
@@ -1850,8 +1901,55 @@ function setupQuiz() {
   next.addEventListener('click', () => { if (i >= Q.length) { i = 0; right = 0; $('#q-score').textContent = ''; } else i++; show(); }); show();
 }
 
+/* ══════════════════════════════════════════════ Figure 13: relations ═ */
+function setupRelations() {
+  const N = [['Derivative', 'one slope'], ['Differential', 'slope × step'], ['Partial derivative', 'one slope of many'], ['Gradient', 'n slopes'], ['Jacobian', 'm × n slopes'], ['Hessian', 'n × n bends']];
+  const WIDE = [[0, 0], [0, 1], [1, 0], [2, 0], [2, 1], [1, 1]], TALL = [[0, 0], [1, 0], [0, 1], [1, 1], [1, 2], [0, 2]];
+  const EDGE = [[0, 1, ['× a step'], ['× step']], [0, 2, ['hold the', 'rest still']], [2, 3, ['list', 'them']], [3, 4, ['one row', 'per output']], [3, 5, []], [4, 5, ['differentiate', 'again'], ['slope', 'again']]];
+  const R = {
+    '01': ['df = f′(x) · dx', 'A rate and an amount. The derivative times the step you take is the differential.'],
+    '02': ['∂f/∂x = the derivative along one cut', 'A partial derivative is an ordinary derivative, taken while all other inputs are held still. With only one input there is nothing to hold, and the two are the same.'],
+    '03': ['n = 1:  ∇f = f′', 'With one input the gradient has one entry, the derivative. With more, the slope in any direction is the gradient’s dot product with that direction.'],
+    '04': ['n = m = 1:  J = [ f′ ]', 'The Jacobian is the derivative for many inputs and many outputs. With one of each it is a 1 × 1 table with the derivative in it.'],
+    '05': ['n = m = 1:  H = [ f″ ]', 'With one input the Hessian is the second derivative: the derivative, differentiated once more.'],
+    '12': ['df = ∂f/∂x · dx + ∂f/∂y · dy', 'Each partial derivative times its own step is one piece of the rise. Added up, they are the total differential.'],
+    '13': ['df = ∇f · dx', 'The dot product of the gradient and the step is the differential. The gradient belongs to the place, the differential to the place and the step.'],
+    '14': ['df = J dx', 'The Jacobian turns a small step in the inputs into the small changes of all outputs. That is the differential when there are several outputs.'],
+    '15': ['Δf ≈ df + ½ dxᵀ H dx', 'The differential stops at the slope. The Hessian supplies the next piece, the bend that the differential leaves out.'],
+    '23': ['∇f = [ ∂f/∂x₁, …, ∂f/∂xₙ ]', 'The gradient is the list of all partial derivatives of one output. Each partial is one entry of it.'],
+    '24': ['Jᵢⱼ = ∂fᵢ/∂xⱼ', 'Every entry of the Jacobian is one partial derivative: of output i, with respect to input j.'],
+    '25': ['Hᵢⱼ = ∂²f/∂xᵢ∂xⱼ', 'Every entry of the Hessian is a partial derivative of a partial derivative: how one slope changes when an input moves.'],
+    '34': ['m = 1:  J = ∇fᵀ', 'The Jacobian of a function with one output is its gradient, laid on its side. With several outputs, every row of the Jacobian is the gradient of one of them.'],
+    '35': ['H = J(∇f)', 'The gradient takes n inputs and gives n outputs, so it has a Jacobian of its own. That Jacobian is the Hessian of f.'],
+    '45': ['∂J/∂x = one Hessian per output', 'Yes, the Hessian is the derivative of the Jacobian. With one output you get one n × n table, with m outputs a stack of m. In least squares, JᵀJ also serves as a stand-in for the Hessian of the loss: the Gauss–Newton form from Part X.'],
+  };
+  let on = [4, 5];
+  const G = mount('#f13-plot', W => {
+    const wide = W > 560, pos = wide ? WIDE : TALL, cols = wide ? 3 : 2, rows = wide ? 2 : 3, w = wide ? 172 : Math.min(142, W * .42), h = 58, gy = wide ? 74 : 62, H = rows * h + (rows - 1) * gy + 16;
+    const at = i => [w / 2 + 2 + pos[i][0] * (W - w - 4) / (cols - 1), 8 + h / 2 + pos[i][1] * (h + gy)], same = (a, b) => on.includes(a) && on.includes(b);
+    /* from the border of one box to the border of the next */
+    const clip = (p, q) => { const dx = q[0] - p[0], dy = q[1] - p[1], t = Math.min(dx ? (w / 2 + 5) / Math.abs(dx) : 9, dy ? (h / 2 + 5) / Math.abs(dy) : 9); return [p[0] + dx * t, p[1] + dy * t]; };
+    let s = '';
+    if (!EDGE.some(([a, b]) => same(a, b))) { const p = at(on[0]), q = at(on[1]); s += L(...p, ...q, 'z', 2.4, 'stroke-dasharray="3 7"'); }
+    EDGE.forEach(([a, b, t, brief]) => {
+      if (!wide && brief) t = brief;
+      const p = at(a), q = at(b), hit = same(a, b), u = clip(p, q), v = clip(q, p), mx = (u[0] + v[0]) / 2, my = (u[1] + v[1]) / 2, flat = Math.abs(p[1] - q[1]) < 1;
+      s += A(...u, ...v, hit ? 'z' : 'text-2', hit ? 3.4 : 1.6);
+      t.forEach((x, i) => { s += flat ? T(mx, my + (i ? 16 : t.length > 1 ? -8 : -8), x, 'middle', hit ? 'k' : '') : T(mx + (p[0] > W * .6 ? -9 : 9), my + 4 + (i - (t.length - 1) / 2) * 14, x, p[0] > W * .6 ? 'end' : 'start', hit ? 'k' : ''); });
+    });
+    N.forEach(([a, c], i) => { const [x, y] = at(i); s += `<g class="node${on.includes(i) ? ' on' : ''}" data-i="${i}" role="button" tabindex="0" aria-pressed="${on.includes(i)}" aria-label="${a}: ${c}"><rect x="${N1(x - w / 2)}" y="${N1(y - h / 2)}" width="${N1(w)}" height="${h}" rx="14"/>${T(x, y - 3, a, 'middle')}${T(x, y + 16, c, 'middle', 'sm')}</g>`; });
+    return { H, s, label: 'A map of six terms and how each one is made from another.' };
+  });
+  G.svg.setAttribute('role', 'group');
+  const say = () => { const [a, b] = [...on].sort(), r = R[`${a}${b}`]; $('#f13-pair').textContent = `${N[a][0]} and ${N[b][0]}`; $('#f13-eq').textContent = r[0]; $('#f13-say').textContent = r[1]; };
+  const tap = n => { if (!n) return; const i = +n.dataset.i; if (!on.includes(i)) on = [on[1], i]; else on = [on.find(k => k !== i), i]; say(); G.redraw(); const f = $(`.node[data-i="${i}"]`, G.svg); if (f) f.focus({ preventScroll: true }); };
+  G.svg.addEventListener('click', e => tap(e.target.closest('.node')));
+  G.svg.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tap(e.target.closest('.node')); } });
+  say();
+}
+
 readPalette();
-[setupHero, setupZoom, setupStep, setupCut, setupRoom, setupCompass, setupWarp, setupArm, setupBend, setupShapes, setupRound, setupQuiz].forEach(f => { try { f(); } catch (e) { console.error(f.name, e); } });
+[setupHero, setupZoom, setupStep, setupCut, setupRoom, setupCompass, setupWarp, setupArm, setupBend, setupShapes, setupRound, setupQuiz, setupRelations].forEach(f => { try { f(); } catch (e) { console.error(f.name, e); } });
 requestAnimationFrame(t => { last = t; requestAnimationFrame(frame); });
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { palDirty = true; });
 })();
