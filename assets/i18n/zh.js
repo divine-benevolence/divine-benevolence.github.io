@@ -604,8 +604,8 @@ I18N.add('zh', {
 "A watchlist and notes that never leave your computer": "自选股与笔记，永不离开你的电脑",
 /* blog and news */
 "Eigenvalues, Visualized": "特征值可视化",
-"A few arrows keep their line when a matrix moves everything else. Eigenvectors, eigenvalues, the trace and the determinant in eight figures, then rank, norms, the SVD and more, all worked out by hand": "矩阵移动一切，却有几支箭头始终留在自己的直线上。用八幅图看懂特征向量、特征值、迹与行列式，再讲秩、范数、SVD 等常用概念，全部用手算推导",
-"What does a matrix really do? Drag one and see. Eight figures, twelve small matrices and eighteen more words such as rank, norm, Cholesky and SVD, each with its arithmetic done by hand and folded away until you want it.": "矩阵到底做了什么？拖一拖就知道。八幅图、十二个小矩阵，再加上秩、范数、Cholesky、SVD 等十八个常用词，每个都有手算过程，默认折叠，想看时再展开。",
+"A few arrows keep their line when a matrix moves everything else. Eigenvectors, eigenvalues, the trace and the determinant in nine figures, then rank, norms, the SVD and more, all worked out by hand": "矩阵移动一切，却有几支箭头始终留在自己的直线上。用九幅图看懂特征向量、特征值、迹与行列式，再讲秩、范数、SVD 等常用概念，全部用手算推导",
+"What does a matrix really do? Drag one and see. Nine figures, twelve small matrices and eighteen more words such as rank, norm, Cholesky and SVD, each with its arithmetic done by hand and folded away until you want it.": "矩阵到底做了什么？拖一拖就知道。九幅图、十二个小矩阵，再加上秩、范数、Cholesky、SVD 等十八个常用词，每个都有手算过程，默认折叠，想看时再展开。",
 "Derivatives, Visualized": "导数可视化",
 "Partial derivatives, differentials, gradients, Jacobians and Hessians told apart on one hill you can turn and cut open, with worked examples, and what each one does in pruning and quantization": "偏导数、微分、梯度、雅可比矩阵与海森矩阵，在一座可以转动、可以切开的小山上一次分清；附有手算例子，以及它们各自在剪枝与量化中的作用",
 "If I nudge this, what happens to that? Five words that get mixed up all the time, on one hill you can turn, walk on and cut open. No maths background needed, and it ends with what each one does when a neural network is made smaller.": "轻轻推一下这里，那里会怎样？五个总被混淆的词，放在同一座小山上：可以转动，可以行走，也可以切开。不需要数学基础，最后还会讲到把神经网络变小时，它们各自在做什么。",

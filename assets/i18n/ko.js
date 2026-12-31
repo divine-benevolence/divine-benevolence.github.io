@@ -604,8 +604,8 @@ I18N.add('ko', {
 "A watchlist and notes that never leave your computer": "내 컴퓨터를 절대 떠나지 않는 관심 종목과 메모",
 /* blog and news */
 "Eigenvalues, Visualized": "눈으로 보는 고윳값",
-"A few arrows keep their line when a matrix moves everything else. Eigenvectors, eigenvalues, the trace and the determinant in eight figures, then rank, norms, the SVD and more, all worked out by hand": "행렬이 모든 것을 움직여도 몇몇 화살표는 자기 직선 위에 남는다. 고유벡터, 고윳값, 대각합, 행렬식을 그림 여덟 개로 보고, 계수, 노름, SVD 등도 모두 손으로 풀어 본다",
-"What does a matrix really do? Drag one and see. Eight figures, twelve small matrices and eighteen more words such as rank, norm, Cholesky and SVD, each with its arithmetic done by hand and folded away until you want it.": "행렬은 실제로 무엇을 할까? 끌어 보면 보인다. 그림 여덟 개, 작은 행렬 열두 개, 그리고 계수, 노름, 숄레스키, SVD 같은 용어 열여덟 개. 모두 손으로 계산했고, 보고 싶을 때까지 접혀 있다.",
+"A few arrows keep their line when a matrix moves everything else. Eigenvectors, eigenvalues, the trace and the determinant in nine figures, then rank, norms, the SVD and more, all worked out by hand": "행렬이 모든 것을 움직여도 몇몇 화살표는 자기 직선 위에 남는다. 고유벡터, 고윳값, 대각합, 행렬식을 그림 아홉 개로 보고, 계수, 노름, SVD 등도 모두 손으로 풀어 본다",
+"What does a matrix really do? Drag one and see. Nine figures, twelve small matrices and eighteen more words such as rank, norm, Cholesky and SVD, each with its arithmetic done by hand and folded away until you want it.": "행렬은 실제로 무엇을 할까? 끌어 보면 보인다. 그림 아홉 개, 작은 행렬 열두 개, 그리고 계수, 노름, 숄레스키, SVD 같은 용어 열여덟 개. 모두 손으로 계산했고, 보고 싶을 때까지 접혀 있다.",
 "Derivatives, Visualized": "눈으로 보는 미분",
 "Partial derivatives, differentials, gradients, Jacobians and Hessians told apart on one hill you can turn and cut open, with worked examples, and what each one does in pruning and quantization": "편미분, 전미분, 그래디언트, 야코비안, 헤시안의 차이를 돌려 보고 잘라 볼 수 있는 언덕 하나로 구별한다. 직접 풀어 보는 예제와, 가지치기와 양자화에서 각각이 하는 일까지",
 "If I nudge this, what happens to that? Five words that get mixed up all the time, on one hill you can turn, walk on and cut open. No maths background needed, and it ends with what each one does when a neural network is made smaller.": "여기를 살짝 밀면 저기는 어떻게 될까? 늘 헷갈리는 다섯 단어를, 돌려 보고 걸어 보고 잘라 볼 수 있는 언덕 하나로 구별한다. 수학 배경지식은 필요 없고, 마지막에는 신경망을 작게 만들 때 각각이 무슨 일을 하는지도 다룬다.",

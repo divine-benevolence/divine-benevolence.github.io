@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Eigenvalues, Visualized — Karamjot Singh</title>
-<meta name="description" content="What eigenvalues, eigenvectors, the trace and the determinant of a matrix mean, in eight interactive figures and twelve small matrices, then rank, null space, norms, the SVD and other common words, with every derivation worked out by hand on real numbers and folded away until you want it.">
+<meta name="description" content="What eigenvalues, eigenvectors, the trace and the determinant of a matrix mean, in nine interactive figures and twelve small matrices, then rank, null space, norms, the SVD and other common words, with every derivation worked out by hand on real numbers and folded away until you want it.">
 <meta name="author" content="Karamjot Singh">
 <link rel="canonical" href="https://divine-benevolence.github.io/blog/eigenvalues-visualized/">
 <meta property="og:type" content="article">
@@ -16,7 +16,7 @@
 <meta property="og:image:alt" content="Eigenvalues, visualized: a ring of arrows pushed out into an ellipse by a matrix. Most are turned; the green ones stay on their lines.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="Eigenvalues, Visualized">
-<meta property="og:description" content="Eigenvectors, eigenvalues, trace and determinant: eight figures to play with, twelve small matrices, and every derivation by hand.">
+<meta property="og:description" content="Eigenvectors, eigenvalues, trace and determinant: nine figures to play with, twelve small matrices, and every derivation by hand.">
 <meta property="article:published_time" content="2026-12-31">
 <script>
   try {
@@ -440,6 +440,22 @@ html[data-theme="dark"] { --eg: #6FD6A0; }
 @keyframes run { to { stroke-dashoffset: -26; } }
 .duo > div { min-width: 0; }
 
+/* ── the map of relations ── */
+.node { cursor: pointer; outline: none; }
+.node rect { fill: var(--bg); stroke: var(--text-2); stroke-width: 1.2; }
+.node:hover rect { stroke: var(--text); }
+.node.on rect { fill: color-mix(in srgb, var(--eg) 18%, var(--bg)); stroke: var(--eg); stroke-width: 2.4; }
+.node:focus-visible rect { stroke: var(--focus); stroke-width: 3; }
+.plot .node text { fill: var(--text); font: 600 14px var(--font-sans); }
+.plot .node text.sm { fill: var(--text-2); font: 500 11.5px var(--font-mono); }
+.plot .node.tight text { font-size: 12.5px; }
+.plot text.halo { paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
+.rel { padding: 12px 16px 14px; min-height: 9.6em; }
+.rel > b { font-size: 18px; font-weight: 600; letter-spacing: -.01em; margin-right: 14px; }
+.rel .mono { font-family: var(--font-mono); font-size: 14px; color: var(--eg); }
+.rel p { margin-top: 6px; font-size: 15.5px; line-height: 1.6; color: var(--text-2); }
+.rel .ex { font-size: 14px; } .rel .ex .mono { color: var(--text); font-size: 13.5px; }
+
 /* ── twelve matrices ── */
 .dozen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 20px 0 8px; align-items: start; }
 .m12 { border: 1px solid var(--rule); border-radius: 18px; overflow: hidden; min-width: 0; }
@@ -467,6 +483,7 @@ html[data-theme="dark"] { --eg: #6FD6A0; }
   .derive > summary { flex-wrap: wrap; }
   .derive > summary .dk { font-size: 10.5px; }
   .steps > li { padding-left: 24px; }
+  .rel { min-height: 16em; } .rel > b, .rel > .mono { display: block; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
 </style>
@@ -542,6 +559,7 @@ html[data-theme="dark"] { --eg: #6FD6A0; }
         <li><a href="#words">Eighteen more words</a></li>
         <li><a href="#places">Ten places you meet them</a></li>
         <li><a href="#code">In code, and what goes wrong</a></li>
+        <li><a href="#related">How they are all related</a></li>
       </ol>
     </nav>
 
@@ -1076,6 +1094,44 @@ np.linalg.eigvals(B)              <span class="c"># shape (3, 2):  3, 1  |  ±i 
       <p>A change of 0.0001 in one entry moves the eigenvalues by 0.01, a hundred times as much. In a 10×10 of the same kind the square root becomes a tenth root, and a change of <span class="tx">10^{-10}</span> moves them by 0.1.</p>
     </div></details>
 
+    <!-- ═══════════════════════════════════════════════════════════ XIII  -->
+    <h2 class="era" id="related"><span class="era-n">XIII</span>How they are all related</h2>
+
+    <p>
+      Most of the words in this post are one question each, put to the same few numbers. Take the eigenvalues and <b>add</b> them, <b>multiply</b> them, <b>count</b> the ones that are not zero,
+      <b>check</b> their signs or <b>turn them over</b>, and you have the trace, the determinant, the rank, definiteness and the inverse.
+    </p>
+
+    <section class="stage" aria-labelledby="f9-t">
+      <div class="stage-head"><span class="stage-title" id="f9-t">Figure 9 · pick any two</span></div>
+      <div class="plot" id="f9-plot"></div>
+      <div class="rel" aria-live="polite"><b id="f9-pair"></b><span class="mono" id="f9-eq"></span><p id="f9-say"></p><p class="ex">On our matrix: <span class="mono" id="f9-ex"></span></p></div>
+      <p class="stage-cap"><b>Tap one term, then another.</b> The last two you tapped are compared. A dashed line means that they are related, but no arrow leads straight from one to the other. All 36 pairs have an answer.</p>
+    </section>
+
+    <div class="note">
+      <span class="k">One fact, said eight ways</span>
+      <p>For a square matrix these are all the same statement: it has an inverse; its determinant is not 0; 0 is not an eigenvalue; its rank is full; its columns are independent; only zero is in its null space; its smallest singular value is above 0;
+        its condition number is finite. Check whichever is easiest and you know the other seven.</p>
+    </div>
+
+    <p>The same map as a list. Where it says <em>symmetric</em>, the shortcut needs a symmetric matrix.</p>
+
+    <div class="tbl-wrap"><table class="t">
+      <thead><tr><th>start with</th><th>do this</th><th>and you have</th><th>on our matrix</th></tr></thead>
+      <tbody>
+        <tr><td>Eigenvectors</td><td>see how much each is stretched</td><td><b>Eigenvalues</b></td><td><span class="tx">A(1,1) = 3\,(1,1)</span></td></tr>
+        <tr class="hl"><td>Eigenvalues</td><td>add them</td><td><b>Trace</b></td><td><span class="tx">3+1 = 4</span></td></tr>
+        <tr class="hl"><td>Eigenvalues</td><td>multiply them</td><td><b>Determinant</b></td><td><span class="tx">3\cdot1 = 3</span></td></tr>
+        <tr><td>Eigenvalues</td><td>count the ones that are not 0 (symmetric)</td><td><b>Rank</b></td><td><span class="tx">2</span></td></tr>
+        <tr><td>Eigenvalues</td><td>check that all are above 0 (symmetric)</td><td><b>Positive definite</b></td><td>yes</td></tr>
+        <tr><td>Eigenvalues</td><td>turn each one over, keep the eigenvectors</td><td><b>Inverse</b></td><td><span class="tx">\tfrac13,\; 1</span></td></tr>
+        <tr><td>Eigenvalues of <span class="tx">A^\top A</span></td><td>take square roots</td><td><b>Singular values</b></td><td><span class="tx">\sqrt9,\; \sqrt1</span></td></tr>
+        <tr><td>Singular values</td><td>divide the largest by the smallest</td><td><b>Condition number</b></td><td><span class="tx">3/1 = 3</span></td></tr>
+        <tr><td>Rank</td><td>check that it is full</td><td>whether there is an <b>inverse</b></td><td>yes</td></tr>
+      </tbody>
+    </table></div>
+
     <section class="coda" aria-labelledby="coda-title">
       <h2 id="coda-title">The short version</h2>
       <ol class="threads">
@@ -1174,7 +1230,7 @@ setTimeout(typeset, 5000);
    ·  board     a plane with a grid and points that can be dragged
    ·  figures   1 the move, 2 the hunt for eigenvectors, 3 det(A − λI),
                 4 the trace under a turn, 5 the trace–determinant map,
-                6 power iteration, 7 the shape of xᵀAx, 8 PCA
+                6 power iteration, 7 the shape of xᵀAx, 8 PCA, 9 the relations
    ·  TWELVE    the cards of Part VI, with their arithmetic
    ·  TERMS     the cards of Part X
    ═══════════════════════════════════════════════════════════════════════ */
@@ -2047,6 +2103,88 @@ function setupPCA() {
   set(a);
 }
 
+/* ═══════════════════════════════════════════ Figure 9: the relations ═ */
+function setupRelations() {
+  /* eigenvalues sit in the middle of a 3 × 3 grid; the third entry is the name on two lines, for a phone */
+  const N = [['Trace', 'their sum'], ['Eigenvectors', 'the lines'], ['Determinant', 'their product'], ['Positive definite', 'all above 0', ['Positive', 'definite']], ['Eigenvalues', 'the stretches'], ['Rank', 'what is left'], ['Singular values', 'for any shape', ['Singular', 'values']], ['Condition number', 'how uneven', ['Condition', 'number']], ['Inverse', 'the way back']];
+  const EDGE = [[4, 0, ['add']], [1, 4, ['how much?']], [4, 2, ['multiply']], [4, 3, ['check', 'signs']], [4, 5, ['count', 'non-zeros']], [4, 6, ['√ of those', 'of AᵀA']], [4, 8, ['turn over']], [6, 7, ['largest ÷', 'smallest']], [5, 8, ['if full']]];
+  const R = {
+    '01': ['tr A = q₁ᵀAq₁ + … + qₙᵀAqₙ', 'Measure a symmetric matrix from its own eigenvector axes and its diagonal is the eigenvalues. The trace is the same from any axes, but only from these does it fall apart into the stretches.', '3 + 1 = 2 + 2 = 4'],
+    '02': ['λ² − (tr A) λ + det A = 0', 'The sum and the product of the same numbers. For a 2×2 matrix the two together give both eigenvalues back, which is the map of Part V.', 'λ² − 4λ + 3 = 0 gives 3 and 1'],
+    '03': ['positive definite ⇒ tr A > 0', 'If every eigenvalue is positive, so is their sum. It does not work backwards: 5 and −1 also have a positive sum.', '4 > 0'],
+    '04': ['tr A = λ₁ + … + λₙ', 'The trace is the sum of the eigenvalues, and you can read it off the diagonal without finding a single one.', '2 + 2 = 3 + 1 = 4'],
+    '05': ['projection: tr P = rank P', 'In general they are strangers: a matrix with trace 0 can have full rank. For a projection every eigenvalue is 1 or 0, so adding them and counting them is the same thing.', 'trace 4, rank 2'],
+    '06': ['tr(AᵀA) = σ₁² + … + σₙ²', 'The trace of AᵀA adds up the squared singular values. It is also the sum of all squared entries, the Frobenius norm squared.', '9 + 1 = 4 + 1 + 1 + 4 = 10'],
+    '07': ['λ₁ + λ₂ against λ₁ / λ₂', 'No formula joins them. For a positive definite matrix the trace is the total stretch, and the condition number says how unevenly it is shared. A total of 4 can be 2 + 2, or 3.9 + 0.1.', 'total 4, shared 3 to 1'],
+    '08': ['tr A⁻¹ = 1/λ₁ + … + 1/λₙ', 'The inverse turns every eigenvalue over, and its trace adds those up. That is not one over the trace.', '1/3 + 1 = 4/3, not 1/4'],
+    '12': ['A = QΛQ⁻¹ ⇒ det A = det Λ', 'Draw a box along the eigenvectors. Each side is stretched by its own eigenvalue, so the volume grows by all of them multiplied.', '3 · 1 = 3'],
+    '13': ['xᵀAx = λ₁u₁² + … + λₙuₙ²', 'Walk along the eigenvectors of a symmetric matrix and its landscape splits into separate parabolas. Positive definite means that every one of them opens upwards.', '3u² + w²'],
+    '14': ['A v = λ v', 'The eigenvector is a line that holds still, and the eigenvalue is how much it is stretched. By hand you find λ first, then solve (A − λI) v = 0 for the line.', 'A (1, 1) = 3 (1, 1)'],
+    '15': ['A v = 0 · v', 'An eigenvector with eigenvalue 0 is crushed, so it lies in the null space. Every independent one costs one dimension of rank.', 'nothing is crushed, so the rank is 2'],
+    '16': ['AᵀA v = σ² v', 'The arrows that end up on the axes of the ellipse are the eigenvectors of AᵀA. If A is symmetric, its own eigenvectors do.', '(1, 1) and (1, −1)'],
+    '17': ['symmetric: weakest line, largest error', 'The condition number says how bad it can get, the eigenvectors say where. Solving Ax = b, an error along the line with the smallest stretch is magnified the most.', 'the weakest line is (1, −1)'],
+    '18': ['A⁻¹ v = (1/λ) v', 'Undoing a stretch does not turn its line. The inverse has the same eigenvectors, with every eigenvalue turned over.', 'A⁻¹ (1, 1) = 1/3 (1, 1)'],
+    '23': ['positive definite ⇒ det A > 0', 'A product of positive numbers is positive. It does not work backwards, since two negatives do that too. For a full test, every square cut from the top left corner needs a positive determinant.', '2 > 0 and 3 > 0'],
+    '24': ['det A = λ₁ · … · λₙ', 'The determinant is the product of the eigenvalues. A single eigenvalue of 0 is enough to make it 0.', '3 · 1 = 2 · 2 − 1 · 1 = 3'],
+    '25': ['det A ≠ 0 ⇔ rank A = n', 'If the plane was flattened, no area is left. The determinant only says whether that happened, the rank also says how far.', 'det 3, so full rank 2'],
+    '26': ['|det A| = σ₁ · … · σₙ', 'The singular values multiply to the size of the determinant. They are never negative, so the sign, whether space was turned over, is lost.', '3 · 1 = 3'],
+    '27': ['det(cA) = cⁿ det A,  κ(cA) = κ(A)', 'A small determinant does not mean trouble. Scale a matrix down and the determinant shrinks to nothing, while the condition number does not move.', '2A has det 12, but κ is still 3'],
+    '28': ['det A⁻¹ = 1 / det A', 'If A makes areas three times larger, the way back makes them three times smaller. From an area of 0 there is no way back.', 'det A⁻¹ = 1/3'],
+    '34': ['A = Aᵀ and every λ > 0', 'This is what positive definite means, seen from the eigenvalues. If some are 0 and none are negative, it is semidefinite.', '3 > 0 and 1 > 0'],
+    '35': ['positive definite ⇒ rank A = n', 'No eigenvalue is 0, so nothing is flattened. A semidefinite matrix may lose rank. That often happens to a covariance matrix made from too few samples.', 'positive definite, rank 2'],
+    '36': ['positive definite: σ = λ', 'For these matrices the two lists are the same. Turn, stretch, turn back is already the singular value decomposition.', 'both are 3 and 1'],
+    '37': ['κ(A + δI) = (λmax + δ) / (λmin + δ)', 'Adding a little to the diagonal lifts all the eigenvalues of a positive definite matrix and evens out their ratio. This is the damping of GPTQ, and of ridge regression.', 'κ = 3; with δ = 1 it is 4/2 = 2'],
+    '38': ['A = LLᵀ ⇒ A⁻¹ = (L⁻¹)ᵀ L⁻¹', 'A positive definite matrix always has an inverse, and that is positive definite too. Cholesky is the usual way to get it.', 'its eigenvalues are 1/3 and 1'],
+    '45': ['rank A ≥ number of λ ≠ 0', 'For a symmetric matrix they are equal. For others the rank can be higher: “gone in two” from Part VI has only zeros for eigenvalues, and rank 1.', 'two that are not 0, rank 2'],
+    '46': ['σ = √ of the eigenvalues of AᵀA', 'If A is symmetric, the singular values are the eigenvalues without their signs. Otherwise the two can be far apart, and a matrix that is not square has only singular values.', 'AᵀA has 9 and 1, so σ is 3 and 1'],
+    '47': ['symmetric: κ = |λ|max / |λ|min', 'This shortcut needs a symmetric matrix. A shear has eigenvalues 1 and 1, but its condition number is 2.6.', '3 / 1 = 3'],
+    '48': ['λ(A⁻¹) = 1 / λ(A)', 'To undo a stretch by 3 you shrink by 3. An eigenvalue of 0 cannot be turned over, and then there is no inverse.', '3 and 1 become 1/3 and 1'],
+    '56': ['rank A = number of σ > 0', 'True for every matrix, of any shape. It is also how a computer finds the rank: it counts the singular values that are larger than rounding error.', 'two above 0, rank 2'],
+    '57': ['rank A < n ⇒ κ = ∞', 'The rank answers yes or no: was anything flattened? The condition number says how close it came.', 'full rank, κ = 3'],
+    '58': ['rank A = n ⇔ A⁻¹ exists', 'If a dimension is lost, many points land on the same spot, and no move can send them back to different places.', 'rank 2 of 2, so there is an inverse'],
+    '67': ['κ = σmax / σmin', 'The longest half-axis of the ellipse divided by the shortest. A round result has condition number 1, the best there is.', '3 / 1 = 3'],
+    '68': ['σ(A⁻¹) = 1 / σ(A)', 'The way back stretches most where A stretched least. Where some σ are 0, turning over only the others gives the pseudoinverse.', '3 and 1 become 1/3 and 1'],
+    '78': ['κ(A) = ‖A‖ · ‖A⁻¹‖', 'The most A can stretch, times the most its inverse can. If the way back has to stretch enormously, errors come along with it.', '3 · 1 = 3'],
+  };
+  let on = [4, 0];
+  const G = mount('#f9-plot', W => {
+    const wide = W > 560, w = wide ? 164 : (W - 52) / 3, h = wide ? 58 : 50, gy = wide ? 74 : 40, H = 3 * h + 2 * gy + 16;
+    const at = i => [w / 2 + 2 + i % 3 * (W - w - 4) / 2, 8 + h / 2 + (i / 3 | 0) * (h + gy)], same = (a, b) => on.includes(a) && on.includes(b), n1 = x => x.toFixed(1);
+    /* from the border of one box to the border of the next */
+    const clip = (p, q) => { const dx = q[0] - p[0], dy = q[1] - p[1], t = Math.min(dx ? (w / 2 + 4) / Math.abs(dx) : 9, dy ? (h / 2 + 4) / Math.abs(dy) : 9); return [p[0] + dx * t, p[1] + dy * t]; };
+    const pic = { X: x => x, Y: y => y };
+    let s = '';
+    if (!EDGE.some(([a, b]) => same(a, b))) {
+      let [p, q] = on.map(at), mid = '';
+      /* two terms on opposite sides of a third: go round it */
+      if (on[0] + on[1] === 8 || (Math.abs(on[0] - on[1]) === 6) || (Math.abs(on[0] - on[1]) === 2 && (on[0] / 3 | 0) === (on[1] / 3 | 0))) {
+        const m = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], L = Math.hypot(q[0] - p[0], q[1] - p[1]), inX = W / 2 - m[0], inY = H / 2 - m[1], u = [-(q[1] - p[1]) / L, (q[0] - p[0]) / L], sg = u[0] * inX + u[1] * inY < 0 ? -1 : 1, k = Math.abs(u[1]) > .9 ? h + gy : Math.abs(u[0]) > .9 ? w + (wide ? 60 : 24) : 1.1 * h + gy;
+        mid = `Q${n1(m[0] + u[0] * sg * k)} ${n1(m[1] + u[1] * sg * k)} `;
+      }
+      s += `<path d="M${n1(p[0])} ${n1(p[1])}${mid || 'L'}${n1(q[0])} ${n1(q[1])}" style="fill:none;stroke:var(--eg);stroke-width:2.4;stroke-linecap:round" stroke-dasharray="3 7"/>`;
+    }
+    EDGE.forEach(([a, b, t]) => {
+      const p = at(a), q = at(b), hit = same(a, b), u = clip(p, q), v = clip(q, p), mx = (u[0] + v[0]) / 2, my = (u[1] + v[1]) / 2, dx = Math.abs(p[0] - q[0]), dy = Math.abs(p[1] - q[1]);
+      s += arrow(pic, u, v, hit ? 'c-eg' : 'c-no', !hit);
+      if (!wide) return;
+      /* beside a slanted arrow a label moves to the open side of it */
+      const slant = dx > 1 && dy > 1, left = slant && mx < W / 2, off = slant ? (q[1] < p[1] ? 10 : -6 - 6 * t.length) : 0;
+      t.forEach((x, i) => { s += dy < 1 ? T(mx, my + (i ? 17 : -8), x, 'middle', hit ? 'k' : 'halo') : T(mx + (left ? -13 : 13), my + 4 + off + (i - (t.length - 1) / 2) * 14, x, left ? 'end' : 'start', hit ? 'k' : 'halo'); });
+    });
+    N.forEach(([a, c, two], i) => {
+      const [x, y] = at(i), txt = wide ? T(x, y - 3, a) + T(x, y + 16, c, 'middle', 'sm') : two ? T(x, y - 3, two[0]) + T(x, y + 13, two[1]) : T(x, y + 5, a);
+      s += `<g class="node${on.includes(i) ? ' on' : ''}${wide ? '' : ' tight'}" data-i="${i}" role="button" tabindex="0" aria-pressed="${on.includes(i)}" aria-label="${a}: ${c}"><rect x="${n1(x - w / 2)}" y="${n1(y - h / 2)}" width="${n1(w)}" height="${h}" rx="14"/>${txt}</g>`;
+    });
+    return { H, s, label: 'A map of nine terms, with eigenvalues in the middle, and how each is made from another.' };
+  });
+  G.svg.setAttribute('role', 'group');
+  const say = () => { const [a, b] = [...on].sort(), r = R[`${a}${b}`]; $('#f9-pair').textContent = `${N[a][0]} and ${N[b][0].toLowerCase()}`; $('#f9-eq').textContent = r[0]; $('#f9-say').textContent = r[1]; $('#f9-ex').textContent = r[2]; };
+  const tap = n => { if (!n) return; const i = +n.dataset.i; on = on.includes(i) ? [on.find(k => k !== i), i] : [on[1], i]; say(); G.redraw(); const f = $(`.node[data-i="${i}"]`, G.svg); if (f) f.focus({ preventScroll: true }); };
+  G.svg.addEventListener('click', e => tap(e.target.closest('.node')));
+  G.svg.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tap(e.target.closest('.node')); } });
+  say();
+}
+
 /* ═══════════════════════════════════════════ open every derivation ══ */
 function setupFolds() {
   const b = $('#fold-all'), all = $$('.prose > .derive');
@@ -2057,7 +2195,7 @@ function setupFolds() {
 
 /* the cards bring maths of their own, so they come first: KaTeX runs once, after this script */
 readPalette();
-[setupTwelve, setupTerms, setupMove, setupHunt, setupFlat, setupTrace, setupMap, setupPower, setupBowl, setupPCA, setupFolds].forEach(f => { try { f(); } catch (e) { console.error(e); } });
+[setupTwelve, setupTerms, setupMove, setupHunt, setupFlat, setupTrace, setupMap, setupPower, setupBowl, setupPCA, setupRelations, setupFolds].forEach(f => { try { f(); } catch (e) { console.error(e); } });
 requestAnimationFrame(t => { last = t; requestAnimationFrame(frame); });
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { palDirty = true; });
 })();

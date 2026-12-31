@@ -604,8 +604,8 @@ I18N.add('ja', {
 "A watchlist and notes that never leave your computer": "あなたのパソコンから出ることのないウォッチリストとメモ",
 /* blog and news */
 "Eigenvalues, Visualized": "目で見る固有値",
-"A few arrows keep their line when a matrix moves everything else. Eigenvectors, eigenvalues, the trace and the determinant in eight figures, then rank, norms, the SVD and more, all worked out by hand": "行列がすべてを動かしても、いくつかの矢印だけは自分の直線にとどまる。固有ベクトル、固有値、トレース、行列式を 8 つの図で、さらに階数、ノルム、SVD なども、すべて手計算で",
-"What does a matrix really do? Drag one and see. Eight figures, twelve small matrices and eighteen more words such as rank, norm, Cholesky and SVD, each with its arithmetic done by hand and folded away until you want it.": "行列は実際に何をしているのか？ドラッグして確かめよう。8 つの図、12 個の小さな行列、そして階数、ノルム、コレスキー、SVD など 18 の用語。どれも手計算つきで、見たくなるまで折りたたんである。",
+"A few arrows keep their line when a matrix moves everything else. Eigenvectors, eigenvalues, the trace and the determinant in nine figures, then rank, norms, the SVD and more, all worked out by hand": "行列がすべてを動かしても、いくつかの矢印だけは自分の直線にとどまる。固有ベクトル、固有値、トレース、行列式を 9 つの図で、さらに階数、ノルム、SVD なども、すべて手計算で",
+"What does a matrix really do? Drag one and see. Nine figures, twelve small matrices and eighteen more words such as rank, norm, Cholesky and SVD, each with its arithmetic done by hand and folded away until you want it.": "行列は実際に何をしているのか？ドラッグして確かめよう。9 つの図、12 個の小さな行列、そして階数、ノルム、コレスキー、SVD など 18 の用語。どれも手計算つきで、見たくなるまで折りたたんである。",
 "Derivatives, Visualized": "目で見る微分",
 "Partial derivatives, differentials, gradients, Jacobians and Hessians told apart on one hill you can turn and cut open, with worked examples, and what each one does in pruning and quantization": "偏微分、全微分、勾配、ヤコビ行列、ヘッセ行列の違いを、回したり切り開いたりできる一つの丘で見分ける。手計算の例と、それぞれが枝刈りと量子化で果たす役割も",
 "If I nudge this, what happens to that? Five words that get mixed up all the time, on one hill you can turn, walk on and cut open. No maths background needed, and it ends with what each one does when a neural network is made smaller.": "ここを少し動かすと、あちらはどう変わる？ いつも混同される五つの言葉を、回して、歩いて、切り開ける一つの丘で見分ける。数学の予備知識はいらない。最後に、ニューラルネットワークを小さくするときにそれぞれが何をしているのかも紹介する。",
