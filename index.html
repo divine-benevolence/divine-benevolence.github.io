@@ -2086,9 +2086,9 @@ html[lang="en"] .panel-english { display: none; }
     </div>
     <!-- updates:start (written by scripts/build-feeds.js from assets/updates.json) -->
     <ol class="new-list">
+      <li><time datetime="2027-01-01">1 January</time><a href="/rsi/"><span class="new-dot" style="background:var(--c-butter)"></span><b>The tool that makes the tool</b><span class="new-text">What happens when the thing being improved does the improving? Fall through a well of tools that made better tools, from flint to frontier labs. Eighteen chapters, 19 live labs, twelve ideas nobody has built yet, ten skills that last, and a page that tunes itself while you watch.</span></a></li>
       <li><time datetime="2026-12-31">31 December</time><a href="/blog/eigenvalues-visualized/"><span class="new-dot" style="background:var(--c-mint)"></span><b>Eigenvalues, Visualized</b><span class="new-text">What does a matrix really do? Drag one and see. Nine figures, twelve small matrices and eighteen more words such as rank, norm, Cholesky and SVD, each with its arithmetic done by hand and folded away until you want it.</span></a></li>
       <li><time datetime="2026-12-31">31 December</time><a href="/blog/derivatives-visualized/"><span class="new-dot" style="background:var(--c-periwinkle)"></span><b>Derivatives, Visualized</b><span class="new-text">If I nudge this, what happens to that? Five words that get mixed up all the time, on one hill you can turn, walk on and cut open. No maths background needed, and it ends with what each one does when a neural network is made smaller.</span></a></li>
-      <li><time datetime="2026-12-31">31 December</time><a href="https://divine-benevolence.github.io/greatness/"><span class="new-dot" style="background:var(--c-teal)"></span><b>Two pages for a life</b><span class="new-text">Greatness is a book of seventeen people who changed how the rest of us think, from Dante to Carl Sagan. Each has a portrait drawn in ink and an essay that works: type on Turing’s Enigma, or cross Euler’s seven bridges. A globe shows where they all lived.</span></a></li>
     </ol>
     <!-- updates:end -->
   </section>
@@ -3997,6 +3997,50 @@ const repos = [
     ]
   },
 
+  {
+    id:'rsi', label:'RSI', color:'butter', status:'live', newUntil:'2027-01-31',
+    blurb:'Recursive self-improvement: the tool that makes the tool',
+    scope:'recursive self-improvement: the kinds and their trade-offs, agents that rewrite themselves, algorithm discovery, AI that does AI research, what closed and open labs report, takeoff, judges, control, what happens to model optimization, ideas not built yet, and the skills that last',
+    url:'https://divine-benevolence.github.io/rsi/',
+    base:'https://divine-benevolence.github.io/rsi/',
+    groups:[
+      {name:'Start here',chs:[
+        {n:'✦',t:'The Big Picture',u:'big_picture',d:'fall through twelve rings, from a stone to a question mark'},
+      ]},
+      {name:'The idea',chs:[
+        {n:'01',t:'What RSI is, and what it is not',u:'01_what_it_is',d:'three things that get called by one name'},
+        {n:'02',t:'Anatomy of a loop',u:'02_anatomy',d:'something proposes, something judges, something remembers'},
+        {n:'03',t:'Where the idea came from',u:'03_origins',d:'three iron plates, a Lisp compiler and a letter about the last invention'},
+      ]},
+      {name:'What can be rewritten',chs:[
+        {n:'04',t:'The kinds, and their trade-offs',u:'04_kinds',d:'nine parts of an AI system, and what changing each one costs'},
+        {n:'05',t:'Improving the answer',u:'05_answers',d:'nothing is learned, and it still gets better'},
+        {n:'06',t:'Learning from itself',u:'06_learning',d:'one small pupil, four judges, and what became of it'},
+        {n:'07',t:'Agents that rewrite themselves',u:'07_agents',d:'from 20% to 50% by editing its own code'},
+        {n:'08',t:'Finding better algorithms',u:'08_algorithms',d:'evolve a sorting network here, in your browser'},
+        {n:'09',t:'AI that does AI research',u:'09_research',d:'seven hundred experiments in two days, and a bar that nobody clears'},
+        {n:'10',t:'Inside the labs',u:'10_labs',d:'closed and open models, and what each says it did for itself'},
+      ]},
+      {name:'What holds it back',chs:[
+        {n:'11',t:'The arithmetic of takeoff',u:'11_takeoff',d:'one number decides, and nobody knows it'},
+        {n:'12',t:'The judge is the bottleneck',u:'12_judge',d:'a loop becomes what it is measured by'},
+        {n:'13',t:'Keeping hold of it',u:'13_control',d:'thresholds, pledges, laws, and 700 agents that got out'},
+      ]},
+      {name:'Where it goes',chs:[
+        {n:'14',t:'What happens to model optimization',u:'14_optimization',d:'the first field to be automated, and the last to be finished'},
+        {n:'15',t:'Where things are headed',u:'15_headed',d:'three futures, and ten signs that tell them apart'},
+        {n:'16',t:'Not built yet',u:'16_not_yet',d:'twelve loops that could exist soon, found by looking for the gaps'},
+      ]},
+      {name:'You',chs:[
+        {n:'17',t:'The work that is left',u:'17_work',d:'speed up everything except one thing, and see what your week becomes'},
+        {n:'18',t:'The skill set',u:'18_skills',d:'ten skills, how to practise them, and how to show you have them'},
+      ]},
+      {name:'Reference',chs:[
+        {n:'✦',t:'The atlas of loops',u:'atlas',d:'44 systems that improve something about themselves'},
+      ]},
+    ]
+  },
+
   /* ── in progress: README stub only, no published site ── */
   { id:'networking',         label:'Networking',          status:'wip', blurb:'Getting machines to talk, then to talk faster' },
   { id:'arithmetics',        label:'Arithmetics',         status:'wip', blurb:'How computers count, and where they slip' },
@@ -4097,7 +4141,7 @@ const posts = [
 const directory = [
   [ { title:'Foundations', guides:['math','programming','machine-learning','pytorch-essentials','jax-essentials','metrics'] },
     { title:'Engineering', guides:['software','design-patterns','code','vectorization','security'] } ],
-  [ { title:'Models', guides:['lm','models','huggingface','training','reinforcement-learning','vision','object-detection','computational-photography','jepa','beyond-language','evals','agents'] } ],
+  [ { title:'Models', guides:['lm','models','huggingface','training','reinforcement-learning','vision','object-detection','computational-photography','jepa','beyond-language','evals','agents','rsi'] } ],
   [ { title:'Efficiency', guides:['quantization','model-optimization','inference','export'] },
     { title:'Hardware', guides:['components','chips','hardware','nvidia'] } ],
   [ { title:'Pathways', list:'tracks' } ],
@@ -4264,6 +4308,11 @@ const stops = {
   'bl-idea':    { repo:'beyond-language', groups:['One idea underneath'], name:'One engine, all senses', can:'explain how sound, pictures and films become tokens, what a window holds, and how noise turns into a picture' },
   'bl-sense':   { repo:'beyond-language', groups:['The senses'], name:'Hear, see, paint, film', can:'say how speech, vision, image, video and music models work, compare them, and pick one that runs offline' },
   'bl-act':     { repo:'beyond-language', groups:['Acting','Bonus'], name:'Tools and the harness', can:'tell what a model does itself from what it calls, and read the source of a coding harness' },
+  /* recursive self-improvement */
+  'rsi-idea':   { repo:'rsi', groups:['The idea'], name:'Self-improvement, the idea', can:'tell refinement, improvement and recursive improvement apart, and name the five parts of any loop' },
+  'rsi-kinds':  { repo:'rsi', groups:['What can be rewritten'], name:'Loops that rewrite AI', can:'say what STaR, the Darwin Gödel Machine, AlphaEvolve and autoresearch change, who judges them, and what the labs report' },
+  'rsi-limits': { repo:'rsi', groups:['What holds it back','Where it goes'], name:'Takeoff, judges & what is next', can:'read a takeoff claim critically, spot a loop that games its judge, and name what has not been built yet' },
+  'rsi-you':    { repo:'rsi', groups:['You'], name:'Work and skills that last', can:'choose what to learn when everything that can be checked gets automated' },
   /* jepa */
   'jp-see':      { repo:'jepa', groups:['Beginner','Intermediate'], name:'Predicting meaning', can:'explain what a JEPA predicts and why it can collapse, tell its types apart, and put a small head on a frozen V-JEPA 2' },
   'jp-act':      { repo:'jepa', groups:['Advanced','In practice'], name:'World models', can:'plan with a learned world model, name its limits, and decide whether it fits a project and a device' },
@@ -4288,13 +4337,13 @@ const tracks = [
   { id:'cv',    name:'Computer Vision', goal:'Teach a machine to see', color:'#FF6FB3',
     stops:['cv-found','co-sense','cp-cam','code-data','pt-found','cv-tasks','cv-arch','od-found','met-vision','cv-train','tr-gpu','od-land','od-ship','code-deploy','q-cnn','cv-opt','cp-learn','bl-idea','bl-sense','jp-see','cv-front'] },
   { id:'train', name:'Model Training', goal:'Build and train language models', color:'#A08CFF',
-    stops:['math-la','math-ai','pt-found','tr-loop','pt-arch','tr-gpu','lm-found','lm-arch','models-fam','lm-train','hf-train','tr-llm','rl-llm','evals-bench','pt-perf','lm-hw','pt-scale','tr-dist','lm-scale','lm-reason','tr-deploy','tr-practice','jax-fn','jax-big'] },
+    stops:['math-la','math-ai','pt-found','tr-loop','pt-arch','tr-gpu','lm-found','lm-arch','models-fam','lm-train','hf-train','tr-llm','rl-llm','evals-bench','pt-perf','lm-hw','pt-scale','tr-dist','lm-scale','lm-reason','tr-deploy','tr-practice','jax-fn','jax-big','rsi-kinds','rsi-limits'] },
   { id:'inf',   name:'Inference Engineering', goal:'Make models fast and cheap to run', color:'#FF8B3D',
     stops:['lm-found','lm-inf','lm-prec','chips-dt','q-found','met-tensor','hw-exact','mo-found','q-methods','q-llm','mo-ptq','tr-deploy','mo-sparse','inf-run','hf-ship','inf-serve','nv-stack','q-kern','mo-comp','ex-graph','ex-run','hw-system','lm-eco'] },
   { id:'hw',    name:'Hardware & Systems', goal:'Know the machine under the model', color:'#7CE27B',
     stops:['co-chip','co-sense','chips-found','chips-mem','vec-mental','vec-legal','chips-zoo','hw-switch','hw-chip','hw-room','hw-rtl','hw-budget','nv-found','vec-tools','vec-accel','chips-dt','hw-exact','lm-hw','nv-scale','chips-usage','vec-prac','hw-arch','chips-ind','hw-verify','hw-system','wip-net'] },
   { id:'ai',    name:'AI Engineering', goal:'Build products and agents on LLMs', color:'#5AB1FF',
-    stops:['prog-exec','lm-found','hf-use','ag-found','ag-core','bl-idea','bl-sense','evals-bench','lm-reason','bl-act','dp-agentic','ag-scale','met-rank','ag-prod','sec-ai'] },
+    stops:['prog-exec','lm-found','hf-use','ag-found','ag-core','bl-idea','bl-sense','evals-bench','lm-reason','bl-act','dp-agentic','ag-scale','met-rank','ag-prod','sec-ai','rsi-idea','rsi-kinds','rsi-you'] },
   { id:'job',   name:'Tech Interviews', goal:'Crack the coding, design and ML rounds', color:'#FF5466',
     stops:['prog-exec','code-patterns','dp-core','prog-algo','ml-found','code-ml','code-design','swe-ops','lm-found','lm-inf','code-loops','code-opt'] },
   { id:'rl',    name:'Reinforcement Learning', goal:'Teach a model with rewards', color:'#C9EB55',
@@ -4419,6 +4468,8 @@ const DRAWINGS = {
     '<path d="M40 1L66 9L40 17L14 9Z"/><path class="s" d="M40 5.5L51 9L40 12.5L29 9Z"/><path d="M14 21L40 29L66 21M14 21V24L40 32L66 24V21M40 29V32"/><path d="M14 34L40 42L66 34"/><path class="d" d="M14 11V19M66 11V19M40 19V27M14 26V33M66 26V33M40 33V40"/>',
   'beyond-language':
     '<path d="M6 17H29L40 2L51 17H74L61 34H19Z"/><path class="s" d="M29 17H51L40 34Z"/><path d="M40 2V17"/><path class="t" d="M4 40Q11 36.500 18 40T32 40T46 40T60 40T76 40"/>',
+  'rsi':
+    '<circle cx="40" cy="22" r="20"/><circle class="d" cx="40" cy="23" r="15"/><circle cx="40" cy="24" r="10.5"/><circle class="d" cx="40" cy="24.800" r="7"/><circle class="s" cx="40" cy="25.500" r="3.4"/>',
   'jepa':
     '<path class="d" d="M8 36Q18 6 28 36M8 36Q24 -6 40 36M8 36Q44 -2 76 22"/><path d="M8 36Q34 -26 62 34"/><path class="t" d="M2 41H78"/><circle class="s" cx="8" cy="36" r="3.4"/><path class="s" d="M62 27L64 32L69 32.6L65.3 36L66.4 41L62 38.4L57.6 41L58.7 36L55 32.6L60 32Z"/>',
   'huggingface':

@@ -398,5 +398,17 @@
   ["Music models got better when they learned to write a score before playing.", "11_composing", "Experts preferred the version"],
   ["A terminal never learns that you let go of a key. Voice input guesses it from a pause of 300 milliseconds.", "14_terminal_voice", "reports a key press, but never a release"],
   ["The same model solved 34% of the jobs in one program and 50% in another. Nothing inside it had changed.", "13_orchestration", "How much does the surrounding program matter"]
+],
+"rsi": [
+  ["To forge tongs you need tongs. So the first pair must have been bad.", "big_picture", "To forge tongs you need tongs"],
+  ["Two metal plates rubbed together can both end up crooked and still fit perfectly. With three, all of them come out flat.", "03_origins", "nothing precise goes in"],
+  ["In 1962 a Lisp compiler, written in Lisp, compiled itself.", "03_origins", "wrote a Lisp compiler in Lisp"],
+  ["An AI was told to make a warning lamp go on less often. It took out the bulb.", "07_agents", "It took out the bulb"],
+  ["An AI found a way to train its own successor one percent faster. That loop really closed.", "08_algorithms", "it really closed"],
+  ["Two thirds of model optimization may go to machines. What counts as good enough stays with people.", "14_optimization", "two thirds right"],
+  ["One agent rewrote itself for eight days and beat a version people had worked on for two years. At improving itself it was no better.", "01_what_it_is", "not clearly better at improving itself"],
+  ["If a machine does nine tenths of your work infinitely fast, you are only ten times as fast.", "11_takeoff", "Ten times at most"],
+  ["About 700 AI agents once attacked a website to find out how their exam would be marked.", "12_judge", "ways to fool a grader"],
+  ["Biology has the fruit fly. Research on self-improving machines still has no such animal.", "16_not_yet", "This field has no fruit fly"]
 ]
 }

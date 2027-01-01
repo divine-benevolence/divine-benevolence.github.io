@@ -33,3 +33,4 @@ Sitemap: https://divine-benevolence.github.io/security/sitemap.xml
 Sitemap: https://divine-benevolence.github.io/jepa/sitemap.xml
 Sitemap: https://divine-benevolence.github.io/components/sitemap.xml
 Sitemap: https://divine-benevolence.github.io/beyond-language/sitemap.xml
+Sitemap: https://divine-benevolence.github.io/rsi/sitemap.xml

@@ -2,7 +2,7 @@
    CARD ART — generative artwork for the Knowledge Base cards.
 
    Every live card gets its own piece, drawn by one fragment shader that
-   knows thirty motifs. Each motif is a picture of its guide's subject:
+   knows thirty-two motifs. Each motif is a picture of its guide's subject:
    attention as warped silk, Vision as an iris, Chips as an iridescent
    wafer, Quantization as a smooth field crushed into steps, Hardware as a die
    floorplan on blueprint paper, Training as a sweep of loss curves, and so on.
@@ -40,7 +40,7 @@
   const MOTIFS = ['silk', 'lens', 'chrome', 'trails', 'orbits', 'wafer', 'contour', 'stained',
                   'lattice', 'slabs', 'code', 'roc', 'dial', 'boxes', 'lanes', 'spiral',
                   'steps', 'halftone', 'terrain', 'stream', 'floorplan', 'runs', 'gridworld',
-                  'loom', 'lift', 'guilloche', 'aperture', 'parcels', 'pounce', 'skyline', 'paperboat'];
+                  'loom', 'lift', 'guilloche', 'aperture', 'parcels', 'pounce', 'skyline', 'paperboat', 'well'];
 
   /* id → [motif, c0, c1, c2, c3, c4] */
   const GALLERY = {
@@ -74,6 +74,7 @@
     'huggingface':        ['parcels',  '#FBE3A4', '#F2B52E', '#C98312', '#6A4210', '#FFF8E3'],
     'jepa':               ['pounce',   '#15130F', '#2C3315', '#9DB04A', '#FF8A4A', '#FFE9D2'],
     'beyond-language':    ['paperboat', '#0E0910', '#4A1218', '#8E1712', '#F0402E', '#FFB04A'],
+    'rsi':                ['well',     '#0A2E36', '#0C7C86', '#C8452E', '#E9B44C', '#F6F1E4'],
     'components':         ['skyline',  '#05050F', '#17126B', '#4238F2', '#FF8A4F', '#FFEBD3'],
   };
 
@@ -1004,6 +1005,31 @@ vec3 m_paperboat(vec2 p, vec2 uv, float t){
   return col;
 }
 
+/* ── 31 well · Recursive Self-Improvement ── rings of tools inside rings of tools, falling without end
+   c0 the dark and the stones · c1 the lathe · c2 the forge · c3 flint · c4 bone */
+vec3 m_well(vec2 p, vec2 uv, float t){
+  float asp = u_res.x/u_res.y, R = .60; vec2 d = p - vec2(.27*asp, -.24); float r = length(d), a = atan(d.y, d.x)/TAU;
+  float v = log(R/max(r, .002))/log(2.05) + t*.16, id = floor(v), k = mod(id, 4.), q = pow(2.05, 1. - fract(v));   /* q runs from 2.05 at the outer edge of a ring to 1 at the inner one */
+  float turn = a + (mod(id, 2.) < .5 ? 1. : -1.)*t*.012 + id*.137, w = 1.3*q/(r*u_res.y);
+  float n = k < .5 ? 15. : k < 1.5 ? 12. : k < 2.5 ? 26. : 24.; vec2 s = vec2((fract(turn*n) - .5)*TAU/n*q, q - 1.52); vec3 col;
+  if (k < .5) {
+    float wd = .19*sqrt(sat((.40 - s.y)/.62))*smoothstep(-.34, -.20, s.y); col = mix(u_c3, u_c0, smoothstep(w, -w, abs(s.x) - wd)*step(abs(s.y), .40));
+    col = mix(col, mix(u_c0, u_c4, .22), smoothstep(w, -w, abs(s.x + .05 - s.y*.08) - wd*.42)*step(abs(s.y), .33));
+  } else if (k < 1.5) {
+    float x = min(sdSeg(s, vec2(-.16, -.44), vec2(.06, .05)), sdSeg(s, vec2(.16, -.44), vec2(-.06, .05)));
+    float ring = abs(length((s - vec2(0., .19))*vec2(1.25, 1.)) - .15); col = mix(u_c2, u_c4, smoothstep(w, -w, min(x, ring) - .035));
+    col = mix(col, u_c3, smoothstep(w, -w, length(s - vec2(0., .36)) - .075)); col = mix(col, u_c0, smoothstep(w, -w, length(s - vec2(0., .035)) - .045));
+  } else if (k < 2.5) {
+    float tooth = 1.66 + .20*smoothstep(-.35, .35, sin(turn*n*TAU)); col = mix(u_c4, u_c1, smoothstep(w, -w, q - tooth));
+    col = mix(col, u_c4, smoothstep(w, -w, abs(q - 1.54) - .014)); vec2 h = vec2((fract(turn*10.) - .5)*TAU/10.*q, q - 1.33); col = mix(col, u_c4, smoothstep(w, -w, length(h) - .09)); col = mix(col, u_c0, smoothstep(w, -w, length(h) - .042));
+  } else {
+    float e = mod(floor(turn*n), 2.) < .5 ? 1. : -1., rows = floor((q - 1.)/.35); vec2 g = vec2(s.x*e, mod(q - 1., .35) - .175);
+    float arc = abs(length(g - vec2(-.10, 0.)) - .17); col = mix(mix(u_c0, u_c2, .16), rows < .5 ? u_c2 : rows < 1.5 ? u_c3 : u_c4, smoothstep(w, -w, arc - .022)*step(0., g.x)*step(abs(g.y), .13));
+  }
+  float edge = min(q - 1., 2.05 - q); col = mix(u_c0, col, smoothstep(0., .03 + w, edge + .012));
+  return mix(u_c0, col, smoothstep(R + .003, R - .003, r));
+}
+
 void main(){
   vec2 uv = v_uv;
   float a = u_res.x/u_res.y;
@@ -1041,7 +1067,8 @@ void main(){
   else if (u_motif == 27) col = m_parcels(p, uv, t);
   else if (u_motif == 28) col = m_pounce(p, uv, t);
   else if (u_motif == 29) col = m_skyline(p, uv, t);
-  else                    col = m_paperboat(p, uv, t);
+  else if (u_motif == 30) col = m_paperboat(p, uv, t);
+  else                    col = m_well(p, uv, t);
   /* a soft light that follows the pointer while the piece plays */
   vec2 md = vec2((uv.x - u_mouse.x)*a, uv.y - u_mouse.y);
   col = screen(col, u_c4*exp(-dot(md, md)*7.)*.18*u_hover);
