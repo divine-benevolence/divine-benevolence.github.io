@@ -1897,8 +1897,8 @@ html:not([lang="en"]) .hero-sub { text-wrap: balance; }
 html:not([lang="en"]) :is(.card-desc, .dyk-text) { text-wrap: pretty; }
 html:lang(ja) :is(.hero-sub, .card-desc, .dyk-text) { word-break: auto-phrase; }
 .card-badge { white-space: nowrap; }
-/* the guides themselves are still in English, and a reader of another language is told so */
-html[lang="en"] .panel-english { display: none; }
+/* the guides are in English and in Chinese; a reader of another language is told so */
+html:is([lang="en"], :lang(zh)) .panel-english { display: none; }
 .panel-english { margin: 6px 0 16px; font-size: 14px; color: var(--text-2); }
 
 /* ══════════════════════════════════════ narrow screens ══════════════ */

@@ -69,6 +69,7 @@ flowchart LR
 | [`blog/`](blog) | The essays, one folder each |
 | [`nihao/`](nihao), [`nosleep/`](nosleep) | Two small apps that live inside the site |
 | [`scripts/`](scripts) | What the deployment runs: search index, feeds and checks |
+| [`scripts/guides-i18n/`](scripts/guides-i18n) | How the guides get their translations |
 
 **Run it locally**
 
