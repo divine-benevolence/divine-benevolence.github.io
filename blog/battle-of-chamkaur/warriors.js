@@ -352,7 +352,7 @@ credits: [
 whence: 'On the plan, the posts of the first night, the five at nightfall and the two in the morning are recorded. The numbers in between are not; it shows only that they grew fewer.',
 fine: 'Where a card says “Of Alipur”, that was the man’s home; where he was born is not recorded. This page was put together from reference works, not from manuscripts. It retells them in its own words and quotes the older books through them. Purewal’s article, the SikhNet page and a few of the Encyclopaedia’s shorter entries were read only in extracts. If you know a name, a village or a date that is missing, please send it in with [[correct|Correct a fact]], at the foot of the page.',
 
-quote: '“Sri Guru Gobind Singh Ji embodies divine courage where evil trembles & truth stands victorious.”',
+quote: 'Sri Guru Gobind Singh Ji embodies divine courage where evil trembles & truth stands victorious',
 last: 'The Guru who could obliterate empires as easily as one pulls out a weed fought this battle to leave the rest of us an example: never turn from the path of truth, at all costs!'
 };
 })();
