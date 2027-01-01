@@ -48,6 +48,7 @@ function words() {
   $('lic-in').innerHTML = rich(D.creditsIntro);
   $('lic').innerHTML = D.credits.map(([what, from, own]) => `<div><dt>${txt(what)}</dt><dd>${rich(from)}</dd><dd class="own">${rich(own)}</dd></div>`).join('');
   $('fine').innerHTML = rich(D.fine);
+  $('quote').innerHTML = `<p>${rich(D.quote)}</p>`;
   $('last').innerHTML = rich(D.last);
 }
 words();

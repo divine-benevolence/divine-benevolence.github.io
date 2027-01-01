@@ -465,6 +465,7 @@ I18N.add('zh', {
 "Encyclopaedia of Sikhism; local tradition, through SikhiWiki, for Bibi Sharan Kaur.": "Encyclopaedia of Sikhism；关于比比·沙兰·考尔，据 SikhiWiki 所载的当地传统。",
 "On the plan, the posts of the first night, the five at nightfall and the two in the morning are recorded. The numbers in between are not; it shows only that they grew fewer.": "平面图上，第一夜的岗位、夜幕降临时的五人和清晨的两人，都有记载。其间的人数没有记载，图上只表示人越来越少。",
 "Where a card says “Of Alipur”, that was the man’s home; where he was born is not recorded. This page was put together from reference works, not from manuscripts. It retells them in its own words and quotes the older books through them. Purewal’s article, the SikhNet page and a few of the Encyclopaedia’s shorter entries were read only in extracts. If you know a name, a village or a date that is missing, please send it in with [[correct|Correct a fact]], at the foot of the page.": "卡片上写“阿里普尔人”之类，指的是他的家乡；出生地没有记载。本页依据参考书编写，而非手稿。内容以自己的话重述，并通过这些参考书引用更早的著作。普雷瓦尔的文章、SikhNet 的页面以及 Encyclopaedia 的几则短条目，只读过摘录。若您知道缺失的姓名、村庄或日期，请通过页面底部的[[correct|指正错误]]告诉我们。",
+"“Sri Guru Gobind Singh Ji embodies divine courage where evil trembles & truth stands victorious.”": "“圣古鲁·戈宾德·辛格·吉是神圣勇气的化身：在这勇气面前，邪恶战栗，真理屹立而胜。”",
 "The Guru who could obliterate empires as easily as one pulls out a weed fought this battle to leave the rest of us an example: never turn from the path of truth, at all costs!": "古鲁本可以像拔除一株杂草那样轻易地摧毁一个个帝国，他打这一仗，是为了给我们世人留下榜样：无论付出何等代价，永不背离真理之路！",
 "Sahibzada Ajit Singh": "萨希布扎达·阿吉特·辛格",
 "Sahibzada Jujhar Singh": "萨希布扎达·朱贾尔·辛格",
