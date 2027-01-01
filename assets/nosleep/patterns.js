@@ -1,7 +1,9 @@
 /* ==========================================================================
    No Sleep: the patterns behind the picker.
-   Eleven WebGL2 patterns; the twelfth, the drifting dots, is plain CSS in
-   nosleep/index.html and stays the default (and the fallback without WebGL2).
+   Seven WebGL2 patterns and the engine that runs them. The scenes, nineteen of
+   them from a meadow to the galaxies, are in scenes.js beside this file and come
+   in through add() below. The drifting dots are plain CSS in nosleep/index.html
+   and stay the default (and the fallback without WebGL2).
 
    What every pattern here does about burn-in, whatever it draws:
      1. Nothing is anchored. Each one moves by itself, and anything laid out on
@@ -13,9 +15,10 @@
         real wear of a panel. See Ledger below.
      3. The colours keep turning, so red, green and blue subpixels take turns:
         through the whole wheel, or part of it where only some colours look
-        right (Snow, Aurora, Fireflies). Trio changes all its colours every few
+        right (Snow, and the moods of the scenes). Trio changes all its colours every few
         seconds instead. Blue ages fastest, so it is held 10% lower.
-     4. Dark versions sit on true black, where an OLED pixel is off (Trio: on a tint close to it).
+     4. Dark versions sit on true black, where an OLED pixel is off (Trio: on a tint close to it;
+        the landscapes of scenes.js: in the night, which is dim but not black).
      5. Brightness swells slowly and drops when nobody has touched anything
         for a while (u_dim; the page decides, and lets the reader choose).
      6. Every 40 minutes the scene fades out and returns with a new seed, so
@@ -27,18 +30,18 @@
 
   /* mp: megapixels worth drawing. The soft patterns look the same at half the
      resolution, and this runs for hours on batteries. */
-  const LIST = [
+  const LIST = [                                                      /* aurora, stars, fireflies and ripples are drawn by scenes.js */
     { id: 'dots',      name: 'Dots' },
-    { id: 'snow',      name: 'Snow',      mp: 1.4 },
+    { id: 'snow',      name: 'Snow',      mp: 1.5 },
     { id: 'silk',      name: 'Silk',      mp: 1.0 },
     { id: 'trio',      name: 'Trio',      mp: 3.2,
       about: 'Idea by divine-benevolence. Look and colours inspired by <a href="https://x.com/ItsMaclouis" target="_blank" rel="noopener">Mac Louis ↗</a>' },
     { id: 'shimmer',   name: 'Shimmer',   mp: 3.2 },
     { id: 'plume',     name: 'Plume',     mp: 0.9 },
-    { id: 'aurora',    name: 'Aurora',    mp: 0.6 },
-    { id: 'stars',     name: 'Stars',     mp: 2.4 },
-    { id: 'fireflies', name: 'Fireflies', mp: 1.2 },
-    { id: 'ripples',   name: 'Ripples',   mp: 1.0 },
+    { id: 'aurora',    name: 'Aurora',    mp: 1.4 },
+    { id: 'stars',     name: 'Stars',     mp: 2.2 },
+    { id: 'fireflies', name: 'Fireflies', mp: 1.5 },
+    { id: 'ripples',   name: 'Ripples',   mp: 1.4 },
     { id: 'contours',  name: 'Contours',  mp: 2.4 },
     { id: 'lava',      name: 'Lava',      mp: 0.7 },
   ];
@@ -109,7 +112,10 @@ vec3 tone(float h, float Ld, float Cd, float Ll, float Cl) { return u_lit > .5 ?
 `;
 
   const FRAG = COMMON + `
-uniform sampler2D u_lvl;
+precision highp sampler3D;
+uniform sampler2D u_lvl, u_far;       // the ledger's correction; a scene's far picture (see draw)
+uniform sampler3D u_vol;              // random numbers, 32 a side, for noise in three dimensions
+uniform vec2 u_farsize;
 out vec4 o;
 vec2 here() { return (gl_FragCoord.xy - u_org) / u_s; }
 float power() { return u_dim * mix(1., texture(u_lvl, (gl_FragCoord.xy - u_org) / u_res).r * 1.25, u_even); }
@@ -172,13 +178,15 @@ float hill(float x, float i) { return (gn(vec2(x / (640. - 90. * i), i * 7.3 + u
 void fir(inout vec3 c, vec2 q, float H, float k, float fog) {
   float y = q.y / H, x = q.x / H; if (y < -.04 || y > 1.02 || abs(x) > .27) return;
   float rows = clamp(H / 8.5, 6., 19.), grit = gn(vec2(x * 38. + k * 50., y * 46.)), side = x + .035 * grit < 0. ? 0. : 3.;
-  float e = (y + abs(x) * .62) * rows + side * .17 + .55 * gn(vec2(x * 9. + k * 31., y * 13.)) + .22 * grit, row = floor(e), at = e - row;
-  float w = .205 * pow(clamp(1. - y, 0., 1.), .88) * (.74 + .42 * h11(row + side + k * 70.)) * (.80 + .30 * sin(at * 3.1416)) + .012 * grit * step(y, .97) + .002;
+  float e = (y + abs(x) * (.55 + .5 * h11(floor(y * rows) + side + k * 9.))) * rows + side * .17 + .95 * gn(vec2(x * 9. + k * 31., y * 13.)) + .42 * grit, row = floor(e), at = e - row;
+  float w = .205 * pow(clamp(1. - y, 0., 1.), .88) * (.56 + .66 * h11(row + side + k * 70.)) * (.80 + .30 * sin(at * 3.1416)) + .012 * grit * step(y, .97) + .002;
   over(c, mix(darkC * .8, hazeC, fog), cover(max(abs(x) - .013, abs(y - .02) - .05) * H));
   float a = cover((abs(x) - w) * H * .8) * smoothstep(.03, .06, y + abs(x) * .35);
   float load = smoothstep(.38, .72, at + grit * .55 + .16 * h11(row * 3.1 + k * 40. + side)) * smoothstep(1.02, .9, at);        // snow lies on top of a branch, needles hang below
   float turned = clamp(.50 - x / max(w, .01) * .42, 0., 1.), deep = .55 + .45 * smoothstep(.0, 1., abs(x) / max(w, .01));
-  vec3 needles = darkC * (.7 + .9 * at) + .10 * snowLo * turned;
+  grit += .7 * gn(vec2(x * 95. + k * 20., y * 120.));                                                    // clumps, not ledges
+  load = clamp(load + .30 * grit, 0., 1.);
+  vec3 needles = darkC * (.5 + .9 * at + .5 * max(grit, 0.)) + .10 * snowLo * turned;
   over(c, mix(mix(needles, mix(snowLo * .8, snowHi, turned * deep), load * .86), hazeC, fog), a);
 }
 
@@ -213,6 +221,23 @@ void snowman(inout vec3 c, vec2 q, float k) {
   over(c, snowHi, cover((length((b - vec2(-21, 2.5)) / vec2(8., 2.4)) - 1.) * 2.4));
 }
 
+// a cabin, snow deep on its roof and the fire lit inside; q from the middle of its doorstep
+void cabin(inout vec3 c, vec2 q, float k) {
+  q /= U * .92; if (abs(q.x) > 330. || q.y < -70. || q.y > 330.) return; float s = u_lit > .5 ? 1. : .30; vec3 fire = vec3(1., .62, .24);
+  for (int i = 0; i < 4; i++) { float fi = float(i), a = fract(u_t * .07 + fi * .25); vec2 d = q - vec2(49. + 40. * a * a + 9. * sin(u_t * .5 + fi * 2. + a * 4.), 137. + 150. * a); float r = 9. + 34. * a; over(c, mix(hazeC, snowHi, .35), .34 * (1. - a) * smoothstep(0., .12, a) * exp(-dot(d, d) / (r * r)) * (1. + .6 * gn(q / 13. + fi - u_t * .2))); }
+  c += fire * (u_lit > .5 ? .05 : .34) * exp(-dot(q - vec2(0., 24.), (q - vec2(0., 24.)) * vec2(1., 2.2)) / 21000.) * (.94 + .06 * sin(u_t * 3.1 + sin(u_t * 7.)));                       // its light on the snow
+  float wall = max(abs(q.x) - 74., abs(q.y - 30.) - 34.), gable = max(abs(q.x) * .62 + q.y - 112., 60. - q.y); vec3 wood = vec3(.33, .20, .12) * s * (.72 + .34 * abs(sin(q.y * .42)) + .22 * gn(vec2(q.x * .05, q.y * .9)) + .15 * gn(vec2(q.x * .6, q.y * 1.9)));
+  over(c, vec3(.34, .31, .30) * s * (.8 + .4 * gn(q * .3)), cover(max(abs(q.x - 46.) - 10., abs(q.y - 104.) - 30.))); over(c, snowHi * .96, cover((length((q - vec2(46., 135.)) / vec2(13., 6.)) - 1.) * 6.));
+  over(c, wood, cover(wall)); over(c, wood * .86, cover(max(gable, abs(q.x) - 84.)));
+  float eave = q.y - 112. + abs(q.x) * .62, th = 15. + 3. * gn(vec2(q.x * .06, k)); over(c, vec3(.10, .07, .06) * s, cover(max(abs(eave + 1.) - 4., abs(q.x) - 96.)));
+  vec3 sn = mix(snowLo, snowHi, clamp(.62 - q.x * .004 + .22 * gn(q * .05) + .10 * gn(q * .4), 0., 1.)); over(c, sn, cover(max(abs(eave - th * .5 - 2.) - th * .5, abs(q.x) - 98. - 2. * gn(vec2(q.y * .2, 3.)))));
+  for (int i = 0; i < 2; i++) { vec2 w = q - vec2(i == 0 ? -42. : 42., 35.); float d = max(abs(w.x) - 15., abs(w.y) - 14.); over(c, vec3(.20, .12, .08) * s, cover(d - 3.5)); over(c, mix(fire * 1.05, vec3(1., .86, .56), smoothstep(16., 0., length(w + vec2(0., 5.)))) * (u_lit > .5 ? .92 : .95), cover(d)); over(c, vec3(.16, .09, .06) * s, cover(min(abs(w.x), abs(w.y)) - 1.1) * cover(d)); over(c, snowHi, cover((length((w + vec2(0., 17.)) / vec2(20., 3.6)) - 1.) * 3.6)); }
+  vec2 w = q - vec2(0., 20.); over(c, vec3(.25, .11, .07) * s, cover(max(abs(w.x) - 14., abs(w.y) - 25.))); over(c, vec3(.13, .30, .14) * (.5 + .5 * s) * (1. + .5 * gn(q * .5)), cover(abs(length(w - vec2(0., 9.)) - 6.5) - 2.3)); over(c, vec3(.85, .10, .10) * (.45 + .55 * s), cover(length(w - vec2(0., 2.6)) - 2.3));
+  for (int i = 0; i < 15; i++) { float x = (float(i) - 7.) * 12.6, y = 109. - abs(x) * .62 - 5. - 2.5 * abs(sin(x * .25)); vec3 b = i % 4 == 0 ? vec3(1., .22, .16) : i % 4 == 1 ? vec3(1., .80, .30) : i % 4 == 2 ? vec3(.25, .85, .40) : vec3(.35, .60, 1.); float d = length(q - vec2(x, y)), on = .72 + .28 * sin(u_t * 1.1 + float(i) * 1.9); over(c, b, cover(d - 2.1)); c += b * (u_lit > .5 ? .08 : .30) * on * exp(-d * d / 55.); }          // a string of lamps along the gable
+}
+// light as film takes it
+vec3 film(vec3 c) { c = pow(max(c, 0.), vec3(2.2)) * (u_lit > .5 ? .92 : 1.3); c = c * (2.51 * c + .03) / (c * (2.43 * c + .59) + .14); return pow(clamp(c, 0., 1.), vec3(1. / 2.2)); }
+
 void main() {
   vec2 V = VIEW, p = here(); U = sqrt(V.x * V.y) / 1200.;
   float tint = 4.72 + .40 * sin(u_hue); bool day = u_lit > .5;
@@ -232,6 +257,8 @@ void main() {
     float up = (p.y - eye) / V.y, cloud = fbm(p / (520. * U) + vec2(u_t * .02, u_t * .006) + u_seed);
     c = day ? mix(hazeC, lch(.74, .045, tint), smoothstep(-.05, .75, up + cloud * .22))
             : hazeC * (exp(-max(up, 0.) * 4.6) * .95 + max(0., cloud) * .16 * smoothstep(.0, .3, up));
+    vec2 m = V * vec2(.5 + .36 * sin(u_t * .0091 + u_seed), .80) - p; float far = length(m) / V.y;                     // the moon, or a low sun, somewhere behind the snowfall
+    c += (day ? vec3(.16, .10, .05) : vec3(.17, .18, .20)) * exp(-far * 3.4) + (day ? vec3(.12, .10, .07) : vec3(.34, .34, .32)) * exp(-far * far * 190.);
     flakes(0, 0, c);
   }
   for (int i = max(from, 0); i < 4; i++) {
@@ -247,10 +274,11 @@ void main() {
         fir(c, vec2(x - tx, y - hill(tx, fi) + H * .03), H, h1, max(0., fog));
       }
     }
+    if (i == 2) { float cell = 2700. * U, id = floor(x / cell), k = h11(id * 7.7 + u_seed), mx = (id + .3 + .4 * k) * cell; cabin(c, vec2(x - mx, y - hill(mx, 2.) + 5. * U), k); }
     // the snow on it: lit where it faces the light, blue in the hollows
     if (y < g + 2.) {
       float slope = (hill(x + 6. * U, fi) - g) / (6. * U), deep = (g - y) / U;
-      float wave = gn(vec2(x / (210. * U) + deep * .006, deep / 74. + fi * 9.)), l = .50 - slope * 1.5 + .26 * wave + .30 * exp(-max(deep, 0.) / 13.) - .0012 * deep;
+      float wave = gn(vec2(x / (210. * U) + deep * .006, deep / 74. + fi * 9.)) + .30 * gn(vec2(x / (64. * U) + deep * .02, deep / 19.)) + .16 * gn(vec2(x / (17. * U), deep / 6.)) + .10 * gn(vec2(x / (3.2 * U), deep / 2.2)), l = .50 - slope * 1.5 + .30 * wave + .30 * exp(-max(deep, 0.) / 13.) - .0012 * deep;
       vec3 s = mix(mix(snowLo, snowHi, clamp(l, 0., 1.) * (day ? 1. : .80)), hazeC, max(0., fog * .9));
       if (i > 1) {                                                                                     // crystals that catch the light for a moment
         vec2 w = vec2(x, deep * U) / 3.4, wi = floor(w); float k = h21(wi + fi * 77.), on = sin(u_t * (.8 + k * 1.7) + k * 400.);
@@ -265,7 +293,7 @@ void main() {
     if (i == 0) flakes(1, 1, c); else if (i == 1) flakes(2, 3, c); else if (i == 2) flakes(4, 4, c);
   }
   flakes(5, 9, c);
-  if (day) c *= mix(vec3(1), u_paper / max(u_paper.r, .01), .85);                                        // on sepia, the snow of a low sun
+  c = film(c); c = mix(vec3(dot(c, vec3(.3, .55, .15))), c, .74); if (day) c *= mix(vec3(1), u_paper / max(u_paper.r, .01), .85);                                        // on sepia, the snow of a low sun
   done(c);
 }` },
 
@@ -406,96 +434,6 @@ void main() {
 in vec2 v_q; in vec3 v_c; in float v_a;
 void main() { float d = dot(v_q, v_q); ink(v_c, v_a * max(0., exp(-d * 3.5) - .03)); }` },
 
-    /* four curtains whose height wanders over the whole screen */
-    aurora: { fs: `
-void main() {
-  vec2 q = (here() + u_orb) / VIEW.y; vec3 sum = vec3(0); float all = 0.;
-  for (int i = 0; i < 4; i++) {
-    float fi = float(i), x = q.x * 1.05 + fi * 3.7 + u_seed;
-    float foot = .38 + .52 * sin(u_t * .017 * (1. + .23 * fi) + fi * 1.7 + u_seed) + .42 * gn(vec2(x * 1.2, u_t * .035 + fi * 9.)) + .07 * gn(vec2(x * 4.6, u_t * .08 + fi));
-    float d = q.y - foot, tall = .15 + .2 * n01(vec2(x * .9, u_t * .04 + fi * 4.));
-    float xr = x * 11. + 5. * gn(vec2(x * 1.7, u_t * .05 + fi));
-    float rays = .25 + 1.25 * pow(n01(vec2(xr, u_t * .16 + fi * 5.)), 1.8) + .35 * n01(vec2(xr * 3.3, u_t * .3));
-    float g = smoothstep(-.03, .02, d) * exp(-max(d, 0.) / tall) * rays * smoothstep(.22, .75, n01(vec2(x * .75 - u_t * .022, fi * 7. + u_t * .015)));
-    float hue = 2.4 + 1.6 * sin(u_hue) + 2.3 * smoothstep(0., tall * 2.2, d) + fi * .12;
-    sum += tone(hue, .80, .19, .72, .16) * g; all += g;
-  }
-  vec3 c = all > 0. ? sum / all : vec3(0); float a = 1. - exp(-all * .95);
-  done(mix(ground(), c, a * (u_lit > .5 ? .75 : .85)));
-}` },
-
-    /* the sky turning about a pole that is never on the screen, or its stars would stand still */
-    stars: { fs: `
-void main() {
-  vec2 V = VIEW, pole = vec2(V.x * .3, -.55 * V.y - 500.);
-  vec2 r = rot(-u_t * .0052 - u_seed) * (here() + u_orb * .5 - pole);
-  float band = fbm(r / 420. + u_seed), haze = smoothstep(-.15, 1., band + .35 * fbm(r / 130.));
-  vec3 c = mix(ground(), tone(4.9 + .9 * sin(u_hue) + band * 1.6, .60, .14, .80, .07), haze * (u_lit > .5 ? .5 : .30));
-  float aa = .55 / min(u_s, 1.5);
-  for (int i = 0; i < 5; i++) {
-    float fi = float(i), S = mix(30., 170., fi * fi / 16.);
-    vec2 p = r + fi * 517.3, id = floor(p / S), f = (fract(p / S) - .5) * S;
-    vec2 h = h22(id + fi * 13. + u_seed), g = h22(id.yx + 47. + fi * 7. + u_seed);
-    if (g.x > .62 + .25 * smoothstep(0., .5, band)) continue;
-    float R = mix(.6, 2., fi / 4.) * (.7 + .5 * g.y), d = length(f - (h - .5) * S * .72);
-    float tw = .68 + .32 * sin(u_t * (.7 + 2. * h.x) * mix(1., .4, u_calm) + h.y * TAU);
-    float a = smoothstep(R + aa, max(0., R - aa), d) + (i > 2 ? .30 * exp(-d * d / (R * R * 9.)) : 0.);
-    c = mix(c, tone(g.y > .6 ? 1.2 : 4.4, .93, .06 * fi / 4. + .01, .42, .09), clamp(a * tw * mix(.55, 1., fi / 4.), 0., 1.));
-  }
-  if (u_calm < .5) {                                   // a shooting star now and then
-    float k = floor(u_t / 13.), age = u_t - k * 13. - 6. * h11(k + u_seed);
-    if (age > 0. && age < 1.1) {
-      vec2 at = h22(vec2(k, 3.) + u_seed), dir = normalize(vec2(at.x > .5 ? -1. : 1., -.35 - .4 * at.y));
-      vec2 q = here() - V * (vec2(.1, .45) + vec2(.8, .5) * at) - dir * 720. * age;
-      float along = dot(q, -dir), across = abs(dot(q, vec2(-dir.y, dir.x))), tail = 190. * smoothstep(0., .4, age);
-      float a = along > 0. && along < tail ? 1. - along / tail : 0.;
-      c = mix(c, tone(u_hue, .95, .03, .45, .1), a * a * smoothstep(1.3 + aa, .2, across) * smoothstep(1.1, .7, age));
-    }
-  }
-  done(c);
-}` },
-
-    /* each one lights up, wanders, goes out, and comes back somewhere else */
-    fireflies: { n: 90, vs: `
-out vec2 v_q; out vec3 v_c; out float v_a;
-void main() {
-  float i = float(gl_InstanceID), T = 6. + 6. * h11(i + .5), c = u_t / T + h11(i + 40.), k = floor(c), age = fract(c);
-  vec2 h = h22(vec2(i, k) + u_seed), g = h22(vec2(k, i) + 70. + u_seed);
-  float near = g.x * g.x, y = age * T;
-  vec2 p = h * (VIEW + 80.) - 40. + (22. + 60. * near) * vec2(sin(y * .8 + g.y * TAU) + .6 * sin(y * 1.7 + h.x * TAU), cos(y * .65 + h.y * TAU) + .5 * sin(y * 1.3 + g.x * TAU)) + (g - .5) * 26. * y;
-  float beat = .72 + .28 * sin(y * (2. + 2. * h.y)) * (1. - u_calm);
-  v_q = corner(); v_a = pow(sin(age * TAU * .5), 1.5) * beat * mix(.55, 1., g.y);
-  v_c = tone(1.75 + .55 * sin(u_hue) + (g.y - .5) * .9, .88, .17, .66, .16);
-  gl_Position = place(p + v_q * mix(20., 74., near));
-}`, fs: `
-in vec2 v_q; in vec3 v_c; in float v_a;
-void main() {
-  float d = dot(v_q, v_q); if (d > 1.) discard;
-  float core = exp(-d * 170.), halo = (exp(-d * 14.) * .5 + exp(-d * 3.5) * .16) * (1. - d);
-  ink(mix(v_c, vec3(u_lit > .5 ? v_c * .8 : vec3(1, 1, .9)), core * .5), v_a * (core + halo));
-}` },
-
-    /* raindrops on a pond, lit by a lamp that circles it */
-    ripples: { fs: `
-void main() {
-  vec2 p = here(), slope = vec2(0); float amp = 0.;
-  for (int i = 0; i < 8; i++) {
-    float fi = float(i), T = 7. + 5. * h11(fi + .3), cyc = u_t / T + h11(fi + 9.), k = floor(cyc), age = fract(cyc) * T;
-    vec2 d = p - (h22(vec2(fi, k) + u_seed) * (VIEW + 160.) - 80.);
-    float r = length(d), R = age * 64., w = 17. + age * 4.5;
-    float e = exp(-(r - R) * (r - R) / (w * w)) * pow(1. - age / T, 1.1) * smoothstep(0., .35, age);
-    slope += d / max(r, 1.) * cos((r - R) * .17) * e; amp += e;
-  }
-  vec2 q = p / 300.;
-  slope += .30 * vec2(gn(q + u_t * vec2(.05, .03)), gn(q * 1.1 - u_t * vec2(.04, .05) + 5.));
-  float l = dot(slope, vec2(cos(u_t * .05 + u_seed), sin(u_t * .05 + u_seed)));
-  float rim = length(slope) * .30;                                        // the far sides of a ring catch a little light too
-  float lit = 1. - exp(-1.5 * max(0., l + rim - .03)), back = 1. - exp(-1.4 * max(0., rim * .4 - l - .03));
-  float hue = u_hue + (p.x + p.y) / (VIEW.x + VIEW.y) * 1.4;
-  if (u_lit > .5) done(mix(mix(u_paper, lch(.66, .12, hue), lit * .85), vec3(1), back * .5));
-  else done(lch(.80, .13, hue) * lit * .95 + lch(.55, .15, hue + 1.2) * back * .55 + vec3(1) * pow(lit, 6.) * .15);
-}` },
-
     /* the contour lines of hills that never stop changing */
     contours: { fs: `
 void main() {
@@ -571,7 +509,7 @@ void main() {
 
   /* ═════════════════════════════ the engine ════════════════════════════════ */
   const EPOCH = 2400, HOLD = 7, MOVE = 3, METER = 3, HUE_SECS = 540, SEG = 6;
-  const NAMES = ['res', 'org', 'orb', 's', 't', 'lit', 'fade', 'dim', 'hue', 'seed', 'frame', 'calm', 'even', 'paper', 'lvl', 'pitch', 'cols', 'rows', 'pic', 'move', 'span'];
+  const NAMES = ['far', 'farsize', 'vol', 'base', 'res', 'org', 'orb', 's', 't', 'lit', 'fade', 'dim', 'hue', 'seed', 'frame', 'calm', 'even', 'paper', 'lvl', 'pitch', 'cols', 'rows', 'pic', 'move', 'span'];
 
   function create(canvas) {
     const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'low-power' });
@@ -579,7 +517,7 @@ void main() {
 
     const ledger = new Ledger(), byId = Object.fromEntries(LIST.map(p => [p.id, p]));
     const px = new Uint8Array(MW * MH * 4), bytes = new Uint8Array(CX * CY * 4);
-    let progs, vao, tex, lost = false;
+    let progs, vao, tex, vol, far, lost = false;
     let cur = null, next = null, fade = 0, t = 0, seed = 0, hue = Math.random() * 6.283, frame = 0, meter = METER;
     let quality = 1, slow = 0, stale = true;
     let pic = 0, since = -HOLD, hold = HOLD;                           /* Trio: the picture, and the seconds since its hold ended (below 0: still held) */
@@ -591,15 +529,42 @@ void main() {
       [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]
         .forEach(([k, v]) => gl.texParameteri(gl.TEXTURE_2D, k, v));
       gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+      vol = null; far = null;                                          /* made when a scene first asks for them */
       upload();
+    }
+    /* 32 x 32 x 32 random bytes; the same ones every time */
+    function volume() {
+      const n = 32, b = new Uint8Array(n * n * n); let x = 2463534242;
+      for (let i = 0; i < b.length; i++) { x ^= x << 13; x ^= x >>> 17; x ^= x << 5; b[i] = x >>> 24; }
+      vol = gl.createTexture(); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_3D, vol);
+      gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+      gl.texImage3D(gl.TEXTURE_3D, 0, gl.R8, n, n, n, 0, gl.RED, gl.UNSIGNED_BYTE, b);
+      gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4);
+      [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER].forEach(k => gl.texParameteri(gl.TEXTURE_3D, k, gl.LINEAR));
+      gl.activeTexture(gl.TEXTURE0);
+    }
+    /* room for a far picture of w x h; it only ever grows */
+    function farRoom(w, h) {
+      if (far && far.w >= w && far.h >= h) return;
+      const W = Math.max(w, far ? far.w : 0), H = Math.max(h, far ? far.h : 0);
+      if (far) { gl.deleteTexture(far.tex); gl.deleteFramebuffer(far.fb); }
+      far = { w: W, h: H, tex: gl.createTexture(), fb: gl.createFramebuffer() };
+      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, far.tex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, W, H, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+      [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]
+        .forEach(([k, v]) => gl.texParameteri(gl.TEXTURE_2D, k, v));
+      gl.bindFramebuffer(gl.FRAMEBUFFER, far.fb);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, far.tex, 0);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      gl.activeTexture(gl.TEXTURE0);
     }
     function upload() {
       for (let i = 0; i < CX * CY; i++) bytes[i * 4] = Math.round(ledger.gain[i] / 1.25 * 255);
       gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, CX, CY, gl.RGBA, gl.UNSIGNED_BYTE, bytes);
     }
-    function program(id) {
+    function program(id, src) {
       if (progs[id]) return progs[id];
-      const src = id === 'ground' ? GROUND : SRC[id], p = gl.createProgram();
+      const p = gl.createProgram();
       [[gl.VERTEX_SHADER, src.vs ? VERT + src.vs : FULL], [gl.FRAGMENT_SHADER, FRAG + src.fs]].forEach(([type, code]) => {
         const s = gl.createShader(type); gl.shaderSource(s, code); gl.compileShader(s); gl.attachShader(p, s);
         if (!gl.getShaderParameter(s, gl.COMPILE_STATUS) && !gl.isContextLost()) throw new Error('No Sleep, ' + id + ': ' + gl.getShaderInfoLog(s));
@@ -613,22 +578,46 @@ void main() {
     /* One pattern into the lower left w × h device pixels of the canvas. */
     function draw(id, w, h, scale, v) {
       const src = SRC[id], W = w / scale, H = h / scale;
-      gl.viewport(0, 0, w, h);
-      const use = name => {
-        const { p, u } = program(name); gl.useProgram(p);
-        gl.uniform2f(u.res, w, h); gl.uniform2f(u.org, 0, 0);
+      if (!vol && src.vol) volume();
+      let fw = 0, fh = 0;
+      const use = (name, step, w1 = w, h1 = h, scale1 = scale) => {
+        const { p, u } = program(name, step); gl.useProgram(p);
+        gl.uniform2f(u.res, w1, h1); gl.uniform2f(u.org, 0, 0);
         /* the orbit: two slow circles that never line up, up to 52px out */
         gl.uniform2f(u.orb, 34 * Math.sin(v.t * .031) + 18 * Math.sin(v.t * .0117 + 1), 34 * Math.cos(v.t * .027) + 18 * Math.sin(v.t * .0143));
-        gl.uniform1f(u.s, scale); gl.uniform1f(u.t, v.t); gl.uniform1f(u.lit, v.lit ? 1 : 0); gl.uniform1f(u.fade, v.fade);
+        gl.uniform1f(u.s, scale1); gl.uniform1f(u.t, v.t); gl.uniform1f(u.lit, v.lit ? 1 : 0); gl.uniform1f(u.fade, v.fade);
         gl.uniform1f(u.dim, v.dim); gl.uniform1f(u.hue, v.hue); gl.uniform1f(u.seed, v.seed); gl.uniform1f(u.frame, frame % 64);
         gl.uniform1f(u.calm, v.calm ? 1 : 0); gl.uniform1f(u.even, v.even); gl.uniform3fv(u.paper, v.paper); gl.uniform1i(u.lvl, 0);
         gl.uniform1f(u.pic, v.pic); gl.uniform1f(u.move, Math.max(0, v.since / MOVE)); gl.uniform1f(u.span, (v.since + v.hold) / (v.hold + MOVE));
+        gl.uniform1i(u.far, 1); gl.uniform1i(u.vol, 2); if (far) gl.uniform2f(u.farsize, fw / far.w, fh / far.h);
         return u;
       };
-      if (!src.vs) { gl.disable(gl.BLEND); use(id); gl.drawArrays(gl.TRIANGLES, 0, 3); return; }
-      gl.disable(gl.BLEND); use('ground'); gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.disable(gl.BLEND);
+      if (src.far) {                                                   /* soft and costly things: fewer pixels, kept in a texture for the next step */
+        const k = Math.min(1, Math.sqrt(src.far.mp * 1e6 * quality / (w * h)));
+        fw = Math.max(1, Math.round(w * k)); fh = Math.max(1, Math.round(h * k)); farRoom(fw, fh);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, far.fb); gl.viewport(0, 0, fw, fh);
+        use(id + ':far', src.far, fw, fh, scale * fw / w); gl.drawArrays(gl.TRIANGLES, 0, 3);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      }
+      gl.viewport(0, 0, w, h);
+      if (!src.vs) {
+        use(id, src); gl.drawArrays(gl.TRIANGLES, 0, 3);
+        if (!src.over) return;
+        /* things that stand in front of each other, painted from the back to the front: all
+           kinds of them in one band of depth, then all kinds in the next */
+        gl.enable(gl.BLEND);
+        const [cols, rows] = src.grid(W, H, w * h), bands = src.bands || 1;
+        for (let b = 0; b < bands; b++) src.over.forEach((step, i) => {
+          const u = use(id + ':' + i, step), from = Math.round(rows * b / bands), to = Math.round(rows * (b + 1) / bands);
+          gl.uniform1f(u.cols, cols); gl.uniform1f(u.rows, rows); gl.uniform1i(u.base, from * cols);
+          gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, step.verts || 4, (to - from) * cols);
+        });
+        return;
+      }
+      use('ground', GROUND); gl.drawArrays(gl.TRIANGLES, 0, 3);
       gl.enable(gl.BLEND);
-      const u = use(id);
+      const u = use(id, src);
       if (!src.ribbons) { gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, src.n); return; }
       const pitch = Math.max(23, Math.sqrt((W + 360) * (H + 360) / 7000)), cols = Math.ceil((W + 360) / pitch), rows = Math.ceil((H + 360) / pitch);
       gl.uniform1f(u.pitch, pitch); gl.uniform1f(u.cols, cols); gl.uniform1f(u.rows, rows);
@@ -720,5 +709,8 @@ void main() {
     };
   }
 
-  window.NoSleepPatterns = { list: LIST, create, Ledger, cells: [CX, CY, UP] };
+  /* more patterns, from another file: they go in after the pattern `after`. Call it before create() */
+  function add(list, sources, after) { LIST.splice(LIST.findIndex(p => p.id === after) + 1, 0, ...list); Object.assign(SRC, sources); }
+
+  window.NoSleepPatterns = { get list() { return LIST.filter(p => p.id === 'dots' || SRC[p.id]); }, add, create, Ledger, cells: [CX, CY, UP] };
 }());

@@ -63,7 +63,7 @@
     if (asked) return;
     asked = true;
     const s = document.createElement('script');
-    s.src = 'assets/nosleep/patterns.js?v=2';
+    s.src = 'assets/nosleep/patterns.js?v=3';
     s.onload = start;
     document.head.appendChild(s);
   }
