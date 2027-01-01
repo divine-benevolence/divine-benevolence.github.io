@@ -308,7 +308,7 @@ I18N.add('zh', {
 "Ni Hao, first words for your trip": "Ni Hao，旅途中的第一句话",
 "Mandarin, Cantonese, Korean, Japanese, Vietnamese, Spanish, Dutch, German and Punjabi from zero: the writing, the sounds, the phrases and a test, all without internet.": "从零开始学普通话、粤语、韩语、日语、越南语、西班牙语、荷兰语、德语和旁遮普语：文字、发音、常用句，还有一次测验，全程无需联网。",
 "A gallery that never sleeps": "一座永不入睡的画廊",
-"No Sleep has fifteen new scenes: wind in a meadow, a forest in the morning, planets, fireworks, children at play seen from above, a painting that keeps painting itself. Snow, Aurora, Stars, Fireflies and Ripples are drawn anew, closer to nature. That makes 27, each in dark and light.": "No Sleep 新增了十五个场景：草地上的风、清晨的森林、行星、烟花、从高空俯瞰玩耍的孩子，还有一幅不停重画自己的画。Snow、Aurora、Stars、Fireflies 和 Ripples 也重新绘制，更接近自然。现在一共 27 个，每个都有深色和浅色版本。",
+"No Sleep now has 43 moving pictures, each in dark and light: wind in a meadow, a forest from a train, planets, fireworks, children at play seen from above, a painting that keeps painting itself, broad brush strokes, glass, and slabs of marble, malachite and agate. The picker opens at once.": "No Sleep 现在有 43 幅会动的画面，每幅都有深色和浅色版本：草地上的风、火车窗外的森林、行星、烟花、从高空俯瞰玩耍的孩子、一幅不停重画自己的画、宽阔的笔触、玻璃，还有大理石、孔雀石和玛瑙石板。选择面板一点即开。",
 "Twelve ways to stay awake": "保持清醒的十二种方式",
 "The app that keeps your screen on now has twelve patterns, from a snowy evening to shapes that change their three colours every few seconds, each in dark and light. All of them keep moving and even out their light, to spare the screen from burn-in.": "让屏幕保持常亮的应用现在有十二种图案，从飘雪的夜晚到每隔几秒就换上三种新颜色的图形，每种都有深色和浅色版本。所有图案都不停移动，并让光线分布均匀，以免屏幕烧屏。",
 /* guides: names */

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>No Sleep — Karamjot Singh</title>
-<meta name="description" content="Keep a screen or laptop awake behind one of 27 slow pictures, from drifting dots and a windy meadow to planets and fireworks, each in dark and light. Burn-in protection for OLED and LCD, works in any modern browser.">
+<meta name="description" content="Keep a screen or laptop awake behind one of 43 slow pictures, from a windy meadow and planets to brush strokes and polished marble, each in dark and light. Burn-in protection for OLED and LCD, works in any modern browser.">
 <meta name="theme-color" content="#0C0C0E">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -155,7 +155,7 @@ html:not(.chrome-on) body { cursor: none; }
 .spot-in { background-image: radial-gradient(circle at center, var(--dot-hi) 2.1px, transparent 2.2px); }
 
 /* ═════════════════════════════ the other patterns ════════════════════════
-   One canvas over the dots (assets/nosleep/patterns.js and scenes.js draw into it). With
+   One canvas over the dots (assets/nosleep/patterns.js, scenes.js and prints.js draw into it). With
    Dots chosen it is transparent and nothing is drawn. */
 .scene {
   position: fixed; inset: 0; z-index: 1;
@@ -320,7 +320,10 @@ html.chrome-on .chrome { opacity: 1; visibility: visible; transform: none; trans
   border-radius: 10px; background: var(--bg); box-shadow: 0 0 0 1px var(--rule);
   transition: box-shadow .18s var(--ease);
 }
-.tile-pic canvas { display: block; width: 100%; height: 100%; }
+.tile-pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+html[data-theme="sepia"] .tile-pic img { filter: sepia(.28); }
+.tile-head { grid-column: 1 / -1; margin: 8px 0 -4px 2px; color: var(--text); font: 500 14px/1.3 var(--font-sans); }
+.tile-head:first-child { margin-top: 0; }
 .tile[data-id="dots"] .tile-pic { background: radial-gradient(circle at center, var(--dot-hi) 1.1px, transparent 1.2px) 0 0 / 12px 12px var(--bg); }
 .tile span:last-child { padding-left: 2px; }
 .tile:hover { color: var(--text); }
@@ -363,6 +366,9 @@ html.chrome-on .chrome { opacity: 1; visibility: visible; transform: none; trans
 /* dimming: after how long, and how far down */
 .dim-row { margin-top: 12px; color: var(--text-2); font-size: 13.5px; font-weight: 500; }
 .panel-foot[hidden] { display: none; }
+/* the patterns scroll, the switches stay in reach */
+.tiles ~ .panel-foot:not(.dim-row) { position: sticky; bottom: -16px; z-index: 3; margin-inline: -14px; padding: 12px 14px 16px; background: color-mix(in srgb, var(--bg) 96%, var(--text)); }
+.tiles ~ .panel-foot:not(.dim-row) ~ .dim-row { margin-top: 0; }
 .dim-level { display: inline-flex; align-items: center; gap: 10px; }
 .dim-level input { width: 150px; height: 28px; accent-color: var(--text); cursor: pointer; touch-action: none; }
 .dim-level output { min-width: 4ch; font-family: var(--font-mono); font-size: 12.5px; color: var(--text); }
@@ -508,8 +514,9 @@ html.chrome-on .chrome { opacity: 1; visibility: visible; transform: none; trans
 </footer>
 
 <script src="../assets/nosleep/media.js"></script>
-<script src="../assets/nosleep/patterns.js?v=3"></script>
-<script src="../assets/nosleep/scenes.js?v=1"></script>
+<script src="../assets/nosleep/patterns.js?v=4"></script>
+<script src="../assets/nosleep/scenes.js?v=2"></script>
+<script src="../assets/nosleep/prints.js?v=1"></script>
 <script>
 (function () {
   'use strict';
@@ -576,7 +583,7 @@ html.chrome-on .chrome { opacity: 1; visibility: visible; transform: none; trans
 
   /* ═══════════════════════════════════════════════════════════════════════
      THE PATTERNS — Dots is the field above; the others are drawn by
-     assets/nosleep/patterns.js and scenes.js into the canvas that lies over it. The dots
+     assets/nosleep/patterns.js, scenes.js and prints.js into the canvas that lies over it. The dots
      stay underneath as the start, the way home and the fallback.
      ═══════════════════════════════════════════════════════════════════════ */
   const store = {
@@ -609,8 +616,8 @@ html.chrome-on .chrome { opacity: 1; visibility: visible; transform: none; trans
     if (!PATTERNS.some(p => p.id === id)) id = 'dots';
     if (id !== 'dots' && !getEngine()) id = 'dots';
     const was = pattern; pattern = id;
-    if (id !== 'dots') { engine.set(id); if (was === 'dots') showScene(true); }
-    else if (was !== 'dots') showScene(false);
+    if (id !== 'dots') { clearTimeout(stopTimer); engine.set(id); if (was === 'dots') coming = true; }      /* the dots stay until the picture is ready */
+    else { coming = false; if (was !== 'dots') showScene(false); }
     $('pick-name').textContent = PATTERNS.find(p => p.id === id).name;
     $('hold-row').hidden = id !== 'trio';
     tiles.querySelectorAll('.tile').forEach(b => {
@@ -627,22 +634,24 @@ html.chrome-on .chrome { opacity: 1; visibility: visible; transform: none; trans
 
   function paintScene(dt, level) {
     if (!engine) return;
-    if (panel.classList.contains('is-open')) paintThumbs(dt, level);
+    if (coming && engine.ready) { coming = false; showScene(true); }
     if (scene.classList.contains('is-on') || performance.now() < drawUntil) engine.frame(dt, look(level));
     /* a lost graphics context (sleep, driver reset) shows the dots until it is back */
-    if (engine.lost !== wasLost) { wasLost = engine.lost; showScene(!wasLost && pattern !== 'dots'); }
+    if (engine.lost !== wasLost) { wasLost = engine.lost; if (wasLost || pattern === 'dots') { coming = false; showScene(false); } else coming = true; }
   }
-  let wasLost = false;
+  let wasLost = false, coming = false;
 
   function setNote(wrap, on) { wrap.classList.toggle('tip-on', on); wrap.querySelector('.tile-i').setAttribute('aria-expanded', String(on)); }
   const closeNotes = but => tiles.querySelectorAll('.tile-wrap.tip-on').forEach(w => { if (!but || !w.contains(but)) setNote(w, false); });
 
-  /* ── the tiles, with small live pictures: three are repainted per frame ── */
+  /* ── the tiles, in their groups. Their pictures are stills, made by scripts/nosleep-thumbs.js:
+     live ones would have to build every pattern's program first, which takes many seconds ── */
   PATTERNS.forEach((p, i) => {
+    if (p.group && (!i || PATTERNS[i - 1].group !== p.group)) { const h = document.createElement('div'); h.className = 'tile-head'; h.textContent = p.group; tiles.appendChild(h); }
     const b = document.createElement('button');
     b.className = 'tile'; b.type = 'button'; b.dataset.id = p.id;
     b.setAttribute('role', 'radio');
-    b.innerHTML = '<span class="tile-pic" aria-hidden="true">' + (p.id === 'dots' ? '' : '<canvas width="288" height="180"></canvas>') + '</span><span></span>';
+    b.innerHTML = '<span class="tile-pic" aria-hidden="true">' + (p.id === 'dots' ? '' : '<img width="360" height="225" alt="" decoding="async">') + '</span><span></span>';
     b.lastChild.textContent = p.name;
     b.addEventListener('click', () => choose(p.id));
     if (!p.about) { tiles.appendChild(b); return; }
@@ -653,15 +662,10 @@ html.chrome-on .chrome { opacity: 1; visibility: visible; transform: none; trans
     wrap.prepend(b); tiles.appendChild(wrap);
     wrap.querySelector('.tile-i').addEventListener('click', () => setNote(wrap, !wrap.classList.contains('tip-on')));
   });
-  const pics = [...tiles.querySelectorAll('canvas')].map(c => ({ id: c.closest('.tile').dataset.id, ctx: c.getContext('2d'), c }));
-  let turn = 0, clock = 0;
-  function paintThumbs(dt, level) {
-    if (!reduce.matches) clock += dt; else if (turn >= pics.length) return;     /* reduced motion: painted once */
-    for (let n = 0; n < (turn < pics.length ? 1 : 3); n++) {                    /* the first round compiles, so one at a time */
-      const p = pics[turn++ % pics.length];
-      engine.thumb(p.id, p.ctx, clock, look(level));
-    }
-  }
+  const pics = [...tiles.querySelectorAll('img')].map(img => ({ id: img.closest('.tile').dataset.id, img }));
+  let wantPics = false;
+  function loadPics() { wantPics = true; pics.forEach(p => { const src = '../assets/nosleep/thumbs/' + p.id + (lit() ? '-light' : '-dark') + '.webp?v=1'; if (p.img.getAttribute('src') !== src) p.img.src = src; }); }
+  setTimeout(loadPics, 2500);                                                  /* ahead of time, so that the picker opens complete */
 
   /* ── dark or light: this app only; the site's own theme is left alone ── */
   const metaTheme = document.querySelector('meta[name="theme-color"]');
@@ -677,7 +681,7 @@ html.chrome-on .chrome { opacity: 1; visibility: visible; transform: none; trans
       const on = b.dataset.tone === tone;
       b.setAttribute('aria-checked', String(on)); b.tabIndex = on ? 0 : -1;
     });
-    turn = 0;
+    if (wantPics) loadPics();
     metaTheme.content = { light: '#FAF8F5', sepia: '#F9EBBE', dark: '#0C0C0E' }[root.dataset.theme];
     readPaper(); setTimeout(readPaper, 60);                                    /* again once warmth.js has tinted the sepia paper */
   }
@@ -893,7 +897,7 @@ html.chrome-on .chrome { opacity: 1; visibility: visible; transform: none; trans
   }
   function setPanel(on) {
     if (on) {
-      const ok = !!getEngine();
+      const ok = !!getEngine(); loadPics();
       $('panel-note').hidden = ok;
       tiles.querySelectorAll('.tile:not([data-id="dots"])').forEach(b => { b.disabled = !ok; });
       setTip(false);
@@ -905,7 +909,7 @@ html.chrome-on .chrome { opacity: 1; visibility: visible; transform: none; trans
   function openPanel() {
     setPanel(true); showBars();
     const sel = tiles.querySelector('[aria-checked="true"]');
-    if (sel) sel.focus({ preventScroll: true });
+    if (sel) { sel.focus({ preventScroll: true }); panel.scrollTop += sel.getBoundingClientRect().top - panel.getBoundingClientRect().top - panel.clientHeight * .4; }
   }
   pickBtn.addEventListener('click', () => {
     if (panel.classList.contains('is-open')) { setPanel(false); armHide(); } else openPanel();
@@ -988,9 +992,14 @@ html.chrome-on .chrome { opacity: 1; visibility: visible; transform: none; trans
     if (group && onControl && onControl.matches('[role="radio"]') && /^Arrow/.test(e.key)) {
       e.preventDefault(); e.stopPropagation();
       const all = [...group.querySelectorAll('[role="radio"]:not(:disabled)')], at = all.indexOf(e.target.closest('button'));
-      const cols = group === tiles ? getComputedStyle(tiles).gridTemplateColumns.split(' ').length : 1;
-      const by = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -cols, ArrowDown: cols }[e.key];
-      const to = all[(at + by + all.length) % all.length];
+      let to = all[(at + (/Left|Up/.test(e.key) ? -1 : 1) + all.length) % all.length];
+      if (group === tiles && /Up|Down/.test(e.key)) {                          /* to the nearest tile of the next row, over the headings */
+        const here = all[at].getBoundingClientRect(), up = e.key === 'ArrowUp';
+        const rows = all.map(b => [b, b.getBoundingClientRect()]).filter(([, r]) => up ? r.top < here.top - 4 : r.top > here.top + 4);
+        if (!rows.length) return;
+        const top = up ? Math.max(...rows.map(([, r]) => r.top)) : Math.min(...rows.map(([, r]) => r.top));
+        to = rows.filter(([, r]) => Math.abs(r.top - top) < 4).sort((a, b) => Math.abs(a[1].left - here.left) - Math.abs(b[1].left - here.left))[0][0];
+      }
       to.focus(); to.click();
       return;
     }

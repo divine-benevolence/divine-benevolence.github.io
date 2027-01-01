@@ -31,31 +31,27 @@
   if (!window.NoSleepPatterns) return;
 
   const LIST = [
-    { id: 'breeze',    name: 'Breeze',         mp: 1.6 },
-    { id: 'bloom',     name: 'Bloom',          mp: 1.6 },
-    { id: 'komorebi',  name: 'Komorebi',       mp: 1.1, about: 'Komorebi, 木漏れ日: the Japanese word for sunlight that falls through the leaves of trees' },
-    { id: 'skylark',   name: 'Skylark',        mp: 1.8 },
-    { id: 'light',     name: 'First Light',    mp: 1.6 },
-    { id: 'water',     name: 'Water',          mp: 1.6 },
-    { id: 'summer',    name: 'Endless Summer', mp: 1.8 },
-    { id: 'wanderers', name: 'Wanderers',      mp: 1.6, about: 'The Greeks called the planets <i>planētes</i>, wanderers, because they alone moved among the fixed stars' },
-    { id: 'deep',      name: 'Deep Field',     mp: 1.6, about: 'After the Hubble Deep Field: a patch of empty sky that turned out to hold 3,000 galaxies. In light, as astronomers long kept them: dark stars on a pale glass plate' },
-    { id: 'hanabi',    name: 'Hanabi',         mp: 2.0, about: 'Hanabi, 花火: the Japanese word for fireworks. It is written with the signs for flower and fire' },
-    { id: 'apex',      name: 'Apex',           mp: 2.0, about: 'The apex: the innermost point of a corner, which every racing driver aims for' },
-    { id: 'flint',     name: 'Flint',          mp: 1.6 },
-    { id: 'jubilee',   name: 'Jubilee',        mp: 1.8 },
-    { id: 'impasto',   name: 'Impasto',        mp: 2.0, about: 'Impasto: paint laid on so thickly that the strokes stand up and catch the light. With a bow to Van Gogh' },
-    { id: 'afterglow', name: 'Afterglow',      mp: 0.4 },
+    { id: 'breeze',    name: 'Breeze',         mp: 3.2 },
+    { id: 'bloom',     name: 'Bloom',          mp: 3.2 },
+    { id: 'komorebi',  name: 'Komorebi',       mp: 2.6, about: 'Komorebi, 木漏れ日: the Japanese word for sunlight that falls through the leaves of trees' },
+    { id: 'skylark',   name: 'Skylark',        mp: 3.6 },
+    { id: 'light',     name: 'First Light',    mp: 3.4 },
+    { id: 'water',     name: 'Water',          mp: 4 },
+    { id: 'summer',    name: 'Endless Summer', mp: 3.6 },
+    { id: 'wanderers', name: 'Wanderers',      mp: 4, about: 'The Greeks called the planets <i>planētes</i>, wanderers, because they alone moved among the fixed stars' },
+    { id: 'deep',      name: 'Deep Field',     mp: 3.2, about: 'After the Hubble Deep Field: a patch of empty sky that turned out to hold 3,000 galaxies. In light, as astronomers long kept them: dark stars on a pale glass plate' },
+    { id: 'hanabi',    name: 'Hanabi',         mp: 4, about: 'Hanabi, 花火: the Japanese word for fireworks. It is written with the signs for flower and fire' },
+    { id: 'apex',      name: 'Apex',           mp: 4, about: 'The apex: the innermost point of a corner, which every racing driver aims for' },
+    { id: 'flint',     name: 'Flint',          mp: 3.2 },
+    { id: 'jubilee',   name: 'Jubilee',        mp: 4 },
+    { id: 'impasto',   name: 'Impasto',        mp: 4, about: 'Impasto: paint laid on so thickly that the strokes stand up and catch the light. With a bow to Van Gogh' },
+    { id: 'afterglow', name: 'Afterglow',      mp: 1.0 },
   ];
 
   /* Afterglow's colours, one turning into the next, the last into the first: the sky from the end of a
      day to the beginning of the next. Neighbours have to get along: nothing lies between them but each other */
   const DUSK = '#0B1030 #1C1F6B #4A2A96 #8E34A6 #D8417F #F9684B #FFA03C #FFD27A #F58F7C #C2508F #5B3FA8 #2350B5 #0F86C4 #22BFC2 #7FE0C0 #2FA3B8 #15539E #141C4F'.split(' ');
-  const oklab = hex => {
-    const [r, g, b] = [1, 3, 5].map(i => Math.pow(parseInt(hex.slice(i, i + 2), 16) / 255, 2.2));
-    const l = Math.cbrt(.4122214708 * r + .5363325363 * g + .0514459929 * b), m = Math.cbrt(.2119034982 * r + .6806995451 * g + .1073969566 * b), s = Math.cbrt(.0883024619 * r + .2817188376 * g + .6299787005 * b);
-    return [.2104542553 * l + .7936177850 * m - .0040720468 * s, 1.9779984951 * l - 2.4285922050 * m + .4505937099 * s, .0259040371 * l + .7827717662 * m - .8086757660 * s];
-  };
+  const { oklab } = NoSleepPatterns;
   const DUSK_GLSL = `const int STOPS = ${DUSK.length}; const vec3 DUSK[${DUSK.length}] = vec3[](${DUSK.map(h => 'vec3(' + oklab(h).map(x => x.toFixed(4)).join() + ')').join()});`;
 
   /* ═════════════════════════ shared by all of them ═════════════════════════ */
@@ -69,7 +65,7 @@ float bell(float x) { return exp(-x * x); }
 #ifndef ZOOM
 #define ZOOM 1.
 #endif
-float cover(float d) { return smoothstep(.75, -.75, d * ZOOM * min(u_s, 1.5)); }            // a soft edge one pixel wide
+float cover(float d) { return smoothstep(.75, -.75, d * ZOOM * min(u_s, 2.5)); }            // a soft edge one pixel wide
 float seg(vec2 p, vec2 a, vec2 b) { vec2 d = b - a; return length(p - a - d * clamp(dot(p - a, d) / dot(d, d), 0., 1.)); }
 void over(inout vec3 c, vec3 k, float a) { c = mix(c, k, clamp(a, 0., 1.)); }
 // a scene ends here. By day its white is the white of the paper, so that sepia warms it
@@ -153,7 +149,7 @@ void main() {
   vec2 root = vec2(w.x - walk(), land(w) - 1.), tip = tall * vec2(sin(lean), cos(lean) * .96 + .04), mid = vec2(tip.x * .16 + (h2 - .5) * .1 * tall, tall * .56);
   vec2 p = mix(mix(vec2(0), mid, s), mix(mid, tip, s), s), dir = normalize(mix(mid, tip - mid, s) + vec2(0, 1e-4));
   float thick = ear ? .0012 + .0026 * smoothstep(.60, .76, s) * smoothstep(1.02, .84, s) : .0060 * pow(1. - s, .6) * (.55 + .9 * s * (1. - s) * 2.) + .0004;
-  float px = thick * (.7 + .6 * h2) * FL / z * sqrt(260. / u_cols), soft = 5. * U * sat((1.75 * near - z) / near), wide = px + soft + .8 / min(u_s, 1.5);      // the nearest blades are out of focus
+  float px = thick * (.7 + .6 * h2) * FL / z * sqrt(260. / u_cols), soft = 5. * U * sat((1.75 * near - z) / near), wide = px + soft + .8 / min(u_s, 2.5);      // the nearest blades are out of focus
   v_w = px; v_b = soft; v_y = side * wide;
   vec2 at = vec2(VIEW.x * .5 + (root.x + p.x) * FL / z, horizon() + (root.y + p.y) * FL / z) + vec2(-dir.y, dir.x) * side * wide;
   ${colour}
@@ -162,7 +158,7 @@ void main() {
   const BLADE_FS = `
 in float v_y, v_w, v_b; in vec3 v_c;
 void main() {
-  float aa = .7 / min(u_s, 1.5) + v_b, x = v_y / max(v_w, .01);
+  float aa = .7 / min(u_s, 2.5) + v_b, x = v_y / max(v_w, .01);
   vec3 c = v_w > 1.4 ? v_c * (1. - .20 * bell(x * 5.) + .16 * x) : v_c;                // a crease down the middle, one half turned to the light
   paint(c, smoothstep(v_w + aa, v_w - aa, abs(v_y)) * min(1., .30 + v_w * 1.5) * (1. - .5 * sat(v_b - v_w)));
 }`;
@@ -486,7 +482,7 @@ void main() {
 }`, fs: KIT + PIX + GARDEN + `
 in vec2 v_q; in vec4 v_h; in vec3 v_c, v_m; flat in int v_k; in float v_r, v_b, v_up, v_f;
 void main() {
-  float soft = v_b / v_r + .8 / (v_r * min(u_s, 1.5));
+  float soft = v_b / v_r + .8 / (v_r * min(u_s, 2.5));
   vec2 q = rot((v_h.y - .5) * (v_k == 0 ? .8 : 1.5)) * v_q / v_r;                                                 // every face is turned its own way
   if (v_r < 2.2) { paint(mix(v_c * .92, haze(), v_f), smoothstep(1. + soft, 1. - soft, length(q * vec2(1., 1.6)) * 1.1) * min(1., v_r * .75)); return; }      // far away: a fleck of colour
   float bowl = v_k == 0 ? .34 : v_k == 2 ? .30 : v_k == 4 ? .40 : v_h.x > .55 ? -.16 : .16, side = sqrt(1. - v_up * v_up), y0 = q.y;
@@ -756,7 +752,7 @@ void main() {
   }
   float tilt = .46 * sin(T * .021 + u_seed * 2.) + .10 * sin(T * .057); q.y -= .10 * sin(T * .027 + 1.);                 // the camera rolls with the sea
   vec2 w = rot(-tilt) * q; float s = swell(w.x), ds = (swell(w.x + .004) - swell(w.x - .004)) / .008, d = (w.y - s) / sqrt(1. + ds * ds);
-  float px = 1. / (sqrt(V.x * V.y) * min(u_s, 1.5));
+  float px = 1. / (sqrt(V.x * V.y) * min(u_s, 2.5));
   vec3 air3 = sky(w), c = air3;
   if (d < .03) {
     float k = -d;                                                                        // how far under the surface
@@ -927,7 +923,7 @@ vec3 sky(vec2 p) {
 }
 // one planet: kind 0 a banded giant with rings, 1 an ocean world, 2 a desert, 3 an ice giant, 4 a bare moon
 void planet(inout vec3 c, vec2 p, vec2 at, float R, int kind, float tilt, float k) {
-  vec2 q = rot(tilt) * (p - at) / R; float d = length(q), px = 1.2 / (R * min(u_s, 1.5)); vec3 L = S3; L.xy = rot(tilt) * L.xy;
+  vec2 q = rot(tilt) * (p - at) / R; float d = length(q), px = 1.2 / (R * min(u_s, 2.5)); vec3 L = S3; L.xy = rot(tilt) * L.xy;
   vec3 airC = kind == 1 ? vec3(.36, .62, 1.) : kind == 2 ? vec3(1., .62, .42) : kind == 3 ? vec3(.45, .85, .95) : vec3(1., .82, .58); float thick = kind == 1 ? .055 : kind == 4 ? .0 : .03;
   float rl = 9.; vec2 rq = vec2(q.x, q.y / .27); if (kind == 0) rl = length(rq);
   vec3 ringC = vec3(0); float ringA = 0.;
@@ -1335,7 +1331,7 @@ void main() {
   float dust = smoothstep(.02, .62, f6(q * vec2(3.1, 5.2) + vec2(u_seed, 7.)) + .42 * exp(-pow(v * 2.1 + .8 * gn(vec2(q.x * 3., 1.)), 2.)) - .12) * exp(-v * v * .9);
   float light = b * (.42 + .55 * cl + .22 * fine + .62 * core); vec3 k = mix(vec3(.40, .50, .74), vec3(1., .76, .52), sat(.25 + .85 * core - .35 * abs(v))); vec3 mw = k * max(light, 0.) * (1. - .88 * dust * vec3(.86, .95, 1.)); mw += vec3(.85, .16, .26) * smoothstep(.45, .9, f6(q * 6.3 + 30.)) * b * .30 * (1. - dust);
   mw *= DAY ? .30 * smoothstep(.28, .8, up) : .52; c += mw; if (!DAY) c += mix(vec3(.05, .10, .055), vec3(.09, .06, .05), .5 + .5 * sin(u_hue)) * .5 * exp(-up * 3.) * (.8 + .5 * gn(vec2(up * 9., p.x / M * 2.)));                                   // airglow
-  float aa = .5 / min(u_s, 1.5);
+  float aa = .5 / min(u_s, 2.5);
   for (int i = 0; i < 6; i++) {
     float fi = float(i), S = (i < 3 ? 6.5 + 4.5 * fi : mix(30., 150., (fi - 3.) / 2.)) * max(U, .6); vec2 g = r + fi * 517.3, id = floor(g / S), f = (fract(g / S) - .5) * S, h = h22(id + fi * 13. + u_seed), e = h22(id.yx + 47. + fi * 7. + u_seed); float keep = i < 3 ? .10 + .75 * sat(light * 1.3) * (1. - .8 * dust) : .55; if (e.x > keep) continue;
     float lum = pow(e.y, i < 3 ? 2.5 : 1.6), R = i < 3 ? .42 : mix(.55, 1.5, lum) * (.7 + .2 * (fi - 3.)), d = length(f - (h - .5) * S * .72), tw = .78 + .22 * sin(u_t * (1. + 3. * h.x) * mix(1., .4, u_calm) + h.y * TAU) * smoothstep(1., .2, up); vec3 hue = mix(vec3(.66, .79, 1.), h.x > .5 ? vec3(1., .78, .56) : vec3(1., .97, .92), step(.45, fract(e.y * 7.)));
@@ -1423,5 +1419,6 @@ void main() {
 }` },
   };
 
-  NoSleepPatterns.add(LIST, SRC, 'dots');
+  NoSleepPatterns.add(LIST, SRC);
+  NoSleepPatterns.kit = { KIT, PIX };                                   /* for prints.js */
 }());

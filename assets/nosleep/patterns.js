@@ -3,7 +3,8 @@
    Seven WebGL2 patterns and the engine that runs them. The scenes, nineteen of
    them from a meadow to the galaxies, are in scenes.js beside this file and come
    in through add() below. The drifting dots are plain CSS in nosleep/index.html
-   and stay the default (and the fallback without WebGL2).
+   and stay the default (and the fallback without WebGL2). prints.js adds sixteen
+   more: paint, paper, glass and polished stone.
 
    What every pattern here does about burn-in, whatever it draws:
      1. Nothing is anchored. Each one moves by itself, and anything laid out on
@@ -28,22 +29,22 @@
 (function () {
   'use strict';
 
-  /* mp: megapixels worth drawing. The soft patterns look the same at half the
-     resolution, and this runs for hours on batteries. */
+  /* mp: megapixels worth drawing, at most: sharp on a large screen, and a soft pattern looks the same
+     with fewer. A machine that cannot keep up gets fewer by itself (see frame) */
   const LIST = [                                                      /* aurora, stars, fireflies and ripples are drawn by scenes.js */
     { id: 'dots',      name: 'Dots' },
-    { id: 'snow',      name: 'Snow',      mp: 1.5 },
-    { id: 'silk',      name: 'Silk',      mp: 1.0 },
-    { id: 'trio',      name: 'Trio',      mp: 3.2,
+    { id: 'snow',      name: 'Snow',      mp: 3.2 },
+    { id: 'silk',      name: 'Silk',      mp: 2.2 },
+    { id: 'trio',      name: 'Trio',      mp: 4.5,
       about: 'Idea by divine-benevolence. Look and colours inspired by <a href="https://x.com/ItsMaclouis" target="_blank" rel="noopener">Mac Louis ↗</a>' },
-    { id: 'shimmer',   name: 'Shimmer',   mp: 3.2 },
-    { id: 'plume',     name: 'Plume',     mp: 0.9 },
-    { id: 'aurora',    name: 'Aurora',    mp: 1.4 },
-    { id: 'stars',     name: 'Stars',     mp: 2.2 },
-    { id: 'fireflies', name: 'Fireflies', mp: 1.5 },
-    { id: 'ripples',   name: 'Ripples',   mp: 1.4 },
-    { id: 'contours',  name: 'Contours',  mp: 2.4 },
-    { id: 'lava',      name: 'Lava',      mp: 0.7 },
+    { id: 'shimmer',   name: 'Shimmer',   mp: 5 },
+    { id: 'plume',     name: 'Plume',     mp: 1.6 },
+    { id: 'aurora',    name: 'Aurora',    mp: 3.2 },
+    { id: 'stars',     name: 'Stars',     mp: 4.5 },
+    { id: 'fireflies', name: 'Fireflies', mp: 3.2 },
+    { id: 'ripples',   name: 'Ripples',   mp: 3.2 },
+    { id: 'contours',  name: 'Contours',  mp: 6 },
+    { id: 'lava',      name: 'Lava',      mp: 2.5 },
   ];
 
   /* Trio's colours, three at a time: ground, main, light. The look and the colours are inspired by
@@ -76,7 +77,7 @@
 
   /* ═════════════════════════════ shaders ═══════════════════════════════════
      Lengths are CSS pixels with y upward, so a pattern has the same size on
-     every screen, in the picker's thumbnails and in the ledger's small copy. */
+     every screen, in the picker's pictures and in the ledger's small copy. */
   const COMMON = `#version 300 es
 precision highp float;
 precision highp int;
@@ -519,10 +520,12 @@ void main() {
     const px = new Uint8Array(MW * MH * 4), bytes = new Uint8Array(CX * CY * 4);
     let progs, vao, tex, vol, far, lost = false;
     let cur = null, next = null, fade = 0, t = 0, seed = 0, hue = Math.random() * 6.283, frame = 0, meter = METER;
-    let quality = 1, slow = 0, stale = true;
+    let quality = 1, slow = 0, stale = true; const known = {};         /* known: what share of its pixels each pattern turned out to manage here */
     let pic = 0, since = -HOLD, hold = HOLD;                           /* Trio: the picture, and the seconds since its hold ended (below 0: still held) */
 
+    let later = null;
     function setup() {
+      later = gl.getExtension('KHR_parallel_shader_compile');
       progs = {}; vao = gl.createVertexArray(); gl.bindVertexArray(vao);
       tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, CX, CY, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
@@ -562,18 +565,25 @@ void main() {
       for (let i = 0; i < CX * CY; i++) bytes[i * 4] = Math.round(ledger.gain[i] / 1.25 * 255);
       gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, CX, CY, gl.RGBA, gl.UNSIGNED_BYTE, bytes);
     }
-    function program(id, src) {
+    /* Building a program takes the driver up to a second, so it is asked for early and looked at late:
+       set() starts the next pattern's programs, and the current one plays on until they are there */
+    function start(id, src) {
       if (progs[id]) return progs[id];
       const p = gl.createProgram();
-      [[gl.VERTEX_SHADER, src.vs ? VERT + src.vs : FULL], [gl.FRAGMENT_SHADER, FRAG + src.fs]].forEach(([type, code]) => {
-        const s = gl.createShader(type); gl.shaderSource(s, code); gl.compileShader(s); gl.attachShader(p, s);
-        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS) && !gl.isContextLost()) throw new Error('No Sleep, ' + id + ': ' + gl.getShaderInfoLog(s));
+      const sh = [[gl.VERTEX_SHADER, src.vs ? VERT + src.vs : FULL], [gl.FRAGMENT_SHADER, FRAG + src.fs]].map(([type, code]) => {
+        const s = gl.createShader(type); gl.shaderSource(s, code); gl.compileShader(s); gl.attachShader(p, s); return s;
       });
       gl.linkProgram(p);
-      if (!gl.getProgramParameter(p, gl.LINK_STATUS) && !gl.isContextLost()) throw new Error('No Sleep, ' + id + ': ' + gl.getProgramInfoLog(p));
-      const u = {}; NAMES.forEach(n => { u[n] = gl.getUniformLocation(p, 'u_' + n); });
-      return (progs[id] = { p, u });
+      return (progs[id] = { p, u: null, sh });
     }
+    function program(id, src) {
+      const g = start(id, src); if (g.u) return g;
+      if (!gl.getProgramParameter(g.p, gl.LINK_STATUS) && !gl.isContextLost()) throw new Error('No Sleep, ' + id + ': ' + g.sh.map(s => gl.getShaderInfoLog(s)).join('') + gl.getProgramInfoLog(g.p));
+      g.u = {}; NAMES.forEach(n => { g.u[n] = gl.getUniformLocation(g.p, 'u_' + n); });
+      return g;
+    }
+    const steps = id => { const s = SRC[id]; return [[s.vs ? 'ground' : id, s.vs ? GROUND : s], ...(s.vs ? [[id, s]] : []), ...(s.far ? [[id + ':far', s.far]] : []), ...(s.over || []).map((o, i) => [id + ':' + i, o])]; };
+    function ready(id) { return !later || steps(id).map(([n, s]) => start(n, s)).every(g => g.u || gl.getProgramParameter(g.p, later.COMPLETION_STATUS_KHR)); }
 
     /* One pattern into the lower left w × h device pixels of the canvas. */
     function draw(id, w, h, scale, v) {
@@ -640,7 +650,7 @@ void main() {
     /* a fresh scene: the clock restarts, so numbers stay small enough for the
        shaders to stay smooth after days of running */
     function begin(id) {
-      if (cur !== id) { cur = id; stale = true; slow = 0; }
+      if (cur !== id) { cur = id; stale = true; slow = 0; quality = known[id] || Math.min(1, quality * 1.6); }
       pic = Math.floor(Math.random() * 40); since = -hold;
       t = Math.random() * 200; seed = Math.floor(Math.random() * 97) + Math.random();
     }
@@ -661,19 +671,21 @@ void main() {
       get current() { return next || cur; },
       ledger,
       /* a change goes through the empty background: half a second out, half in */
-      set(id) { if (!cur) { begin(id); fade = 0; next = null; } else next = id === cur ? null : id; },
+      set(id) { ready(id); if (!cur) { begin(id); fade = 0; next = null; } else next = id === cur ? null : id; },
+      /* is the pattern asked for ready to be drawn, without a pause? */
+      get ready() { return !lost && ready(next || cur); },
       stop() { cur = next = null; fade = 0; },
       /* look: { lit, paper: [r,g,b] 0..1, dim, speed, calm, hold (seconds Trio stays on a picture) } */
       frame(dt, look) {
         if (lost || !cur) return;
         t += dt * look.speed; pace(dt, look.hold || HOLD); hue = (hue + dt * 6.283 / HUE_SECS) % 6.283; frame++;
-        const out = next || t > EPOCH;
+        const out = next ? ready(next) : t > EPOCH;
         fade = Math.min(1, Math.max(0, fade + (out ? -dt / .5 : dt / .7)));
         if (out && fade === 0) { begin(next || cur); next = null; }
 
         /* a machine that cannot keep up gets fewer pixels, not fewer frames */
-        slow = dt > .062 ? slow + 1 : Math.max(0, slow - .25);
-        if (slow > 45 && quality > .25) { quality *= .7; slow = 0; stale = true; }
+        slow = dt > .09 ? slow + 3 : dt > .045 ? slow + 1 : Math.max(0, slow - .25);
+        if (slow > 40 && quality > .1) { quality *= .68; known[cur] = quality; slow = 0; stale = true; }
         if (stale) size();
 
         const v = { t, seed, hue, pic, since, fade: fade * fade * (3 - 2 * fade), even: look.lit ? .2 : 1, ...look, hold };      /* on paper the full correction would show as smudges, and paper wears evenly anyway */
@@ -685,15 +697,8 @@ void main() {
         }
         draw(cur, canvas.width, canvas.height, canvas.width / innerWidth, v);
       },
-      /* a small live picture for the picker; call before frame(), which paints over it */
-      thumb(id, ctx, clock, look) {
-        if (lost) return;
-        if (stale) size();
-        const w = ctx.canvas.width, h = ctx.canvas.height;
-        draw(id, w, h, w / 460, { t: 60 + clock, seed: 11.3, hue: hue + 1, fade: 1, even: 0, ...look, dim: 1, pic: 10 + Math.floor(clock / 7), since: clock % 7 - 4, hold: 4 });
-        ctx.drawImage(canvas, 0, canvas.height - h, w, h, 0, 0, w, h);
-      },
-      /* The current pattern, live and small, into a 2D context: for its card on the home page.
+      /* The current pattern, live and small, into a 2D context: for its card on the home page,
+         and for the still pictures of the picker (scripts/nosleep-thumbs.js).
          It keeps the time as frame() does, and leaves out the dimming and the wear correction.
          set() first; use it instead of frame(), not beside it. False if nothing was drawn. */
       live(secs, ctx, look) {
@@ -709,8 +714,19 @@ void main() {
     };
   }
 
-  /* more patterns, from another file: they go in after the pattern `after`. Call it before create() */
-  function add(list, sources, after) { LIST.splice(LIST.findIndex(p => p.id === after) + 1, 0, ...list); Object.assign(SRC, sources); }
+  /* the order of the picker, and of the arrow keys */
+  const GROUPS = Object.entries({
+    'Nature': 'breeze bloom willow komorebi evergreen light water ripples fireflies snow',
+    'Sky': 'skylark aurora stars wanderers deep',
+    'Moments': 'summer train apex hanabi flint jubilee',
+    'Colour and paint': 'impasto pastoral gouache ribbon corolla papercut matryoshka lagoon cairn afterglow silk trio',
+    'Stone': 'carrara malachite agate lapis labradorite',
+    'Quiet': 'dots shimmer plume contours lava',
+  });
+  const list = () => GROUPS.flatMap(([group, ids]) => ids.split(' ').map(id => LIST.find(p => p.id === id)).filter(p => p && (p.id === 'dots' || SRC[p.id])).map(p => ({ ...p, group })));
 
-  window.NoSleepPatterns = { get list() { return LIST.filter(p => p.id === 'dots' || SRC[p.id]); }, add, create, Ledger, cells: [CX, CY, UP] };
+  /* more patterns, from another file. Name them in GROUPS too; call it before create() */
+  function add(more, sources) { LIST.push(...more); Object.assign(SRC, sources); }
+
+  window.NoSleepPatterns = { oklab, get list() { return list(); }, add, create, Ledger, cells: [CX, CY, UP] };
 }());

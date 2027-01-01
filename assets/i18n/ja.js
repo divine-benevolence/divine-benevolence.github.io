@@ -308,7 +308,7 @@ I18N.add('ja', {
 "Ni Hao, first words for your trip": "Ni Hao、旅のための最初のことば",
 "Mandarin, Cantonese, Korean, Japanese, Vietnamese, Spanish, Dutch, German and Punjabi from zero: the writing, the sounds, the phrases and a test, all without internet.": "中国語、広東語、韓国語、日本語、ベトナム語、スペイン語、オランダ語、ドイツ語、パンジャブ語をゼロから。文字、音、フレーズ、そしてテストまで、すべてインターネットなしで。",
 "A gallery that never sleeps": "眠らないギャラリー",
-"No Sleep has fifteen new scenes: wind in a meadow, a forest in the morning, planets, fireworks, children at play seen from above, a painting that keeps painting itself. Snow, Aurora, Stars, Fireflies and Ripples are drawn anew, closer to nature. That makes 27, each in dark and light.": "No Sleep に15の新しい情景が加わった。草原を渡る風、朝の森、惑星、花火、空から見た遊ぶ子どもたち、自分を描き続ける絵。Snow、Aurora、Stars、Fireflies、Ripples も、より自然に近い姿に描き直した。全部で27種類、どれもダークとライトがある。",
+"No Sleep now has 43 moving pictures, each in dark and light: wind in a meadow, a forest from a train, planets, fireworks, children at play seen from above, a painting that keeps painting itself, broad brush strokes, glass, and slabs of marble, malachite and agate. The picker opens at once.": "No Sleep の動く絵は43種類になった。どれもダークとライトがある。草原を渡る風、列車の窓から見る森、惑星、花火、空から見た遊ぶ子どもたち、自分を描き続ける絵、大きな筆の跡、ガラス、そして大理石、孔雀石、瑪瑙の石板。選ぶ画面もすぐに開く。",
 "Twelve ways to stay awake": "起きているための12の方法",
 "The app that keeps your screen on now has twelve patterns, from a snowy evening to shapes that change their three colours every few seconds, each in dark and light. All of them keep moving and even out their light, to spare the screen from burn-in.": "画面をつけたままにするアプリに、雪の降る夕べから数秒ごとに三つの色を変える形まで、12種類のパターンがそろった。どれもダークとライトがある。すべて動き続け、光を均等に散らして、画面を焼き付きから守る。",
 /* guides: names */
