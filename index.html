@@ -1283,6 +1283,7 @@ html[data-theme="dark"] .card.has-art.is-open { box-shadow: none; }
 #app-gre         { --edge-from: 20deg; }
 #app-safety      { --edge-from: 200deg; }
 #app-greatness   { --edge-from: 110deg; }
+#app-sharpener   { --edge-from: 290deg; }
 
 /* No Sleep's card runs Trio behind its words (assets/nosleep/card.js): dark in
    every theme, as the app starts, with white ink and a shade under the text */
@@ -2086,9 +2087,9 @@ html:is([lang="en"], :lang(zh)) .panel-english { display: none; }
     </div>
     <!-- updates:start (written by scripts/build-feeds.js from assets/updates.json) -->
     <ol class="new-list">
+      <li><time datetime="2027-01-02">2 January</time><a href="https://divine-benevolence.github.io/sharpener/"><span class="new-dot" style="background:var(--c-salmon)"></span><b>The same puzzle, everywhere</b><span class="new-text">Sharpener is ten minutes of practice for the mind: a speed test, memory, logic, a small crossword, a riddle and one rare word. Everyone on Earth gets the same set, and a new one opens every six hours. It also tells you what helps more than puzzles: a walk, good sleep and good company.</span></a></li>
       <li><time datetime="2027-01-01">1 January</time><a href="/nosleep/"><span class="new-dot" style="background:var(--c-sky)"></span><b>A gallery that never sleeps</b><span class="new-text">No Sleep now has 43 moving pictures, each in dark and light: wind in a meadow, a forest from a train, planets, fireworks, children at play seen from above, a painting that keeps painting itself, broad brush strokes, glass, and slabs of marble, malachite and agate. The picker opens at once.</span></a></li>
       <li><time datetime="2026-12-31">31 December</time><a href="/blog/eigenvalues-visualized/"><span class="new-dot" style="background:var(--c-mint)"></span><b>Eigenvalues, Visualized</b><span class="new-text">What does a matrix really do? Drag one and see. Nine figures, twelve small matrices and eighteen more words such as rank, norm, Cholesky and SVD, each with its arithmetic done by hand and folded away until you want it.</span></a></li>
-      <li><time datetime="2026-12-31">31 December</time><a href="/blog/derivatives-visualized/"><span class="new-dot" style="background:var(--c-periwinkle)"></span><b>Derivatives, Visualized</b><span class="new-text">If I nudge this, what happens to that? Five words that get mixed up all the time, on one hill you can turn, walk on and cut open. No maths background needed, and it ends with what each one does when a neural network is made smaller.</span></a></li>
     </ol>
     <!-- updates:end -->
   </section>
@@ -4033,6 +4034,8 @@ const apps = [
     blurb:'Everything people built to feel safe, from a bronze sword to a stealth bomber, each at the height it can reach' },
   { id:'greatness', keys:'great people lives life biography biographies book portrait portraits history genius scientist scientists mathematician artist poet philosopher dante alighieri leonardo da vinci michelangelo johannes kepler isaac newton thomas bayes leonhard euler pierre-simon laplace nikola tesla rabindranath tagore marie curie albert einstein bhagat puran singh pingalwara alan turing enigma roger penrose sant singh maskeen gurbani carl sagan', color:'#4F8F3F', label:'Greatness', url:'https://divine-benevolence.github.io/greatness/', glyph:'spread',
     blurb:'The lives of people who changed how the rest of us think, each with a portrait in ink and an idea to try for yourself' },
+  { id:'sharpener', keys:'brain training mind memory cognitive ageing aging dementia puzzle puzzles quiz riddle riddles crossword trivia logic mcq vocabulary rare words daily exercise ten minutes reminder calendar', color:'#C4623F', label:'Sharpener', url:'https://divine-benevolence.github.io/sharpener/', glyph:'curl',
+    blurb:'Ten minutes of puzzles and one rare word, the same for everyone on Earth, and new every six hours' },
   { id:'stock-notes', color:'#1FB39A', label:'Stock Notes', stage:'dev',
     blurb:'A watchlist and notes that never leave your computer' },
 ];
@@ -4766,7 +4769,13 @@ const SPREAD = '<svg class="app-spark g-brush" viewBox="0 0 112 40" aria-hidden=
   [['M38 11.500 C46 10.500 55 10.800 63 13', 0], ['M38 17.500 C46 16.500 55 16.800 63 19', .4], ['M38 23.500 C46 22.500 55 22.800 63 25', .8], ['M38 29.500 C43 28.800 48 28.700 52 29.200', 1.2],
    ['M89 8.500 C85 8.500 83.500 11.500 83.800 15 C84.100 19 86.300 21.800 89 21.800 C91.700 21.800 93.900 19 94.200 15 C94.500 11.500 93 8.500 89 8.500', 1.8], ['M86.500 21.500 V24 C82 25 78.500 26.500 77.500 31', 2.4], ['M91.500 21.500 V24 C96 25 99.500 26.500 100.500 31', 2.7]
   ].map(([d, at]) => '<path class="line pen" pathLength="100" style="animation-delay:' + at + 's" d="' + d + '"/>').join('') + '</svg>';
-const GLYPHS = { spark: SPARK, pulse: PULSE, weave: WEAVE, dots: DOTS, shelf: SHELF, sunrise: SUNRISE, brush: BRUSH, blinds: BLINDS, sum: SUM, sheet: SHEET, heights: HEIGHTS, spread: SPREAD };
+/* Sharpener: a pencil lying on its side, and the curl it has just left. It
+   borrows the pen of Ni Hao too. */
+const CURL = '<svg class="app-spark g-brush" viewBox="0 0 112 40" aria-hidden="true">' +
+  '<path class="grid" d="M4 12 H46 L62 20 L46 28 H4 Z M4 17.3 H46 M4 22.7 H46 M46 12 C48.500 14 48.500 16 46 17.3 C48.500 19 48.500 21 46 22.7 C48.500 24 48.500 26 46 28 M56.500 17.300 V22.700"/>' +
+  [['M74.9 13.2 L76.8 13.0 L78.0 12.4 L78.3 11.3 L78.2 9.6 L78.3 7.9 L79.3 6.7 L80.9 6.5 L82.9 7.2 L84.7 8.1 L86.2 8.6 L87.3 8.2 L88.5 7.0 L90.0 5.6 L91.6 4.8 L93.2 5.1 L94.3 6.4 L95.1 8.1 L95.7 9.5 L96.7 10.1 L98.3 9.9 L100.5 9.6 L102.5 9.6 L103.9 10.3 L104.2 11.7 L103.5 13.4 L102.8 14.9 L102.6 16.0 L103.6 16.8 L105.4 17.6 L107.3 18.5 L108.2 19.7 L107.8 21.0 L106.2 22.1 L104.3 22.9 L102.9 23.6 L102.6 24.6 L103.2 26.0 L104.0 27.6 L104.1 29.2 L103.2 30.2 L101.3 30.5 L99.1 30.2 L97.2 29.9 L96.0 30.2 L95.3 31.3 L94.7 32.9 L93.7 34.5 L92.3 35.2 L90.6 34.8 L89.1 33.6 L87.8 32.2 L86.7 31.5 L85.4 31.6 L83.7 32.5 L81.7 33.3 L79.9 33.5 L78.6 32.7 L78.2 31.1 L78.2 29.3 L78.2 27.9 L77.4 27.2 L75.7 26.9 L73.5 26.6 L71.6 26.0 L70.8 24.9 L71.3 23.5', 0], ['M84.7 17.9 L85.8 16.9 L87.3 16.2 L89.0 16.0 L90.7 16.2 L92.2 16.9 L93.3 18.0 L93.9 19.2 L93.9 20.6 L93.4 21.9 L92.3 23.0 L90.9 23.7 L89.2 24.0 L87.5 23.8 L86.0 23.2 L84.8 22.2 L84.1 21.0', 1.1], ['M84.7 17.9 L76.9 14.2 M87.8 16.1 L85.6 9.0 M91.6 16.6 L96.3 10.3 M93.9 19.0 L102.7 17.3 M93.3 22.1 L101.1 25.8 M90.2 23.9 L92.4 31.0 M86.4 23.4 L81.7 29.7 M84.1 21.0 L75.3 22.7', 1.6]
+  ].map(([d, at]) => '<path class="line pen" pathLength="100" style="animation-delay:' + at + 's" d="' + d + '"/>').join('') + '</svg>';
+const GLYPHS = { spark: SPARK, pulse: PULSE, weave: WEAVE, dots: DOTS, shelf: SHELF, sunrise: SUNRISE, brush: BRUSH, blinds: BLINDS, sum: SUM, sheet: SHEET, heights: HEIGHTS, spread: SPREAD, curl: CURL };
 
 apps.forEach(a => {
   const live = Boolean(a.url);
